@@ -1,0 +1,2804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project ATLAS | COSMAC ELF 1976 · v9</title>
+<style>
+:root{
+  --bg:#101513;--bg2:#1a211d;--panel:#c6c0aa;--panel-dark:#8d8879;--ink:#161812;--cream:#e7e0c8;
+  --key:#ece5d3;--key-edge:#777267;--red:#e63f32;--red-dim:#4d1e1a;--green:#58e06e;--amber:#ffd15a;
+  --led:#ff3c2f;--ledoff:#381310;--scope:#80e39a;--blue:#87c7e8;--line:#3a4d43;
+}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at top,#29332c 0,#0c100e 65%);color:#edf2ee;overflow:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{height:auto;flex:0 0 auto;padding:.65rem .85rem .5rem;background:#0c100e;border-bottom:1px solid #35443c}.titlebar{display:flex;gap:1rem;align-items:center;justify-content:space-between;max-width:1600px;margin:auto}.brand h1{font-size:clamp(1.35rem,2.5vw,2.35rem);margin:0;letter-spacing:.08em;font-weight:900}.brand p{margin:.15rem 0 0;color:#b6c2ba;font-size:.85rem}.toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:flex-end}.toolbar button,.toolbar select{border:1px solid #52645a;background:#18211c;color:#f3f6f4;border-radius:.45rem;padding:.44rem .62rem}.toolbar .primary{background:#315a3e;border-color:#73b381}.toolbar .danger{background:#5f2925;border-color:#a6534a}
+body{display:flex;flex-direction:column}.app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.25rem;padding:.35rem .65rem;background:#111713;border-bottom:1px solid #42534a}.tab{border:1px solid #3e5047;background:#1b2620;color:#bac8c0;border-radius:.42rem;padding:.48rem .35rem;font-weight:800;white-space:nowrap}.tab.active{background:#d7d2bd;color:#161812;border-color:#f0ebd8}.workspace{flex:1 1 auto;min-height:0;position:relative}.pane{height:100%;overflow:auto;padding:.7rem}.pane[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:.7rem;max-width:1600px;margin:auto}.card{grid-column:span 4;background:#172019;border:1px solid #394a40;border-radius:.7rem;padding:.75rem;min-width:0}.card.half{grid-column:span 6}.card.wide{grid-column:span 8}.card.full{grid-column:span 12}.card h2,.card h3{margin:.05rem 0 .55rem}.muted{color:#aebcb3}.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}.small{font-size:.82rem}
+.elf-wrap{grid-column:span 8;display:flex;justify-content:center}.elf{width:min(100%,920px);background:linear-gradient(145deg,#d1cbb5,#a7a18f);color:var(--ink);border:7px solid #5e4735;border-radius:.8rem;padding:1rem;box-shadow:0 18px 45px #0008,inset 0 0 0 2px #ece6d1}.elf-title{text-align:center;font-weight:1000;letter-spacing:.16em;font-size:1.45rem;margin-bottom:.75rem}.elf-sub{text-align:center;font-size:.78rem;letter-spacing:.12em;margin-top:-.5rem;margin-bottom:.8rem;color:#46463e}.frontgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem}.instrument{background:#9f9a88;border:2px solid #777164;border-radius:.45rem;padding:.7rem}.display-row{display:flex;align-items:flex-end;gap:.7rem;justify-content:center;margin:.25rem 0 .75rem}.readout{background:#1a0908;border:4px inset #4d332f;border-radius:.35rem;color:var(--led);font:900 clamp(2.4rem,7vw,4.7rem)/1 "SFMono-Regular",Consolas,monospace;letter-spacing:.12em;padding:.12em .22em;text-shadow:0 0 9px #ff3227;min-width:2.6em;text-align:center}.address-readout{font-size:1.4rem;min-width:5.2em}.lampblock{text-align:center;font-weight:800;font-size:.75rem}.lamp{width:1.45rem;height:1.45rem;border-radius:50%;background:var(--red-dim);border:2px solid #3f2c28;box-shadow:inset 0 0 8px #0008;margin:.2rem auto}.lamp.on{background:var(--red);box-shadow:0 0 12px #ff4b3c,inset 0 0 5px #fff6}.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:.38rem;max-width:380px;margin:auto}.hexkey{min-height:3.35rem;border:2px solid var(--key-edge);border-bottom-width:5px;border-radius:.36rem;background:linear-gradient(#fffaf0,#d9d1bd);color:#111;font:900 1.2rem/1 ui-monospace,monospace}.hexkey:active{transform:translateY(2px);border-bottom-width:3px}.input-key{margin-top:.55rem;width:100%;min-height:3rem;background:#d8d0b8;border:2px solid #716c5f;border-bottom-width:5px;border-radius:.36rem;font-weight:1000;letter-spacing:.12em}.switchbank{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:.8rem}.togglebox{border:1px solid #6d685d;background:#b8b19d;border-radius:.35rem;padding:.45rem;text-align:center;font-size:.72rem;font-weight:900}.togglebox input{display:block;margin:.35rem auto;transform:scale(1.3)}.mode-banner{text-align:center;margin-top:.65rem;padding:.42rem;border-radius:.35rem;background:#242820;color:#fff;font-weight:900;letter-spacing:.11em}.mode-banner.run{background:#245d35}.mode-banner.load{background:#735c1f}.mode-banner.pause{background:#5f4f33}.mode-banner.reset{background:#6a2d27}.panel-help{font-size:.78rem;line-height:1.45;margin:.55rem 0 0;color:#3f4038}
+.statusgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}.status{background:#0f1712;border:1px solid #38483e;border-radius:.45rem;padding:.55rem}.status b{display:block;color:#a8b9af;font-size:.72rem}.status span{font:900 1.05rem ui-monospace,monospace}.reggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}.reg{background:#0e1712;border:1px solid #35463b;border-radius:.4rem;padding:.45rem}.reg.active{outline:2px solid var(--amber)}.reg .rname{font-size:.72rem;color:#a8b9af}.reg .rval{font:900 1.05rem ui-monospace,monospace}.flags{display:flex;gap:.45rem;flex-wrap:wrap}.pill{background:#0f1712;border:1px solid #394c40;border-radius:99px;padding:.35rem .55rem;font:800 .82rem ui-monospace,monospace}.pill.on{border-color:#8ee69f;color:#9bf3aa}
+.memtable{border-collapse:collapse;width:100%;font:700 .82rem ui-monospace,monospace}.memtable th,.memtable td{border:1px solid #34483c;padding:.26rem;text-align:center}.memtable th{background:#101813;color:#9eb0a6}.memcell{background:transparent;color:#eaf1ec;border:0;width:2.7rem;text-align:center;font:inherit}.memcell.pc{background:#634e1c;color:#fff}.memcell.selected{outline:2px solid #fff}.controls{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.45rem 0}.controls input,.controls select{background:#0d1510;color:#eef4f0;border:1px solid #43574a;border-radius:.35rem;padding:.4rem}.controls button{background:#26352c;color:#fff;border:1px solid #4d6555;border-radius:.35rem;padding:.42rem .6rem}
+textarea.editor{width:100%;min-height:330px;resize:vertical;background:#08100b;color:#d9f6df;border:1px solid #3b5644;border-radius:.45rem;padding:.7rem;font:500 .88rem/1.5 ui-monospace,monospace;tab-size:4}.listing{white-space:pre;overflow:auto;background:#08100b;border:1px solid #324438;border-radius:.45rem;padding:.6rem;min-height:180px;font:.82rem/1.45 ui-monospace,monospace}.disasm{font:.82rem/1.45 ui-monospace,monospace;width:100%;border-collapse:collapse}.disasm td{border-bottom:1px solid #26372d;padding:.25rem}.disasm tr.current{background:#604b1b}.trace{width:100%;border-collapse:collapse;font:.78rem ui-monospace,monospace}.trace th,.trace td{border-bottom:1px solid #2c3d33;padding:.3rem;text-align:left}.trace th{position:sticky;top:0;background:#172019}.io-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}.io-card{background:#0f1712;border:1px solid #35483c;border-radius:.45rem;padding:.55rem}.efbtn{width:100%;padding:.65rem;border-radius:.35rem;border:1px solid #596a5e;background:#1a251e;color:#fff}.efbtn.on{background:#514816;border-color:#ddc254;color:#fff}.testrow{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #2c3c32;padding:.4rem 0}.pass{color:#78e48b}.fail{color:#ff7167}.source-note{line-height:1.55}.kbd{border:1px solid #65736b;background:#202a24;border-radius:.25rem;padding:.05rem .3rem;font:700 .75rem ui-monospace,monospace}
+@media(max-width:1050px){.elf-wrap,.card,.card.half,.card.wide{grid-column:span 12}.frontgrid{grid-template-columns:1fr 1fr}.tabs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){body{overflow:auto;height:auto;min-height:100vh}.app,.workspace,.pane{height:auto;overflow:visible}.titlebar{display:block}.toolbar{justify-content:flex-start;margin-top:.5rem}.tabs{grid-template-columns:repeat(2,1fr)}.frontgrid{grid-template-columns:1fr}.reggrid,.statusgrid,.io-grid{grid-template-columns:repeat(2,1fr)}.pane{padding:.45rem}.elf{padding:.65rem;border-width:4px}.hexkey{min-height:3rem}}
+
+/* Friendly keypad-era ELF board treatment, inspired by period hobby hardware. */
+.elf{background:linear-gradient(145deg,#0c603b,#064329);color:#f2e8c9;border:5px solid #a98e5b;box-shadow:0 18px 45px #0008,inset 0 0 0 2px #d2bd88,inset 0 0 35px #001b10}
+.elf-sub{color:#d9cfad}.instrument{background:linear-gradient(#0a5434,#073f29);border:2px solid #9d875c;box-shadow:inset 0 0 20px #00150d}.panel-help{color:#d8cfb2}.togglebox{background:#104d33;border-color:#8d7954;color:#f0e6c7}.elf .small{color:#f0e6c7}.input-key{background:linear-gradient(#f6efe0,#d9cfb7);color:#171710}.timing-card{border-color:#557462}.timing-health{font-weight:1000}.timing-health.locked{color:#8cf3a2}.timing-health.catching{color:#ffd86a}.timing-health.paused{color:#b9c4bd}
+
+
+/* microFORTH Bridge: immediate interactive 16-bit Forth personality. */
+.forth-terminal{background:#050a06;border:1px solid #47634e;border-radius:.55rem;box-shadow:inset 0 0 28px #000;min-height:430px;display:flex;flex-direction:column;overflow:hidden}
+.forth-head{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.55rem .7rem;background:#101a12;border-bottom:1px solid #314536;flex-wrap:wrap}
+.forth-head strong{letter-spacing:.08em}.forth-badge{border:1px solid #6d8e75;border-radius:99px;padding:.2rem .5rem;font:800 .72rem ui-monospace,monospace;color:#a9e7b5}
+.forth-output{flex:1;min-height:340px;max-height:58vh;overflow:auto;margin:0;padding:.8rem;color:#8cf3a2;background:#050a06;font:600 .92rem/1.48 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.forth-entry{display:grid;grid-template-columns:auto 1fr auto;gap:.45rem;align-items:center;padding:.6rem;background:#0b120d;border-top:1px solid #314536}.forth-entry span{color:#8cf3a2;font:900 1rem ui-monospace,monospace}.forth-entry input{min-width:0;background:#071009;color:#e8ffec;border:1px solid #4b6b52;border-radius:.35rem;padding:.55rem .6rem;font:600 .95rem ui-monospace,monospace}.forth-entry button{background:#25442d;color:#fff;border:1px solid #5c8a66;border-radius:.35rem;padding:.53rem .7rem}
+.forth-stack{min-height:5.2rem;background:#0b120d;border:1px solid #33483a;border-radius:.45rem;padding:.55rem;white-space:pre-wrap;font:700 .86rem/1.45 ui-monospace,monospace}.forth-dict{max-height:210px;overflow:auto;background:#0b120d;border:1px solid #33483a;border-radius:.45rem;padding:.55rem;font:600 .8rem/1.45 ui-monospace,monospace;white-space:pre-wrap}.bridge-note{border-left:4px solid #d5b44d;padding:.5rem .7rem;background:#24200f;color:#eee4bd;border-radius:.25rem}.native-note{border-left:4px solid #62a574;padding:.5rem .7rem;background:#102016;border-radius:.25rem}
+
+/* v6 Galileo native/hybrid Forth instrumentation. */
+.gll-note{border-left:4px solid #87c7e8;padding:.5rem .7rem;background:#0e1c24;border-radius:.25rem;line-height:1.5}
+.gll-live{color:#9bf3aa!important}.gll-idle{color:#ffd86a!important}.engine-select{background:#0d1510;color:#eef4f0;border:1px solid #43574a;border-radius:.35rem;padding:.4rem}.native-list{font:700 .78rem/1.5 ui-monospace,monospace;background:#0b120d;border:1px solid #33483a;border-radius:.4rem;padding:.55rem}.native-flash{animation:nativePulse .28s ease-out}@keyframes nativePulse{0%{box-shadow:0 0 0 0 #8cf3a277}100%{box-shadow:0 0 0 12px #8cf3a200}}
+
+
+/* v8 Galileo spacecraft instrument personality */
+.gal-banner{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding:.7rem .85rem;border:1px solid #4e6a56;background:#0a140d;border-radius:.5rem;margin-bottom:.75rem}
+.gal-state{font:800 .78rem/1 ui-monospace,monospace;padding:.35rem .55rem;border-radius:999px;background:#29352d;color:#dce6df}
+.gal-state.live{background:#164d25;color:#b9ffc6}.gal-state.warn{background:#5a4518;color:#ffe49a}
+.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.gal-field{display:grid;grid-template-columns:1fr 6rem;gap:.4rem;align-items:center}
+.gal-field input{width:100%;box-sizing:border-box;background:#0c130e;color:#e8f2eb;border:1px solid #42584a;border-radius:.3rem;padding:.35rem}
+.switch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.switch-chip{font:700 .72rem/1.25 ui-monospace,monospace;border:1px solid #34483a;border-radius:.35rem;padding:.42rem;background:#0b120d}
+.switch-chip.on{border-color:#62bd73;background:#102a17;color:#baffc6}
+.gal-log{height:11rem;overflow:auto;background:#071009;border:1px solid #2e4635;border-radius:.4rem;padding:.55rem;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap}
+.mmio-table td,.mmio-table th{padding:.3rem .45rem;border-bottom:1px solid #29372e;text-align:left;font:12px/1.35 ui-monospace,monospace}
+@media(max-width:850px){.gal-grid,.switch-grid{grid-template-columns:1fr}.gal-field{grid-template-columns:1fr 5.5rem}}
+
+
+/* v9 · original toggle-switch panel, expanded dashboard */
+:root{--bg:#15191c;--red:#ff4438;--amber:#e9ad69}body{background:radial-gradient(ellipse at 20% 0,#303b3d,#111719 70%);color:#eef1ef}header{background:#111719;border-color:#424a48}.brand h1{letter-spacing:.09em}.brand p{letter-spacing:.09em;font-size:.71rem}.tabs{background:#192123}.tab{background:#242d2e;border-color:#414d4b}.tab.active{background:#e6d5b5;color:#24211d;border-color:#e6d5b5}.card{background:#202a2b;border-color:#424f4d}.elf-wrap{align-items:flex-start}.elf{border:0;padding:0;overflow:hidden;background:linear-gradient(110deg,#cfb17b,#e5d1a4 45%,#c7a477);color:#201b14;box-shadow:0 14px 32px #0009,0 0 0 1px #d0ac72,0 0 0 6px #5c402d;max-width:900px;margin:6px}.elf-title{display:flex;align-items:baseline;gap:.5rem;padding:.8rem 1.1rem .25rem;margin:0;text-align:left;font-size:1.1rem;letter-spacing:.10em}.elf-title strong{font-size:1.9rem;letter-spacing:.12em}.elf-title small{font-size:.58rem;letter-spacing:.08em;margin-left:auto}.boardtop{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem 1.1rem;background-image:radial-gradient(#856b4380 .8px,transparent 1px);background-size:9px 9px}.chip{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.2rem;background:linear-gradient(145deg,#353536,#141516);color:#c3c3bd;border:2px solid #333;border-radius:4px;padding:1rem 1.4rem;box-shadow:0 4px 7px #0007;font-family:monospace;min-width:35%;text-align:center}.chip:before,.chip:after{content:'';position:absolute;left:5%;width:90%;height:7px;background:repeating-linear-gradient(90deg,#b9b9ae 0 4px,#333 4px 8px)}.chip:before{top:-8px}.chip:after{bottom:-8px}.chip b{font-size:1.3rem}.chip small{font-size:.62rem}.elf .small{color:#3a3024}.display-row{margin:0;gap:1.5rem;align-items:center}.readout{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:.08em;min-width:2.2em;border:3px solid #432a27;background:#260e0d;color:#ff5444}.lampblock{font-size:.68rem;min-width:80px;display:flex;align-items:center;flex-direction:column;gap:.3rem}.lamp{width:2.4rem;height:2.4rem;border:5px solid #aaa198;box-shadow:inset 0 0 12px #0008,0 2px 4px #0006;background:#501c18}.lamp.on{background:#ff3e25;box-shadow:0 0 20px 5px #ff4d35a8,inset 0 0 8px #fff9}.lampblock span{font:800 .7rem monospace}.blackpanel{color:#f0e7ce;padding:1rem 1rem .7rem;background:linear-gradient(160deg,#323332,#101311 60%,#222421);border-top:3px solid #686059;box-shadow:inset 0 1px #aaa}.panel-controls{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:.65rem;align-items:center}.togglebox.physical{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5rem;border:0;background:transparent;color:#eee9dc;padding:.4rem;cursor:pointer;letter-spacing:.1em}.physical input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.lever,.bitbase{position:relative;width:31px;height:31px;background:radial-gradient(circle,#454849 25%,#aeb4b4 27%,#737b7c 45%,#d4d7d4 57%,#4a4d4c 71%);border-radius:50%;box-shadow:0 3px 4px #000c}.lever:after,.bitlever{content:'';position:absolute;left:10px;top:13px;width:11px;height:28px;background:linear-gradient(90deg,#888c89,#f8f3e6 50%,#a5a7a2);border-radius:6px;box-shadow:1px 3px 3px #000a;transform:rotate(-14deg);transform-origin:50% 2px;transition:transform .12s,top .12s}.physical input:checked+.lever:after,.bit[aria-pressed=true] .bitlever{top:-17px;transform:rotate(14deg);transform-origin:50% 95%;background:linear-gradient(90deg,#9c2019,#f65a49 55%,#a51c14)}.physical input:focus-visible+.lever{outline:2px solid #ffc47e}.input-key{display:flex;flex-direction:column;align-items:center;gap:.4rem;background:transparent;color:#f3e9d6;border:0;margin:0;min-height:0;padding:.4rem;font-size:.7rem}.redcap{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ff8068,#bd241a 55%,#66130f);border:4px solid #a5aba8;box-shadow:0 3px 4px #000}.input-key:active .redcap{transform:translateY(2px);filter:brightness(.85)}.panelcenter{text-align:center}.panelcenter small{font-size:.53rem;letter-spacing:.05em}.mode-banner{margin:0 0 .25rem;font-size:.75rem;padding:.25rem}.address-readout{font-size:1.2rem;min-width:0;display:inline-block;padding:.17rem .35rem;border-width:2px}.banktitle{margin-top:1.25rem;display:flex;justify-content:space-between;font-size:.68rem;font-weight:800;letter-spacing:.1em;border-top:1px solid #555c57;padding-top:.65rem}.banktitle b{font:900 1.05rem monospace;color:#ff6b52}.bitbank{display:grid;grid-template-columns:repeat(8,1fr);gap:.2rem;margin:.35rem 0}.bit{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem .1rem .1rem;background:transparent;border:1px solid transparent;color:#f7efdb;border-radius:5px}.bit:hover,.bit:focus-visible{background:#ffffff0b;border-color:#b6a381}.bitnum{font-weight:900;font-size:.82rem}.bitbase{margin:.6rem 0 .85rem}.bitval{font:900 .85rem monospace;color:#a6aaa2}.bit[aria-pressed=true] .bitval{color:#ff735b}.boardfooter{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 1rem;color:#55432a;font-size:.63rem;font-weight:800;letter-spacing:.03em}.qmetric{border-top:1px solid #4b5855;margin-top:.7rem;padding-top:.6rem;display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.76rem;color:#bdcbc5}.qmetric strong{font:900 1.5rem monospace;color:#ff7059}.qmetric small{grid-column:span 2;color:#aebcb3}.demo-controls select{width:100%}.demo-controls button{flex:1}.controls .primary{background:#80502d;border-color:#c29362}.manual{font-size:.76rem;color:#d2dbd4;line-height:1.45}.manual p{margin:.35rem 0}.manual code{color:#f3c180}.timing-card h2{font-size:1.05rem}.statusgrid.timing-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.status{background:#151e20}.status span{font-size:1rem}.elf-wrap+.card{min-width:0}.card h2{font-size:1.15rem}@media(max-width:700px){.elf-title small{display:none}.chip{padding:.7rem .45rem}.chip b{font-size:1rem}.boardtop{padding:.8rem .65rem;gap:.5rem}.display-row{gap:.4rem}.lampblock{min-width:55px}.panel-controls{gap:.15rem}.blackpanel{padding:.65rem .35rem}.bitbase{width:26px;height:26px}.lever:after,.bitlever{left:8px}.boardfooter{flex-wrap:wrap}.statusgrid.timing-grid{grid-template-columns:repeat(2,1fr)}}
+.physical .lever{pointer-events:none}
+</style>
+</head>
+<body>
+<!-- v8: verified flight-word invocation + CDS DMA/time/command interface -->
+<header>
+  <div class="titlebar">
+    <div class="brand"><h1>COSMAC ELF <span style="color:#e9ad69">/ 1976</span></h1><p>PROJECT ATLAS  /  HISTORICAL COMPUTING LAB  ·  CDP1802  ·  v9.0</p></div>
+    <div class="toolbar">
+      <button id="resetBtn" class="danger">RESET / CLEAR</button><button id="coldBtn">Cold start</button><button id="stepBtn" class="primary">STEP <span class="kbd">F10</span></button><button id="runBtn" class="primary">Run real time</button>
+      <label>1802 clock <select id="clockHz"><option value="100000">100 kHz</option><option value="250000">250 kHz</option><option value="500000">500 kHz</option><option value="1000000" selected>1.000 MHz</option><option value="1600000">1.600 MHz · Galileo</option><option value="1760000">1.760 MHz</option><option value="2000000">2.000 MHz</option></select></label>
+    </div>
+  </div>
+</header>
+<main class="app">
+<nav class="tabs" aria-label="Workspaces">
+  <button class="tab active" data-tab="panel">1 · ELF Panel</button><button class="tab" data-tab="forth">2 · Forth</button><button class="tab" data-tab="galileo">3 · Galileo MAG</button><button class="tab" data-tab="cpu">4 · CPU</button><button class="tab" data-tab="memory">5 · Memory</button><button class="tab" data-tab="asm">6 · Assembler</button><button class="tab" data-tab="io">7 · I/O</button><button class="tab" data-tab="trace">8 · Trace</button><button class="tab" data-tab="tests">9 · Tests</button>
+</nav>
+<section class="workspace">
+  <div class="pane" id="pane-panel">
+    <div class="grid">
+      <div class="elf-wrap">
+        <section class="elf" aria-label="COSMAC ELF front panel">
+          <div class="elf-title"><span>RCA COSMAC</span><strong>ELF</strong><small>8-BIT MICROCOMPUTER · 1976</small></div>
+          <div class="boardtop"><div class="chip" aria-hidden="true"><span>RCA</span><b>CDP1802</b><small>CMOS MICROPROCESSOR</small></div><div class="display-row"><div><div class="small"><b>DATA / OUT 4</b></div><div class="readout" id="dataDisplay">00</div></div><div class="lampblock"><div class="lamp" id="qLamp"></div><b>Q OUTPUT</b><span id="qState">LOW · 0</span></div></div></div>
+          <div class="blackpanel"><div class="panel-controls"><div class="in-block"><button id="inputKey" class="input-key" aria-label="Input pushbutton, EF4"> <span class="redcap"></span>INPUT</button></div><label class="togglebox physical">LOAD<input id="swLoad" type="checkbox"><span class="lever"></span></label><div class="panelcenter"><div id="modeBanner" class="mode-banner reset">RESET</div><small>R0 / NEXT DMA ADDRESS</small><div class="readout address-readout" id="addrDisplay">0000</div></div><label class="togglebox physical">MP<input id="swMP" type="checkbox"><span class="lever"></span></label><label class="togglebox physical">RUN<input id="swRun" type="checkbox"><span class="lever"></span></label></div>
+          <div class="banktitle"><span>DATA INPUT SWITCHES</span><span>HEX <b id="keyEntry">00</b></span></div><div class="bitbank" id="bitbank"><button class="bit" data-bit="7" aria-label="Data bit 7" aria-pressed="false"><span class="bitnum">7</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button><button class="bit" data-bit="6" aria-label="Data bit 6" aria-pressed="false"><span class="bitnum">6</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button><button class="bit" data-bit="5" aria-label="Data bit 5" aria-pressed="false"><span class="bitnum">5</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button><button class="bit" data-bit="4" aria-label="Data bit 4" aria-pressed="false"><span class="bitnum">4</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button><button class="bit" data-bit="3" aria-label="Data bit 3" aria-pressed="false"><span class="bitnum">3</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button><button class="bit" data-bit="2" aria-label="Data bit 2" aria-pressed="false"><span class="bitnum">2</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button><button class="bit" data-bit="1" aria-label="Data bit 1" aria-pressed="false"><span class="bitnum">1</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button><button class="bit" data-bit="0" aria-label="Data bit 0" aria-pressed="false"><span class="bitnum">0</span><span class="bitbase"><span class="bitlever"></span></span><span class="bitval">0</span></button></div></div>
+          <div class="boardfooter"><span>256-byte original · 64 KiB expanded training model</span><span>KEYBOARD 0–F / ENTER / F10</span></div>
+        </section>
+      </div>
+      <section class="card"><h2>Live machine</h2><div class="statusgrid">
+        <div class="status"><b>PC = R(P)</b><span id="stat-pc">0000</span></div><div class="status"><b>D</b><span id="stat-d">00</span></div><div class="status"><b>DF</b><span id="stat-df">0</span></div><div class="status"><b>IR</b><span id="stat-ir">00</span></div>
+        <div class="status"><b>P</b><span id="stat-p">0</span></div><div class="status"><b>X</b><span id="stat-x">0</span></div><div class="status"><b>Q</b><span id="stat-q">0</span></div><div class="status"><b>STATE</b><span id="stat-state">RESET</span></div>
+      </div><div class="qmetric"><span>Q transitions since reset/demo</span><strong id="qEdges">0</strong><small id="qPeriod">—</small></div><h3 style="margin-top:1rem">Experiment bench</h3><div class="controls demo-controls"><select id="panelDemo" aria-label="Demo program"></select><button id="panelLoad">Load demo</button><button id="panelPlay" class="primary">Load &amp; run</button></div><p id="demoDesc" class="muted small"></p><div class="manual"><b>Manual entry</b><p>RESET → LOAD on → set switches → INPUT for each byte → LOAD off → RUN on. MP on reviews memory without altering it. Try <code>7B 00</code> (SEQ, IDL): Q turns on and stays on.</p><p>Port 4 drives the data display; INPUT also asserts EF4. Address readout and Q counter are modern teaching aids.</p></div></section>
+      <section class="card full timing-card"><h2>Real-time clock discipline</h2><div class="statusgrid timing-grid">
+        <div class="status"><b>Target input clock</b><span id="timing-target">1.000 MHz</span></div>
+        <div class="status"><b>Effective input clock</b><span id="timing-actual">—</span></div>
+        <div class="status"><b>Real-time ratio</b><span id="timing-ratio">0.0%</span></div>
+        <div class="status"><b>Status</b><span id="timingHealth" class="timing-health paused">PAUSED</span></div>
+        <div class="status"><b>Instructions / second</b><span id="timing-ips">0</span></div>
+        <div class="status"><b>Machine cycles / second</b><span id="timing-mcps">0</span></div>
+        <div class="status"><b>Scheduler backlog</b><span id="timing-backlog">0.00 ms</span></div>
+        <div class="status"><b>Total clock pulses</b><span id="timing-clockpulses">0</span></div>
+      </div><p class="muted small">One CDP1802 machine cycle is modeled as eight input-clock pulses. Normal instructions use two machine cycles; the long-branch/long-skip group uses three. The scheduler accumulates cycle budget from <span class="mono">performance.now()</span> and renders the panel outside the CPU hot loop.</p></section>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-forth" hidden><div class="grid">
+    <section class="card wide">
+      <div class="forth-terminal" id="gllTerminal" aria-label="Galileo microFORTH hybrid terminal">
+        <div class="forth-head"><strong>GALILEO microFORTH HYBRID · RCA CDP1802</strong><span class="forth-badge" id="forthEngineBadge">GLL NATIVE + THREADED COLONS · JS OUTER INTERPRETER</span></div>
+        <pre id="forthOutput" class="forth-output"></pre>
+        <div class="forth-entry"><span>&gt;</span><input id="forthInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder=": SQUARE DUP * ;   12 SQUARE ."><button id="forthEnter">ENTER</button></div>
+      </div>
+      <div class="controls"><label>Engine <select id="forthEngine" class="engine-select"><option value="gll" selected>Galileo/GLL native primitives</option><option value="bridge">JavaScript bridge only</option></select></label><button id="forthReset">Reset Forth</button><button id="forthDemo" class="primary">Run demo</button><button id="forthNativeDemo">Native demo</button><button id="forthWords">WORDS</button><button id="forthGWords">Galileo words</button><button id="forthClear">Clear terminal</button><button id="launchGalileo" class="primary">Open Galileo instrument</button></div>
+    </section>
+    <section class="card"><h2>Forth machine</h2><div class="statusgrid">
+      <div class="status"><b>BASE</b><span id="forthBase">10</span></div><div class="status"><b>DEPTH</b><span id="forthDepth">0</span></div><div class="status"><b>DEFINITIONS</b><span id="forthDefs">0</span></div><div class="status"><b>HERE</b><span id="forthHere">4000</span></div>
+    </div><h3 style="margin-top:.7rem">Parameter stack</h3><div id="forthStack" class="forth-stack"></div><h3>Recent dictionary</h3><div id="forthDict" class="forth-dict"></div></section>
+    <section class="card full"><h2>Native CDP1802 execution telemetry</h2><div class="statusgrid">
+      <div class="status"><b>Native calls</b><span id="gllCalls" class="gll-live">0</span></div><div class="status"><b>1802 instructions</b><span id="gllInstructions">0</span></div><div class="status"><b>Last native word</b><span id="gllLast">—</span></div><div class="status"><b>Last native steps</b><span id="gllSteps">0</span></div><div class="status"><b>Native colon defs</b><span id="gllDefs">0</span></div><div class="status"><b>Threaded calls</b><span id="gllThreaded">0</span></div>
+      <div class="status"><b>S = RE</b><span id="gllS">E000</span></div><div class="status"><b>W = R9</b><span id="gllW">0000</span></div><div class="status"><b>I = RD</b><span id="gllI">0800</span></div><div class="status"><b>NEXT = RF</b><span id="gllNext">0201</span></div>
+      <div class="status"><b>Flight-word calls</b><span id="flightCalls">0</span></div><div class="status"><b>Last flight word</b><span id="flightLast">—</span></div><div class="status"><b>Flight 1802 steps</b><span id="flightSteps">0</span></div><div class="status"><b>Flight call state</b><span id="flightCallState">inactive</span></div>
+    </div></section>
+    <section class="card half"><h2>What is native now</h2><p class="gll-note"><b>The arithmetic/stack/memory words below execute actual CDP1802 instructions.</b> The small kernel follows the preserved GLL-MAG microFORTH nucleus architecture: S=RE, I=RD, W=R9, A=RA, B=RB, P=R3 and NEXT=RF. The browser outer interpreter still handles text parsing, colon compilation, control structures and formatting so the system is immediately usable.</p><div class="native-list">+ &nbsp; - &nbsp; * &nbsp; / &nbsp; AND &nbsp; OR &nbsp; XOR &nbsp; DUP &nbsp; DROP &nbsp; OVER &nbsp; SWAP &nbsp; ROT<br>@ &nbsp; ! &nbsp; +! &nbsp; 0= &nbsp; 0&lt; &nbsp; = &nbsp; &lt;&gt; &nbsp; &lt; &nbsp; &gt; &nbsp; 1+ &nbsp; 2+</div><p class="small muted">Native-capable colon definitions containing literals and these words are compiled into real 1802 threaded-code cells. The CDP1802 then enters the GLL-style <span class="mono">NEXT</span> loop, executes the definition, returns through a native <span class="mono">;S</span>, and copies the resulting parameter stack back.</p></section>
+    <section class="card half"><h2>Historical status</h2><p class="native-note"><b>This is a hybrid restoration, not a claim that the lost 1978 commercial microFORTH disk is running.</b> The native kernel is an independently assembled executable subset based on the surviving Galileo/GLL-MAG microFORTH nucleus reconstruction. Galileo gives us a real spacecraft-programming lineage while we continue working toward a fuller native outer interpreter.</p><p>The preserved 1802 fig-FORTH source/image remains another possible full native terminal target. For v8, the GLL path includes native primitive execution and native threaded colon definitions while retaining the host interpreter for unsupported constructs, so the terminal remains stable while native execution is introduced word by word.</p></section>
+    <section class="card full"><h2>Hybrid vocabulary</h2><p class="small mono">NATIVE: + - * / AND OR XOR DUP DROP OVER SWAP ROT @ ! +! 0= 0&lt; = &lt;&gt; &lt; &gt; 1+ 2+<br>NATIVE THREADED COLONS: literals + native words + previously native colon words<br>BRIDGE: MOD /MOD 1- 2* 2/ NEGATE ABS MIN MAX NIP TUCK 2DUP 2DROP DEPTH INVERT<br>TERMINAL/MEMORY: . U. .S EMIT CR SPACE SPACES C@ C! HERE ALLOT VARIABLE CONSTANT HEX DECIMAL WORDS GWORDS GSTATUS SEE<br>FLIGHT BRIDGE: GCALL name (or type a verified [CALL] word directly after Galileo boot)<br>COMPILER: : ... ; &nbsp; IF ELSE THEN &nbsp; BEGIN UNTIL AGAIN &nbsp; DO LOOP I<br>GALILEO IMAGE: GWORDS distinguishes verified CALL words, IRQ-only subroutines, and system entries. When the preserved image is active, verified CALL words can be typed directly (example: INB POWER ON). GSTATUS reports hardware and CDS-buffer status.</p></section>
+  </div></div>
+
+
+  <div class="pane" id="pane-galileo" hidden><div class="grid">
+    <section class="card full">
+      <div class="gal-banner"><span id="galState" class="gal-state">IMAGES NOT LOADED</span><strong>GALILEO MAGNETOMETER · CDP1802 / microFORTH restoration</strong><span class="muted small">Preserved ROM/RAM are loaded from the original public JPL archive at run time; they are not republished inside this HTML.</span></div>
+      <div class="controls">
+        <button id="galLoad" class="primary">Load preserved JPL images</button><button id="galBoot" disabled>Boot Galileo</button><button id="galRun" disabled>Run / pause</button><button id="galSlice" disabled>1993 simulator slice (20k + IRQ)</button><button id="galBurn" disabled>Fast 100k burn-in</button><button id="galStep" disabled>Single step</button><button id="galReturn">Return to Forth lab</button>
+      </div>
+      <div class="controls small"><label><input type="checkbox" id="galAutoIrq" checked> 30 Hz instrument interrupts</label><label><input type="checkbox" id="galRti" checked> EF1 asserted (RTI-compatible)</label><label>Offline ROM <input type="file" id="galRomFile" accept=".txt,.lisp,*/*"></label><label>Offline RAM <input type="file" id="galRamFile" accept=".txt,.lisp,*/*"></label></div>
+      <p id="galLoadNote" class="muted small">Expected archive images: ROM $0000–$0FFF (4096 bytes, CRC32 779E96F2) and preserved RAM $4000–$46FF (1792 bytes, CRC32 A06242CA).</p>
+    </section>
+
+    <section class="card half"><h2>Virtual magnetic field / ADC inputs</h2>
+      <p class="muted small">These are deterministic synthetic ADC counts used to exercise the historical program. The surviving documentation establishes the MUX/ADC addresses but does not, by itself, establish this UI's channel-to-axis scaling; the mapping below is therefore an emulator fixture, not a spacecraft calibration claim.</p>
+      <div class="gal-grid">
+        <label class="gal-field">Inboard X <input id="galInX" type="number" min="-2048" max="2047" value="120"></label>
+        <label class="gal-field">Inboard Y <input id="galInY" type="number" min="-2048" max="2047" value="-80"></label>
+        <label class="gal-field">Inboard Z <input id="galInZ" type="number" min="-2048" max="2047" value="420"></label>
+        <label class="gal-field">Outboard X <input id="galOutX" type="number" min="-2048" max="2047" value="100"></label>
+        <label class="gal-field">Outboard Y <input id="galOutY" type="number" min="-2048" max="2047" value="-60"></label>
+        <label class="gal-field">Outboard Z <input id="galOutZ" type="number" min="-2048" max="2047" value="390"></label>
+      </div>
+      <div class="statusgrid" style="margin-top:.7rem">
+        <div class="status"><b>Selected ADC channel</b><span id="galAdcChan">0</span></div><div class="status"><b>ADC result</b><span id="galAdcValue">0000</span></div><div class="status"><b>Multiplier</b><span id="galMultiply">0000</span></div>
+      </div>
+    </section>
+
+    <section class="card half"><h2>Spacecraft execution</h2><div class="statusgrid">
+      <div class="status"><b>PC</b><span id="galPC">0000</span></div><div class="status"><b>Instructions</b><span id="galIns">0</span></div><div class="status"><b>Interrupts</b><span id="galIrqs">0</span></div><div class="status"><b>EF1 / RTI</b><span id="galEF1">0</span></div>
+      <div class="status"><b>P / X</b><span id="galPX">0 / 0</span></div><div class="status"><b>D / DF</b><span id="galDDF">00 / 0</span></div><div class="status"><b>R9 = W</b><span id="galW">0000</span></div><div class="status"><b>RE = S</b><span id="galS">0000</span></div>
+    </div><h3 style="margin-top:.7rem">Instrument/event log</h3><pre id="galLog" class="gal-log"></pre></section>
+
+    <section class="card half"><h2>Soft switches</h2><div id="galSwitches" class="switch-grid"></div><h3 style="margin-top:.7rem">RAM protection</h3><div id="galProtect" class="switch-grid"></div></section>
+
+    <section class="card full"><h2>Spacecraft CDS / DMA interface</h2>
+      <p class="muted small">The flight documentation assigns $4E20-$4E2F to spacecraft time input, $4E30-$4E3F to sector input, $4E40-$4E7F to command input, $4F20-$4FEF to the secondary command buffer, and alternating telemetry buffers at $4E00/$4F00. These controls write those documented RAM buffers as an external CDS DMA fixture; the actual preserved <span class="mono">T/S-UPDATE</span>, <span class="mono">?COMND</span>, and <span class="mono">CKCOMM</span> routines do the processing.</p>
+      <div class="controls">
+        <label>Time bytes <input id="galTimeBytes" value="01 02 03 04 05 06 07" size="24"></label>
+        <label>Sector bytes <input id="galSectorBytes" value="11 12 13 14 15 16" size="22"></label>
+        <button id="galDmaTime">DMA time + sector</button><button id="galTsUpdate">Run flight T/S-UPDATE</button>
+      </div>
+      <div class="controls">
+        <label>Function <select id="galCmdFunction"><option value="55">55 · INB sensor/power</option><option value="C6">C6 · OUT sensor/power</option><option value="93">93 · INB range</option><option value="B4">B4 · OUT range</option><option value="E1">E1 · sensor calibration</option><option value="27">27 · processor idle</option><option value="D8">D8 · snapshot</option><option value="39">39 · optimal average</option><option value="AA">AA · DSPIN select</option><option value="4B">4B · INB flip</option><option value="6C">6C · calibration coil</option><option value="8D">8D · OUT flip</option><option value="1E">1E · default opsys</option></select></label>
+        <label>Value <select id="galCmdValue"><option value="55">55 · ON</option><option value="AA">AA · OFF</option><option value="93">93 · HIGH</option><option value="6C">6C · LOW</option><option value="E1">E1 · FLIP-RIGHT</option><option value="1E">1E · FLIP-LEFT</option><option value="27">27 · FLIP</option></select></label>
+        <button id="galDmaCommand">DMA command</button><button id="galCommandTransfer">Run flight ?COMND</button><button id="galCommandExecute">Run flight CKCOMM</button><button id="galCommandRoundtrip" class="primary">DMA → ?COMND → CKCOMM</button>
+      </div>
+      <div class="statusgrid" style="margin-top:.7rem"><div class="status"><b>HW status $7002</b><span id="galStatus2">00</span></div><div class="status"><b>HW status $7003</b><span id="galStatus3">00</span></div><div class="status"><b>Command ptr $4FF0</b><span id="galCmdPtr">00</span></div><div class="status"><b>Command input</b><span id="galCmdInput">00 00</span></div></div>
+      <h3 style="margin-top:.7rem">Communication memory</h3><pre id="galComm" class="gal-log"></pre>
+    </section>
+
+    <section class="card half"><h2>Modeled memory map</h2><table class="mmio-table"><tbody>
+      <tr><th>$0000–$0FFF</th><td>preserved ROM, write protected</td></tr>
+      <tr><th>$4000–$4FFF</th><td>RAM; preserved image supplied through $46FF</td></tr>
+      <tr><th>$74F0</th><td>hardware Bank 0 ↔ Bank 4 swap (ROM/RAM)</td></tr><tr><th>$7033</th><td>archive-derived ENABLE-INT codefield fixture: returns RET ($70)</td></tr><tr><th>$7002/$7003</th><td>documented control-status bitfields</td></tr><tr><th>$70yy</th><td>MUX/ADC control/data (12-bit, 16-channel; documented MAG/housekeeping channel assignments)</td></tr>
+      <tr><th>$72X0–$72X3</th><td>8×8 hardware multiplier</td></tr>
+      <tr><th>$74F1–$74FB</th><td>power, gain, calibration and flipper switches</td></tr>
+      <tr><th>$75XX</th><td>hardware counter</td></tr>
+      <tr><th>$77X0</th><td>RAM page protection $40XX–$47XX</td></tr><tr><th>$4E00–$4FFF</th><td>documented CDS data/time/sector/command/telemetry RAM buffers</td></tr>
+    </tbody></table><p class="muted small">The address functions above follow the preserved magnetometer documentation. Unknown/reserved I/O locations retain a shadow byte so the historical program can continue without invented high-level behavior. The $7033 RET behavior is inferred from the preserved ENABLE-INT codefield and validated against sustained native execution; it is not stated in the surviving preliminary address table.</p></section>
+  </div></div>
+
+  <div class="pane" id="pane-cpu" hidden><div class="grid">
+    <section class="card full"><h2>CDP1802 programmer-visible state</h2><div class="statusgrid">
+      <div class="status"><b>PC = R(P)</b><span id="stat-pc2"></span></div><div class="status"><b>D accumulator</b><span id="stat-d2"></span></div><div class="status"><b>T</b><span id="stat-t"></span></div><div class="status"><b>Last opcode</b><span id="stat-ir2"></span></div>
+      <div class="status"><b>P selector</b><span id="stat-p2"></span></div><div class="status"><b>X selector</b><span id="stat-x2"></span></div><div class="status"><b>Machine cycles</b><span id="stat-cycles"></span></div><div class="status"><b>Instructions</b><span id="stat-ins"></span></div>
+    </div><div class="flags" style="margin-top:.6rem"><span class="pill flagpill">DF</span><span class="pill flagpill">IE</span><span class="pill flagpill">Q</span></div></section>
+    <section class="card full"><h2>Sixteen 16-bit registers</h2><p class="muted small">The gold outline marks registers currently selected by P and/or X. Double-click a register to edit it.</p><div class="reggrid" id="registerGrid"></div></section>
+    <section class="card full"><h2>Why the 1802 feels different</h2><p class="source-note">There is no dedicated conventional program-counter register or stack pointer. <b>P</b> chooses which of R0–RF is the program counter; <b>X</b> independently chooses the register used by many memory and I/O operations. <b>SEP</b> changes the active PC by changing P, and <b>SEX</b> changes X. That architecture is one of the defining features this emulator exposes rather than hiding.</p></section>
+  </div></div>
+
+  <div class="pane" id="pane-memory" hidden><div class="grid">
+    <section class="card full"><h2>Memory editor</h2><div class="controls"><label>16×16 page base $<input id="memBase" value="0000" size="5"></label><label>Address $<input id="selectedAddr" value="0000" size="5"></label><label>Value $<input id="selectedVal" value="00" size="3"></label><button id="writeMem">Write byte</button><button id="memGo">Go</button></div><div style="overflow:auto"><table class="memtable"><thead><tr><th>ADDR</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody id="memoryBody"></tbody></table></div></section>
+    <section class="card half"><h3>Hex dump</h3><div class="controls"><label>Start $<input id="dumpStart" value="0000" size="5"></label><label>Bytes <input id="dumpCount" value="256" size="5"></label><button id="dumpBtn">Dump</button></div><pre id="dumpText" class="listing"></pre></section>
+    <section class="card half"><h3>Memory model</h3><p>The CPU core exposes the complete 16-bit address space, 0000–FFFF. A period-correct original ELF started with only 256 bytes of RAM; this trainer keeps that first page visually convenient while allowing full 1802 software experiments.</p><p>LOAD-mode manual entry uses the real 1802 concept: <b>DMA-IN through R0</b>, followed by automatic R0 increment.</p></section>
+  </div></div>
+
+  <div class="pane" id="pane-asm" hidden><div class="grid">
+    <section class="card wide"><h2>1802 assembler · six-program ELF laboratory</h2><div class="controls"><select id="exampleSelect"></select><button id="exampleBtn">Load program</button><button id="assembleBtn" class="primary">Assemble into memory</button></div><textarea class="editor" id="source" spellcheck="false"></textarea><p class="muted small">Assemble the selected program to obtain machine-language hex for manual ELF entry.</p></section>
+    <section class="card"><h2>Assembler syntax</h2><p class="small mono">LDI $42<br>PLO R3<br>PHI RA<br>SEX R2<br>OUT 4<br>INP 4<br>BR LABEL<br>LBR $1234<br>BYTE $AA,$55<br>ORG $0100</p><p class="muted small">Labels use <span class="mono">NAME:</span>. Hex values accept $, 0x, or H suffix. Short-branch targets encode the low byte, matching the 1802 page-local branch format.</p></section>
+    <section class="card full"><h3>Listing</h3><pre id="listing" class="listing"></pre></section>
+  </div></div>
+
+  <div class="pane" id="pane-io" hidden><div class="grid">
+    <section class="card full"><h2>External flags EF1–EF4</h2><p class="muted small">The physical pins are active-low. Here “asserted” means the CPU sees the flag condition as true.</p><div class="io-grid"><button class="efbtn" id="ef1">EF1</button><button class="efbtn" id="ef2">EF2</button><button class="efbtn" id="ef3">EF3</button><button class="efbtn" id="ef4">EF4</button></div></section>
+    <section class="card full"><h2>I/O ports 1–7</h2><div class="io-grid">
+      <div class="io-card"><b>Port 1</b><div>IN $<input id="portIn1" size="3"><br>OUT $<span id="portOut1">00</span></div></div><div class="io-card"><b>Port 2</b><div>IN $<input id="portIn2" size="3"><br>OUT $<span id="portOut2">00</span></div></div><div class="io-card"><b>Port 3</b><div>IN $<input id="portIn3" size="3"><br>OUT $<span id="portOut3">00</span></div></div><div class="io-card"><b>Port 4 · ELF panel</b><div>IN $<input id="portIn4" size="3" disabled><br>OUT $<span id="portOut4">00</span></div></div><div class="io-card"><b>Port 5</b><div>IN $<input id="portIn5" size="3"><br>OUT $<span id="portOut5">00</span></div></div><div class="io-card"><b>Port 6</b><div>IN $<input id="portIn6" size="3"><br>OUT $<span id="portOut6">00</span></div></div><div class="io-card"><b>Port 7</b><div>IN $<input id="portIn7" size="3"><br>OUT $<span id="portOut7">00</span></div></div>
+    </div></section>
+    <section class="card half"><h2>DMA / interrupt</h2><div class="controls"><button id="dmaInBtn">DMA IN keypad byte</button><button id="dmaOutBtn">DMA OUT to display</button><button id="irqBtn">Request interrupt</button></div><p class="small">DMA always uses R0 and increments it. Interrupt entry stores X and P in T, then selects X=2 and P=1 while clearing IE.</p></section>
+    <section class="card half"><h2>Special registers</h2><div class="statusgrid"><div class="status"><b>T</b><span id="stat-t2"></span></div><div class="status"><b>IE</b><span id="stat-ie"></span></div><div class="status"><b>Q</b><span id="stat-q2"></span></div><div class="status"><b>R0 DMA</b><span id="stat-r0"></span></div></div></section>
+  </div></div>
+
+  <div class="pane" id="pane-trace" hidden><div class="grid">
+    <section class="card half"><h2>Disassembler</h2><div class="controls"><label>Start $<input id="disasmBase" value="0000" size="5"></label><button id="disasmGo">Disassemble</button><button id="disasmPC">From PC</button></div><table class="disasm"><tbody id="disasmBody"></tbody></table></section>
+    <section class="card half"><h2>Bus / I/O trace</h2><div class="controls"><button id="clearTrace">Clear trace</button></div><div style="max-height:570px;overflow:auto"><table class="trace"><thead><tr><th>#</th><th>Kind</th><th>Address/Port</th><th>Data</th></tr></thead><tbody id="traceBody"></tbody></table></div></section>
+  </div></div>
+
+  <div class="pane" id="pane-tests" hidden><div class="grid">
+    <section class="card half"><h2>Integrated validation</h2><button id="runTests" class="primary">Run browser smoke tests</button><div id="testResults" style="margin-top:.7rem"></div><p class="muted small">The browser suite covers the CDP1802 core, Forth bridge/native engine, Galileo archive parser, multiplier MMIO, and RAM-protection behavior.</p></section>
+    <section class="card half"><h2>Implementation scope</h2><ul><li>All 255 defined CDP1802 opcode encodings</li><li>2/3 machine-cycle instruction counts</li><li>Short branch page behavior</li><li>Long branches and long skips</li><li>Carry/no-borrow DF arithmetic</li><li>RET, DIS, MARK, SAV</li><li>INP/OUT 1–7</li><li>DMA IN/OUT and interrupt entry</li><li>Assembler + disassembler + trace</li></ul></section>
+    <section class="card full"><h2>Historical implementation note</h2><p class="source-note">The first 1976 COSMAC ELF was deliberately minimal and used toggle switches for byte entry. The hexadecimal keypad was added almost immediately in the follow-on ELF work and became standard on later ELF-family machines. This trainer uses the original eight-switch operator panel while keeping the CPU core strictly CDP1802: sixteen 16-bit registers, the P/X selectors, D/DF, Q, IE, EF1–EF4, DMA, interrupts, and the original opcode map. Opcode <span class="mono">$68</span> is deliberately not treated as a valid 1802 instruction.</p></section>
+  </div></div>
+</section>
+</main>
+<script>
+/* RCA CDP1802 COSMAC CPU core — browser + Node compatible.
+   Instruction semantics follow RCA/Intersil CDP1802 documentation.
+   All 255 defined opcode encodings are decoded; $68 is intentionally undefined. */
+(function(global){
+'use strict';
+const u8=n=>n&0xFF, u16=n=>n&0xFFFF;
+const hex=(n,w=2)=>(n>>>0).toString(16).toUpperCase().padStart(w,'0');
+
+class CDP1802 {
+  constructor(memory, io={}) {
+    this.mem = memory || new Uint8Array(65536);
+    this.io = io;
+    this.trace=[]; this.traceLimit=512; this.traceEnabled=false;
+    this.breakpoints=new Set();
+    this.trapUndefined=true;
+    this.reset(true);
+  }
+  reset(clearCounters=false){
+    const first=!this.R;
+    if(first){this.R=new Uint16Array(16);this.D=0;this.DF=0;this.T=0;this.EF=[false,false,false,false];}
+    this.R[0]=0; // CLEAR/init resets R0; R1-RF, D, DF and T are not reset by the CDP1802
+    this.P=0; this.X=0; this.IE=1; this.setQ?this.setQ(0):(this.Q=0); this.I=0; this.N=0;
+    // EF1-EF4 are external pins, so their asserted states are intentionally preserved across reset.
+    this.idle=false; this.halted=false; this.undefinedOpcode=null;
+    this.currentPC=0; this.lastOpcode=0; this.lastMnemonic='RESET';
+    this.pendingInterrupt=false; this.instructions=clearCounters?0:(this.instructions||0);
+    this.cycles=clearCounters?0:(this.cycles||0); this.lastCycles=0;
+    this.lastBus={kind:'reset',address:0,value:0};
+  }
+  get PC(){ return this.R[this.P]; }
+  set PC(v){ this.R[this.P]=u16(v); }
+  get RX(){ return this.R[this.X]; }
+  set RX(v){ this.R[this.X]=u16(v); }
+  log(kind,address,value,extra={}){
+    const e={seq:(this._seq=(this._seq||0)+1),kind,address:u16(address),value:u8(value),...extra};
+    this.lastBus=e; if(this.traceEnabled){this.trace.push(e); if(this.trace.length>this.traceLimit)this.trace.shift();}
+    return value;
+  }
+  read(a,kind='read'){ a=u16(a); if(this.io&&this.io.memoryRead){const mv=this.io.memoryRead(a,kind);if(mv!==undefined&&mv!==null)return this.log(kind,a,u8(mv),{mmio:true});} return this.log(kind,a,this.mem[a]); }
+  write(a,v,kind='write'){ a=u16(a); v=u8(v); if(this.io&&this.io.memoryWrite&&this.io.memoryWrite(a,v,kind)===true){this.log(kind,a,v,{mmio:true});return;} this.mem[a]=v; this.log(kind,a,v); }
+  fetch(){ const a=this.PC, v=this.read(a,'opcode'); this.PC=a+1; return v; }
+  imm(){ const a=this.PC, v=this.read(a,'operand'); this.PC=a+1; return v; }
+  setEF(n,asserted){ if(n>=1&&n<=4)this.EF[n-1]=!!asserted; }
+  setQ(v){ this.Q=v?1:0; if(this.io.q)this.io.q(this.Q); }
+  portIn(port){ const f=this.io.input && this.io.input[port]; const v=f?u8(f()):0; this.log('io-in',port,v,{port}); return v; }
+  portOut(port,v){ v=u8(v); this.log('io-out',port,v,{port}); const f=this.io.output&&this.io.output[port]; if(f)f(v); }
+  dmaIn(v){
+    const a=this.R[0]; this.write(a,v,'dma-in'); this.R[0]=u16(a+1); this.cycles++; this.lastCycles=1;
+    if(this.idle && this.mode!=='load') this.idle=false;
+    return v;
+  }
+  dmaOut(){
+    const a=this.R[0],v=this.read(a,'dma-out'); this.R[0]=u16(a+1); this.cycles++; this.lastCycles=1;
+    if(this.idle && this.mode!=='load') this.idle=false;
+    return v;
+  }
+  interrupt(){
+    if(!this.IE)return false;
+    this.T=((this.X&15)<<4)|(this.P&15); this.X=2; this.P=1; this.IE=0; this.idle=false;
+    this.cycles++; this.lastCycles=1; this.log('interrupt',this.PC,this.T,{T:this.T}); return true;
+  }
+  add(a,b,c=0){ const s=(a&255)+(b&255)+(c?1:0); this.D=u8(s); this.DF=s>255?1:0; }
+  sub(minuend,subtrahend,borrow=0){ const r=(minuend&255)-(subtrahend&255)-(borrow?1:0); this.D=u8(r); this.DF=r>=0?1:0; }
+  shortBranch(cond){
+    const a=this.PC, target=this.read(a,'branch-byte');
+    if(cond) this.PC=(a&0xFF00)|target; else this.PC=a+1;
+  }
+  longBranch(cond){
+    const a=this.PC, hi=this.read(a,'branch-hi'), lo=this.read(a+1,'branch-lo');
+    if(cond) this.PC=(hi<<8)|lo; else this.PC=a+2;
+  }
+  longSkip(cond){ if(cond)this.PC=this.PC+2; }
+  condShort(n){
+    switch(n){
+      case 0:return true; case 1:return !!this.Q; case 2:return this.D===0; case 3:return !!this.DF;
+      case 4:return this.EF[0]; case 5:return this.EF[1]; case 6:return this.EF[2]; case 7:return this.EF[3];
+      case 8:return null; case 9:return !this.Q; case 10:return this.D!==0; case 11:return !this.DF;
+      case 12:return !this.EF[0]; case 13:return !this.EF[1]; case 14:return !this.EF[2]; case 15:return !this.EF[3];
+    }
+  }
+  condLong(n){
+    switch(n){case 0:return true;case 1:return !!this.Q;case 2:return this.D===0;case 3:return !!this.DF;case 9:return !this.Q;case 10:return this.D!==0;case 11:return !this.DF;}
+    return false;
+  }
+  condLongSkip(n){
+    switch(n){case 5:return !this.Q;case 6:return this.D!==0;case 7:return !this.DF;case 8:return true;case 12:return !!this.IE;case 13:return !!this.Q;case 14:return this.D===0;case 15:return !!this.DF;}
+    return false;
+  }
+  step(){
+    if(this.halted)return {halted:true,cycles:0};
+    if(this.pendingInterrupt&&this.IE){this.pendingInterrupt=false;this.interrupt();return {interrupt:true,cycles:1};}
+    if(this.idle)return {idle:true,cycles:0};
+    if(this.breakpoints.has(this.PC))return {breakpoint:true,cycles:0};
+    this.currentPC=this.PC; const op=this.fetch(); this.lastOpcode=op; this.I=op>>4; this.N=op&15;
+    const I=this.I,N=this.N, R=this.R;
+    this.undefinedOpcode=null; let name=''; let cycles=(I===0xC)?3:2;
+    switch(I){
+      case 0x0:
+        if(N===0){name='IDL';this.idle=true;} else {name='LDN';this.D=this.read(R[N],'data');}
+        break;
+      case 0x1:name='INC';R[N]=u16(R[N]+1);break;
+      case 0x2:name='DEC';R[N]=u16(R[N]-1);break;
+      case 0x3:
+        if(N===8){name='SKP';this.PC=this.PC+1;} else {const names=['BR','BQ','BZ','BDF','B1','B2','B3','B4','SKP','BNQ','BNZ','BNF','BN1','BN2','BN3','BN4'];name=names[N];this.shortBranch(this.condShort(N));}
+        break;
+      case 0x4:name='LDA';this.D=this.read(R[N],'data');R[N]=u16(R[N]+1);break;
+      case 0x5:name='STR';this.write(R[N],this.D,'data-write');break;
+      case 0x6:
+        if(N===0){name='IRX';this.RX=this.RX+1;}
+        else if(N<=7){name='OUT'+N;const a=this.RX,v=this.read(a,'io-data');this.portOut(N,v);this.RX=a+1;}
+        else if(N===8){name='ILL';this.undefinedOpcode=op;if(this.trapUndefined)this.halted=true;}
+        else {const p=N-8;name='INP'+p;const v=this.portIn(p),a=this.RX;this.write(a,v,'io-store');this.D=v;}
+        break;
+      case 0x7:
+        switch(N){
+          case 0:{name='RET';const a=this.RX,v=this.read(a,'ret');this.RX=a+1;this.X=v>>4;this.P=v&15;this.IE=1;break;}
+          case 1:{name='DIS';const a=this.RX,v=this.read(a,'ret');this.RX=a+1;this.X=v>>4;this.P=v&15;this.IE=0;break;}
+          case 2:name='LDXA';{const a=this.RX;this.D=this.read(a,'data');this.RX=a+1;}break;
+          case 3:name='STXD';{const a=this.RX;this.write(a,this.D,'data-write');this.RX=a-1;}break;
+          case 4:name='ADC';this.add(this.D,this.read(this.RX,'alu'),this.DF);break;
+          case 5:name='SDB';this.sub(this.read(this.RX,'alu'),this.D,this.DF?0:1);break;
+          case 6:name='SHRC';{const old=this.DF;this.DF=this.D&1;this.D=((this.D>>>1)|(old?0x80:0))&255;}break;
+          case 7:name='SMB';this.sub(this.D,this.read(this.RX,'alu'),this.DF?0:1);break;
+          case 8:name='SAV';this.write(this.RX,this.T,'data-write');break;
+          case 9:name='MARK';this.T=((this.X&15)<<4)|(this.P&15);this.write(R[2],this.T,'mark');this.X=this.P;R[2]=u16(R[2]-1);break;
+          case 10:name='REQ';this.setQ(0);break;
+          case 11:name='SEQ';this.setQ(1);break;
+          case 12:name='ADCI';this.add(this.D,this.imm(),this.DF);break;
+          case 13:name='SDBI';this.sub(this.imm(),this.D,this.DF?0:1);break;
+          case 14:name='SHLC';{const old=this.DF;this.DF=(this.D>>7)&1;this.D=((this.D<<1)|(old?1:0))&255;}break;
+          case 15:name='SMBI';this.sub(this.D,this.imm(),this.DF?0:1);break;
+        } break;
+      case 0x8:name='GLO';this.D=R[N]&255;break;
+      case 0x9:name='GHI';this.D=(R[N]>>8)&255;break;
+      case 0xA:name='PLO';R[N]=(R[N]&0xFF00)|this.D;break;
+      case 0xB:name='PHI';R[N]=(R[N]&0x00FF)|(this.D<<8);break;
+      case 0xC:{
+        const names=['LBR','LBQ','LBZ','LBDF','NOP','LSNQ','LSNZ','LSNF','LSKP','LBNQ','LBNZ','LBNF','LSIE','LSQ','LSZ','LSDF'];name=names[N];
+        if(N<=3||N>=9&&N<=11)this.longBranch(this.condLong(N));
+        else if(N===4){} else this.longSkip(this.condLongSkip(N));
+        break;}
+      case 0xD:name='SEP';this.P=N;break;
+      case 0xE:name='SEX';this.X=N;break;
+      case 0xF:
+        switch(N){
+          case 0:name='LDX';this.D=this.read(this.RX,'data');break;
+          case 1:name='OR';this.D|=this.read(this.RX,'alu');this.D&=255;break;
+          case 2:name='AND';this.D&=this.read(this.RX,'alu');break;
+          case 3:name='XOR';this.D^=this.read(this.RX,'alu');this.D&=255;break;
+          case 4:name='ADD';this.add(this.D,this.read(this.RX,'alu'),0);break;
+          case 5:name='SD';this.sub(this.read(this.RX,'alu'),this.D,0);break;
+          case 6:name='SHR';this.DF=this.D&1;this.D>>>=1;break;
+          case 7:name='SM';this.sub(this.D,this.read(this.RX,'alu'),0);break;
+          case 8:name='LDI';this.D=this.imm();break;
+          case 9:name='ORI';this.D=(this.D|this.imm())&255;break;
+          case 10:name='ANI';this.D=this.D&this.imm();break;
+          case 11:name='XRI';this.D=(this.D^this.imm())&255;break;
+          case 12:name='ADI';this.add(this.D,this.imm(),0);break;
+          case 13:name='SDI';this.sub(this.imm(),this.D,0);break;
+          case 14:name='SHL';this.DF=(this.D>>7)&1;this.D=(this.D<<1)&255;break;
+          case 15:name='SMI';this.sub(this.D,this.imm(),0);break;
+        } break;
+    }
+    this.lastMnemonic=name; this.cycles+=cycles; this.lastCycles=cycles; this.instructions++;
+    return {pc:this.currentPC,opcode:op,mnemonic:name,cycles,undefined:this.undefinedOpcode!==null};
+  }
+  run(count=1000){ let done=0,res; while(done<count&&!this.halted&&!this.idle){res=this.step(); if(res.breakpoint)break; done++;} return {steps:done,last:res}; }
+  snapshot(){ return {R:Array.from(this.R),D:this.D,DF:this.DF,P:this.P,X:this.X,T:this.T,IE:this.IE,Q:this.Q,EF:[...this.EF],PC:this.PC,cycles:this.cycles,instructions:this.instructions,idle:this.idle,halted:this.halted}; }
+  disassembleAt(addr){
+    addr=u16(addr); const op=this.mem[addr], I=op>>4,N=op&15; let m='',len=1,operand='';
+    const r='R'+N.toString(16).toUpperCase();
+    if(I===0){m=N?'LDN':'IDL';if(N)m+=' '+r;}
+    else if(I===1)m='INC '+r; else if(I===2)m='DEC '+r;
+    else if(I===3){const a=['BR','BQ','BZ','BDF','B1','B2','B3','B4','SKP','BNQ','BNZ','BNF','BN1','BN2','BN3','BN4'][N];m=a;if(N!==8){len=2;operand='$'+hex(this.mem[u16(addr+1)]);m+=' '+operand;}}
+    else if(I===4)m='LDA '+r; else if(I===5)m='STR '+r;
+    else if(I===6){if(N===0)m='IRX';else if(N<=7)m='OUT '+N;else if(N===8)m='.BYTE $68 ; undefined';else m='INP '+(N-8);}
+    else if(I===7){const a=['RET','DIS','LDXA','STXD','ADC','SDB','SHRC','SMB','SAV','MARK','REQ','SEQ','ADCI','SDBI','SHLC','SMBI'];m=a[N];if([12,13,15].includes(N)){len=2;operand='$'+hex(this.mem[u16(addr+1)]);m+=' '+operand;}}
+    else if(I===8)m='GLO '+r; else if(I===9)m='GHI '+r; else if(I===10)m='PLO '+r; else if(I===11)m='PHI '+r;
+    else if(I===12){const a=['LBR','LBQ','LBZ','LBDF','NOP','LSNQ','LSNZ','LSNF','LSKP','LBNQ','LBNZ','LBNF','LSIE','LSQ','LSZ','LSDF'];m=a[N];if(N<=3||(N>=9&&N<=11)){len=3;const target=(this.mem[u16(addr+1)]<<8)|this.mem[u16(addr+2)];m+=' $'+hex(target,4);}}
+    else if(I===13)m='SEP '+r; else if(I===14)m='SEX '+r;
+    else {const a=['LDX','OR','AND','XOR','ADD','SD','SHR','SM','LDI','ORI','ANI','XRI','ADI','SDI','SHL','SMI'];m=a[N];if(N>=8&&![14].includes(N)){len=2;operand='$'+hex(this.mem[u16(addr+1)]);m+=' '+operand;}}
+    return {addr,opcode:op,len,text:m,bytes:Array.from({length:len},(_,i)=>this.mem[u16(addr+i)])};
+  }
+}
+
+const FIXED={
+ IDL:0x00,IRX:0x60,RET:0x70,DIS:0x71,LDXA:0x72,STXD:0x73,ADC:0x74,SDB:0x75,SHRC:0x76,SMB:0x77,SAV:0x78,MARK:0x79,REQ:0x7A,SEQ:0x7B,ADCI:0x7C,SDBI:0x7D,SHLC:0x7E,SMBI:0x7F,
+ LBR:0xC0,LBQ:0xC1,LBZ:0xC2,LBDF:0xC3,NOP:0xC4,LSNQ:0xC5,LSNZ:0xC6,LSNF:0xC7,LSKP:0xC8,LBNQ:0xC9,LBNZ:0xCA,LBNF:0xCB,LSIE:0xCC,LSQ:0xCD,LSZ:0xCE,LSDF:0xCF,
+ LDX:0xF0,OR:0xF1,AND:0xF2,XOR:0xF3,ADD:0xF4,SD:0xF5,SHR:0xF6,SM:0xF7,LDI:0xF8,ORI:0xF9,ANI:0xFA,XRI:0xFB,ADI:0xFC,SDI:0xFD,SHL:0xFE,SMI:0xFF,
+ BR:0x30,BQ:0x31,BZ:0x32,BDF:0x33,B1:0x34,B2:0x35,B3:0x36,B4:0x37,SKP:0x38,BNQ:0x39,BNZ:0x3A,BNF:0x3B,BN1:0x3C,BN2:0x3D,BN3:0x3E,BN4:0x3F
+};
+const REGBASE={LDN:0x00,INC:0x10,DEC:0x20,LDA:0x40,STR:0x50,GLO:0x80,GHI:0x90,PLO:0xA0,PHI:0xB0,SEP:0xD0,SEX:0xE0};
+const SHORT=new Set(['BR','BQ','BZ','BDF','B1','B2','B3','B4','BNQ','BNZ','BNF','BN1','BN2','BN3','BN4']);
+const LONG=new Set(['LBR','LBQ','LBZ','LBDF','LBNQ','LBNZ','LBNF']);
+const IMM=new Set(['ADCI','SDBI','SMBI','LDI','ORI','ANI','XRI','ADI','SDI','SMI']);
+function parseNum(s,labels={}){s=(s||'').trim();if(s in labels)return labels[s];if(/^\$[0-9a-f]+$/i.test(s))return parseInt(s.slice(1),16);if(/^0x[0-9a-f]+$/i.test(s))return parseInt(s.slice(2),16);if(/^[0-9a-f]+h$/i.test(s))return parseInt(s.slice(0,-1),16);if(/^\d+$/.test(s))return parseInt(s,10);throw new Error('Bad number/label: '+s);}
+function regNum(s){s=(s||'').trim().toUpperCase();const m=/^R?([0-9A-F])$/.exec(s);if(!m)throw new Error('Expected register R0-RF: '+s);return parseInt(m[1],16);}
+function instructionSize(m){m=m.toUpperCase();if(SHORT.has(m)||IMM.has(m))return 2;if(LONG.has(m))return 3;return 1;}
+function assemble(source,origin=0){
+  const labels={}, rows=[]; let pc=origin;
+  const lines=source.split(/\r?\n/);
+  for(let ln=0;ln<lines.length;ln++){
+    let raw=lines[ln], s=raw.replace(/;.*/,'').trim(); if(!s)continue;
+    let lm=/^([A-Za-z_]\w*):/.exec(s); if(lm){labels[lm[1]]=pc;s=s.slice(lm[0].length).trim();if(!s)continue;}
+    const [op0,...rest]=s.split(/\s+/), op=op0.toUpperCase(), arg=rest.join(' ').trim();
+    if(op==='.ORG'||op==='ORG'){pc=parseNum(arg,labels);rows.push({ln,raw,op,arg,pc,directive:true});continue;}
+    if(op==='.BYTE'||op==='DB'||op==='BYTE'){const args=arg.split(',').map(x=>x.trim()).filter(Boolean);rows.push({ln,raw,op,arg,pc,size:args.length,directive:true});pc+=args.length;continue;}
+    if(op==='.WORD'||op==='DW'||op==='WORD'){const args=arg.split(',').map(x=>x.trim()).filter(Boolean);rows.push({ln,raw,op,arg,pc,size:args.length*2,directive:true});pc+=args.length*2;continue;}
+    rows.push({ln,raw,op,arg,pc,size:instructionSize(op)});pc+=instructionSize(op);
+  }
+  const bytes=[], listing=[]; pc=origin;
+  for(const row of rows){
+    if(row.op==='.ORG'||row.op==='ORG'){pc=parseNum(row.arg,labels);continue;}
+    const out=[]; const op=row.op, arg=row.arg;
+    if(op==='.BYTE'||op==='DB'||op==='BYTE')arg.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>out.push(u8(parseNum(x,labels))));
+    else if(op==='.WORD'||op==='DW'||op==='WORD')arg.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{const v=u16(parseNum(x,labels));out.push(v>>8,v&255)});
+    else if(op in REGBASE){const r=regNum(arg);if(op==='LDN'&&r===0)throw new Error(`Line ${row.ln+1}: LDN R0 is IDL and is not encodable as LDN`);out.push(REGBASE[op]|r);}
+    else if(op==='OUT'||op==='INP'){const p=parseNum(arg,labels);if(p<1||p>7)throw new Error(`Line ${row.ln+1}: port must be 1..7`);out.push((op==='OUT'?0x60:0x68)|p);}
+    else if(!(op in FIXED))throw new Error(`Line ${row.ln+1}: unknown mnemonic ${op}`);
+    else {out.push(FIXED[op]);if(SHORT.has(op))out.push(u8(parseNum(arg,labels)));else if(LONG.has(op)){const v=u16(parseNum(arg,labels));out.push(v>>8,v&255);}else if(IMM.has(op))out.push(u8(parseNum(arg,labels)));}
+    out.forEach((b,i)=>bytes.push({address:u16(pc+i),value:b}));listing.push({address:pc,bytes:[...out],source:row.raw});pc=u16(pc+out.length);
+  }
+  return {bytes,labels,listing};
+}
+function opcodeName(op){const mem=new Uint8Array(65536),c=new CDP1802(mem);mem[0]=op;return c.disassembleAt(0).text;}
+const API={CDP1802,assemble,opcodeName,hex};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;
+global.COSMAC1802=API;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+/* Real-time execution scheduler for the CDP1802 core.
+   The 1802 divides its input clock by 8: one machine cycle = 8 clock pulses.
+   Normal instructions consume 2 machine cycles, long branch/skip group 3.
+   This scheduler keeps emulated machine time locked to performance.now() while
+   keeping DOM/UI work outside the hot CPU loop. */
+(function(global){
+'use strict';
+
+class Realtime1802Clock {
+  constructor(cpu, options={}){
+    if(!cpu) throw new Error('Realtime1802Clock requires a CPU instance');
+    this.cpu=cpu;
+    this.clockHz=Number(options.clockHz||1_000_000);
+    this.maxCatchUpMs=Number(options.maxCatchUpMs||50);
+    this.maxInstructionsPerPump=Number(options.maxInstructionsPerPump||50_000);
+    this.mode=options.mode||'realtime'; // realtime | turbo
+    this.running=false;
+    this.lastNow=null;
+    this.machineCycleBudget=0;
+    this.totalHostPumps=0;
+    this.totalDroppedMachineCycles=0;
+    this.lastPumpInstructions=0;
+    this.lastPumpMachineCycles=0;
+    this.lastPumpHostMs=0;
+    this._meterStart=null;
+    this._meterCycles=cpu.cycles||0;
+    this._meterInstructions=cpu.instructions||0;
+    this.metrics={
+      targetClockHz:this.clockHz,
+      effectiveClockHz:0,
+      machineCyclesPerSecond:0,
+      instructionsPerSecond:0,
+      realtimeRatio:0,
+      backlogMs:0,
+      hostLoadPercent:0,
+      sampleMs:0
+    };
+  }
+
+  static get CLOCKS_PER_MACHINE_CYCLE(){ return 8; }
+
+  setClockHz(hz){
+    hz=Number(hz);
+    if(!Number.isFinite(hz)||hz<=0) throw new Error('Clock frequency must be positive');
+    this.clockHz=hz;
+    this.metrics.targetClockHz=hz;
+    // Do not preserve a large old-time debt when changing clock rate.
+    const maxBudget=this.machineCyclesForMs(this.maxCatchUpMs);
+    this.machineCycleBudget=Math.min(this.machineCycleBudget,maxBudget);
+  }
+
+  setMode(mode){
+    if(mode!=='realtime'&&mode!=='turbo') throw new Error('Mode must be realtime or turbo');
+    this.mode=mode;
+    this.machineCycleBudget=0;
+    this.lastNow=null;
+  }
+
+  machineCyclesForMs(ms){ return (this.clockHz/Realtime1802Clock.CLOCKS_PER_MACHINE_CYCLE)*(ms/1000); }
+  msForMachineCycles(mc){ return (mc*Realtime1802Clock.CLOCKS_PER_MACHINE_CYCLE/this.clockHz)*1000; }
+  emulatedSeconds(){ return ((this.cpu.cycles||0)*Realtime1802Clock.CLOCKS_PER_MACHINE_CYCLE)/this.clockHz; }
+
+  start(now){
+    this.running=true;
+    this.lastNow=Number.isFinite(now)?now:null;
+    this.machineCycleBudget=0;
+    this._resetMeter(now);
+  }
+
+  pause(){
+    this.running=false;
+    this.lastNow=null;
+    this.machineCycleBudget=0;
+  }
+
+  resetTiming(now){
+    this.lastNow=Number.isFinite(now)?now:null;
+    this.machineCycleBudget=0;
+    this._resetMeter(now);
+  }
+
+  _resetMeter(now){
+    this._meterStart=Number.isFinite(now)?now:null;
+    this._meterCycles=this.cpu.cycles||0;
+    this._meterInstructions=this.cpu.instructions||0;
+    this.metrics.effectiveClockHz=0;
+    this.metrics.machineCyclesPerSecond=0;
+    this.metrics.instructionsPerSecond=0;
+    this.metrics.realtimeRatio=0;
+    this.metrics.backlogMs=0;
+    this.metrics.hostLoadPercent=0;
+    this.metrics.sampleMs=0;
+  }
+
+  _executeBudget(limitMachineCycles, hostDeadlineMs=Infinity, nowFn=null){
+    let used=0, instructions=0, last=null;
+    const cpu=this.cpu;
+    // The smallest normal instruction is 2 machine cycles. Interrupt service is
+    // represented by the core as 1 cycle and is checked inside step().
+    while(instructions<this.maxInstructionsPerPump){
+      if(Number.isFinite(hostDeadlineMs)&&nowFn&&nowFn()>=hostDeadlineMs) break;
+      if(limitMachineCycles!==Infinity && limitMachineCycles-used<2) break;
+      last=cpu.step();
+      const c=Number(last&&last.cycles)||0;
+      if(c<=0) break;
+      used+=c; instructions++;
+      if(cpu.halted||cpu.idle||(last&&last.breakpoint)) break;
+      // Allow slight budget overshoot by a 3-cycle instruction; the negative
+      // remainder is carried into the next pump by the caller.
+      if(limitMachineCycles!==Infinity && used>=limitMachineCycles) break;
+    }
+    return {used,instructions,last};
+  }
+
+  pump(now, nowFn){
+    if(!this.running) return {instructions:0,machineCycles:0,stopped:true};
+    now=Number(now);
+    if(!Number.isFinite(now)) throw new Error('pump(now) requires a finite timestamp in milliseconds');
+    if(this.lastNow===null){ this.lastNow=now; this._resetMeter(now); return {instructions:0,machineCycles:0}; }
+
+    const wallStart=nowFn?nowFn():now;
+    let elapsed=Math.max(0,now-this.lastNow);
+    this.lastNow=now;
+    // Browser tabs can be suspended for seconds/minutes. Never attempt to
+    // replay all missed wall time; cap catch-up and count the discarded debt.
+    if(elapsed>this.maxCatchUpMs){
+      const dropped=this.machineCyclesForMs(elapsed-this.maxCatchUpMs);
+      this.totalDroppedMachineCycles+=dropped;
+      elapsed=this.maxCatchUpMs;
+    }
+
+    let result;
+    if(this.mode==='turbo'){
+      const deadline=now+(this.maxCatchUpMs||8);
+      result=this._executeBudget(Infinity,deadline,nowFn||(()=>now));
+      this.machineCycleBudget=0;
+    } else {
+      this.machineCycleBudget+=this.machineCyclesForMs(elapsed);
+      const maxBudget=this.machineCyclesForMs(this.maxCatchUpMs);
+      if(this.machineCycleBudget>maxBudget){
+        this.totalDroppedMachineCycles+=this.machineCycleBudget-maxBudget;
+        this.machineCycleBudget=maxBudget;
+      }
+      result=this._executeBudget(this.machineCycleBudget,Infinity,null);
+      this.machineCycleBudget-=result.used;
+      // An instruction can overshoot by <= 1 machine cycle relative to a
+      // >=2-cycle starting budget. Preserve that small negative phase error.
+      const minDebt=-3;
+      if(this.machineCycleBudget<minDebt)this.machineCycleBudget=minDebt;
+    }
+
+    const wallEnd=nowFn?nowFn():now;
+    this.lastPumpHostMs=Math.max(0,wallEnd-wallStart);
+    this.lastPumpInstructions=result.instructions;
+    this.lastPumpMachineCycles=result.used;
+    this.totalHostPumps++;
+    this._updateMeter(now,elapsed);
+
+    if(this.cpu.halted||this.cpu.idle||(result.last&&result.last.breakpoint)) this.running=false;
+    return {instructions:result.instructions,machineCycles:result.used,last:result.last,stopped:!this.running};
+  }
+
+  _updateMeter(now,lastElapsed){
+    if(this._meterStart===null){ this._resetMeter(now); return; }
+    const sample=now-this._meterStart;
+    if(sample<250) {
+      this.metrics.backlogMs=this.msForMachineCycles(Math.max(0,this.machineCycleBudget));
+      return;
+    }
+    const dc=(this.cpu.cycles||0)-this._meterCycles;
+    const di=(this.cpu.instructions||0)-this._meterInstructions;
+    const sec=sample/1000;
+    const mcps=dc/sec;
+    const effHz=mcps*Realtime1802Clock.CLOCKS_PER_MACHINE_CYCLE;
+    this.metrics={
+      targetClockHz:this.clockHz,
+      effectiveClockHz:effHz,
+      machineCyclesPerSecond:mcps,
+      instructionsPerSecond:di/sec,
+      realtimeRatio:this.clockHz?effHz/this.clockHz:0,
+      backlogMs:this.msForMachineCycles(Math.max(0,this.machineCycleBudget)),
+      hostLoadPercent:lastElapsed>0?Math.min(100,(this.lastPumpHostMs/lastElapsed)*100):0,
+      sampleMs:sample
+    };
+    this._meterStart=now;
+    this._meterCycles=this.cpu.cycles||0;
+    this._meterInstructions=this.cpu.instructions||0;
+  }
+}
+
+const api={Realtime1802Clock};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else global.COSMAC1802Realtime=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+/* Auto-generated by tools/build_program_catalog.js. */
+(function(g){'use strict';g.COSMAC1802_LAB_PROGRAMS=[
+  {
+    "id": "q-heartbeat",
+    "title": "1 · Q Heartbeat",
+    "description": "Human-visible Q LED blink; the real-time timing demo.",
+    "file": "01_q_heartbeat.asm",
+    "source": "; COSMAC 1802 ELF LAB #1 — Q HEARTBEAT\n; Visible Q LED blink using a 16-bit software delay.\n; At a 1 MHz CDP1802 input clock, each half-cycle is roughly 0.4 s.\nORG $0000\nSTART:  SEQ\n        LDI $20\n        PHI R2\n        LDI $00\n        PLO R2\nONWAIT: DEC R2\n        GLO R2\n        BNZ ONWAIT\n        GHI R2\n        BNZ ONWAIT\n        REQ\n        LDI $20\n        PHI R2\n        LDI $00\n        PLO R2\nOFFWAIT: DEC R2\n        GLO R2\n        BNZ OFFWAIT\n        GHI R2\n        BNZ OFFWAIT\n        BR START\n",
+    "bytes": [
+      [
+        0,
+        123
+      ],
+      [
+        1,
+        248
+      ],
+      [
+        2,
+        32
+      ],
+      [
+        3,
+        178
+      ],
+      [
+        4,
+        248
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        162
+      ],
+      [
+        7,
+        34
+      ],
+      [
+        8,
+        130
+      ],
+      [
+        9,
+        58
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        11,
+        146
+      ],
+      [
+        12,
+        58
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        14,
+        122
+      ],
+      [
+        15,
+        248
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        17,
+        178
+      ],
+      [
+        18,
+        248
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        20,
+        162
+      ],
+      [
+        21,
+        34
+      ],
+      [
+        22,
+        130
+      ],
+      [
+        23,
+        58
+      ],
+      [
+        24,
+        21
+      ],
+      [
+        25,
+        146
+      ],
+      [
+        26,
+        58
+      ],
+      [
+        27,
+        21
+      ],
+      [
+        28,
+        48
+      ],
+      [
+        29,
+        0
+      ]
+    ],
+    "hexListing": "0000: 7B F8 20 B2 F8 00 A2 22 82 3A 07 92 3A 07 7A F8\n0010: 20 B2 F8 00 A2 22 82 3A 15 92 3A 15 30 00"
+  },
+  {
+    "id": "hex-counter",
+    "title": "2 · Hex Counter",
+    "description": "Counts 00–FF on the ELF OUT 4 display.",
+    "file": "02_hex_counter.asm",
+    "source": "; COSMAC 1802 ELF LAB #2 — HEX COUNTER\n; Counts 00,01,02...FF on the ELF hexadecimal display (OUT 4).\n; R3 is a one-byte scratch/output pointer at $0100.\n; R4 is the count. R2 is a visible-rate delay counter.\nORG $0000\n        LDI $01\n        PHI R3\n        LDI $00\n        PLO R3\n        PLO R4\n        PHI R4\n        SEX R3\nLOOP:   GLO R4\n        STR R3\n        OUT 4\n        DEC R3\n        INC R4\n        LDI $08\n        PHI R2\n        LDI $00\n        PLO R2\nWAIT:   DEC R2\n        GLO R2\n        BNZ WAIT\n        GHI R2\n        BNZ WAIT\n        BR LOOP\n",
+    "bytes": [
+      [
+        0,
+        248
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        179
+      ],
+      [
+        3,
+        248
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        163
+      ],
+      [
+        6,
+        164
+      ],
+      [
+        7,
+        180
+      ],
+      [
+        8,
+        227
+      ],
+      [
+        9,
+        132
+      ],
+      [
+        10,
+        83
+      ],
+      [
+        11,
+        100
+      ],
+      [
+        12,
+        35
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        14,
+        248
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        16,
+        178
+      ],
+      [
+        17,
+        248
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        19,
+        162
+      ],
+      [
+        20,
+        34
+      ],
+      [
+        21,
+        130
+      ],
+      [
+        22,
+        58
+      ],
+      [
+        23,
+        20
+      ],
+      [
+        24,
+        146
+      ],
+      [
+        25,
+        58
+      ],
+      [
+        26,
+        20
+      ],
+      [
+        27,
+        48
+      ],
+      [
+        28,
+        9
+      ]
+    ],
+    "hexListing": "0000: F8 01 B3 F8 00 A3 A4 B4 E3 84 53 64 23 14 F8 08\n0010: B2 F8 00 A2 22 82 3A 14 92 3A 14 30 09"
+  },
+  {
+    "id": "keypad-echo",
+    "title": "3 · Keypad Echo",
+    "description": "Reads INP 4 when EF4/INPUT is asserted and echoes to OUT 4.",
+    "file": "03_keypad_echo.asm",
+    "source": "; COSMAC 1802 ELF LAB #3 — KEYPAD ECHO\n; Enter a two-digit hex value, then hold/pulse INPUT (EF4).\n; The program reads port 4 and echoes the byte to the display.\n; Q turns on while INPUT is held.\nORG $0000\n        LDI $01\n        PHI R2\n        LDI $00\n        PLO R2\n        SEX R2\nWAITKEY: BN4 WAITKEY\n        SEQ\n        INP 4\n        OUT 4\n        DEC R2\nRELEASE: B4 RELEASE\n        REQ\n        BR WAITKEY\n",
+    "bytes": [
+      [
+        0,
+        248
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        178
+      ],
+      [
+        3,
+        248
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        162
+      ],
+      [
+        6,
+        226
+      ],
+      [
+        7,
+        63
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        123
+      ],
+      [
+        10,
+        108
+      ],
+      [
+        11,
+        100
+      ],
+      [
+        12,
+        34
+      ],
+      [
+        13,
+        55
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        15,
+        122
+      ],
+      [
+        16,
+        48
+      ],
+      [
+        17,
+        7
+      ]
+    ],
+    "hexListing": "0000: F8 01 B2 F8 00 A2 E2 3F 07 7B 6C 64 22 37 0D 7A\n0010: 30 07"
+  },
+  {
+    "id": "ef1-q",
+    "title": "4 · EF1 → Q",
+    "description": "Q follows external flag EF1; the smallest useful I/O experiment.",
+    "file": "04_ef1_q_mirror.asm",
+    "source": "; COSMAC 1802 ELF LAB #4 — EF1 TO Q\n; A tiny digital-I/O experiment: Q follows external flag EF1.\n; Toggle EF1 in the I/O tab and watch the Q lamp.\nORG $0000\nLOOP:   B1 ON\n        REQ\n        BR LOOP\nON:     SEQ\n        BR LOOP\n",
+    "bytes": [
+      [
+        0,
+        52
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        122
+      ],
+      [
+        3,
+        48
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        123
+      ],
+      [
+        6,
+        48
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "hexListing": "0000: 34 05 7A 30 00 7B 30 00"
+  },
+  {
+    "id": "add-carry",
+    "title": "5 · Add + Carry",
+    "description": "E8 + 39 = 121h; display 21 and Q indicates DF carry.",
+    "file": "05_add_with_carry.asm",
+    "source": "; COSMAC 1802 ELF LAB #5 — ADD + CARRY\n; E8 + 39 = 121 hexadecimal.\n; Display shows 21; Q lights because DF (carry) = 1.\n; Edit the two immediate constants to explore 8-bit arithmetic.\nORG $0000\n        LDI $01\n        PHI R2\n        LDI $00\n        PLO R2\n        SEX R2\n        LDI $E8\n        ADI $39\n        STR R2\n        OUT 4\n        DEC R2\n        BDF CARRY\n        REQ\n        IDL\nCARRY:  SEQ\n        IDL\n",
+    "bytes": [
+      [
+        0,
+        248
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        178
+      ],
+      [
+        3,
+        248
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        162
+      ],
+      [
+        6,
+        226
+      ],
+      [
+        7,
+        248
+      ],
+      [
+        8,
+        232
+      ],
+      [
+        9,
+        252
+      ],
+      [
+        10,
+        57
+      ],
+      [
+        11,
+        82
+      ],
+      [
+        12,
+        100
+      ],
+      [
+        13,
+        34
+      ],
+      [
+        14,
+        51
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        16,
+        122
+      ],
+      [
+        17,
+        0
+      ],
+      [
+        18,
+        123
+      ],
+      [
+        19,
+        0
+      ]
+    ],
+    "hexListing": "0000: F8 01 B2 F8 00 A2 E2 F8 E8 FC 39 52 64 22 33 12\n0010: 7A 00 7B 00"
+  },
+  {
+    "id": "ram-test",
+    "title": "6 · RAM Pattern Test",
+    "description": "AA/55 RAM verify; A5 + Q means PASS, EE means FAIL.",
+    "file": "06_ram_pattern_test.asm",
+    "source": "; COSMAC 1802 ELF LAB #6 — RAM PATTERN TEST\n; Tests 16 bytes at $0200 with AA and 55 patterns.\n; PASS: display A5 and Q ON. FAIL: display EE and Q OFF.\n; R2 = display scratch ($0100), R3 = RAM pointer, R4 = count.\nORG $0000\n        LDI $01\n        PHI R2\n        LDI $00\n        PLO R2\n        SEX R2\n\n; Fill $0200-$020F with AA\n        LDI $02\n        PHI R3\n        LDI $00\n        PLO R3\n        LDI $00\n        PHI R4\n        LDI $10\n        PLO R4\nFILLAA: LDI $AA\n        STR R3\n        INC R3\n        DEC R4\n        GLO R4\n        BNZ FILLAA\n\n; Verify AA\n        LDI $02\n        PHI R3\n        LDI $00\n        PLO R3\n        LDI $00\n        PHI R4\n        LDI $10\n        PLO R4\nVERAA:  LDA R3\n        XRI $AA\n        BNZ FAIL\n        DEC R4\n        GLO R4\n        BNZ VERAA\n\n; Fill $0200-$020F with 55\n        LDI $02\n        PHI R3\n        LDI $00\n        PLO R3\n        LDI $00\n        PHI R4\n        LDI $10\n        PLO R4\nFILL55: LDI $55\n        STR R3\n        INC R3\n        DEC R4\n        GLO R4\n        BNZ FILL55\n\n; Verify 55\n        LDI $02\n        PHI R3\n        LDI $00\n        PLO R3\n        LDI $00\n        PHI R4\n        LDI $10\n        PLO R4\nVER55:  LDA R3\n        XRI $55\n        BNZ FAIL\n        DEC R4\n        GLO R4\n        BNZ VER55\n\nPASS:   LDI $A5\n        STR R2\n        OUT 4\n        DEC R2\n        SEQ\n        IDL\nFAIL:   LDI $EE\n        STR R2\n        OUT 4\n        DEC R2\n        REQ\n        IDL\n",
+    "bytes": [
+      [
+        0,
+        248
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        178
+      ],
+      [
+        3,
+        248
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        162
+      ],
+      [
+        6,
+        226
+      ],
+      [
+        7,
+        248
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        179
+      ],
+      [
+        10,
+        248
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        12,
+        163
+      ],
+      [
+        13,
+        248
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        15,
+        180
+      ],
+      [
+        16,
+        248
+      ],
+      [
+        17,
+        16
+      ],
+      [
+        18,
+        164
+      ],
+      [
+        19,
+        248
+      ],
+      [
+        20,
+        170
+      ],
+      [
+        21,
+        83
+      ],
+      [
+        22,
+        19
+      ],
+      [
+        23,
+        36
+      ],
+      [
+        24,
+        132
+      ],
+      [
+        25,
+        58
+      ],
+      [
+        26,
+        19
+      ],
+      [
+        27,
+        248
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        29,
+        179
+      ],
+      [
+        30,
+        248
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        32,
+        163
+      ],
+      [
+        33,
+        248
+      ],
+      [
+        34,
+        0
+      ],
+      [
+        35,
+        180
+      ],
+      [
+        36,
+        248
+      ],
+      [
+        37,
+        16
+      ],
+      [
+        38,
+        164
+      ],
+      [
+        39,
+        67
+      ],
+      [
+        40,
+        251
+      ],
+      [
+        41,
+        170
+      ],
+      [
+        42,
+        58
+      ],
+      [
+        43,
+        96
+      ],
+      [
+        44,
+        36
+      ],
+      [
+        45,
+        132
+      ],
+      [
+        46,
+        58
+      ],
+      [
+        47,
+        39
+      ],
+      [
+        48,
+        248
+      ],
+      [
+        49,
+        2
+      ],
+      [
+        50,
+        179
+      ],
+      [
+        51,
+        248
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        53,
+        163
+      ],
+      [
+        54,
+        248
+      ],
+      [
+        55,
+        0
+      ],
+      [
+        56,
+        180
+      ],
+      [
+        57,
+        248
+      ],
+      [
+        58,
+        16
+      ],
+      [
+        59,
+        164
+      ],
+      [
+        60,
+        248
+      ],
+      [
+        61,
+        85
+      ],
+      [
+        62,
+        83
+      ],
+      [
+        63,
+        19
+      ],
+      [
+        64,
+        36
+      ],
+      [
+        65,
+        132
+      ],
+      [
+        66,
+        58
+      ],
+      [
+        67,
+        60
+      ],
+      [
+        68,
+        248
+      ],
+      [
+        69,
+        2
+      ],
+      [
+        70,
+        179
+      ],
+      [
+        71,
+        248
+      ],
+      [
+        72,
+        0
+      ],
+      [
+        73,
+        163
+      ],
+      [
+        74,
+        248
+      ],
+      [
+        75,
+        0
+      ],
+      [
+        76,
+        180
+      ],
+      [
+        77,
+        248
+      ],
+      [
+        78,
+        16
+      ],
+      [
+        79,
+        164
+      ],
+      [
+        80,
+        67
+      ],
+      [
+        81,
+        251
+      ],
+      [
+        82,
+        85
+      ],
+      [
+        83,
+        58
+      ],
+      [
+        84,
+        96
+      ],
+      [
+        85,
+        36
+      ],
+      [
+        86,
+        132
+      ],
+      [
+        87,
+        58
+      ],
+      [
+        88,
+        80
+      ],
+      [
+        89,
+        248
+      ],
+      [
+        90,
+        165
+      ],
+      [
+        91,
+        82
+      ],
+      [
+        92,
+        100
+      ],
+      [
+        93,
+        34
+      ],
+      [
+        94,
+        123
+      ],
+      [
+        95,
+        0
+      ],
+      [
+        96,
+        248
+      ],
+      [
+        97,
+        238
+      ],
+      [
+        98,
+        82
+      ],
+      [
+        99,
+        100
+      ],
+      [
+        100,
+        34
+      ],
+      [
+        101,
+        122
+      ],
+      [
+        102,
+        0
+      ]
+    ],
+    "hexListing": "0000: F8 01 B2 F8 00 A2 E2 F8 02 B3 F8 00 A3 F8 00 B4\n0010: F8 10 A4 F8 AA 53 13 24 84 3A 13 F8 02 B3 F8 00\n0020: A3 F8 00 B4 F8 10 A4 43 FB AA 3A 60 24 84 3A 27\n0030: F8 02 B3 F8 00 A3 F8 00 B4 F8 10 A4 F8 55 53 13\n0040: 24 84 3A 3C F8 02 B3 F8 00 A3 F8 00 B4 F8 10 A4\n0050: 43 FB 55 3A 60 24 84 3A 50 F8 A5 52 64 22 7B 00\n0060: F8 EE 52 64 22 7A 00"
+  }
+];})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+/* microFORTH Bridge — immediate, historically styled 16-bit Forth usability.
+   This is a host-side bridge, NOT a claim that the lost 1978 nucleus is running.
+   It shares the ELF's Uint8Array memory and is designed so the terminal UI can
+   later be reconnected to a native 1802 microFORTH transport (EF4 in / port 7 out). */
+(function(global){
+'use strict';
+const U16=n=>Number(n)&0xFFFF;
+const S16=n=>{n=U16(n);return n&0x8000?n-0x10000:n};
+class MicroForthBridge{
+  constructor(memory,hooks={}){this.mem=memory;this.hooks=hooks;this.builtins=new Map();this.galileoWords=new Map([
+    ['MEMORY-SWITCH',{address:0x01FF,category:'CONTROL',mode:'SYSTEM',note:'bank swap; intentionally not terminal-called'}],['ALL-OFF',{address:0x0531,category:'CONTROL',mode:'CALL',callable:true}],['ON',{address:0x0549,category:'CONTROL',mode:'CALL',callable:true}],['OFF',{address:0x0554,category:'CONTROL',mode:'CALL',callable:true}],['OUT',{address:0x055F,category:'CONTROL',mode:'CALL',callable:true}],['INB',{address:0x0563,category:'CONTROL',mode:'CALL',callable:true}],['POWER',{address:0x0567,category:'CONTROL',mode:'CALL',callable:true}],['HIGAIN',{address:0x0571,category:'CONTROL',mode:'CALL',callable:true}],['CALIBRATE',{address:0x057B,category:'CONTROL',mode:'CALL',callable:true}],['FLIPPER',{address:0x057F,category:'CONTROL',mode:'CALL',callable:true}],['FLIP',{address:0x0583,category:'CONTROL',mode:'CALL',callable:true}],['LEFT',{address:0x0587,category:'CONTROL',mode:'CALL',callable:true}],['RIGHT',{address:0x058F,category:'CONTROL',mode:'CALL',callable:true}],['MEM-PROTECT',{address:0x059C,category:'CONTROL',mode:'CALL',callable:true}],
+    ['SAMPLE',{address:0x0B3E,category:'DATA',mode:'IRQ'}],['FILTER',{address:0x0C33,category:'DATA',mode:'IRQ'}],['CORRECT',{address:0x04CE,category:'DATA',mode:'IMAGE'}],['SCALE',{address:0x442E,category:'DATA/RAM',mode:'IMAGE'}],['SC/RT',{address:0x4444,category:'DATA/RAM',mode:'IMAGE'}],['OR!',{address:0x445E,category:'DATA/RAM',mode:'IMAGE'}],['FILT',{address:0x4480,category:'DATA/RAM',mode:'IMAGE'}],['FILTF',{address:0x44A4,category:'DATA/RAM',mode:'IMAGE'}],['FIL256',{address:0x44C0,category:'DATA/RAM',mode:'IMAGE'}],['FIL!',{address:0x44CC,category:'DATA/RAM',mode:'IMAGE'}],['AV-VEC',{address:0x44D8,category:'DATA/RAM',mode:'IMAGE'}],['CMPCAL',{address:0x4501,category:'DATA/RAM',mode:'IMAGE'}],['STATE-V',{address:0x451F,category:'DATA/RAM',mode:'IMAGE'}],['DSPN',{address:0x453F,category:'DATA/RAM',mode:'IMAGE'}],['2DSP',{address:0x454F,category:'DATA/RAM',mode:'IMAGE'}],['FLTDSPV',{address:0x4561,category:'DATA/RAM',mode:'IMAGE'}],['DSP12',{address:0x457B,category:'DATA/RAM',mode:'IMAGE'}],['DSP3',{address:0x45AE,category:'DATA/RAM',mode:'IMAGE'}],
+    ['V@',{address:0x065A,category:'VECTOR',mode:'IMAGE'}],['V!',{address:0x0672,category:'VECTOR',mode:'IMAGE'}],['V-',{address:0x068A,category:'VECTOR',mode:'IMAGE'}],['V+',{address:0x06C4,category:'VECTOR',mode:'IMAGE'}],['VDOT',{address:0x06FE,category:'VECTOR',mode:'IMAGE'}],['VROT',{address:0x0746,category:'VECTOR',mode:'IMAGE'}],['TRIG',{address:0x0772,category:'VECTOR',mode:'IMAGE'}],['TRIGE',{address:0x07F6,category:'VECTOR',mode:'IMAGE'}],['SICOS-DELTA',{address:0x0807,category:'VECTOR',mode:'IMAGE'}],['SICOS',{address:0x0859,category:'VECTOR',mode:'IMAGE'}],
+    ['T/S-UPDATE',{address:0x0B69,category:'TELEMETRY',mode:'IRQ'}],['?COMND',{address:0x0BAA,category:'COMMAND',mode:'IRQ'}],['SNAP-SHOT',{address:0x0BDB,category:'TELEMETRY',mode:'IRQ'}],['SNAPSHOT',{address:0x09C2,category:'TELEMETRY',mode:'IMAGE'}],['OPTIMAL-AVER',{address:0x09BF,category:'DATA',mode:'IMAGE'}],['COMMND-TAB',{address:0x0AD3,category:'COMMAND',mode:'IMAGE'}],['COMMNDS',{address:0x0AF5,category:'COMMAND',mode:'IMAGE'}],['EXCMND',{address:0x0B2B,category:'COMMAND',mode:'IMAGE'}],['DATA-STORE',{address:0x0E91,category:'TELEMETRY',mode:'CALL',callable:true}],['CKCOMM',{address:0x0EA6,category:'COMMAND',mode:'CALL',callable:true}],['ENABLE-INT',{address:0x0E8B,category:'SYSTEM',mode:'SYSTEM'}],['ROM-MAIN',{address:0x0F8D,category:'SYSTEM',mode:'SYSTEM'}],['RAM-MAIN',{address:0x45F7,category:'SYSTEM/RAM',mode:'SYSTEM'}],['INIT',{address:0x46C4,category:'SYSTEM/RAM',mode:'SYSTEM'}],['PINIT',{address:0x4134,category:'SYSTEM/RAM',mode:'IMAGE'}],['CKSUM',{address:0x0476,category:'SYSTEM',mode:'IMAGE'}],['PARITY',{address:0x04AD,category:'SYSTEM',mode:'IMAGE'}],['IR-RECOV',{address:0x04C3,category:'SYSTEM',mode:'IMAGE'}],['HAMP',{address:0x04F5,category:'SYSTEM',mode:'IMAGE'}]
+  ]);this.installBuiltins();this.reset();}
+  reset(){this.stack=[];this.rstack=[];this.loopStack=[];this.dict=new Map();this.base=10;this.here=0x4000;this.compiling=null;this.steps=0;this.changed();}
+  changed(){if(this.hooks.onChange)this.hooks.onChange(this)}
+  out(s=''){if(this.hooks.onOutput)this.hooks.onOutput(String(s))}
+  push(v){this.stack.push(U16(v));}
+  pop(){if(!this.stack.length)throw new Error('STACK EMPTY');return this.stack.pop();}
+  peek(n=0){if(this.stack.length<=n)throw new Error('STACK EMPTY');return this.stack[this.stack.length-1-n];}
+  truth(v){return v?0xFFFF:0}
+  fmtUnsigned(v){return U16(v).toString(this.base).toUpperCase()}
+  fmtSigned(v){return this.base===10?String(S16(v)):this.fmtUnsigned(v)}
+  number(t){let neg=false,s=t.trim().toUpperCase();if(s.startsWith('-')){neg=true;s=s.slice(1)};if(!s)return null;let b=this.base;if(s.startsWith('$')){b=16;s=s.slice(1)}else if(s.startsWith('0X')){b=16;s=s.slice(2)};if(!s||![...s].every(c=>'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c)>=0&&parseInt(c,36)<b))return null;let n=parseInt(s,b);return U16(neg?-n:n)}
+  addBuiltin(name,fn){this.builtins.set(name.toUpperCase(),fn)}
+  read8(a){a=U16(a);if(this.hooks.readByte){const v=this.hooks.readByte(a);if(v!==undefined&&v!==null)return Number(v)&255}return this.mem[a]}
+  write8(a,v){a=U16(a);v=Number(v)&255;if(this.hooks.writeByte&&this.hooks.writeByte(a,v)===true)return;this.mem[a]=v}
+  installBuiltins(){const b=(n,f)=>this.addBuiltin(n,f),bin=f=>()=>{const y=this.pop(),x=this.pop();this.push(f(x,y))};
+    b('+',bin((x,y)=>x+y));b('-',bin((x,y)=>x-y));b('*',bin((x,y)=>S16(x)*S16(y)));
+    b('/',()=>{const y=S16(this.pop()),x=S16(this.pop());if(!y)throw new Error('DIVIDE BY ZERO');this.push(Math.trunc(x/y))});
+    b('MOD',()=>{const y=S16(this.pop()),x=S16(this.pop());if(!y)throw new Error('DIVIDE BY ZERO');this.push(x%y)});
+    b('/MOD',()=>{const y=S16(this.pop()),x=S16(this.pop());if(!y)throw new Error('DIVIDE BY ZERO');this.push(x%y);this.push(Math.trunc(x/y))});
+    b('1+',()=>this.push(this.pop()+1));b('1-',()=>this.push(this.pop()-1));b('2*',()=>this.push(this.pop()<<1));b('2/',()=>this.push(S16(this.pop())>>1));
+    b('NEGATE',()=>this.push(-S16(this.pop())));b('ABS',()=>this.push(Math.abs(S16(this.pop()))));
+    b('MIN',bin((x,y)=>Math.min(S16(x),S16(y))));b('MAX',bin((x,y)=>Math.max(S16(x),S16(y))));
+    b('DUP',()=>this.push(this.peek()));b('DROP',()=>{this.pop()});b('SWAP',()=>{const a=this.pop(),c=this.pop();this.push(a);this.push(c)});b('OVER',()=>this.push(this.peek(1)));
+    b('ROT',()=>{const c=this.pop(),bb=this.pop(),a=this.pop();this.push(bb);this.push(c);this.push(a)});b('NIP',()=>{const a=this.pop();this.pop();this.push(a)});b('TUCK',()=>{const b0=this.pop(),a=this.pop();this.push(b0);this.push(a);this.push(b0)});
+    b('2DUP',()=>{const a=this.peek(1),b0=this.peek();this.push(a);this.push(b0)});b('2DROP',()=>{this.pop();this.pop()});b('DEPTH',()=>this.push(this.stack.length));
+    b('=',bin((x,y)=>this.truth(U16(x)===U16(y))));b('<>',bin((x,y)=>this.truth(U16(x)!==U16(y))));b('<',bin((x,y)=>this.truth(S16(x)<S16(y))));b('>',bin((x,y)=>this.truth(S16(x)>S16(y))));b('0=',()=>this.push(this.truth(this.pop()===0)));b('0<',()=>this.push(this.truth(S16(this.pop())<0)));
+    b('AND',bin((x,y)=>x&y));b('OR',bin((x,y)=>x|y));b('XOR',bin((x,y)=>x^y));b('INVERT',()=>this.push(~this.pop()));
+    b('.',()=>this.out(this.fmtSigned(this.pop())+' '));b('U.',()=>this.out(this.fmtUnsigned(this.pop())+' '));b('.S',()=>this.out(`<${this.stack.length}> `+this.stack.map(v=>this.fmtSigned(v)).join(' ')+' '));
+    b('EMIT',()=>this.out(String.fromCharCode(this.pop()&255)));b('CR',()=>this.out('\n'));b('SPACE',()=>this.out(' '));b('SPACES',()=>{let n=this.pop();this.out(' '.repeat(Math.min(n,1024)))});
+    b('@',()=>{const a=this.pop();this.push((this.read8(a)<<8)|this.read8(a+1))});b('!',()=>{const a=this.pop(),v=this.pop();this.write8(a,v>>8);this.write8(a+1,v)});
+    b('C@',()=>this.push(this.read8(this.pop())));b('C!',()=>{const a=this.pop(),v=this.pop();this.write8(a,v)});b('+!',()=>{const a=this.pop(),v=this.pop(),old=(this.read8(a)<<8)|this.read8(a+1),nv=U16(old+v);this.write8(a,nv>>8);this.write8(a+1,nv)});
+    b('HERE',()=>this.push(this.here));b('ALLOT',()=>{this.here=U16(this.here+S16(this.pop()))});b('HEX',()=>{this.base=16});b('DECIMAL',()=>{this.base=10});
+    b('WORDS',()=>{const directives=[':', ';', 'VARIABLE','CONSTANT','SEE','GCALL','IF','ELSE','THEN','BEGIN','UNTIL','AGAIN','DO','LOOP'];const built=[...this.builtins.keys()].sort();const user=[...this.dict.keys()].sort();this.out('BUILTINS / RUNTIME:\n'+built.join(' ')+'\nCOMPILER / OUTER DIRECTIVES:\n'+directives.join(' ')+'\nUSER DEFINITIONS:\n'+(user.length?user.join(' '):'<none>')+'\nGALILEO FLIGHT IMAGE:\nType GWORDS. Verified [CALL] words become directly executable when Galileo is booted.\n')});
+    b('GWORDS',()=>{const groups=new Map();for(const [name,m] of this.galileoWords){if(!groups.has(m.category))groups.set(m.category,[]);const mode=m.callable?'CALL':(m.mode||'IMAGE');groups.get(m.category).push(`${name}@$${m.address.toString(16).toUpperCase().padStart(4,'0')}[${mode}]`)}this.out('PRESERVED GALILEO IMAGE WORDS\nListed address is the archive dictionary address; ordinary Forth calls use CFA = listed-2.\n[CALL] verified terminal-callable · [IRQ] interrupt subroutine · [SYSTEM] non-returning/special · [IMAGE] present, not yet qualified for direct calls.\n');for(const [cat,names] of groups)this.out(cat+':\n'+names.join(' ')+'\n');});
+    b('GSTATUS',()=>{if(!this.hooks.onGalileoStatus)throw new Error('GALILEO STATUS UNAVAILABLE');this.out(this.hooks.onGalileoStatus());});
+    b('I',()=>{if(!this.loopStack.length)throw new Error('I OUTSIDE LOOP');this.push(this.loopStack[this.loopStack.length-1].index)});
+  }
+  tokenize(line){return line.replace(/\\.*$/,'').replace(/\([^)]*\)/g,' ').trim().split(/\s+/).filter(Boolean)}
+  defineConstant(name,v){this.dict.set(name.toUpperCase(),{kind:'constant',value:U16(v)});}
+  defineVariable(name){const a=this.here;this.here=U16(this.here+2);this.mem[a]=0;this.mem[(a+1)&0xFFFF]=0;this.dict.set(name.toUpperCase(),{kind:'variable',address:a});}
+  findIf(tokens,start){let depth=0,elseAt=-1;for(let i=start;i<tokens.length;i++){const t=tokens[i].toUpperCase();if(t==='IF')depth++;else if(t==='THEN'){if(depth===0)return {elseAt,end:i};depth--}else if(t==='ELSE'&&depth===0)elseAt=i}throw new Error('UNMATCHED IF')}
+  findLoop(tokens,start){let depth=0;for(let i=start;i<tokens.length;i++){const t=tokens[i].toUpperCase();if(t==='DO')depth++;else if(t==='LOOP'){if(depth===0)return i;depth--}}throw new Error('UNMATCHED DO')}
+  runTokens(tokens){let pc=0,beginStack=[];while(pc<tokens.length){if(++this.steps>200000)throw new Error('RUNAWAY LOOP');const raw=tokens[pc],t=raw.toUpperCase();
+      if(t==='IF'){const flag=this.pop(),m=this.findIf(tokens,pc+1);if(!flag)pc=(m.elseAt>=0?m.elseAt+1:m.end+1);else pc++;continue}
+      if(t==='ELSE'){const m=this.findIf(tokens,pc+1);pc=m.end+1;continue} if(t==='THEN'){pc++;continue}
+      if(t==='BEGIN'){beginStack.push(pc);pc++;continue} if(t==='UNTIL'){if(!beginStack.length)throw new Error('UNTIL WITHOUT BEGIN');const flag=this.pop();if(!flag)pc=beginStack[beginStack.length-1]+1;else{beginStack.pop();pc++}continue} if(t==='AGAIN'){if(!beginStack.length)throw new Error('AGAIN WITHOUT BEGIN');pc=beginStack[beginStack.length-1]+1;continue}
+      if(t==='DO'){const start=this.pop(),limit=this.pop(),end=this.findLoop(tokens,pc+1);if(start===limit){pc=end+1;continue}this.loopStack.push({index:U16(start),limit:U16(limit),body:pc+1});pc++;continue}
+      if(t==='LOOP'){if(!this.loopStack.length)throw new Error('LOOP WITHOUT DO');const L=this.loopStack[this.loopStack.length-1];L.index=U16(L.index+1);if(L.index!==L.limit)pc=L.body;else{this.loopStack.pop();pc++}continue}
+      this.executeToken(raw);pc++;}}
+  executeToken(raw){const t=raw.toUpperCase(),n=this.number(raw);if(n!==null){this.push(n);return}const bi=this.builtins.get(t);if(bi){bi();return}const d=this.dict.get(t);if(!d){const g=this.galileoWords.get(t);if(g&&this.hooks.onExecuteGalileoWord){if(this.hooks.onExecuteGalileoWord(t,g,this))return}if(g)throw new Error(`GALILEO ${t} IS ${g.mode||'IMAGE'}; NOT QUALIFIED FOR DIRECT TERMINAL CALL`);throw new Error('? '+raw)}if(d.kind==='constant')this.push(d.value);else if(d.kind==='variable')this.push(d.address);else if(d.kind==='colon'){if(this.hooks.onExecuteColon&&this.hooks.onExecuteColon(t,d,this))return;this.runTokens(d.tokens);}}
+  interpretLine(line){this.steps=0;const toks=this.tokenize(line);try{for(let i=0;i<toks.length;i++){const t=toks[i].toUpperCase();
+        if(this.compiling){if(t===';'){const def={kind:'colon',tokens:this.compiling.tokens.slice()};if(this.hooks.onDefineColon){const meta=this.hooks.onDefineColon(this.compiling.name,def.tokens,this);if(meta)Object.assign(def,meta)}this.dict.set(this.compiling.name,def);this.compiling=null}else this.compiling.tokens.push(toks[i]);continue}
+        if(t===':'){const name=toks[++i];if(!name)throw new Error('NAME EXPECTED');this.compiling={name:name.toUpperCase(),tokens:[]};continue}
+        if(t==='VARIABLE'){const name=toks[++i];if(!name)throw new Error('NAME EXPECTED');this.defineVariable(name);continue}
+        if(t==='CONSTANT'){const name=toks[++i];if(!name)throw new Error('NAME EXPECTED');this.defineConstant(name,this.pop());continue}
+        if(t==='SEE'){const name=(toks[++i]||'').toUpperCase(),d=this.dict.get(name);if(!d){const g=this.galileoWords.get(name);if(g){const cfa=U16(g.address-2);this.out(`GALILEO IMAGE ${name}  listed $${g.address.toString(16).toUpperCase().padStart(4,'0')}  CFA $${cfa.toString(16).toUpperCase().padStart(4,'0')}  ${g.category}  [${g.callable?'CALL':(g.mode||'IMAGE')}]\n`);continue}throw new Error('? '+name)}if(d.kind==='colon')this.out(': '+name+' '+d.tokens.join(' ')+' ;\n');else if(d.kind==='constant')this.out(this.fmtSigned(d.value)+' CONSTANT '+name+'\n');else this.out('VARIABLE '+name+'  $'+d.address.toString(16).toUpperCase().padStart(4,'0')+'\n');continue}
+        if(t==='GCALL'){const name=(toks[++i]||'').toUpperCase(),g=this.galileoWords.get(name);if(!g)throw new Error('? '+name);if(!g.callable)throw new Error(`GALILEO ${name} IS ${g.mode||'IMAGE'}; NOT QUALIFIED FOR DIRECT CALL`);if(!this.hooks.onExecuteGalileoWord||!this.hooks.onExecuteGalileoWord(name,g,this))throw new Error('GALILEO IMAGE NOT ACTIVE');continue}
+        this.executeToken(toks[i]);}
+      if(!this.compiling)this.out(' OK\n');else this.out(' ...\n');this.changed();return true;
+    }catch(e){this.out(' '+e.message+'\n');this.changed();return false}}
+}
+global.MicroForthBridge=MicroForthBridge;
+})(window);
+</script>
+<script>
+/* Galileo / GLL-MAG microFORTH native primitive + threaded-colon engine.
+   This is an independently assembled executable subset following the surviving
+   GLL-MAG nucleus architecture. It intentionally does not claim byte identity
+   with the spacecraft ROM or with FORTH, Inc.'s 1978 commercial nucleus. */
+(function(global){
+'use strict';
+const SOURCE=`
+ORG $0200
+NXT: SEP R3
+NEXT:
+  LDA RD
+  PHI R9
+  LDA RD
+  PLO R9
+  LDA R9
+  PHI R3
+  LDA R9
+  PLO R3
+  BR NXT
+
+CFA_LIT: WORD LIT_CODE
+LIT_CODE:
+  LDA RD
+  PHI RB
+  LDA RD
+  PLO RB
+  GLO RB
+  DEC RE
+  STR RE
+  GHI RB
+  DEC RE
+  STR RE
+  SEP RF
+
+COLON_CODE:
+  GLO RD
+  DEC R2
+  STR R2
+  GHI RD
+  DEC R2
+  STR R2
+  GHI R9
+  PHI RD
+  GLO R9
+  PLO RD
+  SEP RF
+
+CFA_SEMIS: WORD SEMIS_CODE
+SEMIS_CODE:
+  LDA R2
+  PHI RD
+  LDA R2
+  PLO RD
+  SEP RF
+
+CFA_PLUS: WORD BINARY
+PLUS_CODE:
+  ADD
+  STXD
+  GHI RB
+  ADC
+  STR RE
+  SEP RF
+
+CFA_MINUS: WORD BINARY
+MINUS_CODE:
+  SD
+  STXD
+  GHI RB
+  SDB
+  STR RE
+  SEP RF
+
+CFA_AND: WORD BINARY
+AND_CODE:
+  AND
+  STXD
+  GHI RB
+  AND
+  STR RE
+  SEP RF
+
+CFA_OR: WORD BINARY
+OR_CODE:
+  OR
+  STXD
+  GHI RB
+  OR
+  STR RE
+  SEP RF
+
+CFA_XOR: WORD BINARY
+XOR_CODE:
+  XOR
+  STXD
+  GHI RB
+  XOR
+  STR RE
+  SEP RF
+
+BINARY:
+  LDA RE
+  PHI RB
+  LDA RE
+  PLO RB
+  INC RE
+  SEX RE
+  SEP R9
+
+CFA_DUP: WORD DUP_CODE
+DUP_CODE:
+  GHI RE
+  PHI RA
+  GLO RE
+  PLO RA
+  LDA RA
+  PHI RB
+  LDN RA
+  PLO RB
+  DEC RE
+  GLO RB
+  STR RE
+  DEC RE
+  GHI RB
+  STR RE
+  SEP RF
+
+CFA_DROP: WORD DROP_CODE
+DROP_CODE:
+  INC RE
+  INC RE
+  SEP RF
+
+CFA_OVER: WORD OVER_CODE
+OVER_CODE:
+  INC RE
+  INC RE
+  LDA RE
+  PHI RB
+  LDN RE
+  DEC RE
+  DEC RE
+  DEC RE
+  DEC RE
+  STR RE
+  GHI RB
+  DEC RE
+  STR RE
+  SEP RF
+
+CFA_SWAP: WORD SWAP_CODE
+SWAP_CODE:
+  LDA RE
+  PHI RB
+  LDA RE
+  PLO RB
+  LDA RE
+  PHI RA
+  LDA RE
+  PLO RA
+  GLO RB
+  DEC RE
+  STR RE
+  GHI RB
+  DEC RE
+  STR RE
+  GLO RA
+  DEC RE
+  STR RE
+  GHI RA
+  DEC RE
+  STR RE
+  SEP RF
+
+CFA_ROT: WORD ROT_CODE
+ROT_CODE:
+  LDA RE
+  PHI R7
+  LDA RE
+  PLO R7
+  LDA RE
+  PHI RB
+  LDA RE
+  PLO RB
+  LDA RE
+  PHI RA
+  LDA RE
+  PLO RA
+  GLO RB
+  DEC RE
+  STR RE
+  GHI RB
+  DEC RE
+  STR RE
+  GLO R7
+  DEC RE
+  STR RE
+  GHI R7
+  DEC RE
+  STR RE
+  GLO RA
+  DEC RE
+  STR RE
+  GHI RA
+  DEC RE
+  STR RE
+  SEP RF
+
+CFA_AT: WORD AT_CODE
+AT_CODE:
+  LDA RE
+  PHI RB
+  LDN RE
+  PLO RB
+  DEC RE
+  LDA RB
+  STR RE
+  INC RE
+  LDN RB
+  STR RE
+  DEC RE
+  SEP RF
+
+CFA_STORE: WORD STORE_CODE
+STORE_CODE:
+  LDA RE
+  PHI RA
+  LDA RE
+  PLO RA
+  LDA RE
+  STR RA
+  INC RA
+  LDA RE
+  STR RA
+  SEP RF
+
+CFA_PLUSSTORE: WORD PLUSSTORE_CODE
+PLUSSTORE_CODE:
+  LDA RE
+  PHI RA
+  LDA RE
+  PLO RA
+  LDA RE
+  PHI RB
+  LDA RE
+  PLO RB
+  INC RA
+  SEX RA
+  GLO RB
+  ADD
+  STXD
+  GHI RB
+  ADC
+  STR RA
+  SEP RF
+
+CFA_ZEROEQ: WORD ZEROEQ_CODE
+ZEROEQ_CODE:
+  LDA RE
+  SEX RE
+  OR
+  BZ ZEROEQ_TRUE
+  LDI $00
+  BR ZEROEQ_WRITE
+ZEROEQ_TRUE:
+  LDI $01
+ZEROEQ_WRITE:
+  STR RE
+  DEC RE
+  LDI $00
+  STR RE
+  SEP RF
+
+CFA_ZEROLESS: WORD ZEROLESS_CODE
+ZEROLESS_CODE:
+  LDA RE
+  ANI $80
+  BZ ZEROLESS_FALSE
+  LDI $01
+  BR ZEROLESS_WRITE
+ZEROLESS_FALSE:
+  LDI $00
+ZEROLESS_WRITE:
+  STR RE
+  DEC RE
+  LDI $00
+  STR RE
+  SEP RF
+
+CFA_ONEPLUS: WORD ONEPLUS_CODE
+ONEPLUS_CODE:
+  INC RE
+  SEX RE
+  LDI $01
+  ADD
+  STXD
+  LDI $00
+  ADC
+  STR RE
+  SEP RF
+
+CFA_TWOPLUS: WORD TWOPLUS_CODE
+TWOPLUS_CODE:
+  INC RE
+  SEX RE
+  LDI $02
+  ADD
+  STXD
+  LDI $00
+  ADC
+  STR RE
+  SEP RF
+
+CFA_EQ: WORD EQ_CODE
+EQ_CODE:
+  LDA RE
+  PHI RB
+  LDA RE
+  PLO RB
+  INC RE
+  SEX RE
+  GLO RB
+  XOR
+  LBNZ EQ_FALSE
+  DEC RE
+  GHI RB
+  XOR
+  LBNZ EQ_FALSE_HIGH
+  LDI $01
+  LBR EQ_WRITE
+EQ_FALSE:
+  DEC RE
+EQ_FALSE_HIGH:
+  LDI $00
+EQ_WRITE:
+  INC RE
+  STR RE
+  DEC RE
+  LDI $00
+  STR RE
+  SEP RF
+
+CFA_LESS: WORD BINARY
+LESS_CODE:
+  GHI RE
+  PHI R7
+  GLO RE
+  PLO R7
+  DEC R7
+  GHI RB
+  SEX R7
+  XOR
+  ANI $80
+  LBNZ LESS_SIGNS
+  GLO RB
+  SEX RE
+  SD
+  DEC RE
+  GHI RB
+  SEX RE
+  SDB
+  LBNF LESS_TRUE
+  LDI $00
+  LBR LESS_WRITE
+LESS_TRUE:
+  LDI $01
+  LBR LESS_WRITE
+LESS_SIGNS:
+  LDN R7
+  ANI $80
+  LBZ LESS_SIGNS_FALSE
+  LDI $01
+  LBR LESS_SIGNS_WRITE
+LESS_SIGNS_FALSE:
+  LDI $00
+LESS_SIGNS_WRITE:
+  DEC RE
+LESS_WRITE:
+  INC RE
+  STR RE
+  DEC RE
+  LDI $00
+  STR RE
+  SEP RF
+
+CFA_MUL: WORD MUL_CODE
+MUL_CODE:
+  LDI $0A
+  PHI R4
+  LDI $00
+  PLO R4
+  LDA RE
+  STR R4
+  INC R4
+  LDA RE
+  STR R4
+  INC R4
+  LDA RE
+  STR R4
+  INC R4
+  LDA RE
+  STR R4
+  INC R4
+  LDI $00
+  STR R4
+  INC R4
+  STR R4
+  LDI $0A
+  PHI R5
+  LDI $03
+  PLO R5
+  LDI $0A
+  PHI R6
+  LDI $05
+  PLO R6
+  LDI $0A
+  PHI R7
+  LDI $00
+  PLO R7
+  LDI $10
+  PLO R8
+MUL_LOOP:
+  INC R7
+  SEX R7
+  LDX
+  SHR
+  DEC R7
+  LBNF MUL_SKIP_ADD
+  LDN R5
+  SEX R6
+  ADD
+  STR R6
+  DEC R5
+  DEC R6
+  LDN R5
+  ADC
+  STR R6
+  INC R5
+  INC R6
+MUL_SKIP_ADD:
+  LDN R5
+  SHL
+  STR R5
+  DEC R5
+  LDN R5
+  SHLC
+  STR R5
+  INC R5
+  LDN R7
+  SHR
+  STR R7
+  INC R7
+  LDN R7
+  SHRC
+  STR R7
+  DEC R7
+  DEC R8
+  GLO R8
+  LBNZ MUL_LOOP
+  LDN R6
+  PLO RB
+  DEC R6
+  LDN R6
+  PHI RB
+  GLO RB
+  DEC RE
+  STR RE
+  GHI RB
+  DEC RE
+  STR RE
+  SEP RF
+
+
+CFA_DIV: WORD DIV_CODE
+DIV_CODE:
+  LDI $0B
+  PHI R4
+  LDI $00
+  PLO R4
+  LDI $0B
+  PHI R5
+  LDI $02
+  PLO R5
+  LDI $0B
+  PHI R6
+  LDI $04
+  PLO R6
+  LDI $0B
+  PHI R7
+  LDI $06
+  PLO R7
+  LDA RE
+  STR R5
+  INC R5
+  LDA RE
+  STR R5
+  DEC R5
+  LDA RE
+  STR R4
+  INC R4
+  LDA RE
+  STR R4
+  DEC R4
+  LDI $00
+  STR R6
+  INC R6
+  STR R6
+  DEC R6
+  STR R7
+
+  LDN R4
+  ANI $80
+  LBZ DIV_X_POS
+  LDI $01
+  STR R7
+  INC R4
+  LDN R4
+  XRI $FF
+  ADI $01
+  STR R4
+  DEC R4
+  LDN R4
+  XRI $FF
+  ADCI $00
+  STR R4
+DIV_X_POS:
+  LDN R5
+  ANI $80
+  LBZ DIV_Y_POS
+  LDN R7
+  XRI $01
+  STR R7
+  INC R5
+  LDN R5
+  XRI $FF
+  ADI $01
+  STR R5
+  DEC R5
+  LDN R5
+  XRI $FF
+  ADCI $00
+  STR R5
+DIV_Y_POS:
+
+DIV_LOOP:
+  INC R4
+  INC R5
+  LDN R5
+  SEX R4
+  SD
+  DEC R4
+  DEC R5
+  LDN R5
+  SEX R4
+  SDB
+  LBNF DIV_DONE
+
+  INC R4
+  INC R5
+  LDN R5
+  SEX R4
+  SD
+  STR R4
+  DEC R4
+  DEC R5
+  LDN R5
+  SEX R4
+  SDB
+  STR R4
+
+  INC R6
+  LDN R6
+  ADI $01
+  STR R6
+  DEC R6
+  LDN R6
+  ADCI $00
+  STR R6
+  LBR DIV_LOOP
+
+DIV_DONE:
+  LDN R7
+  LBZ DIV_SIGN_DONE
+  INC R6
+  LDN R6
+  XRI $FF
+  ADI $01
+  STR R6
+  DEC R6
+  LDN R6
+  XRI $FF
+  ADCI $00
+  STR R6
+DIV_SIGN_DONE:
+  LDN R6
+  PHI RB
+  INC R6
+  LDN R6
+  PLO RB
+  DEC R6
+  GLO RB
+  DEC RE
+  STR RE
+  GHI RB
+  DEC RE
+  STR RE
+  SEP RF
+
+CFA_NE: WORD COLON_CODE
+  WORD CFA_EQ
+  WORD CFA_ZEROEQ
+  WORD CFA_SEMIS
+
+CFA_GREATER: WORD COLON_CODE
+  WORD CFA_SWAP
+  WORD CFA_LESS
+  WORD CFA_SEMIS
+
+CFA_STOP: WORD STOP_CODE
+STOP_CODE:
+  IDL
+`;
+class GalileoNativePrimitives{
+  constructor(memory,CPU,assembler){this.mem=memory;this.CPU=CPU;this.assemble=assembler;this.thread=0x0800;this.stackTop=0xE000;this.dictBase=0x1000;this.calls=0;this.instructions=0;this.threadedCalls=0;this.lastWord='—';this.lastSteps=0;this.lastSnapshot=null;this.install();}
+  install(){
+    const a=this.assemble(SOURCE,0);this.labels=a.labels;for(const x of a.bytes)this.mem[x.address]=x.value;
+    this.cpu=new this.CPU(this.mem,{});this.cpu.traceEnabled=false;
+    this.map={'+':'CFA_PLUS','-':'CFA_MINUS','*':'CFA_MUL','/':'CFA_DIV','AND':'CFA_AND','OR':'CFA_OR','XOR':'CFA_XOR','DUP':'CFA_DUP','DROP':'CFA_DROP','OVER':'CFA_OVER','SWAP':'CFA_SWAP','ROT':'CFA_ROT','@':'CFA_AT','!':'CFA_STORE','+!':'CFA_PLUSSTORE','0=':'CFA_ZEROEQ','0<':'CFA_ZEROLESS','=':'CFA_EQ','<>':'CFA_NE','<':'CFA_LESS','>':'CFA_GREATER','1+':'CFA_ONEPLUS','2+':'CFA_TWOPLUS'};
+    this.nativeNames=Object.keys(this.map);this.colonMap=new Map();this.dictHere=this.dictBase;return this;
+  }
+  resetTelemetry(){this.calls=0;this.instructions=0;this.threadedCalls=0;this.lastWord='—';this.lastSteps=0;this.lastSnapshot=null;}
+  _word(a,v){this.mem[a&0xFFFF]=(v>>8)&255;this.mem[(a+1)&0xFFFF]=v&255;return (a+2)&0xFFFF;}
+  _pack(stack){let sp=this.stackTop;for(const raw of stack){const v=raw&0xFFFF;sp=(sp-1)&0xFFFF;this.mem[sp]=v&255;sp=(sp-1)&0xFFFF;this.mem[sp]=v>>8;}return sp;}
+  _unpack(sp){const cells=((this.stackTop-sp)&0xFFFF)>>1,out=[];if(cells>256)throw new Error('NATIVE STACK CORRUPTION');for(let i=0;i<cells;i++){const a=(sp+i*2)&0xFFFF;out.push(((this.mem[a]<<8)|this.mem[(a+1)&0xFFFF])&0xFFFF)}out.reverse();return out;}
+  cfaFor(name){name=String(name).toUpperCase();if(this.map[name])return this.labels[this.map[name]];return this.colonMap.get(name)||null;}
+  compileColon(name,tokens,numberParser){
+    name=String(name).toUpperCase();const cells=[];
+    for(const raw of tokens){const n=numberParser(raw);if(n!==null){cells.push(this.labels.CFA_LIT,n&0xFFFF);continue}const cfa=this.cfaFor(raw);if(cfa===null){this.colonMap.delete(name);return null}cells.push(cfa)}
+    const cfa=this.dictHere;let p=cfa;p=this._word(p,this.labels.COLON_CODE);for(const x of cells)p=this._word(p,x);p=this._word(p,this.labels.CFA_SEMIS);
+    if(((p-this.dictBase)&0xFFFF)>0x1000)throw new Error('NATIVE DICTIONARY FULL');
+    this.dictHere=p;this.colonMap.set(name,cfa);return cfa;
+  }
+  _runCfa(cfa,stack,name,threaded=false){
+    const c=this.cpu;c.reset(false);c.R.fill(0);c.D=0;c.DF=0;c.T=0;c.IE=1;c.Q=0;c.idle=false;c.halted=false;c.pendingInterrupt=false;c.instructions=0;c.cycles=0;
+    const sp=this._pack(stack),stop=this.labels.CFA_STOP;
+    this._word(this.thread,cfa);this._word(this.thread+2,stop);
+    c.R[14]=sp;              // S = RE
+    c.R[13]=this.thread;     // I = RD
+    c.R[15]=this.labels.NEXT;// F/NEXT = RF
+    c.R[2]=0xF000;           // return stack
+    c.P=15;c.X=0;
+    let steps=0;while(!c.idle&&!c.halted&&steps<2000000){const r=c.step();if(!r||r.cycles<=0)break;steps++;}
+    if(!c.idle)throw new Error('NATIVE WORD DID NOT RETURN: '+name);
+    const result=this._unpack(c.R[14]);stack.splice(0,stack.length,...result);
+    this.calls++;if(threaded)this.threadedCalls++;this.instructions+=steps;this.lastWord=name;this.lastSteps=steps;this.lastSnapshot=c.snapshot();return result;
+  }
+  exec(name,stack){name=String(name).toUpperCase();if(name==='/'&&((stack[stack.length-1]||0)&0xFFFF)===0)throw new Error('DIVIDE BY ZERO');const cfa=this.cfaFor(name);if(cfa===null)throw new Error('NO NATIVE WORD '+name);return this._runCfa(cfa,stack,name,false);}
+  execColon(name,stack){name=String(name).toUpperCase();const cfa=this.colonMap.get(name);if(cfa===undefined)throw new Error('NO NATIVE COLON '+name);return this._runCfa(cfa,stack,name,true);}
+}
+global.GalileoNativePrimitives=GalileoNativePrimitives;
+global.GALILEO_NATIVE_SOURCE=SOURCE;
+})(window);
+</script>
+
+<script>
+/* Galileo magnetometer archive loader + memory-mapped instrument fixture.
+   The preserved ROM/RAM bytes are fetched from their original public archive;
+   this file intentionally contains only the loader, checksums, and device model. */
+(function(global){
+'use strict';
+const ROM_URL='https://raw.githubusercontent.com/rongarret/gll-mag-patch/master/rom%20image';
+const RAM_URL='https://raw.githubusercontent.com/rongarret/gll-mag-patch/master/ram%20image';
+const EXPECTED_ROM_CRC='779E96F2', EXPECTED_RAM_CRC='A06242CA';
+
+function crc32(bytes){
+  let c=0xFFFFFFFF;
+  for(const b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0);}
+  return ((c^0xFFFFFFFF)>>>0).toString(16).toUpperCase().padStart(8,'0');
+}
+function parseArchiveImage(text,rowBytes,base){
+  const pairs=[];
+  for(const line of String(text).split(/\r?\n/)){
+    const m=/^\s*([0-9A-F]+)\s+(.+)$/i.exec(line); if(!m)continue;
+    const addr=parseInt(m[1],16);
+    const vals=(m[2].match(/\b[0-9A-F]{1,2}\b/gi)||[]).slice(0,rowBytes).map(x=>parseInt(x,16));
+    if(vals.length===rowBytes)pairs.push({addr,vals});
+  }
+  if(!pairs.length)throw new Error('No archive image rows found');
+  const lo=Math.min(...pairs.map(x=>x.addr)), hi=Math.max(...pairs.map(x=>x.addr+rowBytes));
+  if(lo!==base)throw new Error(`Image starts at $${lo.toString(16)}, expected $${base.toString(16)}`);
+  const out=new Uint8Array(hi-base);
+  for(const p of pairs)out.set(p.vals,p.addr-base);
+  return out;
+}
+async function fetchText(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`${r.status} ${r.statusText}`);return await r.text();}
+async function readFileText(file){return await file.text();}
+
+class GalileoMagnetometer {
+  constructor(memory,{onEvent=()=>{}}={}){
+    this.mem=memory;this.onEvent=onEvent;this.active=false;this.loaded=false;this.snapshot=null;
+    this.rom=null;this.ram=null;this.shadow=new Uint8Array(0x1000);this.protect=new Array(8).fill(false);
+    this.fields=[120,-80,420,100,-60,390];this.selectedChannel=0;this.adc=0;this.mulX=0;this.mulY=0;this.mulResult=0;
+    this.switches=new Map();this.interrupts=0;this.counter=0;this.autoInterrupt=true;this.rti=true;this.nextIrqMs=0;
+    this.cpu=null;this.archive={romCRC:null,ramCRC:null};
+  }
+  bindCPU(cpu){this.cpu=cpu}
+  event(s){this.onEvent(String(s))}
+  async loadFromArchive(){
+    this.event('Fetching preserved ROM/RAM from original gll-mag-patch archive…');
+    const [rt,mt]=await Promise.all([fetchText(ROM_URL),fetchText(RAM_URL)]);
+    return this.loadTexts(rt,mt);
+  }
+  loadTexts(romText,ramText){
+    const rom=parseArchiveImage(romText,16,0x0000), ram=parseArchiveImage(ramText,8,0x4000);
+    if(rom.length!==0x1000)throw new Error(`ROM length ${rom.length}, expected 4096`);
+    if(ram.length!==0x700)throw new Error(`RAM preserved length ${ram.length}, expected 1792`);
+    const rc=crc32(rom), mc=crc32(ram);
+    if(rc!==EXPECTED_ROM_CRC)throw new Error(`ROM CRC ${rc}, expected ${EXPECTED_ROM_CRC}`);
+    if(mc!==EXPECTED_RAM_CRC)throw new Error(`RAM CRC ${mc}, expected ${EXPECTED_RAM_CRC}`);
+    this.rom=rom;this.ram=ram;this.loaded=true;this.archive={romCRC:rc,ramCRC:mc};
+    this.event(`Archive images verified: ROM ${rc}, RAM ${mc}.`);
+    return {rom,ram,romCRC:rc,ramCRC:mc};
+  }
+  async loadFiles(romFile,ramFile){
+    if(!romFile||!ramFile)throw new Error('Choose both ROM and RAM archive text files');
+    return this.loadTexts(await readFileText(romFile),await readFileText(ramFile));
+  }
+  install(){
+    if(!this.loaded)throw new Error('Load the preserved images first');
+    if(!this.active)this.snapshot=this.mem.slice();
+    this.mem.fill(0);this.mem.set(this.rom,0x0000);this.mem.set(this.ram,0x4000);
+    this.shadow.fill(0);this.protect.fill(false);this.switches.clear();this.interrupts=0;this.counter=0;this.selectedChannel=0;this.adc=0;
+    this.mulX=this.mulY=this.mulResult=0;this.active=true;this.nextIrqMs=0;
+    this.event('Installed GLL ROM at $0000–$0FFF and RAM image at $4000–$46FF.');this.event('Archive compatibility: $7033 supplies RET ($70) for ENABLE-INT codefield execution.');
+  }
+  restore(){
+    if(this.snapshot)this.mem.set(this.snapshot);
+    this.active=false;this.nextIrqMs=0;this.event('Restored COSMAC/Forth laboratory memory image.');
+  }
+  setField(i,v){this.fields[i]=Math.max(-2048,Math.min(2047,Number(v)||0))}
+  adcFor(ch){
+    // 1983 source: 0-2 inboard XYZ, 3 inboard ref GND, 4-6 outboard XYZ,
+    // 7 outboard ref GND, 8..15 housekeeping. Values below are deterministic
+    // electrical fixtures, not flight-calibration claims.
+    let raw=0;
+    if(ch>=0&&ch<=2)raw=this.fields[ch];
+    else if(ch>=4&&ch<=6)raw=this.fields[ch-1];
+    else if(ch===8)raw=1200;else if(ch===9)raw=1000;else if(ch===10)raw=-1200;
+    else if(ch===11)raw=1500;else if(ch===12)raw=250;else if(ch===13)raw=900;else if(ch===14)raw=-1500;
+    if(this.switches.get(0x74F5)&&(ch===0||ch===4))raw=1024;
+    return Math.max(0,Math.min(4095,Math.round(raw+2048)));
+  }
+  status7002(){return (this.switches.get(0x74F0)?1:0)|(this.switches.get(0x74F1)?2:0)|(this.switches.get(0x74F2)?4:0)|(this.switches.get(0x74F3)?8:0)|(this.switches.get(0x74F4)?16:0)|(this.switches.get(0x74F5)?32:0)}
+  status7003(){return (this.switches.get(0x74F6)?1:0)|(this.switches.get(0x74F8)?2:0)|(this.switches.get(0x74F9)?4:0)|(this.switches.get(0x74FA)?8:0)|(this.switches.get(0x74FB)?16:0)|(this.switches.get(0x74F7)?32:0)}
+  block(addr,n){const a=addr&0xFFFF;return Array.from(this.mem.slice(a,Math.min(0x10000,a+Math.max(0,Number(n)||0))))}
+  cdsDMAWrite(addr,bytes,label='CDS DMA'){
+    if(!this.active)throw new Error('Boot Galileo before using the CDS interface');
+    if(this.switches.get(0x74F0))throw new Error('CDS DMA fixture is disabled while Bank 0/4 are swapped');
+    const a=addr&0xFFFF, data=Array.from(bytes,x=>Number(x)&255);
+    if(a<0x4E00||a+data.length>0x5000)throw new Error('CDS DMA target must remain inside $4E00-$4FFF communication RAM');
+    this.mem.set(data,a);this.event(`${label}: ${data.length} byte(s) → $${a.toString(16).toUpperCase().padStart(4,'0')}`);return data.length;
+  }
+  queueCommand(fn,cmd){if(this.mem[0x4E40]||this.mem[0x4E41])throw new Error('Command input buffer $4E40/$4E41 is busy');return this.cdsDMAWrite(0x4E40,[fn,cmd],'CDS command DMA')}
+  dmaTimeSector(timeBytes,sectorBytes){
+    if(timeBytes.length>16||sectorBytes.length>16)throw new Error('Time/sector DMA accepts at most 16 bytes per documented input buffer');
+    this.mem.fill(0,0x4E20,0x4E40);this.cdsDMAWrite(0x4E20,timeBytes,'CDS time DMA');this.cdsDMAWrite(0x4E30,sectorBytes,'CDS sector DMA');
+  }
+  statusText(){const hx=(v,n=2)=>Number(v).toString(16).toUpperCase().padStart(n,'0'),r=(a,n)=>Array.from(this.mem.slice(a,a+n)).map(x=>hx(x)).join(' ');return `GALILEO STATUS\n$7002=${hx(this.status7002())}  $7003=${hx(this.status7003())}  CMDPTR $4FF0=${hx(this.mem[0x4FF0])}\nCMD IN $4E40: ${r(0x4E40,4)}\nTIME IN $4E20: ${r(0x4E20,8)}\nCURRENT $4EE0: ${r(0x4EE0,16)}\nDATA A $4E00: ${r(0x4E00,16)}\nDATA B $4F00: ${r(0x4F00,16)}\n`}
+
+  controlOn(v){return v===0xBB||v===0xAB} // archive docs say BB=ON; one later line says AB/AA
+  controlOff(v){return v===0xAA}
+  memoryRead(a){
+    if(!this.active)return undefined;a&=0xFFFF;
+    // The 1983 MAG documentation says $74F0 swaps Bank 0 (ROM) and Bank 4
+    // (RAM). Keep physical images in mem[0000..0FFF] and mem[4000..4FFF],
+    // and translate CPU-visible reads only while the swap is asserted.
+    const swapped=!!this.switches.get(0x74F0);
+    if(swapped&&a<0x1000)return this.mem[0x4000+a];
+    if(swapped&&a>=0x4000&&a<0x5000)return this.mem[a-0x4000];
+    if(a<0x7000||a>0x7FFF)return undefined;
+    // Archive-derived GLL hardware codefield. ENABLE-INT has code-field
+    // address $7033. RET ($70), followed by the preserved $DF byte in the
+    // word body, restores X=RD, P=RF/NEXT and enables interrupts in one 1802
+    // instruction. This is an inference from the image + CPU semantics.
+    if(a===0x7033)return 0x70;
+    if(a===0x7002)return this.status7002();
+    if(a===0x7003)return this.status7003();
+    if((a&0xFF00)===0x7000){
+      const ch=(a>>3)&0x0F, sel=a&7;this.selectedChannel=ch;this.adc=this.adcFor(ch);
+      if(sel===0)return this.adc&0xFF;if(sel===1)return (this.adc>>8)&0xFF;if(sel===4)return 0xFF;
+    }
+    if((a&0xFF00)===0x7200){switch(a&0x0F){case 2:return this.mulResult&0xFF;case 3:return (this.mulResult>>8)&0xFF;}}
+    if((a&0xFF00)===0x7500)return this.counter&0xFF;
+    return this.shadow[a&0x0FFF];
+  }
+  writeRAM(pa,v,label='RAM'){
+    if(pa>=0x4000&&pa<0x4800&&this.protect[(pa>>8)&7]){this.event(`Protected ${label} write blocked $${pa.toString(16).padStart(4,'0')}`);return true;}
+    this.mem[pa&0xFFFF]=v&0xFF;return true;
+  }
+  memoryWrite(a,v){
+    if(!this.active)return false;a&=0xFFFF;v&=0xFF;
+    const swapped=!!this.switches.get(0x74F0);
+    if(a<0x1000){
+      if(swapped)return this.writeRAM(0x4000+a,v,'banked RAM');
+      this.event(`ROM write blocked $${a.toString(16).padStart(4,'0')} ← ${v.toString(16).padStart(2,'0')}`);return true;
+    }
+    if(a>=0x4000&&a<0x5000){
+      if(swapped){this.event(`Bank-swapped ROM write blocked $${a.toString(16).padStart(4,'0')}`);return true;}
+      return this.writeRAM(a,v);
+    }
+    if(a<0x7000||a>0x7FFF)return false;
+    this.shadow[a&0x0FFF]=v;
+    if((a&0xFF00)===0x7000){const ch=(a>>3)&0x0F,sel=a&7;this.selectedChannel=ch;if(sel===0||sel===1)this.adc=this.adcFor(ch);return true;}
+    if((a&0xFF00)===0x7200){switch(a&0x0F){case 0:this.mulX=v;break;case 1:this.mulY=v;this.mulResult=(this.mulX*this.mulY)&0xFFFF;break;}return true;}
+    if(a>=0x74F0&&a<=0x74FB){
+      const on=this.controlOn(v),off=this.controlOff(v);if(!on&&!off)return true;
+      if(a>=0x74F8&&a<=0x74FB&&on){if(!this.switches.get(0x74F6)){this.event(`Flip command $${a.toString(16).toUpperCase()} ignored: FLIP POWER is off`);return true;}for(let x=0x74F8;x<=0x74FB;x++)this.switches.set(x,false);this.switches.set(a,true);return true;}
+      this.switches.set(a,on);
+      if(a===0x74F6&&off)for(let x=0x74F8;x<=0x74FB;x++)this.switches.set(x,false);
+      return true;
+    }
+    if((a&0xFF00)===0x7700&&(a&0x0F)===0){const page=(a>>4)&0x0F;if(page<8){if(this.controlOn(v))this.protect[page]=true;else if(this.controlOff(v))this.protect[page]=false;}return true;}
+    return true;
+  }
+  injectInterrupt(now=performance.now(),forceRTI=this.rti){
+    if(!this.active||!this.cpu)return false;this.cpu.setEF(1,!!forceRTI);this.counter=(this.counter+1)&0xFFFF;
+    const ok=this.cpu.interrupt();if(ok){this.interrupts++;this.event(`IRQ ${this.interrupts}: ${forceRTI?'RTI / EF1 asserted':'counter / EF1 clear'} at PC $${this.cpu.PC.toString(16).padStart(4,'0')}`);}
+    this.nextIrqMs=now+1000/30;return ok;
+  }
+  maybeInterrupt(now){
+    if(!this.active||!this.autoInterrupt)return;
+    if(!this.nextIrqMs)this.nextIrqMs=now+1000/30;
+    if(now>=this.nextIrqMs)this.injectInterrupt(now,this.rti);
+  }
+}
+
+class GalileoFlightBridge{
+  constructor(memory,CPU,galileo){this.mem=memory;this.CPU=CPU;this.galileo=galileo;this.calls=0;this.steps=0;this.last='—';this.lastSteps=0;this.state='inactive';this.io={input:{},output:{},q:()=>{},memoryRead:(a,k)=>galileo.memoryRead(a,k),memoryWrite:(a,v,k)=>galileo.memoryWrite(a,v,k)};for(let p=1;p<=7;p++){this.io.input[p]=()=>0;this.io.output[p]=()=>{}}}
+  snapshotDevice(){return {shadow:this.galileo.shadow.slice(),protect:[...this.galileo.protect],switches:new Map(this.galileo.switches),selectedChannel:this.galileo.selectedChannel,adc:this.galileo.adc,mulX:this.galileo.mulX,mulY:this.galileo.mulY,mulResult:this.galileo.mulResult,counter:this.galileo.counter}}
+  restoreDevice(d){this.galileo.shadow.set(d.shadow);this.galileo.protect.splice(0,this.galileo.protect.length,...d.protect);this.galileo.switches=new Map(d.switches);for(const k of ['selectedChannel','adc','mulX','mulY','mulResult','counter'])this.galileo[k]=d[k]}
+  _pack(stack,top=0x6300){let sp=top;for(const raw of stack){const v=Number(raw)&0xFFFF;sp-=2;this.mem[sp]=v>>8;this.mem[sp+1]=v&255}return sp}
+  _unpack(sp,top=0x6300){if(sp>top||((top-sp)&1))throw new Error('FLIGHT STACK CORRUPTION');const n=(top-sp)>>1;if(n>256)throw new Error('FLIGHT STACK OVERFLOW');const out=[];for(let a=top-2;a>=sp;a-=2)out.push((this.mem[a]<<8)|this.mem[a+1]);return out}
+  invokeForth(name,meta,stack){
+    if(!this.galileo.active)throw new Error('GALILEO IMAGE NOT ACTIVE — load and boot it first');if(!meta||!meta.callable)throw new Error('FLIGHT WORD NOT QUALIFIED FOR DIRECT CALL: '+name);if(this.galileo.switches.get(0x74F0))throw new Error('DIRECT FLIGHT CALL DISABLED WHILE BANK 0/4 ARE SWAPPED');
+    const ram=this.mem.slice(0x4000,0x5000),scratch=this.mem.slice(0x6000,0x6400),dev=this.snapshotDevice(),c=new this.CPU(this.mem,this.io);this.state='running';
+    try{
+      const cfa=(Number(meta.address)-2)&0xFFFF,sp=this._pack(stack);this.mem[0x6000]=cfa>>8;this.mem[0x6001]=cfa&255;this.mem[0x6002]=0x60;this.mem[0x6003]=0xF0;this.mem[0x60F0]=0x60;this.mem[0x60F1]=0xF2;this.mem[0x60F2]=0x00;
+      c.R.fill(0);c.R[13]=0x6000;c.R[14]=sp;c.R[2]=0x6200;c.R[12]=0x4700;c.R[15]=0x0006;c.P=15;c.X=14;c.IE=0;c.idle=false;c.halted=false;
+      let n=0;while(!c.idle&&!c.halted&&n<500000){const r=c.step();if(!r||r.cycles<=0)break;n++}
+      if(!c.idle||c.PC!==0x60F3)throw new Error(`FLIGHT WORD ${name} DID NOT RETURN THROUGH THE VERIFIED TRAMPOLINE (PC $${c.PC.toString(16).toUpperCase().padStart(4,'0')})`);
+      const out=this._unpack(c.R[14]);stack.splice(0,stack.length,...out);this.calls++;this.steps+=n;this.last=name;this.lastSteps=n;this.state='OK';this.galileo.event(`Flight Forth ${name}: ${n} native instruction(s), stack depth ${out.length}.`);return out;
+    }catch(e){this.mem.set(ram,0x4000);this.restoreDevice(dev);this.state='ROLLED BACK';throw e}finally{this.mem.set(scratch,0x6000)}
+  }
+  runIRQSubroutine(name,entry){
+    if(!this.galileo.active)throw new Error('GALILEO IMAGE NOT ACTIVE');if(this.galileo.switches.get(0x74F0))throw new Error('IRQ SUBROUTINE CALL DISABLED WHILE BANK 0/4 ARE SWAPPED');
+    const ram=this.mem.slice(0x4000,0x5000),scratch=this.mem.slice(0x6000,0x6100),dev=this.snapshotDevice(),c=new this.CPU(this.mem,this.io);this.state='running';
+    try{this.mem[0x60F2]=0;c.R.fill(0);c.R[1]=0x60F2;c.R[3]=entry&0xFFFF;c.P=3;c.X=2;c.IE=0;c.idle=false;c.halted=false;let n=0;while(!c.idle&&!c.halted&&n<250000){const r=c.step();if(!r||r.cycles<=0)break;n++}if(!c.idle||c.PC!==0x60F3)throw new Error(`${name} DID NOT RETURN THROUGH R1 TRAMPOLINE`);this.calls++;this.steps+=n;this.last=name;this.lastSteps=n;this.state='OK';this.galileo.event(`Flight IRQ subroutine ${name}: ${n} native instruction(s).`);return n}catch(e){this.mem.set(ram,0x4000);this.restoreDevice(dev);this.state='ROLLED BACK';throw e}finally{this.mem.set(scratch,0x6000)}
+  }
+}
+
+global.GalileoMAG={GalileoMagnetometer,GalileoFlightBridge,parseArchiveImage,crc32,ROM_URL,RAM_URL,EXPECTED_ROM_CRC,EXPECTED_RAM_CRC};
+})(window);
+</script>
+
+<script>
+(()=>{
+'use strict';
+const {CDP1802,assemble,hex}=window.COSMAC1802;
+const {Realtime1802Clock}=window.COSMAC1802Realtime;
+const mem=new Uint8Array(65536);
+const {GalileoMagnetometer,GalileoFlightBridge}=window.GalileoMAG;
+const portInputs=new Uint8Array(8), portOutputs=new Uint8Array(8);
+let keyBuffer='00', dataDisplay=0, selectedAddress=0, running=false, mode='reset', qEdges=0, qLast=0, qPreviousCycle=null, qInterval=null, frameId=null, protect=false;
+let activeTab='panel', lastHeavyRender=0;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+
+// IMPORTANT FOR REAL-TIME PERFORMANCE: device callbacks mutate only emulator
+// state. DOM rendering is rate-limited to animation frames and never happens
+// inside the CPU hot loop.
+let galileoLogBuffer='';
+let galileo=null;
+const io={input:{},output:{},q:v=>{if(v!==qLast){qEdges++;qLast=v;const c=cpu.cycles;if(qPreviousCycle!==null)qInterval=c-qPreviousCycle;qPreviousCycle=c;}},memoryRead:(a,k)=>galileo?galileo.memoryRead(a,k):undefined,memoryWrite:(a,v,k)=>galileo?.active?galileo.memoryWrite(a,v,k):protect};
+for(let p=1;p<=7;p++){
+  io.input[p]=()=>p===4?parseInt(keyBuffer||'0',16):portInputs[p];
+  io.output[p]=v=>{portOutputs[p]=v;if(p===4)dataDisplay=v;};
+}
+const cpu=new CDP1802(mem,io); cpu.mode='reset';
+galileo=new GalileoMagnetometer(mem,{onEvent:s=>{galileoLogBuffer+=(galileoLogBuffer?'\n':'')+s;if(galileoLogBuffer.length>12000)galileoLogBuffer=galileoLogBuffer.slice(-10000);const e=$('#galLog');if(e){e.textContent=galileoLogBuffer;e.scrollTop=e.scrollHeight;}}});galileo.bindCPU(cpu);
+const flightBridge=new GalileoFlightBridge(mem,CDP1802,galileo);
+const rt=new Realtime1802Clock(cpu,{clockHz:1_000_000,maxCatchUpMs:50,maxInstructionsPerPump:100_000});
+
+let forthOutputBuffer='';
+let forth=null;
+let forthEngine='gll';
+const gllNative=new window.GalileoNativePrimitives(mem,CDP1802,assemble);
+function appendForthOutput(text){forthOutputBuffer+=String(text);const el=$('#forthOutput');if(el){el.textContent=forthOutputBuffer;el.scrollTop=el.scrollHeight}}
+function renderGLL(){const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('#gllCalls',gllNative.calls);set('#gllInstructions',gllNative.instructions);set('#gllLast',gllNative.lastWord);set('#gllSteps',gllNative.lastSteps);set('#gllDefs',gllNative.colonMap.size);set('#gllThreaded',gllNative.threadedCalls);set('#flightCalls',flightBridge.calls);set('#flightLast',flightBridge.last);set('#flightSteps',flightBridge.steps);set('#flightCallState',galileo.active?flightBridge.state:'inactive');const q=gllNative.lastSnapshot;if(q){set('#gllS',hex(q.R[14],4));set('#gllW',hex(q.R[9],4));set('#gllI',hex(q.R[13],4));set('#gllNext',hex(q.R[15],4))}else{set('#gllS','E000');set('#gllW','0000');set('#gllI','0800');set('#gllNext',hex(gllNative.labels.NEXT,4))}const badge=$('#forthEngineBadge');if(badge)badge.textContent=galileo.active?'FLIGHT IMAGE ACTIVE · HOST OUTER + VERIFIED FLIGHT CALLS':(forthEngine==='gll'?'GLL NATIVE + THREADED COLONS · JS OUTER INTERPRETER':'JAVASCRIPT BRIDGE ONLY');}
+function renderForth(){if(!forth)return;const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set('#forthBase',forth.base);set('#forthDepth',forth.stack.length);set('#forthDefs',forth.dict.size);set('#forthHere',hex(forth.here,4));const st=$('#forthStack');if(st)st.textContent=forth.stack.length?forth.stack.map((v,i)=>`${i===forth.stack.length-1?'T':' '} ${hex(v,4)}  ${forth.base===10?(v&0x8000?v-0x10000:v):v.toString(forth.base).toUpperCase()}`).join('\n'):'<empty>';const di=$('#forthDict');if(di){const a=[...forth.dict.entries()].slice(-32).reverse();di.textContent=a.length?a.map(([n,d])=>`${n.padEnd(14)} ${d.kind}${d.nativeCfa?' [1802]':''}${d.kind==='variable'?' @'+hex(d.address,4):''}`).join('\n'):'<no user definitions>'}renderGLL()}
+forth=new window.MicroForthBridge(mem,{onOutput:appendForthOutput,onChange:renderForth,readByte:a=>{if(galileo.active){const v=galileo.memoryRead(a);if(v!==undefined&&v!==null)return v}return mem[a&0xFFFF]},writeByte:(a,v)=>galileo.active?galileo.memoryWrite(a,v):false,onGalileoStatus:()=>{if(!galileo.active)throw new Error('GALILEO IMAGE NOT ACTIVE');return galileo.statusText()},onExecuteGalileoWord:(name,meta,bridge)=>{if(!galileo.active)return false;setRunning(false);flightBridge.invokeForth(name,meta,bridge.stack);return true},onDefineColon:(name,tokens,bridge)=>{if(galileo.active)return null;const cfa=gllNative.compileColon(name,tokens,t=>bridge.number(t));return cfa===null?null:{nativeCfa:cfa}},onExecuteColon:(name,def,bridge)=>{if(!galileo.active&&forthEngine==='gll'&&def.nativeCfa){gllNative.execColon(name,bridge.stack);const term=$('#gllTerminal');if(term){term.classList.remove('native-flash');void term.offsetWidth;term.classList.add('native-flash')}return true}return false}});
+const nativeFallbacks=new Map();
+for(const name of gllNative.nativeNames){const old=forth.builtins.get(name);nativeFallbacks.set(name,old);forth.builtins.set(name,()=>{if(forthEngine==='gll'&&!galileo.active){gllNative.exec(name,forth.stack);const term=$('#gllTerminal');if(term){term.classList.remove('native-flash');void term.offsetWidth;term.classList.add('native-flash')}}else old();});}
+function forthBanner(){appendForthOutput('GALILEO microFORTH HYBRID v8 / RCA CDP1802 ELF\nNative GLL-MAG-lineage lab primitives + verified preserved-flight word calls.\nType WORDS, GWORDS, or GSTATUS. After booting Galileo, try: INB POWER ON\n OK\n')}
+function forthLine(line){line=String(line||'').trim();if(!line)return;appendForthOutput('> '+line+'\n');forth.interpretLine(line);renderForth()}
+function forthDemo(){['DECIMAL',': SQUARE DUP * ;','12 SQUARE .','VARIABLE X','42 X !','X @ .',': FIVE 5 0 DO I . LOOP ;','FIVE','HEX','FF 1 + U.','DECIMAL'].forEach(forthLine)}
+function forthNativeDemo(){['DECIMAL','2 3 + .','100 37 - .','12 13 * .','100 7 / .','1 2 SWAP .S','1 2 3 ROT .S','5 5 = .','-2 3 < .','9 3 > .',': SQUARE DUP * ;','12 SQUARE .',': ADD3 3 + ;','10 ADD3 .','VARIABLE N','1000 N !','23 N +!','N @ .'].forEach(forthLine)}
+
+const LAB_PROGRAMS=window.COSMAC1802_LAB_PROGRAMS||[];
+const EXAMPLES=Object.fromEntries(LAB_PROGRAMS.map(p=>[p.title,p.source]));
+
+function populateExamples(){
+  const sel=$('#exampleSelect');
+  if(!sel)return;
+  sel.innerHTML='';
+  LAB_PROGRAMS.forEach(p=>{const o=document.createElement('option');o.value=p.title;o.textContent=p.title;sel.appendChild(o)});
+}
+
+
+function activateTab(name){const b=$(`.tab[data-tab="${name}"]`);if(b)b.click()}
+function galileoSetButtons(){
+  const loaded=galileo.loaded,active=galileo.active;
+  $('#galBoot').disabled=!loaded;$('#galRun').disabled=!active;$('#galSlice').disabled=!active;$('#galBurn').disabled=!active;$('#galStep').disabled=!active;
+  const st=$('#galState');if(st){st.textContent=active?'SPACECRAFT IMAGE ACTIVE':(loaded?'IMAGES VERIFIED':'IMAGES NOT LOADED');st.className='gal-state '+(active?'live':loaded?'warn':'');}
+}
+function bootGalileo(){
+  setRunning(false);galileo.install();cpu.R.fill(0);cpu.D=cpu.DF=cpu.T=0;cpu.EF.fill(false);cpu.reset(true);
+  $('#swRun').checked=true;$('#swLoad').checked=true;mode='pause';cpu.mode='pause';selectedAddress=0;dataDisplay=0;galileo.nextIrqMs=performance.now()+1000/30;
+  $('#clockHz').value='1600000';rt.setClockHz(1_600_000);rt.resetTiming(performance.now());galileo.event('CPU reset at $0000. Galileo clock set to the documented ~1.6 MHz. Boot chain should pass through $0402 → $0802 → $0C02 → $0FB8.');appendForthOutput('\n[Galileo flight image active: lab-native kernel suspended; verified flight words use the preserved image.]\n');
+  galileoSetButtons();renderVisible(true);
+}
+function returnFromGalileo(){
+  setRunning(false);if(galileo.active)galileo.restore();cpu.reset(false);mode='reset';cpu.mode='reset';$('#swRun').checked=false;$('#swLoad').checked=false;galileoSetButtons();activateTab('forth');renderVisible(true);
+}
+function galileoSlice(){
+  if(!galileo.active)return;setRunning(false);cpu.halted=false;let n=0;
+  try{for(;n<20000;n++){if(cpu.idle)break;const r=cpu.step();if(r.breakpoint||r.halted)break;}galileo.event(`Archive-style run slice: ${n} executed instruction(s).`);galileo.injectInterrupt(performance.now(),$('#galRti').checked);}
+  catch(e){galileo.event('CPU TRAP: '+e.message);}
+  renderVisible(true);
+}
+function galileoBurnIn(limit=100000){
+  if(!galileo.active)return;setRunning(false);cpu.halted=false;let loops=0,start=cpu.instructions,irq0=galileo.interrupts;
+  try{
+    while(loops<limit&&!cpu.halted){
+      if(cpu.idle){const woke=galileo.injectInterrupt(performance.now(),$('#galRti').checked);if(!woke)break;loops++;continue;}
+      const r=cpu.step();loops++;if(r.breakpoint||r.halted)break;
+      if(loops%20000===0)galileo.injectInterrupt(performance.now(),$('#galRti').checked);
+    }
+    galileo.event(`Fast burn-in complete: ${cpu.instructions-start} native instruction(s), ${galileo.interrupts-irq0} accepted IRQ(s), PC $${hex(cpu.PC,4)}, Bank 0/4 ${galileo.switches.get(0x74F0)?'SWAPPED':'normal'}.`);
+  }catch(e){galileo.event('BURN-IN TRAP: '+e.message);}
+  renderVisible(true);
+}
+function renderGalileo(){
+  if(!galileo)return;galileoSetButtons();
+  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  set('#galPC',hex(cpu.PC,4));set('#galIns',cpu.instructions.toLocaleString());set('#galIrqs',galileo.interrupts);set('#galEF1',cpu.EF[0]?'ASSERTED':'clear');
+  set('#galPX',`${cpu.P.toString(16).toUpperCase()} / ${cpu.X.toString(16).toUpperCase()}`);set('#galDDF',`${hex(cpu.D)} / ${cpu.DF}`);set('#galW',hex(cpu.R[9],4));set('#galS',hex(cpu.R[14],4));
+  set('#galAdcChan',galileo.selectedChannel);set('#galAdcValue',hex(galileo.adc,4));set('#galMultiply',hex(galileo.mulResult,4));
+  const sw=$('#galSwitches');if(sw){const names=[[0x74F0,'RAM/ROM'],[0x74F1,'IN MAG POWER'],[0x74F2,'OUT MAG POWER'],[0x74F3,'IN HIGH GAIN'],[0x74F4,'OUT HIGH GAIN'],[0x74F5,'INTERNAL CAL'],[0x74F6,'FLIPPER POWER'],[0x74F7,'1802 DISABLE'],[0x74F8,'IN FLIP LEFT'],[0x74F9,'OUT FLIP LEFT'],[0x74FA,'IN FLIP RIGHT'],[0x74FB,'OUT FLIP RIGHT']];sw.innerHTML=names.map(([a,n])=>`<div class="switch-chip ${galileo.switches.get(a)?'on':''}">${n}<br>$${hex(a,4)} · ${galileo.switches.get(a)?'ON':'OFF'}</div>`).join('')}
+  const pr=$('#galProtect');if(pr)pr.innerHTML=galileo.protect.map((x,i)=>`<div class="switch-chip ${x?'on':''}">$4${i}XX · ${x?'PROTECTED':'writable'}</div>`).join('');
+  set('#galStatus2',hex(galileo.status7002()));set('#galStatus3',hex(galileo.status7003()));set('#galCmdPtr',hex(mem[0x4FF0]));set('#galCmdInput',hex(mem[0x4E40])+' '+hex(mem[0x4E41]));const comm=$('#galComm');if(comm){const row=(a,n)=>Array.from(mem.slice(a,a+n)).map(x=>hex(x)).join(' ');comm.textContent=`TIME IN  4E20: ${row(0x4E20,16)}\nSECTOR   4E30: ${row(0x4E30,16)}\nCOMMAND  4E40: ${row(0x4E40,16)}\nCURRENT  4EE0: ${row(0x4EE0,32)}\nDATA A   4E00: ${row(0x4E00,32)}\nDATA B   4F00: ${row(0x4F00,32)}\nSECOND.  4F20: ${row(0x4F20,32)}`}
+  const log=$('#galLog');if(log&&log.textContent!==galileoLogBuffer){log.textContent=galileoLogBuffer;log.scrollTop=log.scrollHeight}
+}
+
+
+function panelByte(){return parseInt(keyBuffer||'0',16)&255}
+function setKeyDigit(d){if(keyBuffer.length>=2)keyBuffer='';keyBuffer=(keyBuffer+d).slice(-2).toUpperCase();renderPanel()}
+function setRunning(on){
+  on=!!on;if(on===running)return;
+  running=on;
+  if(running){if(cpu.halted)cpu.halted=false;rt.start(performance.now());frameId=requestAnimationFrame(runLoop)}
+  else {if(frameId!==null)cancelAnimationFrame(frameId);frameId=null;rt.pause();}
+  renderRunButton();renderPanel();
+}
+function renderRunButton(){const b=$('#runBtn');if(b)b.textContent=running?'Pause real time':'Run real time'}
+function resumeIfRunMode(){if(mode==='run'&&!running&&!cpu.halted&&(!cpu.idle||galileo.active))setRunning(true)}
+
+function setModeFromSwitches(forceReset=false){
+  const run=$('#swRun').checked, load=$('#swLoad').checked;
+  const next=!run&&!load?'reset':(!run&&load?'load':(run&&load?'pause':'run'));
+  if(next==='reset'&&(mode!=='reset'||forceReset)){cpu.reset(false);resetQMetrics();}
+  mode=next;cpu.mode=mode;
+  if(mode!=='run')setRunning(false);else setRunning(true);
+  renderVisible(true);
+}
+function resetQMetrics(){qEdges=0;qPreviousCycle=null;qInterval=null;qLast=cpu.Q;}
+function coldStart(){
+  setRunning(false);galileo.active=false;galileo.snapshot=null;mem.fill(0);gllNative.install();gllNative.resetTelemetry();forth.reset();forthOutputBuffer='';forthBanner();cpu.R.fill(0);cpu.D=cpu.DF=cpu.T=0;cpu.EF.fill(false);cpu.reset(true);dataDisplay=0;keyBuffer='00';selectedAddress=0;
+  $('#swRun').checked=false;$('#swLoad').checked=false;$('#swMP').checked=false;mode='reset';cpu.mode=mode;protect=false;resetQMetrics();renderVisible(true);
+}
+function inputAction(){
+  if(mode==='load'){
+    if($('#swMP').checked)dataDisplay=cpu.dmaOut();else{dataDisplay=panelByte();cpu.dmaIn(dataDisplay)}
+    selectedAddress=(cpu.R[0]-1)&0xFFFF;
+  }
+  renderVisible(true);
+}
+function debugStep(){
+  setRunning(false);
+  if(mode==='reset'){$('#swRun').checked=true;$('#swLoad').checked=true;mode='pause';cpu.mode='pause'}
+  if(mode==='load')return;
+  cpu.halted=false;cpu.step();if(galileo.active)renderGalileo();renderVisible(true);
+}
+function toggleRun(){
+  if(mode!=='run'){$('#swRun').checked=true;$('#swLoad').checked=false;mode='run';cpu.mode='run'}
+  setRunning(!running);
+}
+function runLoop(t){
+  if(!running||mode!=='run')return;
+  if(galileo.active){galileo.autoInterrupt=$('#galAutoIrq').checked;galileo.rti=$('#galRti').checked;galileo.maybeInterrupt(t);if(cpu.idle)rt.resetTiming(t);}
+  rt.pump(t,()=>performance.now());
+  if(galileo.active)galileo.maybeInterrupt(t);
+  if(cpu.halted||(cpu.idle&&!galileo.active))running=false;
+  renderFast();
+  // Heavy views are updated at <= 10 Hz. This is what lets a 1–2 MHz 1802
+  // coexist with a rich debugger UI on the same JavaScript thread.
+  if(t-lastHeavyRender>100){renderActiveHeavy();lastHeavyRender=t}
+  if(running)frameId=requestAnimationFrame(runLoop);else{rt.pause();renderRunButton();renderPanel()}
+}
+
+function renderPanel(){
+  $('#dataDisplay').textContent=hex(dataDisplay);$('#addrDisplay').textContent=hex(cpu.R[0],4);$('#qLamp').classList.toggle('on',!!cpu.Q);$('#keyEntry').textContent=keyBuffer.padStart(2,'0');
+  for(const b of $$('.bit')){const bit=(panelByte()>>Number(b.dataset.bit))&1;b.setAttribute('aria-pressed',String(!!bit));b.querySelector('.bitval').textContent=bit;}
+  $('#qState').textContent=cpu.Q?'HIGH · 1':'LOW · 0';$('#qEdges').textContent=qEdges.toLocaleString();$('#qPeriod').textContent=qInterval===null?'Awaiting two edges':`Last edge interval: ${qInterval.toLocaleString()} machine cycles`;
+  const mb=$('#modeBanner');const shown=cpu.idle&&mode==='run'?'idle':mode;mb.textContent=shown.toUpperCase();mb.className='mode-banner '+shown;
+  const power=$('#powerLamp');if(power)power.classList.add('on');
+}
+function renderCPUFast(){
+  const s=cpu.snapshot();
+  const state=s.halted?'TRAP':(s.idle?'IDLE':(running?'RUN':mode.toUpperCase()));
+  const stats={pc:hex(s.PC,4),d:hex(s.D),df:s.DF,p:hex(s.P,1),x:hex(s.X,1),t:hex(s.T),ie:s.IE,q:s.Q,ir:hex(cpu.lastOpcode),cycles:s.cycles,ins:s.instructions,state};
+  Object.entries(stats).forEach(([k,v])=>{const e=$('#stat-'+k);if(e)e.textContent=v});
+  const dup={pc2:'pc',d2:'d',ir2:'ir',p2:'p',x2:'x',t2:'t',t2b:'t',ie2:'ie',q2:'q'};
+  Object.entries(dup).forEach(([to,from])=>{const e=$('#stat-'+to);if(e)e.textContent=stats[from]});
+  const r0=$('#stat-r0');if(r0)r0.textContent=hex(cpu.R[0],4);
+}
+function fmtHz(v){if(!Number.isFinite(v))return '—';if(v>=1e6)return (v/1e6).toFixed(3)+' MHz';if(v>=1e3)return (v/1e3).toFixed(1)+' kHz';return v.toFixed(0)+' Hz'}
+function renderTiming(){
+  const m=rt.metrics;
+  const vals={target:fmtHz(rt.clockHz),actual:fmtHz(m.effectiveClockHz),ratio:(m.realtimeRatio*100).toFixed(1)+'%',ips:Math.round(m.instructionsPerSecond).toLocaleString(),mcps:Math.round(m.machineCyclesPerSecond).toLocaleString(),backlog:m.backlogMs.toFixed(2)+' ms',clockpulses:(cpu.cycles*8).toLocaleString()};
+  Object.entries(vals).forEach(([k,v])=>{const e=$('#timing-'+k);if(e)e.textContent=v});
+  const health=$('#timingHealth');if(health){const ratio=m.realtimeRatio;health.textContent=!running?'PAUSED':(ratio>0.94&&ratio<1.06?'LOCKED':'CATCHING UP');health.className='timing-health '+(!running?'paused':(ratio>0.94&&ratio<1.06?'locked':'catching'))}
+}
+function renderFast(){renderPanel();renderCPUFast();renderTiming();renderRunButton()}
+function renderRegisters(){
+  const rg=$('#registerGrid');if(!rg)return;rg.innerHTML='';for(let i=0;i<16;i++){const d=document.createElement('div');d.className='reg'+(i===cpu.P||i===cpu.X?' active':'');d.innerHTML=`<div class="rname">R${i.toString(16).toUpperCase()}${i===cpu.P?' · P':''}${i===cpu.X?' · X':''}</div><div class="rval">${hex(cpu.R[i],4)}</div>`;d.title='Double-click to edit';d.ondblclick=()=>{const v=prompt(`R${i.toString(16).toUpperCase()} =`,hex(cpu.R[i],4));if(v!==null){cpu.R[i]=parseInt(v.replace(/^\$/,''),16)&0xFFFF;renderVisible(true)}};rg.appendChild(d)}
+  $$('.flagpill').forEach((e,i)=>e.classList.toggle('on',[cpu.DF,cpu.IE,cpu.Q][i]===1));
+}
+function renderMemory(){
+  const base=(parseInt($('#memBase').value||'0',16)&0xFFF0)>>>0,table=$('#memoryBody');if(!table)return;table.innerHTML='';
+  for(let r=0;r<16;r++){const tr=document.createElement('tr'),ah=document.createElement('th');ah.textContent=hex(base+r*16,4);tr.appendChild(ah);for(let c=0;c<16;c++){const a=(base+r*16+c)&0xFFFF,td=document.createElement('td'),inp=document.createElement('input');inp.className='memcell'+(a===cpu.PC?' pc':'')+(a===selectedAddress?' selected':'');inp.value=hex(mem[a]);inp.dataset.addr=a;inp.onfocus=()=>{selectedAddress=a;renderDisasm()};inp.onchange=()=>{const v=parseInt(inp.value.replace(/^\$/,''),16);if(Number.isFinite(v)){mem[a]=v&255;inp.value=hex(mem[a]);renderDisasm()}};td.appendChild(inp);tr.appendChild(td)}table.appendChild(tr)}
+  $('#selectedAddr').value=hex(selectedAddress,4);$('#selectedVal').value=hex(mem[selectedAddress]);
+}
+function renderDisasm(){
+  const body=$('#disasmBody');if(!body)return;body.innerHTML='';let a=parseInt($('#disasmBase').value||hex(cpu.PC,4),16)&0xFFFF;
+  for(let i=0;i<28;i++){const d=cpu.disassembleAt(a),tr=document.createElement('tr');if(a===cpu.PC)tr.className='current';tr.innerHTML=`<td>${hex(a,4)}</td><td>${d.bytes.map(x=>hex(x)).join(' ')}</td><td>${escapeHTML(d.text)}</td>`;body.appendChild(tr);a=(a+d.len)&0xFFFF}
+}
+function renderTrace(){const body=$('#traceBody');if(!body)return;body.innerHTML='';cpu.trace.slice(-80).reverse().forEach(e=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${e.seq}</td><td>${escapeHTML(e.kind)}</td><td>${hex(e.address,4)}</td><td>${hex(e.value)}</td>`;body.appendChild(tr)})}
+function renderIO(){
+  for(let p=1;p<=7;p++){const o=$(`#portOut${p}`);if(o)o.textContent=hex(portOutputs[p]);const i=$(`#portIn${p}`);if(i&&document.activeElement!==i)i.value=hex(p===4?panelByte():portInputs[p])}
+  for(let n=1;n<=4;n++){const b=$(`#ef${n}`);if(b){b.classList.toggle('on',cpu.EF[n-1]);b.textContent=`EF${n}: ${cpu.EF[n-1]?'ASSERTED (L)':'inactive (H)'}`}}
+}
+function renderActiveHeavy(){
+  if(activeTab==='forth')renderForth();
+  else if(activeTab==='galileo')renderGalileo();
+  else if(activeTab==='cpu')renderRegisters();
+  else if(activeTab==='memory')renderMemory();
+  else if(activeTab==='io')renderIO();
+  else if(activeTab==='trace'){renderDisasm();renderTrace()}
+}
+function renderVisible(forceHeavy=false){renderFast();if(forceHeavy||!running)renderActiveHeavy()}
+function escapeHTML(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+function assembleEditor(){
+  try{const r=assemble($('#source').value,0);r.bytes.forEach(x=>mem[x.address]=x.value);const lines=r.listing.map(x=>`${hex(x.address,4)}  ${x.bytes.map(b=>hex(b)).join(' ').padEnd(10)}  ${x.source}`).join('\n');$('#listing').textContent=lines+`\n\n${r.bytes.length} byte(s) assembled.`;selectedAddress=r.bytes[0]?.address||0;$('#memBase').value=hex(selectedAddress&0xFFF0,4);setRunning(false);cpu.reset(false);resetQMetrics();rt.resetTiming(performance.now());renderVisible(true)}
+  catch(e){$('#listing').textContent='ASSEMBLY ERROR\n'+e.message}
+}
+function loadExample(){const k=$('#exampleSelect').value;$('#source').value=EXAMPLES[k]||'';assembleEditor()}
+function dumpMemory(){const start=parseInt($('#dumpStart').value||'0',16)&0xFFFF,count=Math.min(4096,Math.max(1,parseInt($('#dumpCount').value||'256',10)));let out='';for(let i=0;i<count;i+=16){const a=(start+i)&0xFFFF;out+=hex(a,4)+': '+Array.from({length:Math.min(16,count-i)},(_,j)=>hex(mem[(a+j)&0xFFFF])).join(' ')+'\n'}$('#dumpText').textContent=out}
+function runBrowserTests(){
+  const results=[],t=(name,fn)=>{try{fn();results.push([name,true,''])}catch(e){results.push([name,false,e.message])}},eq=(a,b)=>{if(a!==b)throw new Error(`expected ${b}, got ${a}`)};
+  t('Q SEQ/REQ and branch behavior',()=>{const m=new Uint8Array(65536),edges=[];m.set([0x7B,0x31,0x04,0x00,0x7A,0x39,0x08,0x00,0x00]);const c=new CDP1802(m,{q:v=>edges.push(v)});c.step();eq(c.Q,1);c.step();eq(c.PC,4);c.step();eq(c.Q,0);c.step();eq(c.PC,8);eq(edges.join(','),'0,1,0')});
+  t('OUT4 advances RX; INP4 stores without increment',()=>{const m=new Uint8Array(65536),out=[];m.set([0x64,0x6C]);m[0x100]=0xA5;const c=new CDP1802(m,{input:{4:()=>0x5A},output:{4:v=>out.push(v)}});c.X=2;c.R[2]=0x100;c.step();eq(out[0],0xA5);eq(c.R[2],0x101);c.step();eq(c.D,0x5A);eq(m[0x101],0x5A);eq(c.R[2],0x101)});
+  t('255 defined opcodes + undefined $68',()=>{const m=new Uint8Array(65536),c=new CDP1802(m);let u=[];for(let op=0;op<256;op++){m[0]=op;if(c.disassembleAt(0).text.includes('undefined'))u.push(op)}eq(u.length,1);eq(u[0],0x68)});
+  t('ADDI carry / DF',()=>{const m=new Uint8Array(65536);m.set([0xFC,0x02]);const c=new CDP1802(m);c.D=0xFE;c.step();eq(c.D,0);eq(c.DF,1)});
+  t('Long branch is 3 machine cycles',()=>{const m=new Uint8Array(65536);m.set([0xC0,0x12,0x34]);const c=new CDP1802(m);c.step();eq(c.PC,0x1234);eq(c.lastCycles,3)});
+  t('1 MHz => 125k machine cycles/s',()=>{const m=new Uint8Array(65536),c=new CDP1802(m),r=new Realtime1802Clock(c,{clockHz:1_000_000});eq(r.machineCyclesForMs(1000),125000)});
+  t('DMA uses R0',()=>{const m=new Uint8Array(65536),c=new CDP1802(m);c.R[0]=0x88;c.dmaIn(0x5A);eq(m[0x88],0x5A);eq(c.R[0],0x89)});
+  t('Interrupt entry',()=>{const m=new Uint8Array(65536),c=new CDP1802(m);c.X=7;c.P=4;c.R[1]=0x1234;c.interrupt();eq(c.T,0x74);eq(c.X,2);eq(c.P,1);eq(c.IE,0)});
+  t('microFORTH bridge arithmetic',()=>{const m=new Uint8Array(65536),f=new window.MicroForthBridge(m);f.interpretLine('2 3 +');eq(f.pop(),5)});
+  t('microFORTH colon definition',()=>{const m=new Uint8Array(65536),f=new window.MicroForthBridge(m);f.interpretLine(': SQUARE DUP * ;');f.interpretLine('12 SQUARE');eq(f.pop(),144)});
+  t('microFORTH variable shares ELF memory',()=>{const m=new Uint8Array(65536),f=new window.MicroForthBridge(m);f.interpretLine('VARIABLE X');f.interpretLine('$1234 X ! X @');eq(f.pop(),0x1234);eq(m[0x4000],0x12);eq(m[0x4001],0x34)});
+  t('microFORTH DO/LOOP + I',()=>{const m=new Uint8Array(65536),f=new window.MicroForthBridge(m);f.interpretLine(': SUM5 0 5 0 DO I + LOOP ;');f.interpretLine('SUM5');eq(f.pop(),10)});
+  t('Galileo native + runs on CDP1802',()=>{const m=new Uint8Array(65536),g=new window.GalileoNativePrimitives(m,CDP1802,assemble),st=[2,3];g.exec('+',st);eq(st.length,1);eq(st[0],5);if(g.lastSteps<5)throw new Error('too few native instructions')});
+  t('Galileo native DUP/DROP stack',()=>{const m=new Uint8Array(65536),g=new window.GalileoNativePrimitives(m,CDP1802,assemble),st=[0x1234];g.exec('DUP',st);eq(st.length,2);eq(st[1],0x1234);g.exec('DROP',st);eq(st.length,1);eq(st[0],0x1234)});
+  t('Galileo native !/@ shares memory',()=>{const m=new Uint8Array(65536),g=new window.GalileoNativePrimitives(m,CDP1802,assemble),st=[0xBEEF,0x4100];g.exec('!',st);eq(m[0x4100],0xBE);eq(m[0x4101],0xEF);st.push(0x4100);g.exec('@',st);eq(st.pop(),0xBEEF)});
+  t('Galileo native signed flags',()=>{const m=new Uint8Array(65536),g=new window.GalileoNativePrimitives(m,CDP1802,assemble),a=[0];g.exec('0=',a);eq(a[0],1);const b=[0xFFFF];g.exec('0<',b);eq(b[0],1)});
+  t('Galileo native multiply/divide',()=>{const m=new Uint8Array(65536),g=new window.GalileoNativePrimitives(m,CDP1802,assemble),a=[12,13];g.exec('*',a);eq(a[0],156);const b=[100,7];g.exec('/',b);eq(b[0],14)});
+  t('Galileo native SWAP/ROT/comparison',()=>{const m=new Uint8Array(65536),g=new window.GalileoNativePrimitives(m,CDP1802,assemble),a=[1,2];g.exec('SWAP',a);eq(a[0],2);eq(a[1],1);const b=[1,2,3];g.exec('ROT',b);eq(b[0],2);eq(b[1],3);eq(b[2],1);const c=[0xFFFF,1];g.exec('<',c);eq(c[0],1)});
+  t('Galileo native threaded colon',()=>{const m=new Uint8Array(65536),g=new window.GalileoNativePrimitives(m,CDP1802,assemble);const cfa=g.compileColon('SQUARE',['DUP','*'],t=>/^\d+$/.test(t)?parseInt(t,10):null);if(!cfa)throw new Error('compile failed');const a=[12];g.execColon('SQUARE',a);eq(a[0],144);eq(g.threadedCalls,1)});
+
+
+  t('Galileo archive parser + CRC utility',()=>{const s='0000 71 00 C0 04\n0004 02 D3 4D B9';const a=window.GalileoMAG.parseArchiveImage(s,4,0);eq(a.length,8);eq(a[0],0x71);eq(a[7],0xB9);if(window.GalileoMAG.crc32(new Uint8Array([1,2,3]))!=='55BC801D')throw new Error('CRC32 mismatch')});
+  t('Galileo multiplier MMIO',()=>{const m=new Uint8Array(65536),g=new window.GalileoMAG.GalileoMagnetometer(m);g.active=true;g.memoryWrite(0x7200,12);g.memoryWrite(0x7201,13);eq(g.memoryRead(0x7202),156);eq(g.memoryRead(0x7203),0)});
+  t('Galileo ENABLE-INT codefield $7033',()=>{const m=new Uint8Array(65536),g=new window.GalileoMAG.GalileoMagnetometer(m);g.active=true;eq(g.memoryRead(0x7033),0x70)});
+  t('Galileo Bank 0/4 hardware swap',()=>{const m=new Uint8Array(65536),g=new window.GalileoMAG.GalileoMagnetometer(m);g.active=true;m[0x0010]=0xA0;m[0x4010]=0xB4;if(g.memoryRead(0x0010)!==undefined)throw new Error('normal bank should fall through');g.memoryWrite(0x74F0,0xBB);eq(g.memoryRead(0x0010),0xB4);eq(g.memoryRead(0x4010),0xA0);g.memoryWrite(0x0010,0x55);eq(m[0x4010],0x55);g.memoryWrite(0x74F0,0xAA);if(g.memoryRead(0x0010)!==undefined)throw new Error('bank swap did not release')});
+  t('Galileo RAM protection MMIO',()=>{const m=new Uint8Array(65536),g=new window.GalileoMAG.GalileoMagnetometer(m);g.active=true;g.memoryWrite(0x7710,0xBB);eq(g.protect[1],true);if(g.memoryWrite(0x4100,0x55)!==true)throw new Error('protected write not consumed')});
+  t('Galileo $7002/$7003 status bits',()=>{const m=new Uint8Array(65536),g=new window.GalileoMAG.GalileoMagnetometer(m);g.active=true;g.memoryWrite(0x74F1,0xAB);g.memoryWrite(0x74F5,0xAB);g.memoryWrite(0x74F6,0xAB);eq(g.memoryRead(0x7002),0x22);eq(g.memoryRead(0x7003),0x01)});
+  t('Galileo flipper interlock',()=>{const m=new Uint8Array(65536),g=new window.GalileoMAG.GalileoMagnetometer(m);g.active=true;g.memoryWrite(0x74F6,0xAB);g.memoryWrite(0x74F8,0xAB);g.memoryWrite(0x74FA,0xAB);eq(g.memoryRead(0x7003)&0x1F,0x09);g.memoryWrite(0x74F6,0xAA);eq(g.memoryRead(0x7003)&0x1F,0)});
+  t('Galileo documented ADC channel mapping',()=>{const m=new Uint8Array(65536),g=new window.GalileoMAG.GalileoMagnetometer(m);g.active=true;g.fields=[1,2,3,4,5,6];eq(g.adcFor(0),2049);eq(g.adcFor(2),2051);eq(g.adcFor(4),2052);eq(g.adcFor(6),2054);eq(g.adcFor(3),2048)});
+
+  const box=$('#testResults');box.innerHTML=results.map(([n,p,m])=>`<div class="testrow"><span>${escapeHTML(n)}</span><b class="${p?'pass':'fail'}">${p?'PASS':'FAIL'}${m?': '+escapeHTML(m):''}</b></div>`).join('')+`<p><b>${results.filter(x=>x[1]).length}/${results.length}</b> browser smoke tests passed.</p>`;
+}
+
+function initUI(){
+  $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.pane').forEach(p=>p.hidden=true);activeTab=b.dataset.tab;$('#pane-'+activeTab).hidden=false;cpu.traceEnabled=activeTab==='trace';if(cpu.traceEnabled)cpu.trace.length=0;renderVisible(true)});
+  $$('.hexkey').forEach(b=>b.onclick=()=>setKeyDigit(b.dataset.hex));
+  const input=$('#inputKey');input.addEventListener('pointerdown',()=>{cpu.setEF(4,true);renderIO()});['pointerup','pointerleave','pointercancel'].forEach(ev=>input.addEventListener(ev,()=>{cpu.setEF(4,false);renderIO()}));input.onclick=inputAction;
+  ['swRun','swLoad'].forEach(id=>$('#'+id).onchange=()=>setModeFromSwitches());$('#swMP').onchange=()=>{protect=$('#swMP').checked;renderPanel()};
+  $('#resetBtn').onclick=()=>{$('#swRun').checked=false;$('#swLoad').checked=false;setModeFromSwitches(true)};$('#coldBtn').onclick=coldStart;$('#stepBtn').onclick=debugStep;$('#runBtn').onclick=toggleRun;
+  $('#clockHz').onchange=e=>{rt.setClockHz(Number(e.target.value));rt.resetTiming(performance.now());renderTiming()};
+  $('#memGo').onclick=()=>{selectedAddress=parseInt($('#selectedAddr').value||'0',16)&0xFFFF;$('#memBase').value=hex(selectedAddress&0xFFF0,4);renderMemory()};
+  $('#writeMem').onclick=()=>{selectedAddress=parseInt($('#selectedAddr').value||'0',16)&0xFFFF;mem[selectedAddress]=parseInt($('#selectedVal').value||'0',16)&255;renderVisible(true)};$('#memBase').onchange=renderMemory;
+  $('#disasmGo').onclick=renderDisasm;$('#disasmPC').onclick=()=>{$('#disasmBase').value=hex(cpu.PC,4);renderDisasm()};$('#clearTrace').onclick=()=>{cpu.trace.length=0;renderTrace()};
+  $('#assembleBtn').onclick=assembleEditor;$('#exampleBtn').onclick=loadExample;$('#dumpBtn').onclick=dumpMemory;
+  $('#irqBtn').onclick=()=>{cpu.pendingInterrupt=true;if(cpu.idle)cpu.interrupt();resumeIfRunMode();renderVisible(true)};
+  $('#dmaInBtn').onclick=()=>{cpu.dmaIn(panelByte());resumeIfRunMode();renderVisible(true)};$('#dmaOutBtn').onclick=()=>{dataDisplay=cpu.dmaOut();resumeIfRunMode();renderVisible(true)};
+  for(let n=1;n<=4;n++)$('#ef'+n).onclick=()=>{cpu.setEF(n,!cpu.EF[n-1]);renderIO()};
+  for(let p=1;p<=7;p++)$('#portIn'+p).onchange=e=>{if(p!==4)portInputs[p]=parseInt(e.target.value||'0',16)&255;renderIO()};
+
+  const fi=$('#forthInput');const submitForth=()=>{const line=fi.value;fi.value='';forthLine(line);fi.focus()};$('#forthEnter').onclick=submitForth;fi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitForth()}});$('#forthReset').onclick=()=>{if(!galileo.active){gllNative.install();gllNative.resetTelemetry()}forth.reset();forthOutputBuffer='';forthBanner();renderForth();fi.focus()};$('#forthDemo').onclick=()=>{forthDemo();fi.focus()};$('#forthNativeDemo').onclick=()=>{forthNativeDemo();fi.focus()};$('#forthWords').onclick=()=>{forthLine('WORDS');fi.focus()};$('#forthGWords').onclick=()=>{forthLine('GWORDS');fi.focus()};$('#forthClear').onclick=()=>{forthOutputBuffer='';$('#forthOutput').textContent='';fi.focus()};$('#forthEngine').onchange=e=>{forthEngine=e.target.value;appendForthOutput(`\n[engine: ${forthEngine==='gll'?'Galileo/GLL native primitives':'JavaScript bridge only'}]\n`);renderForth();fi.focus()};
+
+  $('#launchGalileo').onclick=()=>activateTab('galileo');
+  $('#galLoad').onclick=async()=>{try{$('#galLoad').disabled=true;$('#galLoadNote').textContent='Loading from original JPL/GitHub archive…';await galileo.loadFromArchive();$('#galLoadNote').textContent=`Verified ROM ${galileo.archive.romCRC}, RAM ${galileo.archive.ramCRC}. Ready to boot.`;galileoSetButtons();}catch(e){galileo.event('LOAD ERROR: '+e.message);$('#galLoadNote').textContent='Load failed: '+e.message;}finally{$('#galLoad').disabled=false}};
+  $('#galBoot').onclick=bootGalileo;$('#galRun').onclick=()=>{if(!galileo.active)return;if(mode!=='run'){mode='run';cpu.mode='run';$('#swRun').checked=true;$('#swLoad').checked=false;}setRunning(!running)};
+  $('#galSlice').onclick=galileoSlice;$('#galBurn').onclick=()=>galileoBurnIn(100000);$('#galStep').onclick=()=>{if(galileo.active){setRunning(false);cpu.halted=false;cpu.step();renderVisible(true)}};
+  $('#galReturn').onclick=returnFromGalileo;$('#galAutoIrq').onchange=e=>galileo.autoInterrupt=e.target.checked;$('#galRti').onchange=e=>galileo.rti=e.target.checked;
+
+  const parseHexBytes=(text,max=16)=>{const toks=String(text).trim().split(/[\s,]+/).filter(Boolean);if(toks.length>max)throw new Error(`Too many bytes (max ${max})`);return toks.map(t=>{t=t.replace(/^\$/,'').replace(/^0x/i,'');if(!/^[0-9A-F]{1,2}$/i.test(t))throw new Error('Bad hex byte: '+t);return parseInt(t,16)})};
+  const safeGalAction=fn=>{try{setRunning(false);fn();renderForth();renderGalileo()}catch(e){galileo.event('ACTION ERROR: '+e.message);renderGalileo()}};
+  $('#galDmaTime').onclick=()=>safeGalAction(()=>galileo.dmaTimeSector(parseHexBytes($('#galTimeBytes').value,16),parseHexBytes($('#galSectorBytes').value,16)));
+  $('#galTsUpdate').onclick=()=>safeGalAction(()=>flightBridge.runIRQSubroutine('T/S-UPDATE',0x0B69));
+  $('#galDmaCommand').onclick=()=>safeGalAction(()=>galileo.queueCommand(parseInt($('#galCmdFunction').value,16),parseInt($('#galCmdValue').value,16)));
+  $('#galCommandTransfer').onclick=()=>safeGalAction(()=>flightBridge.runIRQSubroutine('?COMND',0x0BAA));
+  $('#galCommandExecute').onclick=()=>safeGalAction(()=>{if(mem[0x4FF0]<0x20)throw new Error('Flight command ring is not initialized yet; run the spacecraft boot/burn-in first');flightBridge.invokeForth('CKCOMM',forth.galileoWords.get('CKCOMM'),[])});
+  $('#galCommandRoundtrip').onclick=()=>safeGalAction(()=>{if(mem[0x4FF0]<0x20)throw new Error('Flight command ring is not initialized yet; run the spacecraft boot/burn-in first');galileo.queueCommand(parseInt($('#galCmdFunction').value,16),parseInt($('#galCmdValue').value,16));flightBridge.runIRQSubroutine('?COMND',0x0BAA);flightBridge.invokeForth('CKCOMM',forth.galileoWords.get('CKCOMM'),[])});
+  ['galInX','galInY','galInZ','galOutX','galOutY','galOutZ'].forEach((id,i)=>$('#'+id).onchange=e=>{galileo.setField(i,e.target.value);renderGalileo()});
+  const tryOffline=async()=>{const rf=$('#galRomFile').files[0],mf=$('#galRamFile').files[0];if(rf&&mf){try{await galileo.loadFiles(rf,mf);$('#galLoadNote').textContent=`Offline images verified: ROM ${galileo.archive.romCRC}, RAM ${galileo.archive.ramCRC}.`;galileoSetButtons()}catch(e){galileo.event('OFFLINE LOAD ERROR: '+e.message)}}};$('#galRomFile').onchange=tryOffline;$('#galRamFile').onchange=tryOffline;
+
+  $('#runTests').onclick=runBrowserTests;
+  window.addEventListener('keydown',e=>{if(e.target.matches('textarea,input,select,button'))return;const k=e.key.toUpperCase();if(/^[0-9A-F]$/.test(k)){setKeyDigit(k);e.preventDefault()}else if(e.key==='Enter'){cpu.setEF(4,true);inputAction();setTimeout(()=>{cpu.setEF(4,false);renderIO()},80)}else if(e.key==='F10'){debugStep();e.preventDefault()}else if(e.key===' '){toggleRun();e.preventDefault()}});
+  populateExamples();
+  for(const p of LAB_PROGRAMS){const o=document.createElement('option');o.value=p.title;o.textContent=p.title;$('#panelDemo').appendChild(o)}
+  const describe=()=>{$('#demoDesc').textContent=LAB_PROGRAMS.find(p=>p.title===$('#panelDemo').value)?.description||''};$('#panelDemo').onchange=describe;describe();
+  const demo=run=>{if(galileo.active){returnFromGalileo();activateTab('panel')}setRunning(false);$('#swRun').checked=false;$('#swLoad').checked=false;$('#swMP').checked=false;protect=false;setModeFromSwitches(true);$('#exampleSelect').value=$('#panelDemo').value;loadExample();if(run){$('#swRun').checked=true;setModeFromSwitches()}};
+  $('#panelLoad').onclick=()=>demo(false);$('#panelPlay').onclick=()=>demo(true);
+  $$('.bit').forEach(b=>b.onclick=()=>{keyBuffer=hex(panelByte()^(1<<Number(b.dataset.bit)));renderPanel();renderIO()});
+  const first=LAB_PROGRAMS[0];
+  $('#source').value=first?first.source:'';
+  assembleEditor();
+  forthBanner();renderForth();galileoSetButtons();renderGalileo();
+}
+initUI();renderVisible(true);
+})();
+
+</script>
+<script>
+// mirror selected state into duplicate status fields without complicating the core UI code
+(function(){const map={pc2:'pc',d2:'d',ir2:'ir',p2:'p',x2:'x',t2:'t',ie:'ie',q2:'q'};setInterval(()=>{for(const [to,from] of Object.entries(map)){const a=document.getElementById('stat-'+to),b=document.getElementById('stat-'+from);if(a&&b)a.textContent=b.textContent}const c=window.COSMAC1802&&document.getElementById('stat-r0');if(c){const g=document.querySelector('#addrDisplay');c.textContent=g?g.textContent:'0000'}},120)})();
+</script>
+</body></html>
