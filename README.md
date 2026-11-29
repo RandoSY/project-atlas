@@ -42,6 +42,10 @@ The new framework complements the existing estate map and does not change protec
 - [`PROJECT_CARD_TEMPLATE.md`](PROJECT_CARD_TEMPLATE.md) — operational control record for durable systems.
 - [`LEGACY_REPOSITORY_MAP.md`](LEGACY_REPOSITORY_MAP.md) — historical repository-to-canonical-home mapping.
 - [`AUTOMATION_STATUS.md`](AUTOMATION_STATUS.md) — current automation/completion status.
+- [`SUCCESSION.md`](SUCCESSION.md) — roles, account continuity, independent copies and the cold-handoff test (draft).
+- [`AGENTS.md`](AGENTS.md) — rules for AI agents working in the estate (draft).
+- [`RESEARCH_AGENDA.md`](RESEARCH_AGENDA.md) — open work, and which parts AI can versus cannot carry forward (draft).
+- [`LICENSING.md`](LICENSING.md) — proposed licensing for reuse and continuation (owner decision pending).
 
 ## Estate map
 

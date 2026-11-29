@@ -1,0 +1,27 @@
+# DRAFT citation metadata — owner to confirm before merging.
+# Enables GitHub's "Cite this repository" button; Zenodo can also read it.
+# Add an ORCID iD under the author if one exists, e.g.  orcid: "https://orcid.org/0000-0000-0000-0000"
+cff-version: 1.2.0
+message: "If you use or build on Project Atlas, please cite it as below."
+title: "Project Atlas: Front door to the Rando Young Intellectual Estate"
+type: software
+authors:
+  - family-names: Young
+    given-names: Randall S.
+    alias: RandoSY
+repository-code: "https://github.com/RandoSY/project-atlas"
+url: "https://randosy.github.io/project-atlas/atlas/"
+license: MIT
+abstract: >-
+  Project Atlas is the public map, governance record and exhibition of a body
+  of work in physical computing, science and engineering education,
+  measurement, robotics, human performance, embedded tools and AI-assisted
+  laboratories, organized around the questions "How much? Enough?"
+keywords:
+  - STEM education
+  - physical computing
+  - measurement
+  - instrumentation
+  - inquiry-based learning
+  - intellectual estate
+  - AI-assisted research
