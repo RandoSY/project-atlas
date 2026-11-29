@@ -7,6 +7,7 @@ on:
       - 'web/atlas/**'
       - 'web/releases/catalase-open-lab/v1.1/**'
       - '.github/workflows/atlas-pages.yml'
+      - 'tools/audit_atlas_site.py'
   workflow_dispatch:
 
 permissions:
@@ -177,35 +178,7 @@ jobs:
           redirect = out / 'index.html'
           redirect.write_text(redirect.read_text(encoding='utf-8').replace('<title>', f'<link rel="canonical" href="{root_url}"><title>', 1), encoding='utf-8')
           print(f'Discovery: {count} indexable Atlas URLs in {public}/sitemap.xml')
-          class Links(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.refs = []
-              def handle_starttag(self, tag, attrs):
-                  self.refs.extend(v for k,v in attrs if k in ('href','src','poster') and v)
-          missing = set()
-          for p in (out / 'atlas').rglob('*.html'):
-              page = Links()
-              page.feed(p.read_text(encoding='utf-8'))
-              for ref in page.refs:
-                  url = urlsplit(ref)
-                  if url.scheme or url.netloc or not url.path:
-                      continue
-                  if url.path.startswith('/'):
-                      if base and not url.path.startswith(base + '/'):
-                          missing.add((str(p), ref))
-                          continue
-                      target = out / unquote(url.path[len(base):].lstrip('/'))
-                  else:
-                      target = p.parent / unquote(url.path)
-                  if target.is_dir():
-                      target = target / 'index.html'
-                  if not target.is_file():
-                      missing.add((str(p), ref))
-          for page, ref in sorted(missing):
-              print(f'::warning::{page}: unresolved local reference {ref}')
-          print(f'Local link audit: {len(missing)} unresolved references; review warnings.')
-          print(f'Publishing {sum(p.is_file() for p in out.rglob("*"))} files.')
+          print(f'Staged {sum(p.is_file() for p in out.rglob("*"))} files before PDF generation.')
           PY
       - name: Render and validate successor handbook editions
         run: |
@@ -307,6 +280,28 @@ jobs:
               print(f'Handbook v{version}: {len(pdf.pages)} pages; {len(p.images)} image placements; {target.stat().st_size} bytes; SHA256 {digest}')
           (root / 'SHA256SUMS.txt').write_text(''.join(checksums), encoding='utf-8')
           PY
+      - name: Render reconstructed Quick Start and enforce final local link audit
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          import html, re, hashlib
+          from urllib.parse import urljoin
+          source = Path('_site/atlas/two-experiments/index.html')
+          target = source.parent / 'Project_Atlas_Pluck_a_Ruler_Weigh_a_Candle.pdf'
+          public = 'https://randosy.github.io/project-atlas/atlas/two-experiments/'
+          markup = source.read_text(encoding='utf-8')
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[1]+html.escape(urljoin(public,html.unescape(m[2])),quote=True)+m[3], markup)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          whole = ' '.join(page.extract_text() or '' for page in pdf.pages)
+          assert 'The Singing Rule' in whole and 'Pop-Can Calorimeter' in whole
+          assert target.stat().st_size > 10000
+          (source.parent / 'SHA256SUMS.txt').write_text(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          print(f'Quick Start: {len(pdf.pages)} pages; {target.stat().st_size} bytes')
+          PY
+          python3 tools/audit_atlas_site.py _site
       - name: Audit v2.0.7 handbook resource links and rendered graphics
         run: |
           python3 -m pip install --disable-pip-version-check pymupdf pillow
