@@ -240,7 +240,20 @@ jobs:
                   asset = root / src
                   assert asset.is_file() and asset.stat().st_size > 0, src
               target = root / f'Project_Atlas_Successors_Curriculum_Handbook_v{version}.pdf'
-              HTML(filename=str(source.resolve())).write_pdf(str(target))
+              if version == '2.0.7':
+                  import re, html
+                  from urllib.parse import urljoin
+                  markup = source.read_text(encoding='utf-8')
+                  public = 'https://randosy.github.io/project-atlas/atlas/handbook/'
+                  def absolute_href(match):
+                      ref = html.unescape(match.group(2))
+                      if ref.startswith('#'):
+                          return match.group(0)
+                      return match.group(1) + html.escape(urljoin(public, ref), quote=True) + match.group(3)
+                  markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', absolute_href, markup, flags=re.I)
+                  HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+              else:
+                  HTML(filename=str(source.resolve())).write_pdf(str(target))
               pdf = PdfReader(target)
               assert len(pdf.pages) == {'1.3': 19, '2.0': 24, '2.0.1': 24, '2.0.2': 24, '2.0.3': 24, '2.0.4': 24, '2.0.5': 24, '2.0.6': 25, '2.0.7': 25}.get(version, 18), f'Unexpected handbook v{version} pagination: {len(pdf.pages)}'
               assert target.stat().st_size > 200000, 'PDF unexpectedly small'
