@@ -16,13 +16,15 @@ The estate is **not a file backup. It is an idea backup.** Files, repositories, 
 
 [Discoverability and outreach plan](DISCOVERABILITY.md)
 
-## Current intellectual checkpoint — 24 November 2026
+## Current intellectual checkpoint — 28 November 2026
 
 **[Circuits to Genomes](ideas/circuits-to-genomes.md)** unifies the estate's progression from one-bit electronics through physical and historical computing to genomic organization and AI-augmented inquiry.
 
-- [Executive research checkpoint](research/2026-11-24-circuits-to-genomes.md) — rationale, reported evidence, limitations and next actions.
-- [Architectural Economy](https://github.com/RandoSY/architectural-economy) — Version 7 scientific preprint candidate; computational studies and exploratory negative genomic pilot. [V7 text](https://github.com/RandoSY/architectural-economy/blob/main/publication/Architectural_Economy_v7.txt).
-- [The Augmented Investigator](ideas/augmented-investigator.md) — independent metascience project investigating the research process behind V7; [V0.1 working manuscript](research/augmented-investigator/The_Augmented_Investigator_v0.1.md) and [trace audit protocol](research/augmented-investigator/TRACE_AUDIT.md).
+- [Historical 24 November research checkpoint](research/2026-11-24-circuits-to-genomes.md) — rationale, reported evidence, limitations and next actions.
+- **Paper 1 — Architectural Economy:** [documented v11 PDF](https://github.com/RandoSY/circuits-to-genomes/blob/main/papers/01-architectural-economy/Architectural_Economy_v11.pdf); [v13 Functional Inheritance Matrix source candidate](https://github.com/RandoSY/circuits-to-genomes/tree/main/papers/01-architectural-economy/source-v13-fim-draft) awaits build and review. The [v12 review PDF](https://github.com/RandoSY/circuits-to-genomes/blob/main/papers/01-architectural-economy/Architectural_Economy_v12_review.pdf) is preserved but unreconciled. [Historical v7 text](https://github.com/RandoSY/architectural-economy/blob/main/publication/Architectural_Economy_v7.txt).
+- **Paper 2 — Functional Continuity: Hydrogen Peroxide Management:** [v0.1 manuscript](https://github.com/RandoSY/circuits-to-genomes/blob/main/papers/02-peroxide-management/manuscript-v0.1.md); independent validation pending. The earlier [primate enhancer FEM](https://github.com/RandoSY/circuits-to-genomes/tree/main/papers/02-primate-enhancer-fem) remains an independent companion archive.
+- **Paper 3 — [The Augmented Investigator](ideas/augmented-investigator.md):** [v0.6 manuscript](https://github.com/RandoSY/circuits-to-genomes/blob/main/papers/03-augmented-investigator/The_Augmented_Investigator_v0.6.md); [documented v0.5 PDF](https://github.com/RandoSY/circuits-to-genomes/blob/main/papers/03-augmented-investigator/The_Augmented_Investigator_v0.5.pdf). Historical [v0.1 manuscript](research/augmented-investigator/The_Augmented_Investigator_v0.1.md) and [trace audit protocol](research/augmented-investigator/TRACE_AUDIT.md) retained.
+- [Authoritative current publication status](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md) — version provenance and review limitations.
 
 The new framework complements the existing estate map and does not change protected publication boundaries.
 
@@ -56,7 +58,8 @@ Each canonical repository now carries an `IDEAS.md` record where appropriate so 
 | [computing-observatories](https://github.com/RandoSY/computing-observatories) | CRCL, Forth observatories, visible CPUs, simulators, instrumented execution |
 | [embedded-tools](https://github.com/RandoSY/embedded-tools) | Debuggers, programmers, bridges, protocols, embedded infrastructure |
 | [works-and-publications](https://github.com/RandoSY/works-and-publications) | Papers, manuals, essays, guides, illustrated briefs, conceptual transmission |
-| [architectural-economy](https://github.com/RandoSY/architectural-economy) | Computational and genomic architectural-economy research; V7 preprint candidate |
+| [architectural-economy](https://github.com/RandoSY/architectural-economy) | Historical paper-specific archive; current portfolio tracked in circuits-to-genomes |
+| [circuits-to-genomes](https://github.com/RandoSY/circuits-to-genomes) | Current three-paper research portfolio and preserved companion studies |
 | **project-atlas** | Idea map, governance, status, lineage, recovery and handoff |
 
 ## Governance
