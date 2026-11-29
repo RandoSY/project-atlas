@@ -1,0 +1,357 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS · COSMAC ELF Programming Guide v1.0</title><style>*,*:before,*:after{box-sizing:border-box}body{margin:0;background:#141c20;color:#edf1e9;font:16px/1.5 system-ui,sans-serif}main{max-width:1030px;margin:auto;padding:24px}header{border-bottom:1px solid #52635e;padding-bottom:18px}h1,h2{line-height:1.15;color:#f4d7a0}h1{font-size:clamp(2rem,5vw,3.6rem);margin:.3em 0}h2{font-size:1.4rem;margin:.3em 0}a{color:#f1ca85;text-underline-offset:3px}nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.small,.num{font-size:.8rem;color:#b5c7c1}.num{letter-spacing:.13em;font-weight:750}header img{width:100%;max-height:250px;object-fit:contain;margin:8px 0}aside,article{background:#223034;border:1px solid #53605a;padding:18px;border-radius:10px;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.grid article{margin:0;min-width:0}.entry{background:#101a1d;border-left:4px solid #cba56a;padding:10px 12px}.bytes{color:#ffcb8b;font-size:1.06rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}pre{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;padding:8px;margin:5px 0}summary{cursor:pointer;color:#d8c59d;margin:.8em 0}code{font-family:monospace;color:#f5d19d}li{margin:.35em 0}.contents{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px 15px}.contents a{padding:.25em 0}.ref{width:100%;border-collapse:collapse}.ref td,.ref th{padding:7px;border-bottom:1px solid #53605a;text-align:left;vertical-align:top}footer{margin:22px 0;color:#b5c7c1}@media print{body{background:white;color:#222;font-size:10pt}main{padding:0;max-width:none}h1,h2,a,code,.bytes{color:#163b3f}aside,article,.entry{background:white;border:1px solid #aaa}header img{max-height:1.8in}.grid{display:block}.grid article{break-inside:avoid;margin:8pt 0}.small,.num,footer{color:#444}nav{display:none}}</style></head><body><main><nav><a href="./">← Interactive ELF</a><span class="small">PROJECT ATLAS / FIELD GUIDE · v1.0</span><a href="../handbook/#elf-field">Curriculum handbook</a></nav><header><div class="num">HISTORICAL COMPUTING · EXPERIENCE BEFORE EQUATION</div><h1>Programming the COSMAC ELF</h1><p>15 experiments from two machine-code bytes to a tiny scientific instrument. No compiler, hardware or installation required.</p><img src="cover.svg" alt="COSMAC ELF training panel with eight switches, two hexadecimal digits and Q lamp"><p>Enter the bytes, predict what will happen, run the machine, and inspect the evidence. The guide uses the ATLAS CDP1802 instruction-level emulator v9.1.</p></header><aside><h2>Start here: enter your first program</h2><ol><li>Open the <a href="./" target="_blank" rel="noopener">ELF Panel</a> in a separate tab. If you were in Galileo mode, return to the Forth lab first, then select ELF Panel. Select <b>Cold start</b> for a clean experiment (erases user RAM). Keep MP off.</li><li>Confirm RUN off, LOAD off, and the address 0000. Turn LOAD on. For each hexadecimal byte set the eight binary switches (7 = most significant, 0 = least significant). Alternatively type two hex digits on your keyboard. Press INPUT once (or Enter). The address increments.</li><li>For 7B, set binary <code>01111011</code>; for 00 set every bit off. Enter the bytes in order. To run, turn LOAD off while RUN remains off (RESET resets R0 to 0000 but keeps the deposited memory), then turn RUN on.</li><li>For an instruction-by-instruction trace, after depositing the program turn LOAD off, leaving RUN off, and press STEP (F10) instead of RUN. STEP selects pause mode. The CPU, Memory and Trace tabs show register state and execution. Trace records while that tab is active.</li><li>For a new lab, use Cold start again. For a loop, RESET / CLEAR stops execution. For input experiments hold INPUT briefly during RUN, or use the I/O tab to assert EF flags. MP is memory protection, not program execution.</li></ol><p><b>Note:</b> the data display may retain the last byte entered until OUT 4 executes. Q is separate. All addresses and byte listings below are hexadecimal. Set a 1 MHz clock for the timing labs; browser scheduling affects observed speed. Scratch address 0080 keeps the small programs within the original 256-byte address range.</p></aside><h2>Program index</h2><div class="contents"><a href="#lab-1">1. Hello, Q!</a><a href="#lab-2">2. One pulse</a><a href="#lab-3">3. Secret message</a><a href="#lab-4">4. Binary calculator</a><a href="#lab-5">5. Overflow detector</a><a href="#lab-6">6. Bit mask detective</a><a href="#lab-7">7. Bit inverter</a><a href="#lab-8">8. Memory mailbox</a><a href="#lab-9">9. Light switch from EF1</a><a href="#lab-10">10. Keypad echo</a><a href="#lab-11">11. Visible Q heartbeat</a><a href="#lab-12">12. Hexadecimal counter</a><a href="#lab-13">13. Walking bit</a><a href="#lab-14">14. RAM confidence check</a><a href="#lab-15">15. Tiny instrument threshold</a></div><h2 style="margin-top:1.5em">The laboratory</h2><div class="grid"><article id="lab-1"><div class="num">LAB 01 · 2 BYTES</div><h2>Hello, Q!</h2><p>One instruction controls a physical output.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">7B 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  7B        SEQ
+0001  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>SEQ
+IDL</pre></details><p><b>Expected:</b> Q lights and stays on; CPU enters IDLE.</p><p><b>Investigate:</b> Replace SEQ with REQ (7A).</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-2"><div class="num">LAB 02 · 3 BYTES</div><h2>One pulse</h2><p>State changes can be faster than the eye.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">7B 7A 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  7B        SEQ
+0001  7A        REQ
+0002  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>SEQ
+REQ
+IDL</pre></details><p><b>Expected:</b> Q ends off; two Q transitions. STEP to see each change.</p><p><b>Investigate:</b> Insert another SEQ before IDL.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-3"><div class="num">LAB 03 · 4 BYTES</div><h2>Secret message</h2><p>The program counter can also be an I/O pointer.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">E0 64 42 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  E0        SEX R0
+0001  64        OUT 4
+0002  42        DB $42
+0003  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>SEX R0
+OUT 4
+DB $42
+IDL</pre></details><p><b>Expected:</b> Display 42 hexadecimal (66 decimal); IDLE.</p><p><b>Investigate:</b> Change the inline data byte to your favorite hex number.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-4"><div class="num">LAB 04 · 15 BYTES</div><h2>Binary calculator</h2><p>The D accumulator performs arithmetic.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 13 FC 29 52 64 22 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 13     LDI $13
+0009  FC 29     ADI $29
+000B  52        STR R2
+000C  64        OUT 4
+000D  22        DEC R2
+000E  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $13
+ADI $29
+STR R2
+OUT 4
+DEC R2
+IDL</pre></details><p><b>Expected:</b> Display 3C (60 decimal), DF=0.</p><p><b>Investigate:</b> Change the operands; predict the sum first.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-5"><div class="num">LAB 05 · 20 BYTES</div><h2>Overflow detector</h2><p>An 8-bit result needs a ninth bit for carry.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 E8 FC 39 52 64 22 33 12 7A 00 7B 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 E8     LDI $E8
+0009  FC 39     ADI $39
+000B  52        STR R2
+000C  64        OUT 4
+000D  22        DEC R2
+000E  33 12     BDF carry
+0010  7A        REQ
+0011  00        IDL
+0012  7B        carry: SEQ
+0013  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $E8
+ADI $39
+STR R2
+OUT 4
+DEC R2
+BDF carry
+REQ
+IDL
+carry: SEQ
+IDL</pre></details><p><b>Expected:</b> Display 21; Q on; DF=1. E8 + 39 = 121 hex.</p><p><b>Investigate:</b> Use 08 + 39; Q should remain off.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-6"><div class="num">LAB 06 · 15 BYTES</div><h2>Bit mask detective</h2><p>Select the bits you want with AND.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 A7 FA 0F 52 64 22 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 A7     LDI $A7
+0009  FA 0F     ANI $0F
+000B  52        STR R2
+000C  64        OUT 4
+000D  22        DEC R2
+000E  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $A7
+ANI $0F
+STR R2
+OUT 4
+DEC R2
+IDL</pre></details><p><b>Expected:</b> Display 07; the high nibble is removed.</p><p><b>Investigate:</b> Replace ANI 0F with ANI F0; predict A0.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-7"><div class="num">LAB 07 · 15 BYTES</div><h2>Bit inverter</h2><p>XOR toggles selected bits.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 55 FB FF 52 64 22 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 55     LDI $55
+0009  FB FF     XRI $FF
+000B  52        STR R2
+000C  64        OUT 4
+000D  22        DEC R2
+000E  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $55
+XRI $FF
+STR R2
+OUT 4
+DEC R2
+IDL</pre></details><p><b>Expected:</b> Display AA (01010101 becomes 10101010).</p><p><b>Investigate:</b> Change FF to 0F to invert only the low four bits.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-8"><div class="num">LAB 08 · 15 BYTES</div><h2>Memory mailbox</h2><p>Store, destroy the accumulator, and recover the value.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 A5 52 F8 00 02 64 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 A5     LDI $A5
+0009  52        STR R2
+000A  F8 00     LDI $00
+000C  02        LDN R2
+000D  64        OUT 4
+000E  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $A5
+STR R2
+LDI $00
+LDN R2
+OUT 4
+IDL</pre></details><p><b>Expected:</b> Memory 0080=A5; D=A5; display A5.</p><p><b>Investigate:</b> Check address 0080 in the Memory tab.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-9"><div class="num">LAB 09 · 8 BYTES</div><h2>Light switch from EF1</h2><p>A program turns an external input into an output.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">34 05 7A 30 00 7B 30 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  34 05     loop: B1 lit
+0002  7A        REQ
+0003  30 00     BR loop
+0005  7B        lit: SEQ
+0006  30 00     BR loop</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>loop: B1 lit
+REQ
+BR loop
+lit: SEQ
+BR loop</pre></details><p><b>Expected:</b> In I/O toggle EF1; Q follows the asserted flag. Runs continuously.</p><p><b>Investigate:</b> Change B1 to B2, then control EF2.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-10"><div class="num">LAB 10 · 18 BYTES</div><h2>Keypad echo</h2><p>Input port 4 reads the switch byte; EF4 announces a key press.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 3F 07 7B 6C 64 22 37 0D 7A 30 07</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  3F 07     loop: BN4 loop
+0009  7B        SEQ
+000A  6C        INP 4
+000B  64        OUT 4
+000C  22        DEC R2
+000D  37 0D     release: B4 release
+000F  7A        REQ
+0010  30 07     BR loop</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+loop: BN4 loop
+SEQ
+INP 4
+OUT 4
+DEC R2
+release: B4 release
+REQ
+BR loop</pre></details><p><b>Expected:</b> Set switches to 5A; hold INPUT during RUN. Display 5A and Q on while held; Q off after release.</p><p><b>Investigate:</b> Set a different byte; press INPUT again. On I/O, EF4 can also be toggled.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-11"><div class="num">LAB 11 · 30 BYTES</div><h2>Visible Q heartbeat</h2><p>A register loop creates an observable delay.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">7B F8 20 B3 F8 00 A3 23 83 3A 07 93 3A 07 7A F8 20 B3 F8 00 A3 23 83 3A 15 93 3A 15 30 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  7B        loop: SEQ
+0001  F8 20     LDI $20
+0003  B3        PHI R3
+0004  F8 00     LDI $00
+0006  A3        PLO R3
+0007  23        onwait: DEC R3
+0008  83        GLO R3
+0009  3A 07     BNZ onwait
+000B  93        GHI R3
+000C  3A 07     BNZ onwait
+000E  7A        REQ
+000F  F8 20     LDI $20
+0011  B3        PHI R3
+0012  F8 00     LDI $00
+0014  A3        PLO R3
+0015  23        offwait: DEC R3
+0016  83        GLO R3
+0017  3A 15     BNZ offwait
+0019  93        GHI R3
+001A  3A 15     BNZ offwait
+001C  30 00     BR loop</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>loop: SEQ
+LDI $20
+PHI R3
+LDI $00
+PLO R3
+onwait: DEC R3
+GLO R3
+BNZ onwait
+GHI R3
+BNZ onwait
+REQ
+LDI $20
+PHI R3
+LDI $00
+PLO R3
+offwait: DEC R3
+GLO R3
+BNZ offwait
+GHI R3
+BNZ offwait
+BR loop</pre></details><p><b>Expected:</b> Q blinks, about 0.65 s per state at 1 MHz (nominal CPU time).</p><p><b>Investigate:</b> Reduce both 20 constants to 10 or change the clock.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-12"><div class="num">LAB 12 · 30 BYTES</div><h2>Hexadecimal counter</h2><p>A register, delay and display become a tiny counter.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 00 A4 84 52 64 22 14 F8 08 B3 F8 00 A3 23 83 3A 15 93 3A 15 30 0A</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 00     LDI $00
+0009  A4        PLO R4
+000A  84        loop: GLO R4
+000B  52        STR R2
+000C  64        OUT 4
+000D  22        DEC R2
+000E  14        INC R4
+000F  F8 08     LDI $08
+0011  B3        PHI R3
+0012  F8 00     LDI $00
+0014  A3        PLO R3
+0015  23        wait: DEC R3
+0016  83        GLO R3
+0017  3A 15     BNZ wait
+0019  93        GHI R3
+001A  3A 15     BNZ wait
+001C  30 0A     BR loop</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $00
+PLO R4
+loop: GLO R4
+STR R2
+OUT 4
+DEC R2
+INC R4
+LDI $08
+PHI R3
+LDI $00
+PLO R3
+wait: DEC R3
+GLO R3
+BNZ wait
+GHI R3
+BNZ wait
+BR loop</pre></details><p><b>Expected:</b> Display cycles 00, 01, 02 … FF then wraps to 00.</p><p><b>Investigate:</b> Replace INC R4 with DEC R4 to count down.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-13"><div class="num">LAB 13 · 36 BYTES</div><h2>Walking bit</h2><p>Shift a one through each of eight positions.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 01 A4 84 52 64 22 F8 08 B3 F8 00 A3 23 83 3A 14 93 3A 14 84 FE 3A 21 F8 01 A4 30 0A</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 01     LDI $01
+0009  A4        PLO R4
+000A  84        loop: GLO R4
+000B  52        STR R2
+000C  64        OUT 4
+000D  22        DEC R2
+000E  F8 08     LDI $08
+0010  B3        PHI R3
+0011  F8 00     LDI $00
+0013  A3        PLO R3
+0014  23        wait: DEC R3
+0015  83        GLO R3
+0016  3A 14     BNZ wait
+0018  93        GHI R3
+0019  3A 14     BNZ wait
+001B  84        GLO R4
+001C  FE        SHL
+001D  3A 21     BNZ keep
+001F  F8 01     LDI $01
+0021  A4        keep: PLO R4
+0022  30 0A     BR loop</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $01
+PLO R4
+loop: GLO R4
+STR R2
+OUT 4
+DEC R2
+LDI $08
+PHI R3
+LDI $00
+PLO R3
+wait: DEC R3
+GLO R3
+BNZ wait
+GHI R3
+BNZ wait
+GLO R4
+SHL
+BNZ keep
+LDI $01
+keep: PLO R4
+BR loop</pre></details><p><b>Expected:</b> 01, 02, 04, 08, 10, 20, 40, 80, 01 …</p><p><b>Investigate:</b> Observe the binary patterns; replace SHL with SHR and start at 80.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-14"><div class="num">LAB 14 · 29 BYTES</div><h2>RAM confidence check</h2><p>Read back a stored pattern and report success.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 F8 A5 52 02 FB A5 3A 16 F8 A5 52 64 22 7B 00 F8 EE 52 64 22 7A 00</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  F8 A5     LDI $A5
+0009  52        STR R2
+000A  02        LDN R2
+000B  FB A5     XRI $A5
+000D  3A 16     BNZ bad
+000F  F8 A5     LDI $A5
+0011  52        STR R2
+0012  64        OUT 4
+0013  22        DEC R2
+0014  7B        SEQ
+0015  00        IDL
+0016  F8 EE     bad: LDI $EE
+0018  52        STR R2
+0019  64        OUT 4
+001A  22        DEC R2
+001B  7A        REQ
+001C  00        IDL</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+LDI $A5
+STR R2
+LDN R2
+XRI $A5
+BNZ bad
+LDI $A5
+STR R2
+OUT 4
+DEC R2
+SEQ
+IDL
+bad: LDI $EE
+STR R2
+OUT 4
+DEC R2
+REQ
+IDL</pre></details><p><b>Expected:</b> Display A5, Q on for pass; EE/Q off for mismatch.</p><p><b>Investigate:</b> Change the comparison constant A5 to A4 to deliberately trigger failure.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article><article id="lab-15"><div class="num">LAB 15 · 24 BYTES</div><h2>Tiny instrument threshold</h2><p>An input sample is classified with a threshold.</p><div class="entry"><strong>Enter at address 0000</strong><pre class="bytes">F8 00 B2 F8 80 A2 E2 3F 07 6C 64 22 FA 80 32 13 7B 30 14 7A 37 14 30 07</pre></div><details><summary>Address-by-address listing and assembly</summary><pre>0000  F8 00     LDI $00
+0002  B2        PHI R2
+0003  F8 80     LDI $80
+0005  A2        PLO R2
+0006  E2        SEX R2
+0007  3F 07     loop: BN4 loop
+0009  6C        INP 4
+000A  64        OUT 4
+000B  22        DEC R2
+000C  FA 80     ANI $80
+000E  32 13     BZ low
+0010  7B        SEQ
+0011  30 14     BR release
+0013  7A        low: REQ
+0014  37 14     release: B4 release
+0016  30 07     BR loop</pre><p class="small">Labels identify addresses, not extra bytes. Copy the mnemonic lines (without address/hex columns) into the Assembler tab if you prefer.</p><pre>LDI $00
+PHI R2
+LDI $80
+PLO R2
+SEX R2
+loop: BN4 loop
+INP 4
+OUT 4
+DEC R2
+ANI $80
+BZ low
+SEQ
+BR release
+low: REQ
+release: B4 release
+BR loop</pre></details><p><b>Expected:</b> Sample 90: display 90, Q on; sample 70: display 70, Q off. Threshold is 80 hex (128 decimal).</p><p><b>Investigate:</b> Imagine the switch byte is an ADC sample. This is a threshold model, not flight instrument calibration.</p><a href="./" target="_blank" rel="noopener">Open ELF in a separate tab</a></article></div><aside><h2>Pocket instruction reference</h2><table class="ref"><thead><tr><th>Bytes</th><th>Meaning</th></tr></thead><tbody><tr><td>00 · 7A · 7B</td><td>IDL · REQ · SEQ — idle, clear Q, set Q</td></tr><tr><td>F8 nn · FC nn</td><td>LDI / ADI — load or add immediate byte</td></tr><tr><td>FA nn · FB nn · FE · F6</td><td>ANI / XRI / SHL / SHR — bit operations</td></tr><tr><td>1n · 2n · 8n · 9n</td><td>INC / DEC / GLO / GHI register n</td></tr><tr><td>An · Bn · En</td><td>PLO / PHI / SEX — write register halves, select X</td></tr><tr><td>0n · 5n</td><td>LDN / STR — read/write via register n (00 is IDL)</td></tr><tr><td>64 · 6C</td><td>OUT 4 / INP 4 — display / switches; OUT increments R(X), INP does not</td></tr><tr><td>30 aa · 32 aa · 33 aa · 3A aa</td><td>BR / BZ / BDF / BNZ — short branches within current page</td></tr><tr><td>34 aa · 37 aa · 3F aa</td><td>B1 / B4 / BN4 — external flag branches</td></tr></tbody></table><p>R0 is the program counter after reset; P selects which register is the PC, X selects the I/O and data pointer. D is the 8-bit accumulator; DF is the carry/borrow flag. Q is a single output bit. The clock feeds machine cycles of eight pulses.</p></aside><aside><h2>From eight switches to Jupiter</h2><p>Galileo's orbiter carried a magnetometer with an 1802-family processor. Explore the <a href="./">Galileo MAG tab</a> after the threshold lab: sensor input, software processing, and telemetry form the same conceptual chain. The browser fixture uses synthetic ADC inputs, not actual Jupiter measurements. The separate atmospheric probe is not the orbiter magnetometer.</p><p>Keep a notebook: Capture the bytes and expected result, Analyze the observed registers and outputs, Publish a reproducible experiment. <a href="https://science.nasa.gov/mission/galileo/">NASA Galileo mission</a> · <a href="https://en.wikipedia.org/wiki/COSMAC_ELF">COSMAC ELF history</a>.</p></aside><footer>Project ATLAS · ELF programming guide v1.0 · 28 November 2026 · All 15 listings assembled and exercised against the actual v9.1 CPU core; interactive browser timing and physical hardware are not certified. <a href="../handbook/#elf-field">Handbook field lab</a>.</footer></main></body></html>
