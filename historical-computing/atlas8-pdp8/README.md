@@ -106,6 +106,10 @@ Chrome / JavaScript frontend (no-scroll five-tab dashboard)
 
 MSP430 ADC10 and Timer_A I/O are now implemented **as an engineering preview**; hardware connection/target compilation remain unverified. LINC/PDP-12 and original FOCAL/OS/8 execution are future work.
 
+## Historical architecture: LINC to the modern microcontroller
+
+[Read the illustrated-concept functional comparison (v1.0)](docs/LINC_TO_MICROCONTROLLER.md): LINC console and cabinet functions mapped to RP2040 and ESP32-S3, including the historical bridge through LINC-8 and PDP-12, and the connection to the Software-Defined Laboratory. This is an educational architecture note, not a new emulator release.
+
 ## Origin and educational goal
 
 ATLAS-8 begins with genuine front-panel machine-code entry and moves to a programmable calculator, paper-tape concepts, native PDP-8 machine instructions, I/O and Teletype. It is the PDP-8 chapter of Project Atlas's history-first Software-Defined Laboratory curriculum.
