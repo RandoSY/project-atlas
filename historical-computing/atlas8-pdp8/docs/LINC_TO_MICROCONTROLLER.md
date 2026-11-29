@@ -62,6 +62,10 @@ Experience before equation. Need before technology. History before abstraction.
 
 The enduring property is the relationship between measurement, computation, storage, visualization and control, rather than the specific circuitry implementing them. This is a concrete engineering example of architectural continuity for the Software-Defined Laboratory and From Circuits to Genomes; it motivates an analogy, not a proof of biological evolutionary mechanisms.
 
+## Functional Inheritance Matrix (FIM): the research objective
+
+Identify the critical components reflected in successor hardware, in what form, and why. Five nonexclusive transformations: conservation, integration, substitution, virtualization and elimination. Determine criticality by prespecified workload and boundary, dependency analysis and removal or perturbation tests, not merely by observing survival. Distinguish the documented LINC–LINC-8–PDP-12 relationship from comparative specimens COSMAC 1802, 8051, MSP430, RP2040, ESP32-S3 and H100. Record relocated roles, new capabilities, changed contracts, cost vectors, source provenance and counterexamples. See the [full FIM v1.0 method, 14-role matrix and transition template](https://github.com/RandoSY/circuits-to-genomes/tree/main/research/functional-inheritance/v1.0) and [Paper 1 integrated review candidate](https://github.com/RandoSY/circuits-to-genomes/tree/main/papers/01-architectural-economy/source-v13-fim-draft). The proposed hypothesis FIM-E1 is prospective, not demonstrated. This educational note is supplemented by the versioned research method; its original v1.0 mapping is retained.
+
 ## References
 
 - [Computer History Museum: LINC computer](https://www.computerhistory.org/revolution/minicomputers/11/334/1920)
