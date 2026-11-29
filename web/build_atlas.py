@@ -21,7 +21,7 @@ CORE = f"{ESTATE}/core-10"
 ATLAS_MAIN = f"{ATLAS}/blob/main"
 CORE_MAIN = f"{CORE}/blob/main"
 CORE_RAW = f"https://raw.githubusercontent.com/{OWNER}/core-10/main"
-CALCULUS = "/calculus/"
+CALCULUS = "/atlas/calculus/"
 FAMILIES = {
     "software-defined-laboratory": ("Software-Defined Laboratory", "Make instruments and experiments work across hardware, dashboards, and AI clients."),
     "core-10": ("CORE 10", "Teach science with ordinary phenomena and real measurements."),
@@ -240,7 +240,7 @@ def exhibits():
          "../cutebot-motion-evidence/media/cutebot-card.webp", 900, 500),
         ("Mathematics", CALCULUS, "Ten Problems That Teach Calculus",
          "Start with the cart that reverses direction. Learn why total distance and net change are not the same thing.",
-         "/calculus/assets/calculus-tangent-cover.svg", 1600, 800),
+         "../calculus/calculus-tangent-cover.svg", 1600, 800),
         ("Curriculum", "../core-10/", "CORE 10",
          "Use an ordinary cup of water to distinguish the heat it gains from the electricity an appliance uses.",
          "../assets/core10-cover.svg", 1600, 800),

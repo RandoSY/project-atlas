@@ -12,7 +12,7 @@ th,td{padding:.55rem .7rem;border-bottom:1px solid #c7d4ce;text-align:left!impor
 thead{background:#e6eee7}
 code{overflow-wrap:anywhere}
 .search-options{display:flex;gap:.7rem 1.25rem;flex-wrap:wrap;align-items:end}
-.search-options label{display:block;font-weight:600}
+.search-options label{display:block;font-weight:600;margin-bottom:.25rem}
 input,select{display:block;box-sizing:border-box;font:inherit;max-width:100%;padding:.35rem .5rem;border:1px solid #66817d;border-radius:.25rem;background:#fff;color:#172b2c}
 #repo-search{width:min(22rem,80vw)}
 #repo-list{padding-left:1.25rem}
