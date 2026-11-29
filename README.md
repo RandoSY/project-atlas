@@ -28,6 +28,8 @@ The new framework complements the existing estate map and does not change protec
 
 ## Start here
 
+- [Project Atlas: The Big Ideas — Executive Summary, 28 November 2026](https://randosy.github.io/project-atlas/atlas/executive-summary/2026-11-28/) — dated assessment of the intellectual foundations, significance, limitations and next steps.
+
 - [`IDEA_PRESERVATION_PRINCIPLE.md`](IDEA_PRESERVATION_PRINCIPLE.md) — the governing archival rule.
 - [`IDEA_INDEX.md`](IDEA_INDEX.md) — canonical map of the durable ideas across the estate.
 - [`IDEA_CARD_TEMPLATE.md`](IDEA_CARD_TEMPLATE.md) — preservation record for individual ideas and systems.
