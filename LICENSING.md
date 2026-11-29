@@ -10,7 +10,7 @@ As of this date, GitHub detects **no license** in any canonical Project Atlas es
 
 | Material | Proposed license | Reason |
 |---|---|---|
-| Source code, firmware, scripts, workflows | **MIT** ([LICENSE](LICENSE)) | Permissive and simple. Already used by `historical-computing/atlas8-pdp8` and several estate source repositories. |
+| Source code, firmware, scripts, workflows | **MIT** (a `LICENSE` file will be added once adopted) | Permissive and simple. Already used by `historical-computing/atlas8-pdp8` and several estate source repositories. |
 | Text, manuals, papers, curricula, illustrations, comics, photos and data created by the author | **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/) | Allows reuse and adaptation, and requires attribution. This protects credit while allowing continuation. |
 
 Alternatives the owner may prefer:

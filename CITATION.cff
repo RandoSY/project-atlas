@@ -11,7 +11,7 @@ authors:
     alias: RandoSY
 repository-code: "https://github.com/RandoSY/project-atlas"
 url: "https://randosy.github.io/project-atlas/atlas/"
-license: MIT
+# license: MIT   # set once the owner adopts a license (see LICENSING.md)
 abstract: >-
   Project Atlas is the public map, governance record and exhibition of a body
   of work in physical computing, science and engineering education,
