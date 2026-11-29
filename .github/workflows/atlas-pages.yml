@@ -294,6 +294,87 @@ jobs:
               print(f'Handbook v{version}: {len(pdf.pages)} pages; {len(p.images)} image placements; {target.stat().st_size} bytes; SHA256 {digest}')
           (root / 'SHA256SUMS.txt').write_text(''.join(checksums), encoding='utf-8')
           PY
+      - name: Audit v2.0.7 handbook resource links and rendered graphics
+        run: |
+          python3 -m pip install --disable-pip-version-check pymupdf pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit, unquote
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          from concurrent.futures import ThreadPoolExecutor
+          import json, fitz
+          from PIL import Image, ImageDraw
+          root = Path('_site')
+          handbook = root / 'atlas/handbook'
+          source = handbook / 'index.html'
+          if 'v2.0.7' not in source.read_text(encoding='utf-8'):
+              raise SystemExit(0)
+          public = 'https://randosy.github.io/project-atlas/'
+          class Resources(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs, self.ids = [], set()
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get('id'):
+                      self.ids.add(a['id'])
+                  for attr in ('href', 'src'):
+                      if a.get(attr):
+                          self.refs.append(a[attr])
+          def parse(p):
+              parser = Resources()
+              parser.feed(p.read_text(encoding='utf-8'))
+              return parser
+          refs = sorted(set(parse(source).refs))
+          def check(ref):
+              absolute = urljoin(public + 'atlas/handbook/', ref)
+              u = urlsplit(absolute)
+              if absolute.startswith(public):
+                  target = root / unquote(u.path.removeprefix('/project-atlas/'))
+                  if target.is_dir():
+                      target = target / 'index.html'
+                  if not target.is_file():
+                      return {'ref': ref, 'status': 'missing staged resource'}
+                  if u.fragment and target.suffix == '.html' and unquote(u.fragment) not in parse(target).ids:
+                      return {'ref': ref, 'status': 'missing fragment'}
+                  return {'ref': ref, 'status': 'staged resource OK'}
+              try:
+                  request = Request(absolute, headers={'User-Agent': 'Project-ATLAS-link-audit/1.0', 'Range': 'bytes=0-1023'})
+                  with urlopen(request, timeout=10) as response:
+                      return {'ref': ref, 'status': 'HTTP ' + str(response.status)}
+              except HTTPError as exc:
+                  return {'ref': ref, 'status': 'HTTP ' + str(exc.code)}
+              except Exception as exc:
+                  return {'ref': ref, 'status': 'unverified: ' + str(exc)[:160]}
+          with ThreadPoolExecutor(max_workers=10) as pool:
+              results = list(pool.map(check, refs))
+          (handbook / 'v2.0.7-link-audit.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
+          for result in results:
+              print(result['status'], result['ref'])
+          pdf = fitz.open(handbook / 'Project_Atlas_Successors_Curriculum_Handbook_v2.0.7.pdf')
+          qa = Path('handbook-qa')
+          qa.mkdir(exist_ok=True)
+          for start in range(0, len(pdf), 5):
+              sheet = Image.new('RGB', (1500, 450), 'white')
+              draw = ImageDraw.Draw(sheet)
+              for index in range(start, min(start+5, len(pdf))):
+                  page = pdf[index]
+                  pix = page.get_pixmap(matrix=fitz.Matrix(.45, .45), alpha=False)
+                  tile = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+                  tile.thumbnail((286, 420))
+                  x = (index-start)*300 + (300-tile.width)//2
+                  sheet.paste(tile, (x, 20))
+                  draw.text((x, 3), f'Page {index+1}', fill='black')
+              sheet.save(qa / f'pages-{start+1:02d}-{min(start+5, len(pdf)):02d}.png')
+          (qa / 'link-audit.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: successor-handbook-v2.0.7-qa
+          path: handbook-qa/
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
