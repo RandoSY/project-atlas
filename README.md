@@ -8,6 +8,10 @@ The governing questions are: **How much? Enough?** Measure reality, then judge s
 
 The estate is **not a file backup. It is an idea backup.** Files, repositories, manuals, code, comics, experiments, and validation records are evidence containers whose purpose is to preserve enough meaning for the work to survive its original author.
 
+## ATLAS Core — common infrastructure
+
+[ATLAS Core v0.1.0](atlas-core/README.md) establishes the shared measurement, analysis, calibration and publication foundation. [Architecture and integration](atlas-core/docs/ARCHITECTURE.md) maps the existing instruments to shared capabilities. The browser workbench supports synthetic reference sessions and imported MathBot motion evidence; live adapters remain planned.
+
 ## Visit the public exhibition
 
 **[Open Project Atlas](https://randosy.github.io/project-atlas/atlas/)** — scientific inquiry, STEM education, low-cost instrumentation, robotics, human performance and open research exhibits. The GitHub Pages exhibition is the public entry point; this repository preserves the source and intellectual lineage.
