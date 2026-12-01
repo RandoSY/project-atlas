@@ -48,6 +48,14 @@ jobs:
               assert (src / 'circuits-to-genomes/media' / name).stat().st_size > 0, name
           assert not any(p.is_symlink() for p in src.rglob('*')), 'Review symlinks before publishing'
           shutil.copytree(src, out / 'atlas')
+          tiny = out / 'atlas/tiny-to-titan'
+          with zipfile.ZipFile(tiny / 'from-tiny-to-titan-v0.1.zip', 'w', compression=zipfile.ZIP_DEFLATED) as z:
+              for f in sorted((tiny / 'source').glob('*')):
+                  if f.is_file():
+                      z.write(f, 'from-tiny-to-titan-v0.1/' + f.name)
+          with zipfile.ZipFile(tiny / 'from-tiny-to-titan-v0.1.zip') as z:
+              assert z.testzip() is None and len(z.namelist()) == 7
+
           # Install the exact versioned Open Lab download package from the repository.
           release = Path('web/releases/catalase-open-lab/v1.1/Catalase_Open_Lab_v1.1.zip')
           data = release.read_bytes()
