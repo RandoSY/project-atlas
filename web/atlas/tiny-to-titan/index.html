@@ -6,8 +6,36 @@
 <header><p class="tk">PROJECT ATLAS · RANDALL S. YOUNG · EXPERIENCE BEFORE EQUATION</p><h1>From Tiny to Titan</h1><p class="dek">One algorithm. Two architectures. One computational principle.</p><p>What survives when the computer changes from an eight-pin chip to a scientific GPU? Test the same binary rule on radically different hardware, then scale the computation.</p></header>
 <img class="hero" src="cover.svg" width="1200" height="620" alt="Schematic ATtiny85 and NVIDIA GPU, linked by a shared C++ binary rule.">
 <nav class="path" aria-label="Learning progression"><a href="../one-bit/"><small>01 · Foundation</small>1-Bit Curriculum →</a><strong><small>02 · Bridge</small>From Tiny to Titan</strong><a href="../circuits-to-genomes/"><small>03 · Research</small>Circuits to Genomes →</a></nav>
-<p class="note"><strong>Exhibit v0.1 · 1 December 2026.</strong> Interactive model and C++ source provided. Desktop reference previously verified; AVR and CUDA builds and physical execution still pending. No GPU speed or biological result is claimed.</p>
-<div class="ttabs" role="tablist" aria-label="Exhibit sections"><button role="tab" id="tab-explore" aria-controls="explore" aria-selected="true" data-tab="explore">Explore</button><button role="tab" id="tab-build" aria-controls="build" aria-selected="false" data-tab="build">Build &amp; run</button><button role="tab" id="tab-evidence" aria-controls="evidence" aria-selected="false" data-tab="evidence">Verify &amp; scale</button><button role="tab" id="tab-research" aria-controls="research" aria-selected="false" data-tab="research">Research connection</button></div>
+<p class="note"><strong>Exhibit v0.1 · 1 December 2026.</strong> Online Wokwi and Colab exercise, interactive model and C++ source provided. Desktop reference previously verified; AVR and CUDA builds and physical execution still pending. No GPU speed or biological result is claimed.</p>
+<div class="ttabs" role="tablist" aria-label="Exhibit sections"><button role="tab" id="tab-online" aria-controls="online" aria-selected="true" data-tab="online">Online lab</button><button role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" data-tab="explore">Explore</button><button role="tab" id="tab-build" aria-controls="build" aria-selected="false" data-tab="build">Build &amp; run</button><button role="tab" id="tab-evidence" aria-controls="evidence" aria-selected="false" data-tab="evidence">Verify &amp; scale</button><button role="tab" id="tab-research" aria-controls="research" aria-selected="false" data-tab="research">Research connection</button></div>
+<section class="tp" id="online" role="tabpanel" aria-labelledby="tab-online"><p class="tk">START HERE · ZERO HARDWARE REQUIRED</p><h2>Two online laboratories. One experiment.</h2><p>Run actual AVR firmware in Wokwi’s ATtiny85 simulator, then execute compiled CUDA C++ on a real cloud GPU. Use identical initial conditions and compare every cell. The local browser model remains a separate prediction tool.</p><div class="tiles"><article class="tile"><p class="tk">01 / TINY · SIMULATED AVR</p><h3>Wokwi</h3><p>Open a new ATtiny85 project. In Library Manager add <strong>TinyDebug</strong> (or create libraries.txt containing TinyDebug). Replace sketch.ino with the code below. Press Start Simulation. No virtual wiring is needed: TinyDebug uses the simulator’s built-in monitor. Copy the 32 output rows.</p><a class="action" href="https://wokwi.com/projects/new/attiny85">Launch Wokwi →</a> <a href="online/sketch.ino" download>Download sketch</a> · <a href="online/libraries.txt" download>Library file</a></article><article class="tile"><p class="tk">02 / TITAN · ACTUAL GPU</p><h3>Google Colab</h3><p>Open the notebook, choose Runtime → Change runtime type → GPU, and run cells in order. Free allocation depends on quota and availability; a T4 is enough. An H100 is optional, not guaranteed. The notebook detects your GPU and compiles the same C++ rule using nvcc.</p><a class="action" href="https://colab.research.google.com/github/RandoSY/project-atlas/blob/atlas-web-preview/web/atlas/tiny-to-titan/online/tiny-to-titan.ipynb">Open CUDA notebook →</a> <a href="online/tiny-to-titan.ipynb" download>Download notebook</a></article></div><h3>Copy into Wokwi: sketch.ino</h3><details><summary>Show the complete AVR C++ program</summary><pre><code>#include &lt;TinyDebug.h&gt;
+#include &lt;stdint.h&gt;
+#ifdef __CUDACC__
+#define BOTH __host__ __device__
+#else
+#define BOTH
+#endif
+// Inputs must be 0 or 1. All architectures use this exact function.
+BOTH inline uint8_t next_cell(uint8_t l, uint8_t c, uint8_t r, uint8_t rule) {
+    return (rule &gt;&gt; ((l &lt;&lt; 2) | (c &lt;&lt; 1) | r)) &amp; 1u;
+}
+
+static uint8_t a[65]={}, b[65]={};
+void setup() {
+  Debug.begin();
+  a[32]=1;
+  uint8_t *current=a, *next=b;
+  for(uint8_t t=0;t&lt;32;t++) {
+    for(uint8_t i=0;i&lt;65;i++) Debug.print(current[i]?'#':'.');
+    Debug.println();
+    if(t==31) break;
+    for(uint8_t i=0;i&lt;65;i++)
+      next[i]=next_cell(i?current[i-1]:0,current[i],i&lt;64?current[i+1]:0,30);
+    uint8_t* tmp=current; current=next; next=tmp;
+  }
+}
+void loop() {}
+</code></pre></details><p>Use the Verify &amp; Scale tab to check captured Wokwi output, or paste it into the final notebook cell to compare directly with the actual GPU result. Then run the billion-update scaling experiment.</p><p class="note"><strong>Validation status:</strong> provider capabilities confirmed from their documentation; this specific sketch and notebook have not yet been executed in Wokwi or Colab. No timing comparison between simulated AVR and physical GPU is valid. Free GPU access is subject to availability.</p><p class="fine"><a href="https://docs.wokwi.com/parts/wokwi-attiny85">Wokwi ATtiny85 documentation</a> · <a href="https://research.google.com/colaboratory/faq.html">Colab GPU policy</a> · <a href="https://www.kaggle.com/docs/notebooks">Alternative: Kaggle notebooks</a></p></section>
 <section class="tp" id="explore" role="tabpanel" aria-labelledby="tab-explore"><p class="tk">01 / CAPTURE · PREDICT BEFORE COMPUTING</p><h2>Complexity from three bits</h2><p>A cellular automaton updates each cell from its left neighbor, itself and its right neighbor. Rule 30 maps the eight possible neighborhoods to a binary output. Start with a single active center cell and a zero-valued exterior. All cells update simultaneously from the previous row.</p>
 <div class="controls"><label>Rule <select id="rule"><option>30</option><option>90</option><option>110</option></select></label><label>Initial state <select id="seed"><option value="single">Single center</option><option value="alternating">Alternating bits</option></select></label><button id="reset">Reset</button><button id="export">Download pattern</button></div>
 <figure><canvas id="pattern" width="650" height="320" aria-label="Cellular automaton grid of 65 cells by 32 generations">Cellular automaton pattern. Download the reference text for an accessible representation.</canvas><figcaption>65 columns · 32 rows including the seed · dark = 1 · time runs downward. Browser calculation, not measured AVR or GPU output.</figcaption></figure><output id="pattern-stats" aria-live="polite"></output><div class="tiles"><article class="tile"><h3>Truth table</h3><div id="truth" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;font-family:monospace"></div></article><article class="tile"><h3>Ask first</h3><p>Which rules create a repeating pattern? Which produce irregular structure? Does the physical computer determine the pattern, or does the specified rule?</p></article></div>
