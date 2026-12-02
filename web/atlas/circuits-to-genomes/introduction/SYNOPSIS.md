@@ -123,7 +123,7 @@ All of this is aimed at the same underlying question. Our experiments so far are
 
 [Try the Chemical BIOS experiment on Atlas](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/chemical-startup/) — the latest deployment was still pending at our previous check.
 
-[Read the scientific paper](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/The_Architectural_Bootstrap_v1.0.pdf)
+[Read the corrected scientific paper (v1.0.1)](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/The_Architectural_Bootstrap_v1.0.1.pdf)
 
 ---
 
