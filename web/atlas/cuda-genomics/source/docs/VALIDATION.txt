@@ -1,8 +1,0 @@
-BUILD VALIDATION | v1.0 | 2026-12-02
-Environment: Linux, NumPy 2.3.5, Matplotlib 3.10.8.
-PASS: exact CPU sum of squares = 333332833333500000.
-PASS: four unittest cases (census, window slicing, enumerated small-null comparison, seed reproducibility).
-PASS: complete CLI smoke runs, 30 trials, width 100, synthetic 4000-base fixture: both shuffle and hypergeom; each produced JSON, two CSVs and three PNGs.
-NOT RUN: live NCBI genome download or full E. coli 1000-trial run in this build environment.
-NOT RUN: Windows command scripts, CuPy installation, physical Quadro M4000, GPU benchmark.
-User-provided earlier genome census is recorded as a reference check, not an independently reproduced build result.
