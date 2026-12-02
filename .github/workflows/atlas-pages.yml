@@ -211,19 +211,19 @@ jobs:
                   if tag == 'img':
                       self.images.append(dict(attrs)['src'])
           checksums = []
-          for version, source_name in [('1.1', 'index_v1.1_archive.html'), ('1.2', 'index_v1.2_archive.html'), ('1.2.1', 'index_v1.2.1_archive.html'), ('1.3', 'index_v1.3_archive.html'), ('2.0', 'index_v2.0_archive.html'), ('2.0.1', 'index_v2.0.1_archive.html'), ('2.0.2', 'index_v2.0.2_archive.html'), ('2.0.3', 'index_v2.0.3_archive.html'), ('2.0.4', 'index_v2.0.4_archive.html'), ('2.0.5', 'index_v2.0.5_archive.html'), ('2.0.6', 'index_v2.0.6_archive.html'), ('2.0.7', 'index_v2.0.7_archive.html'), ('2.0.8', 'index.html')]:
+          for version, source_name in [('1.1', 'index_v1.1_archive.html'), ('1.2', 'index_v1.2_archive.html'), ('1.2.1', 'index_v1.2.1_archive.html'), ('1.3', 'index_v1.3_archive.html'), ('2.0', 'index_v2.0_archive.html'), ('2.0.1', 'index_v2.0.1_archive.html'), ('2.0.2', 'index_v2.0.2_archive.html'), ('2.0.3', 'index_v2.0.3_archive.html'), ('2.0.4', 'index_v2.0.4_archive.html'), ('2.0.5', 'index_v2.0.5_archive.html'), ('2.0.6', 'index_v2.0.6_archive.html'), ('2.0.7', 'index_v2.0.7_archive.html'), ('2.0.8', 'index_v2.0.8_archive.html'), ('2.0.9', 'index.html')]:
               source = root / source_name
               p = Images()
               p.feed(source.read_text(encoding='utf-8'))
-              assert len(p.images) == {'1.3': 37, '2.0': 47, '2.0.1': 37, '2.0.2': 25, '2.0.3': 25, '2.0.4': 25, '2.0.5': 25, '2.0.6': 26, '2.0.7': 26, '2.0.8': 26}.get(version, 36), (version, 'Missing handbook illustrations')
-              if version in ('2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '2.0.8'):
+              assert len(p.images) == {'1.3': 37, '2.0': 47, '2.0.1': 37, '2.0.2': 25, '2.0.3': 25, '2.0.4': 25, '2.0.5': 25, '2.0.6': 26, '2.0.7': 26, '2.0.8': 26, '2.0.9': 27}.get(version, 36), (version, 'Missing handbook illustrations')
+              if version in ('2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '2.0.8', '2.0.9'):
                   assert len(set(p.images)) == len(p.images), 'Repeated exhibit illustration'
               for src in p.images:
                   assert not urlsplit(src).scheme, src
                   asset = root / src
                   assert asset.is_file() and asset.stat().st_size > 0, src
               target = root / f'Project_Atlas_Successors_Curriculum_Handbook_v{version}.pdf'
-              if version in ('2.0.7', '2.0.8'):
+              if version in ('2.0.7', '2.0.8', '2.0.9'):
                   import re, html
                   from urllib.parse import urljoin
                   markup = source.read_text(encoding='utf-8')
@@ -238,7 +238,7 @@ jobs:
               else:
                   HTML(filename=str(source.resolve())).write_pdf(str(target))
               pdf = PdfReader(target)
-              assert len(pdf.pages) == {'1.3': 19, '2.0': 24, '2.0.1': 24, '2.0.2': 24, '2.0.3': 24, '2.0.4': 24, '2.0.5': 24, '2.0.6': 25, '2.0.7': 25, '2.0.8': 25}.get(version, 18), f'Unexpected handbook v{version} pagination: {len(pdf.pages)}'
+              assert len(pdf.pages) == {'1.3': 19, '2.0': 24, '2.0.1': 24, '2.0.2': 24, '2.0.3': 24, '2.0.4': 24, '2.0.5': 24, '2.0.6': 25, '2.0.7': 25, '2.0.8': 25, '2.0.9': 26}.get(version, 18), f'Unexpected handbook v{version} pagination: {len(pdf.pages)}'
               assert target.stat().st_size > 200000, 'PDF unexpectedly small'
               assert 'Successor' in (pdf.pages[0].extract_text() or '')
               assert 'Keep the ideas alive' in (pdf.pages[-1].extract_text() or '')
@@ -250,7 +250,7 @@ jobs:
                   lunar = pdf.pages[9].extract_text() or ''
                   assert 'From Parallax to Picoseconds' in lunar and 'Evidence of understanding' in lunar, 'Lunar lab missing or split'
                   assert 'Software-Defined Laboratory' in (pdf.pages[10].extract_text() or ''), 'Lunar lab overflow'
-              if version in ('2.0', '2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '2.0.8'):
+              if version in ('2.0', '2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '2.0.8', '2.0.9'):
                   expected = {
                       1: 'Successor', 2: 'Five levels. One method.',
                       3: 'LEVEL 1 / DISCOVER', 4: 'Begin with the world',
@@ -265,29 +265,36 @@ jobs:
                       21: 'Mathematics becomes necessary', 22: 'From Circuits to Genomes',
                       23: 'The 24-week learning itinerary', 24: 'Keep the ideas alive',
                   }
-                  if version in ('2.0.6', '2.0.7', '2.0.8'):
+                  if version in ('2.0.6', '2.0.7', '2.0.8', '2.0.9'):
                       expected = {number + (number >= 17): phrase for number, phrase in expected.items()}
                       expected[17] = 'From eight switches to Jupiter'
+                  if version == '2.0.9':
+                      expected = {number + (number >= 21): phrase for number, phrase in expected.items()}
+                      expected[21] = 'Psychomotor Performance Laboratory'
                   import re
                   for number, phrase in expected.items():
                       content = re.sub(r'\s+', ' ', pdf.pages[number-1].extract_text() or '')
                       assert phrase.casefold() in content.casefold(), f'v2.0 page {number}: missing {phrase}'
-                  for number in ((3, 7, 13, 19, 21) if version in ('2.0.6', '2.0.7', '2.0.8') else (3, 7, 13, 18, 20)):
+                  for number in ((3, 7, 13, 19, 22) if version == '2.0.9' else (3, 7, 13, 19, 21) if version in ('2.0.6', '2.0.7', '2.0.8', '2.0.9') else (3, 7, 13, 18, 20)):
                       content = pdf.pages[number-1].extract_text() or ''
                       assert 'learning objectives' in content.casefold() and 'ready for the next level?' in content.casefold(), f'Incomplete division page {number}'
-              if version in ('2.0.5', '2.0.6', '2.0.7', '2.0.8'):
+              if version in ('2.0.5', '2.0.6', '2.0.7', '2.0.8', '2.0.9'):
                   lunar = ' '.join((pdf.pages[11].extract_text() or '').lower().split())
                   assert 'tidal locking' in lunar and 'chair-orbit demonstration' in lunar and 'corner cubes' in lunar, 'Lunar teaching addition missing'
-              if version in ('2.0.6', '2.0.7', '2.0.8'):
+              if version in ('2.0.6', '2.0.7', '2.0.8', '2.0.9'):
                   elf = ' '.join((pdf.pages[16].extract_text() or '').casefold().split())
                   assert all(phrase in elf for phrase in ('from eight switches to jupiter', 'evidence of understanding', 'galileo', '7b 00')), 'ELF lab missing or split'
-              if version in ('2.0.7', '2.0.8'):
+              if version in ('2.0.7', '2.0.8', '2.0.9'):
                   whole = ' '.join(' '.join((page.extract_text() or '').split()) for page in pdf.pages)
                   for phrase in ('Functional Inheritance Matrix', 'LINC functional comparison', 'Two-experiment Quick Start', 'Programming guide v1.0'):
                       assert phrase.casefold() in whole.casefold(), f'v2.0.7 missing {phrase}'
-              if version == '2.0.8':
-                  for number in (2, 3, 15, 24):
+              if version in ('2.0.8', '2.0.9'):
+                  for number in (2, 3, 15, 25 if version == '2.0.9' else 24):
                       assert '1-Bit Curriculum' in re.sub(r'\s+', ' ', pdf.pages[number-1].extract_text() or ''), f'1-Bit Curriculum missing on page {number}'
+              if version == '2.0.9':
+                  psych = ' '.join((pdf.pages[20].extract_text() or '').split()).casefold()
+                  for phrase in ('Psychomotor Performance Laboratory', '61 assembly instruction words', '732 executable bits', 'IQR and MAD', '10 ms resolution', 'Evidence of understanding'):
+                      assert phrase.casefold() in psych, f'Psychomotor field lab missing: {phrase}'
               digest = hashlib.sha256(target.read_bytes()).hexdigest()
               checksums.append(digest + '  ' + target.name + '\n')
               print(f'Handbook v{version}: {len(pdf.pages)} pages; {len(p.images)} image placements; {target.stat().st_size} bytes; SHA256 {digest}')
@@ -315,7 +322,7 @@ jobs:
           print(f'Quick Start: {len(pdf.pages)} pages; {target.stat().st_size} bytes')
           PY
           python3 tools/audit_atlas_site.py _site
-      - name: Audit v2.0.8 handbook resource links and rendered graphics
+      - name: Audit v2.0.9 handbook resource links and rendered graphics
         run: |
           python3 -m pip install --disable-pip-version-check pymupdf pillow
           python3 - <<'PY'
@@ -330,7 +337,7 @@ jobs:
           root = Path('_site')
           handbook = root / 'atlas/handbook'
           source = handbook / 'index.html'
-          if 'v2.0.8' not in source.read_text(encoding='utf-8'):
+          if 'v2.0.9' not in source.read_text(encoding='utf-8'):
               raise SystemExit(0)
           public = 'https://randosy.github.io/project-atlas/'
           class Resources(HTMLParser):
@@ -371,10 +378,10 @@ jobs:
                   return {'ref': ref, 'status': 'unverified: ' + str(exc)[:160]}
           with ThreadPoolExecutor(max_workers=10) as pool:
               results = list(pool.map(check, refs))
-          (handbook / 'v2.0.8-link-audit.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
+          (handbook / 'v2.0.9-link-audit.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
           for result in results:
               print(result['status'], result['ref'])
-          pdf = fitz.open(handbook / 'Project_Atlas_Successors_Curriculum_Handbook_v2.0.8.pdf')
+          pdf = fitz.open(handbook / 'Project_Atlas_Successors_Curriculum_Handbook_v2.0.9.pdf')
           qa = Path('handbook-qa')
           qa.mkdir(exist_ok=True)
           for start in range(0, len(pdf), 5):
@@ -393,7 +400,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: successor-handbook-v2.0.8-qa
+          name: successor-handbook-v2.0.9-qa
           path: handbook-qa/
           if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v4
