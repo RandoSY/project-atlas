@@ -54,3 +54,10 @@ The `atlas-web-preview` branch publishes the public site through `.github/workfl
 ## Measurement
 
 Record weekly dates, indexed pages, impressions, clicks, top search queries, top exhibit pages, referring sites, and meaningful feedback. Treat absent analytics as unknown, not zero. No paid advertising, automated spam, or traffic guarantees.
+
+## Implementation checkpoint — 1 December 2026 (US Eastern)
+
+- Verified public sitemap and homepage through an external fetch. The sitemap service reported 54 URLs; homepage canonical and Open Graph metadata were present. This is not evidence of Google indexing.
+- Added contextual links to the GitHub Pages exhibition in ten public upstream README files: circuits-to-genomes, core-10, software-defined-laboratory, bargain-bin-robotics, computing-observatories, measured-world-lab, nugget-physical-computing, embedded-tools, works-and-publications, and architectural-economy. Replaced the obsolete Catalase Open Lab host in the circuits-to-genomes README.
+- Updated the homepage title and description on the publishing branch (commit 8021beef79b740e2c3e5e0992d66c2625c077c22); deployment of that change is not yet independently confirmed.
+- Google Search Console verification and sitemap submission are pending owner account connection. Bing, Medium, YouTube, Zenodo and ORCID account actions remain pending. Do not publish unreviewed research as established results or promote IAS.
