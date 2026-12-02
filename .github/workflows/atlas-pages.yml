@@ -70,6 +70,8 @@ jobs:
                   (dest / name).write_bytes(z.read('catalase_open_lab/' + name))
           (dest / 'SHA256SUMS.txt').write_text(''.join(hashlib.sha256((dest / name).read_bytes()).hexdigest() + '  ' + name + '\n' for name in [release.name, *names]), encoding='utf-8')
           (out / '.nojekyll').touch()
+          # Google Search Console ownership verification for the project URL prefix.
+          (out / 'googlef3b1a8b3ca34815e.html').write_text('google-site-verification: googlef3b1a8b3ca34815e.html\n', encoding='utf-8')
           (out / 'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=atlas/"><title>Project Atlas</title><a href="atlas/">Open Project Atlas</a></html>', encoding='utf-8')
           for p in (out / 'atlas').rglob('*'):
               if not p.is_file() or p.suffix.lower() not in {'.html','.css','.js','.mjs','.json','.svg','.xml','.webmanifest'}:
