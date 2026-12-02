@@ -1,0 +1,28 @@
+PROJECT ATLAS | FROM SILICON TO DNA | v1.0
+Windows 11 / Python 3.12 / optional Quadro M4000
+
+1. Extract this entire ZIP to C:\codetest\Atlas_CUDA_Genomics.
+2. Open PowerShell in that folder. Install 64-bit Python 3.12 if absent.
+3. Run: .\setup_cpu.cmd
+4. Run: .\run_cpu.cmd --trials 10 --show
+5. Close the three plot windows. Run: .\run_cpu.cmd --trials 1000
+6. Run optimized CPU experiment: .\run_cpu.cmd --method hypergeom --trials 1000
+7. After installing your GPU and NVIDIA R580 driver / CUDA 12.9 toolkit:
+   .\setup_gpu.cmd
+   .\run_gpu.cmd --trials 10
+   .\run_gpu.cmd --trials 1000
+
+The first genome run downloads the NCBI reference genome and caches it in data/.
+If you already saved its FASTA, copy it as data\NC_000913.3.fasta.
+All results (JSON, CSV, PNG) are saved in unique results subfolders.
+No GPU or internet? Run the offline synthetic test:
+  .\run_cpu.cmd --fasta tests\synthetic.fasta --width 100 --trials 30
+This fixture is NOT biological data. Do not report its results as science.
+Read the online exhibit operator instructions for installation, methods, acceptance and interpretation.
+
+CPU tests passed in the build environment; Windows and physical CUDA tests pending.
+
+Optional benchmark comparison: pass explicit result-directory paths to
+  .venv\Scripts\python.exe compare_runs.py results\<CPU-run> results\<GPU-run>
+Use actual folder names (no angle brackets). Add three runs for each configuration
+for median timings. This tool checks sequence hash, trial count, width and seed.
