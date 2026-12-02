@@ -1,0 +1,2 @@
+f281734c38d5138db49cff7a0dd2369f8dedd1ba7a3229750156ceb8fea18575  Atlas_CUDA_Genomics_v1.0.zip
+b3668936d1f86ca66d624dd5d2de4f9d7b372851c3d1380a60b5b41ce0542c55  Operator_Guide.pdf
