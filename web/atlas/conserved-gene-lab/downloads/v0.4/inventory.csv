@@ -1,0 +1,12 @@
+ecoli_gene,human_gene,ecoli_historical,ecoli_current,human_accession,published_identity,computed_identity,ecoli_coverage,human_coverage,passes,control_passes,status
+guaC,GMPR2,P15344,P60560,Q9P2T1,68,69.0962,98.8473,98.2759,true,0,measured
+gapA,GAPDH,P06977,P0A9B2,P04406,66,66.0606,99.0937,98.2090,true,0,measured
+sucD,SUCLG1,P07459,P0AGE9,P53597,66,66.8990,97.5779,82.9480,true,0,measured
+pgi,GPI,P11537,P0A6T1,P06744,64,64.8452,98.7250,98.3871,true,0,measured
+fumC,FH,P05042,P05042,P07954,60,60.6061,98.5011,90.3922,true,0,measured
+mdh,MDH2,P06994,P61889,P40926,58,58.5209,99.0385,91.4201,true,0,measured
+galT,GALT,P09148,P09148,P07902,56,56.5598,97.7011,90.5013,true,0,measured
+kbl,GCAT,P07912,P0AB77,O75600,55,55.2430,97.7387,92.6014,true,0,measured
+eno,ENO3,P08324,P0A6P9,P13929,55,55.4779,97.4537,97.4654,true,0,measured
+sdhA,SDHA,P10444,P0AC41,P31040,55,55.4945,92.6871,81.7771,true,0,measured
+gabD,ALDH5A1,P25526,P25526,P51649,55,55.6485,98.3402,88.9720,true,0,measured
