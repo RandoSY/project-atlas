@@ -1,0 +1,10 @@
+{
+  "samples": 8,
+  "columns": 16578,
+  "pairs": 28,
+  "cpu_seconds": 0.0006874210000091807,
+  "input_sha256": "e64a72a67a9b907e0e240103a7fde85faea9f15bba7d7587197c36fea211c014",
+  "minimum_callable_fraction": 0.8,
+  "excluded_pairs": 0,
+  "tree_written": true
+}
