@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: atlas-web-preview
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Configure Pages
         id: pages
@@ -421,3 +421,38 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published Atlas portal and handbook
+        env:
+          PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.parse import urljoin
+          import os, time
+          base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
+          expected = {
+              'atlas/': ('Choose something to investigate', 'Atlas portal v4', 'v2.0.10'),
+              'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
+              'atlas/handbook/': ('v2.0.10', 'Your First Experiment in Computational Biology'),
+          }
+          for attempt in range(12):
+              failed = []
+              for path, markers in expected.items():
+                  url = urljoin(base, path)
+                  try:
+                      req = Request(url + '?verify=' + os.environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache', 'User-Agent':'Project-Atlas-release-verifier/1.0'})
+                      with urlopen(req, timeout=15) as response:
+                          body = response.read().decode('utf-8')
+                      if not all(m in body for m in markers):
+                          failed.append(path + ': stale or unexpected content')
+                      else:
+                          print('Verified public page:', url, flush=True)
+                  except Exception as exc:
+                      failed.append(path + ': ' + str(exc))
+              if not failed:
+                  break
+              print('Public verification pending:', '; '.join(failed), flush=True)
+              if attempt == 11:
+                  raise SystemExit('Public site did not return the expected release')
+              time.sleep(10)
+          PY
