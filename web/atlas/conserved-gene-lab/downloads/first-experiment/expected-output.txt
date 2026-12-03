@@ -1,0 +1,7 @@
+Proteins: P05042 (467 residues), P07954 (510 residues)
+Actual proteins: 280/462 identical = 60.61%
+Coverage: 98.50% and 90.39%
+Criterion: MET
+Shuffled control: 22/85 identical = 25.88%
+Coverage: 18.20% and 15.10%
+Criterion: NOT MET
