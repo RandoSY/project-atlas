@@ -43,4 +43,4 @@ python experiment.py another.fa
 Write a hypothesis before running. Record data sources, identity, coverage, control and conclusion, including any negative result. Does the evidence support your prediction? A failure to meet this threshold is not proof of no evolutionary relationship.
 
 ## Stop here
-You have completed an authentic, small computational-biology experiment. No requirement to continue. The [11-pair research benchmark](../v0.4/README.md) and GPU work are optional, separate investigations.
+You have completed an authentic, small computational-biology experiment. No requirement to continue. The [11-pair research benchmark](https://randosy.github.io/project-atlas/atlas/conserved-gene-lab/research.html) and GPU work are optional, separate investigations.
