@@ -1,6 +1,10 @@
 # Conserved Gene Laboratory v0.3 — From bacteria to humans
 **2026-12-03 · Paper 1 empirical protocol and educational exercise · review release**
 
+## Primary deliverable — conserved protein inventory
+
+[Reference inventory CSV](reference_inventory.csv) · [First independent real-sequence result and reproduction instructions](REFERENCE_VALIDATION.md). Eleven historical literature comparisons; fumarase independently calculated at 60.61% versus published 60%. Ten other pairs and full proteome remain pending.
+
 ## Research question
 What fraction of the representative proteins of E. coli K-12 MG1655 has a detectable human homolog, at what identity and coverage, and which cellular functions are preferentially retained? Modern E. coli is not the ancestor of humans; similarity alone does not establish orthology, transfer, or equivalent function. The computer comparison is a motivating analogy, not evidence of a biological mechanism.
 
@@ -34,6 +38,6 @@ Publish: archive raw and derived outputs plus hashes, methods and negative resul
 7. Submit a reproducibility report: question, provenance, methods, measured results, uncertainty, limitations and next test.
 
 ## Evidence status
-The archived v0.2 README records synthetic CPU/simulator tests and the investigator reported 2,065,200 CPU screen comparisons in 2.001 seconds. Neither is a validated full proteome scan. No actual conservation counts, full-proteome BLASTP run or physical GPU speedup are asserted by this release. The new inventory script includes a self-test; independent execution is required. Paper 1 v15 is preserved; the [prospective empirical addendum](../../../papers/01-architectural-economy/EMPIRICAL_REFOCUS_2026-12-03.md) documents the author-approved direction. Do not present the new hypothesis as a finding.
+The archived v0.2 README records synthetic CPU/simulator tests and the investigator reported 2,065,200 CPU screen comparisons in 2.001 seconds. Neither is a validated full proteome scan. The first real-protein pair is independently aligned in the reference-validation addendum; no complete conservation counts, full-proteome BLASTP run or physical GPU speedup are asserted. The new inventory script includes a self-test; independent execution is required. Paper 1 v15 is preserved; the [prospective empirical addendum](../../../papers/01-architectural-economy/EMPIRICAL_REFOCUS_2026-12-03.md) documents the author-approved direction. Do not present the new hypothesis as a finding.
 
 [Atlas exhibit](https://randosy.github.io/project-atlas/atlas/conserved-gene-lab/) · [Research issue #1](https://github.com/RandoSY/circuits-to-genomes/issues/1) · [NCBI BLAST+ guide](https://www.ncbi.nlm.nih.gov/books/NBK279690/) · [EBI reference proteomes](https://www.ebi.ac.uk/reference_proteomes/)

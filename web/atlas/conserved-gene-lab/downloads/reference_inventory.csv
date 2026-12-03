@@ -1,0 +1,12 @@
+ecoli_gene_label,ecoli_historical_accession,human_historical_accession,published_identity_pct,enzyme,independent_identity_pct,validation_status
+guaC,P15344,Q9P2T1,68,GMP reductase,,not_recomputed
+gapA,P06977,P04406,66,Glyceraldehyde-3-phosphate dehydrogenase,,not_recomputed
+sucD,P07459,P53597,66,Succinyl-CoA synthetase alpha chain,,not_recomputed
+pgi,P11537,P06744,64,Glucose-6-phosphate isomerase,,not_recomputed
+fumC,P05042,P07954,60,Fumarase,60.606061,consistent_with_published_result
+mdh,P06994,P40926,58,Malate dehydrogenase,,not_recomputed
+galT,P09148,P07902,56,Galactose-1-phosphate uridylyltransferase,,not_recomputed
+kbl,P07912,O75600,55,2-amino-3-ketobutyrate CoA ligase,,not_recomputed
+eno,P08324,P13929,55,Enolase,,not_recomputed
+sdhA,P10444,P31040,55,Succinate dehydrogenase flavoprotein,,not_recomputed
+,P25526,P51649,55,Succinate-semialdehyde dehydrogenase,,not_recomputed
