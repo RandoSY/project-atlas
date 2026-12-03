@@ -1,0 +1,68 @@
+name: Biological Time Machine browser verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [atlas-web-preview]
+    paths:
+      - 'web/atlas/biological-time-machine/**'
+      - '.github/workflows/biological-time-machine-check.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact archived bytes and install browser
+        run: |
+          cd web/atlas/biological-time-machine/data
+          sha256sum -c SHA256SUMS.txt
+          cd "$GITHUB_WORKSPACE"
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Exercise actual lab controls
+        run: |
+          python3 -m http.server 8765 --directory web > /tmp/atlas-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({headless:true});
+          try{
+            for(const width of [390,1280]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.goto('http://localhost:8765/atlas/biological-time-machine/');
+              await page.locator('#real').click();
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Verified archived reference panel: 8'));
+              await page.locator('[data-tab="compare"]').click();
+              assert.equal(await page.locator('#matrix tbody tr').count(),28);
+              assert.equal(await page.locator('#heat tbody tr').count(),8);
+              assert.match(await page.locator('#matrix').innerText(),/385/);
+              await page.locator('[data-tab="relate"]').click();
+              assert.equal(await page.locator('#real-tree').isVisible(),true);
+              await page.locator('[data-tab="population"]').click();
+              await page.locator('#simulate').click();
+              assert.match(await page.locator('#sim').innerText(),/exact expectation/);
+              await page.locator('[data-tab="cuda"]').click();
+              assert.match(await page.locator('#work').innerText(),/1,711/);
+              await page.locator('[data-tab="observe"]').click();
+              await page.locator('#reset').click();
+              assert.match(await page.locator('#status').innerText(),/Synthetic practice/);
+              await page.locator('#reads').fill('1');
+              assert.match(await page.locator('#readcons').innerText(),/6 of 12/);
+              assert.deepEqual(errors,[]);
+              console.log('PASS viewport',width);
+              await page.screenshot({path:'atlas-'+width+'.png',fullPage:true});
+              await page.close();
+            }
+          } finally {await browser.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-check
+          path: atlas-*.png
