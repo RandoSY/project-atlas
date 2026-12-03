@@ -1,0 +1,33 @@
+{
+  "scope": "Reference-panel descriptive comparison only; not the 2026 population study or a bottleneck test.",
+  "records": 8,
+  "pairs_total": 28,
+  "pairs_excluded": 0,
+  "group_distances": {
+    "Neanderthal / modern human": {
+      "pairs": 6,
+      "mean": 0.012235493807950071,
+      "minimum": 0.01207437816952427,
+      "maximum": 0.012436609514609998
+    },
+    "Neanderthal / Neanderthal": {
+      "pairs": 15,
+      "mean": 0.0012315306902654368,
+      "minimum": 0.0,
+      "maximum": 0.002777106978990582
+    },
+    "Denisovan / modern human": {
+      "pairs": 1,
+      "mean": 0.023244581295658998,
+      "minimum": 0.023244581295658998,
+      "maximum": 0.023244581295658998
+    },
+    "Denisovan / Neanderthal": {
+      "pairs": 6,
+      "mean": 0.02266368778052855,
+      "minimum": 0.0223416460358674,
+      "maximum": 0.02288509147998309
+    }
+  },
+  "limitations": "Pairwise callable sites may differ; pairs share individuals and are not independent observations. No age bins, molecular-clock estimate or population-size inference."
+}
