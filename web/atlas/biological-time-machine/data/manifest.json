@@ -1,0 +1,90 @@
+[
+  {
+    "accession": "NC_012920.1",
+    "taxon": "modern human",
+    "specimen": "rCRS",
+    "source_header": ">NC_012920.1 Homo sapiens mitochondrion, complete genome",
+    "length": 16569,
+    "source_response_sha256": "fc392cde8e63b4d2e3a870bb97cc0626dea33d46dfb8abdebffada040f42ec92",
+    "normalized_fasta_sha256": "312b85ba80f9a53bac8af69a864703bd84d4e4a1adf161e5b8e00fc4060cae79",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_012920.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:32.822258+00:00"
+  },
+  {
+    "accession": "AM948965.1",
+    "taxon": "Neanderthal",
+    "specimen": "Vindija 33.16",
+    "source_header": ">AM948965.1 Homo sapiens neanderthalensis complete mitochondrial genome",
+    "length": 16565,
+    "source_response_sha256": "638ae35350e0ff48529414815477843fa5a556269502bfd1eb2d4b7c6ae4a56d",
+    "normalized_fasta_sha256": "e0969ea39e1c37ac2268f7b4bcd902278c078f02743ee65dc20343c5d7762ca6",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=AM948965.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:33.385379+00:00"
+  },
+  {
+    "accession": "FM865407.1",
+    "taxon": "Neanderthal",
+    "specimen": "Feldhofer 1",
+    "source_header": ">FM865407.1 Homo sapiens neanderthalensis complete mitochondrial genome, isolate Feldhofer 1",
+    "length": 16565,
+    "source_response_sha256": "c7f2adab17b72bfb4a1b3369e91ec7307d4f6b8492031847ae37292589ee6a74",
+    "normalized_fasta_sha256": "4464683ac7cb79da4a020b5784d5c0bd53af03f930d7cc85efe89f9b98af1c06",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=FM865407.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:33.948313+00:00"
+  },
+  {
+    "accession": "FM865408.1",
+    "taxon": "Neanderthal",
+    "specimen": "Feldhofer 2",
+    "source_header": ">FM865408.1 Homo sapiens neanderthalensis complete mitochondrial genome, isolate Feldhofer 2",
+    "length": 16565,
+    "source_response_sha256": "27df90b426c7ad155052dae9f8302c6a37f325551fd096480d1e1f4e6c813070",
+    "normalized_fasta_sha256": "1a4e802ebd16f3b5c02671e43aa2ebc83baa03123767fa52166df36f8d903f9a",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=FM865408.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:34.513395+00:00"
+  },
+  {
+    "accession": "FM865409.1",
+    "taxon": "Neanderthal",
+    "specimen": "El Sidron 1253",
+    "source_header": ">FM865409.1 Homo sapiens neanderthalensis complete mitochondrial genome, isolate El Sidron 1253",
+    "length": 16565,
+    "source_response_sha256": "9583f6fbe9b4eba4bec3a285c9c87a2bdaa537bac81ebc168fd6f3e7cdfcc710",
+    "normalized_fasta_sha256": "0a25088e798274054c6b2b011b2f724aa85e21155dff46375d369673272d6d86",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=FM865409.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:35.073784+00:00"
+  },
+  {
+    "accession": "FM865410.1",
+    "taxon": "Neanderthal",
+    "specimen": "Vindija 33.25",
+    "source_header": ">FM865410.1 Homo sapiens neanderthalensis complete mitochondrial genome, isolate Vindija 33.25",
+    "length": 16565,
+    "source_response_sha256": "846a4ebd848d97a78aecb2fae2a75042f8f284dfd3704cbef73671e44809a91d",
+    "normalized_fasta_sha256": "7cdfba8a4382109a143a5a490ad07740e7fdf39e0149374dfef3b4e5c28aaf7d",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=FM865410.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:35.633434+00:00"
+  },
+  {
+    "accession": "FM865411.1",
+    "taxon": "Neanderthal",
+    "specimen": "Mezmaiskaya 1",
+    "source_header": ">FM865411.1 Homo sapiens neanderthalensis complete mitochondrial genome, isolate Mezmaiskaya 1",
+    "length": 16565,
+    "source_response_sha256": "8250e7fb18bfaebec423864b0dad1acb4da42d75ca8eb37e11a09178d4c57dca",
+    "normalized_fasta_sha256": "59a304e9f4e70e1c2871603dc9b98a02580b74835dce7cf03b08afdb1ae0b467",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=FM865411.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:36.235037+00:00"
+  },
+  {
+    "accession": "FR695060.1",
+    "taxon": "Denisovan",
+    "specimen": "Denisovan reference",
+    "source_header": ">FR695060.1 Homo sp. Altai complete mitochondrial genome, isolate Denisova molar",
+    "length": 16570,
+    "source_response_sha256": "14656351420db635e71c71e5e19b1839690c2c78e0d867350b3a90a626a33680",
+    "normalized_fasta_sha256": "21735849e318902031d826a8793751aff8c8b60c19f1fb87ae4475e2592a765a",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=FR695060.1&rettype=fasta&retmode=text",
+    "retrieved_utc": "2026-12-03T16:49:36.800569+00:00"
+  }
+]
