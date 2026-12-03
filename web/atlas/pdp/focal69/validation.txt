@@ -1,0 +1,65 @@
+PASS TAD overflow toggles link
+PASS DCA stores AC, preserves link
+PASS indirect auto-index
+PASS ISZ skips at zero
+PASS JMS and indirect JMP return
+PASS current page from fetch address at boundary
+PASS rotate through link
+PASS group 2 reverse skip
+PASS MQ swap
+PASS HLT
+PASS keyboard and teleprinter
+PASS BIN checksum and load
+PASS RIM loader
+PASS archived 4096-word image matches source FNV-1a word hash
+PASS original FOCAL boot banner
+PASS initialization YES
+PASS arithmetic
+PASS floating point precedence
+PASS square root
+PASS variables
+PASS transcendental functions
+PASS stored program and WRITE
+PASS GO and loop
+PASS ERASE ALL
+
+24 tests passed.
+
+Historical interpreter transcript:
+
+CONGRATULATIONS!!
+YOU HAVE SUCCESSFULLY LOADED 'FOCAL,1969' ON A PDP-8 COMPUTER.
+
+
+SHALL I RETAIN LOG, EXP, ATN ?:YES
+
+PROCEED.
+
+*TYPE 2+2,!
+=    4.0000
+*TYPE 3+4*5,!
+=   23.0000
+*TYPE FSQT(144),!
+=   12.0000
+*SET X=3.5
+*TYPE X*2,!
+=    7.0000
+*TYPE FEXP(0),!
+=    1.0000
+*01.01 FOR I=1,1,5;TYPE I,I*I,!
+*WRITE ALL
+C-FOCAL,1969
+
+01.01 FOR I=1,1,5;TYPE I,I*I,!
+*GO
+=    1.0000=    1.0000
+=    2.0000=    4.0000
+=    3.0000=    9.0000
+=    4.0000=   16.0000
+=    5.0000=   25.0000
+*ERASE ALL
+*WRITE ALL
+C-FOCAL,1969
+*
+
+Browser end-to-end check: PASS Chromium: boot, input, arithmetic, program transfer, GO, memory examine, single step, reference tab; no JS exceptions.
