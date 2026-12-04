@@ -8,6 +8,14 @@ The governing questions are: **How much? Enough?** Measure reality, then judge s
 
 The estate is **not a file backup. It is an idea backup.** Files, repositories, manuals, code, comics, experiments, and validation records are evidence containers whose purpose is to preserve enough meaning for the work to survive its original author.
 
+## From idea to published exhibit
+
+![Project Atlas publication workflow: human-directed inquiry, AI-assisted development, versioned GitHub commits, automated build and quality assurance, HTML and PDF generation, and public web publication.](assets/atlas-publication-workflow.svg)
+
+**Automate the mechanics of intellectual production, not the direction of intellectual inquiry.** Human direction sets the questions and standards; AI assists the development; GitHub preserves the source and automates repeatable validation and publication. Automated checks do not replace scientific review or human judgment.
+
+[Visit the public exhibition](https://randosy.github.io/project-atlas/atlas/) · [From idea to publication](https://randosy.github.io/project-atlas/atlas/from-idea-to-publication/)
+
 ## ATLAS Core — common infrastructure
 
 [ATLAS Core v0.1.0](atlas-core/README.md) establishes the shared measurement, analysis, calibration and publication foundation. [Architecture and integration](atlas-core/docs/ARCHITECTURE.md) maps the existing instruments to shared capabilities. The browser workbench supports synthetic reference sessions and imported MathBot motion evidence; live adapters remain planned.
