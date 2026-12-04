@@ -39,3 +39,32 @@ for page, ref in sorted(missing):
 print(f'Final local link audit: {checked} references, {len(missing)} unresolved')
 if missing:
     sys.exit(1)
+
+
+# Atlas 3.0: both navigation views must represent the same public exhibits.
+# Compare primary exhibit links rather than titles or secondary cross-links.
+import re
+from collections import Counter
+def exhibit_targets(page):
+    markup = page.read_text(encoding='utf-8')
+    cards = re.findall(r'<article class="atlas-exhibit[^>]*>[\s\S]*?</article>', markup)
+    targets = []
+    for card in cards:
+        match = re.search(r'<h3><a href="([^"]+)"', card)
+        if not match:
+            raise ValueError(f'Exhibit card without a primary heading link: {page}')
+        targets.append(match.group(1))
+    return Counter(targets)
+
+curriculum = root / 'atlas/exhibits/index.html'
+galleries = root / 'atlas/exhibits/galleries.html'
+a, b = exhibit_targets(curriculum), exhibit_targets(galleries)
+assert a and a == b and all(n == 1 for n in a.values()), (
+    f'Gallery/curriculum mismatch: missing {a-b}, extra {b-a}, duplicates '
+    f'{[key for key, n in b.items() if n != 1]}')
+home = (root / 'atlas/index.html').read_text(encoding='utf-8')
+tabs = re.findall(r'data-tab="([^"]+)"', home)
+panels = re.findall(r'data-panel="([^"]+)"', home)
+assert tabs == panels and 'computing' in tabs, 'Homepage tab/panel mismatch'
+assert 'exhibits/galleries.html' in home, 'Gallery navigation missing'
+print(f'Atlas 3.0 navigation audit: {sum(a.values())} exhibits in both views; {len(tabs)} homepage tabs')
