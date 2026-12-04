@@ -20,5 +20,5 @@ Keep descriptions readable; preserve source data and negative results. Distingui
 - Update both exhibit catalog views, gallery counts and applicable homepage links; retain existing deep links.
 - Verify every affected interactive path and local download; record versions and evidence.
 - Reconcile the successor handbook if educational content changes. Existing v2.10 is the current illustrated edition; previous editions are historical records. A gallery-only reorganization does not itself establish a new handbook edition.
-- Use the published Actions workflow; review audit and deployment results. Compare actual homepage and gallery contents on both hosts before calling them synchronized. GitHub Pages is the authoritative public deployment; DuckDNS is an independently managed mirror unless a verified synchronization mechanism exists.
+- Use the published Actions workflow; review audit and deployment results. Verify the actual homepage and gallery contents at https://randosy.github.io/project-atlas/atlas/. GitHub Pages is the sole authoritative public deployment. DuckDNS is the obsolete site and is excluded from deployment and verification.
 - Preserve the source commit and versioned artifact hashes. Use the draft continuity protocol as a starting point, not as a finalized legal succession plan.
