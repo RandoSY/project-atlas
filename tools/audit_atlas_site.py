@@ -41,30 +41,22 @@ if missing:
     sys.exit(1)
 
 
-# Atlas 3.0: both navigation views must represent the same public exhibits.
-# Compare primary exhibit links rather than titles or secondary cross-links.
+# Atlas 3.0: one canonical exhibit directory, with no duplicate primary targets.
 import re
 from collections import Counter
-def exhibit_targets(page):
-    markup = page.read_text(encoding='utf-8')
-    cards = re.findall(r'<article class="atlas-exhibit[^>]*>[\s\S]*?</article>', markup)
-    targets = []
-    for card in cards:
-        match = re.search(r'<h3><a href="([^"]+)"', card)
-        if not match:
-            raise ValueError(f'Exhibit card without a primary heading link: {page}')
-        targets.append(match.group(1))
-    return Counter(targets)
-
-curriculum = root / 'atlas/exhibits/index.html'
-galleries = root / 'atlas/exhibits/galleries.html'
-a, b = exhibit_targets(curriculum), exhibit_targets(galleries)
-assert a and a == b and all(n == 1 for n in a.values()), (
-    f'Gallery/curriculum mismatch: missing {a-b}, extra {b-a}, duplicates '
-    f'{[key for key, n in b.items() if n != 1]}')
+directory = (root / 'atlas/exhibits/index.html').read_text(encoding='utf-8')
+cards = re.findall(r'<article class="atlas-exhibit[^>]*>[\s\S]*?</article>', directory)
+targets = []
+for card in cards:
+    match = re.search(r'<h3><a href="([^"]+)"', card)
+    assert match, 'Exhibit card lacks a primary heading link'
+    targets.append(match.group(1))
+assert len(targets) >= 26 and len(set(targets)) == len(targets), 'Missing or duplicate exhibits'
+assert all(f'id="{key}"' in directory for key in ('science','computing','engineering','human','research')), 'Missing gallery'
 home = (root / 'atlas/index.html').read_text(encoding='utf-8')
 tabs = re.findall(r'data-tab="([^"]+)"', home)
 panels = re.findall(r'data-panel="([^"]+)"', home)
 assert tabs == panels and 'computing' in tabs, 'Homepage tab/panel mismatch'
-assert 'exhibits/galleries.html' in home, 'Gallery navigation missing'
-print(f'Atlas 3.0 navigation audit: {sum(a.values())} exhibits in both views; {len(tabs)} homepage tabs')
+assert 'href="exhibits/"' in home and 'Learning pathways' not in home, 'Canonical gallery navigation missing'
+assert 'id="quick-start"' in home and 'handbook/v2.10.html' in home
+print(f'Atlas navigation audit: {len(targets)} unique exhibits, five galleries and {len(tabs)} homepage tabs')
