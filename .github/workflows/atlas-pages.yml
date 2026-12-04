@@ -232,7 +232,7 @@ jobs:
                   if tag == 'img':
                       self.images.append(dict(attrs)['src'])
           checksums = []
-          for version, source_name in [('1.1', 'index_v1.1_archive.html'), ('1.2', 'index_v1.2_archive.html'), ('1.2.1', 'index_v1.2.1_archive.html'), ('1.3', 'index_v1.3_archive.html'), ('2.0', 'index_v2.0_archive.html'), ('2.0.1', 'index_v2.0.1_archive.html'), ('2.0.2', 'index_v2.0.2_archive.html'), ('2.0.3', 'index_v2.0.3_archive.html'), ('2.0.4', 'index_v2.0.4_archive.html'), ('2.0.5', 'index_v2.0.5_archive.html'), ('2.0.6', 'index_v2.0.6_archive.html'), ('2.0.7', 'index_v2.0.7_archive.html'), ('2.0.8', 'index_v2.0.8_archive.html'), ('2.0.9', 'index_v2.0.9_archive.html'), ('2.0.10', 'index.html')]:
+          for version, source_name in [('1.1', 'index_v1.1_archive.html'), ('1.2', 'index_v1.2_archive.html'), ('1.2.1', 'index_v1.2.1_archive.html'), ('1.3', 'index_v1.3_archive.html'), ('2.0', 'index_v2.0_archive.html'), ('2.0.1', 'index_v2.0.1_archive.html'), ('2.0.2', 'index_v2.0.2_archive.html'), ('2.0.3', 'index_v2.0.3_archive.html'), ('2.0.4', 'index_v2.0.4_archive.html'), ('2.0.5', 'index_v2.0.5_archive.html'), ('2.0.6', 'index_v2.0.6_archive.html'), ('2.0.7', 'index_v2.0.7_archive.html'), ('2.0.8', 'index_v2.0.8_archive.html'), ('2.0.9', 'index_v2.0.9_archive.html'), ('2.0.10', 'v2.0.10.html')]:
               source = root / source_name
               p = Images()
               p.feed(source.read_text(encoding='utf-8'))
@@ -390,7 +390,7 @@ jobs:
           from PIL import Image, ImageDraw
           root = Path('_site')
           handbook = root / 'atlas/handbook'
-          source = handbook / 'index.html'
+          source = handbook / 'v2.0.10.html'
           if 'v2.0.10' not in source.read_text(encoding='utf-8'):
               raise SystemExit(0)
           public = 'https://randosy.github.io/project-atlas/'
@@ -411,7 +411,7 @@ jobs:
               return parser
           refs = sorted(set(parse(source).refs))
           def check(ref):
-              absolute = urljoin(public + 'atlas/handbook/', ref)
+              absolute = urljoin(public + 'atlas/handbook/v2.0.10.html', ref)
               u = urlsplit(absolute)
               if absolute.startswith(public):
                   target = root / unquote(u.path.removeprefix('/project-atlas/'))
@@ -497,9 +497,11 @@ jobs:
           import os, time
           base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
           expected = {
-              'atlas/': ('Choose something to investigate', 'Atlas portal v4', 'v2.0.10'),
+              'atlas/': ('Choose something to investigate', 'Atlas Portal v4.1', 'from-idea-to-publication/'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
-              'atlas/handbook/': ('v2.0.10', 'Your First Experiment in Computational Biology'),
+              'atlas/handbook/': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
+              'atlas/handbook/v2.0.10.html': ('v2.0.10', 'Your First Experiment in Computational Biology'),
+              'atlas/from-idea-to-publication/': ('From idea to publication', 'AI-assisted administration across all three stages'),
               'atlas/handbook/v2.10.html': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
           }
           for attempt in range(12):
