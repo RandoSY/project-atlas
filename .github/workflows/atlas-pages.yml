@@ -20,7 +20,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  archive-edvac:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: atlas-web-preview
+          persist-credentials: true
+      - name: Verify and archive the public-domain EDVAC scan
+        run: |
+          set -eu
+          command -v pdftoppm >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          python3 web/atlas/von-neumann-1945/archive_facsimile.py
+          git add web/atlas/von-neumann-1945/firstdraftofrepo00vonn.pdf web/atlas/von-neumann-1945/title-page.jpg web/atlas/von-neumann-1945/index.html
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Preserve verified 1945 EDVAC public-domain facsimile"
+            git push origin HEAD:atlas-web-preview
+          fi
   build:
+    needs: archive-edvac
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
