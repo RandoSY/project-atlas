@@ -5,6 +5,173 @@ from urllib.parse import urlsplit, unquote, urljoin
 import sys
 root = Path(sys.argv[1]).resolve()
 public = 'https://randosy.github.io/project-atlas/'
+
+# Install a single, complete static site menu in every staged HTML page.
+# This runs after the PDF editions have been rendered, preserving print pagination.
+# No JavaScript is required for navigation; every link is relative to the Atlas root.
+import html
+import posixpath
+import re
+
+MENU = [
+    ('Home', ''), ('Start here', 'start-here/'),
+    ('Exhibits', 'exhibits/'), ('Ideas', 'ideas/'),
+    ('Projects', 'inventory/'), ('Repositories', 'repositories/'),
+    ('Handbook', 'handbook/'), ('AI: Full Disclosure', 'purpose/'),
+    ('About', '#about'), ('Future', '#future'),
+]
+GALLERIES = [
+    ('Experiments', '#experiments'), ('Computing', '#computing'),
+    ('Instruments', '#instruments'), ('Movement', '#movement'),
+    ('Research', '#research'),
+]
+NAV_STYLE = """
+<style id="atlas-global-nav-style">
+#atlas-global-nav{box-sizing:border-box;display:block;flex:0 0 auto;min-width:0;width:100%;max-width:none;margin:0 0 .65rem;padding:.35rem clamp(.5rem,2vw,1.15rem);background:#f4f6ef;color:#173d45;border-bottom:1px solid #b9cac1;font:600 13px/1.35 system-ui,Arial,sans-serif;text-align:left;position:relative;z-index:2}
+#atlas-global-nav .atlas-global-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .75rem}
+#atlas-global-nav .atlas-global-links,#atlas-global-nav .atlas-global-galleries{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .3rem;min-width:0}
+#atlas-global-nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:30px;margin:0;padding:.24rem .45rem;color:#173d45!important;background:transparent;border:1px solid transparent;border-radius:4px;text-decoration:none!important;font:600 12.5px/1.25 system-ui,Arial,sans-serif;white-space:nowrap;letter-spacing:normal;max-width:100%}
+#atlas-global-nav a:hover,#atlas-global-nav a:focus-visible{background:#e1ebe2;border-color:#9fb8aa;outline:2px solid #17685f;outline-offset:1px}
+#atlas-global-nav a[aria-current=page]{background:#dcebe0;border-color:#b2cdbd}
+#atlas-global-nav a.atlas-global-home{color:#fff!important;background:#173d45;border-color:#173d45;font-weight:750;padding:.32rem .6rem;letter-spacing:.025em;gap:.4rem}
+#atlas-global-nav .atlas-global-galleries{flex:1 1 100%;border-top:1px solid #d6e0d9;padding-top:.15rem}
+#atlas-global-nav .atlas-global-galleries a{font-size:11.5px;min-height:25px}
+#atlas-global-nav .atlas-global-label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#586f63;padding:0 .45rem}
+@media(max-width:640px){#atlas-global-nav{padding:.35rem .4rem}#atlas-global-nav .atlas-global-inner{gap:.1rem .25rem}#atlas-global-nav a{min-height:34px;padding:.25rem .4rem}#atlas-global-nav .atlas-global-galleries a{min-height:30px}}
+@media print{#atlas-global-nav{display:none!important}}
+</style>
+"""
+
+class NavigationMarkup(HTMLParser):
+    """Locate real HTML tags without rewriting document text or embedded code."""
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.offsets = [0]
+        for line in source.splitlines(keepends=True):
+            self.offsets.append(self.offsets[-1] + len(line))
+        self.body_end = None
+        self.head_close = None
+        self.global_headers = []
+        self.header_stack = []
+        self.first_heading = None
+        self.nav_stack = []
+        self.navs = []
+        self.global_links = []
+        self.global_count = 0
+        self.feed(source)
+
+    def offset(self):
+        line, col = self.getpos()
+        return self.offsets[line-1] + col
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        start = self.offset()
+        if tag == 'body':
+            self.body_end = start + len(self.get_starttag_text())
+        if tag == 'h1' and self.first_heading is None:
+            self.first_heading = start
+        if tag == 'header':
+            self.header_stack.append((start, bool(set((a.get('class') or '').split()) & {'masthead','atlas-archive-header'})))
+        if tag == 'nav':
+            self.nav_stack.append({'start':start,'attrs':a,'links':[],'controls':False})
+            if a.get('id') == 'atlas-global-nav':
+                self.global_count += 1
+        if tag in ('button','input','select','form') and self.nav_stack:
+            self.nav_stack[-1]['controls'] = True
+        if tag == 'a' and self.nav_stack and a.get('href'):
+            self.nav_stack[-1]['links'].append(a['href'])
+            if self.nav_stack[-1]['attrs'].get('id') == 'atlas-global-nav':
+                self.global_links.append(a['href'])
+
+    def handle_endtag(self, tag):
+        start = self.offset()
+        end = self.source.find('>', start) + 1
+        if tag == 'head':
+            self.head_close = start
+        if tag == 'header' and self.header_stack:
+            begin, is_global = self.header_stack.pop()
+            if is_global:
+                self.global_headers.append((begin,end))
+        if tag == 'nav' and self.nav_stack:
+            record = self.nav_stack.pop()
+            record['end'] = end
+            self.navs.append(record)
+
+def install_navigation(site):
+    atlas = site / 'atlas'
+    home = atlas / 'index.html'
+    home_text = home.read_text(encoding='utf-8')
+    # Every menu destination must exist; gallery anchors are real homepage tabs.
+    for label, dest in MENU + GALLERIES:
+        if dest.startswith('#'):
+            assert f'data-tab="{dest[1:]}"' in home_text, (label,dest)
+        else:
+            assert (atlas / dest / 'index.html').is_file(), (label,dest)
+    pages = sorted(atlas.rglob('*.html'))
+    assert pages, 'No Atlas HTML pages found'
+    for page in pages:
+        rel = page.relative_to(atlas).as_posix()
+        prefix = '../' * (len(page.relative_to(atlas).parts)-1) or './'
+        source = page.read_text(encoding='utf-8')
+        parsed = NavigationMarkup(source)
+        assert parsed.body_end is not None and parsed.head_close is not None, f'Incomplete HTML: {rel}'
+        expected = [prefix+d for _,d in MENU+GALLERIES]
+        if parsed.global_count:
+            assert parsed.global_count == 1 and parsed.global_links == expected, f'Unexpected existing global navigation: {rel}'
+            continue
+        def link(label,dest,home_link=False):
+            current = (rel == (dest+'index.html' if dest else 'index.html')) if not dest.startswith('#') else False
+            attrs = (' class="atlas-global-home"' if home_link else '') + (' aria-current="page"' if current else '')
+            content = ('ATLAS · Home' if home_link else html.escape(label))
+            return f'<a href="{html.escape(prefix+dest,quote=True)}"{attrs}>{content}</a>'
+        nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner"><div class="atlas-global-links">' + ''.join(link(label,dest,label=='Home') for label,dest in MENU) + '</div><div class="atlas-global-galleries"><span class="atlas-global-label">Galleries</span>' + ''.join(link(label,dest) for label,dest in GALLERIES) + '</div></div></nav>'
+        # Preserve legacy exhibit-specific links and simulator controls. Replace
+        # only known site mastheads or an entirely redundant top archive menu.
+        edits = []
+        for start,end in parsed.global_headers:
+            if parsed.first_heading is None or start < parsed.first_heading:
+                edits.append((start,end,''))
+        canonical = {posixpath.normpath('/atlas/'+d) for _,d in MENU if not d.startswith('#')}
+        for old in parsed.navs:
+            if old['controls'] or not old['links'] or old['start'] >= (parsed.first_heading or len(source)):
+                continue
+            if any(a <= old['start'] < b for a,b,_ in edits):
+                continue
+            # Only remove menus composed solely of global destinations; keep local links.
+            urls = []
+            for href in old['links']:
+                u = urlsplit(href)
+                if u.scheme or u.netloc or not u.path or u.fragment:
+                    urls.append(None)
+                else:
+                    target = posixpath.normpath(posixpath.join('/atlas',posixpath.dirname(rel),u.path)) if not u.path.startswith('/') else posixpath.normpath(u.path.removeprefix('/project-atlas'))
+                    if target.endswith('/index.html'):
+                        target = target[:-11]
+                    urls.append(target.rstrip('/') or '/')
+            if all(u in canonical for u in urls):
+                edits.append((old['start'],old['end'],''))
+        # Insert above the page's own title or tool header. Special full-window
+        # simulations keep their own controls and allocate space for the menu.
+        css = NAV_STYLE
+        if rel == 'lazy-lidar/model.html':
+            css += '<style>@media(min-width:901px){body{grid-template-rows:auto 54px minmax(0,1fr) 28px}#atlas-global-nav{margin:0}main>aside{max-height:100%}}</style>'
+        if rel == 'teatime/model.html':
+            css += '<style>#atlas-global-nav{margin:0}body>.app{flex:1 1 0;min-height:0;height:auto}</style>'
+        if rel == 'water-clock/model.html':
+            css += '<style>@media(min-width:1051px){body{display:flex;flex-direction:column}body>header,body>.tabs{flex:0 0 auto}body>.app{flex:1 1 0;min-height:0;height:auto;width:100%}.controls{overflow:auto}#atlas-global-nav{margin:0}}</style>'
+        edits.extend([(parsed.body_end,parsed.body_end,'\n'+nav+'\n'),(parsed.head_close,parsed.head_close,css+'\n')])
+        for start,end,replacement in sorted(edits,reverse=True):
+            source = source[:start] + replacement + source[end:]
+        check = NavigationMarkup(source)
+        assert check.global_count == 1 and check.global_links == expected, f'Incomplete global menu: {rel}'
+        assert source[check.body_end:].lstrip().startswith('<nav id="atlas-global-nav"'), f'Menu not first: {rel}'
+        page.write_text(source,encoding='utf-8')
+    print(f'Global navigation: {len(pages)} HTML pages, {len(MENU)+len(GALLERIES)} links per page, all destinations verified')
+
+install_navigation(root)
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
