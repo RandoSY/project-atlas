@@ -20,3 +20,30 @@ main.atlas-home-v3{width:min(1240px,calc(100% - 64px));max-width:none;margin:0 a
 
 /* Balanced inquiry portal */
 .atlas-home-v3 .portal-intro{padding:26px 0 22px;align-items:center}.portal-principle{margin:.65rem 0 0;max-width:66ch;color:var(--home-muted);font-size:.88rem;line-height:1.5}.portal-grid .domain-image{aspect-ratio:16/10}.portal-grid .domain-content{padding:14px}.portal-grid .domain-content h2{font-size:clamp(1.12rem,1.6vw,1.42rem);min-height:2.5em}.portal-grid .domain-description{font-size:.9rem;line-height:1.42;margin:.15rem 0 .75rem}.portal-highlight{display:block;font-weight:700;font-size:.91rem;text-decoration:none;margin:0 0 .6rem}.portal-highlight:hover{text-decoration:underline}.portal-related{font-size:.75rem;line-height:1.45;color:var(--home-muted);margin:0 0 .85rem}.portal-related a{font-weight:550}.portal-pathways{margin-top:22px}.portal-handbook{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;border:1px solid var(--home-rule);border-radius:8px;background:#fff;padding:16px 20px}.portal-handbook h2{font:600 clamp(1.2rem,2.2vw,1.65rem)/1.15 Georgia,serif;margin:0 0 .35rem;color:var(--home-ink)}.portal-handbook p:not(.overline){margin:0;color:var(--home-muted);max-width:64ch;font-size:.9rem}.portal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;font-size:.82rem;font-weight:650}.portal-archive-note{margin:12px 0;font-size:.81rem;color:var(--home-muted)}.portal-archive-note p{margin:0;line-height:1.65}@media(max-width:800px){.atlas-home-v3 .portal-intro{padding:18px 0}.portal-grid .domain-content h2{min-height:0}}@media(max-width:430px){.portal-grid .domain-image{aspect-ratio:16/8}.portal-handbook{padding:14px}}
+
+/* Portal v4.1: intentional five-card balance and no horizontal navigation traps. */
+.atlas-home-v3 .home-tabs{flex-wrap:wrap;overflow:visible}
+.atlas-home-v3 #tab-about{margin-left:auto;border-left:1px solid var(--home-rule)}
+.atlas-home-v3 .portal-highlight{overflow-wrap:normal}
+.atlas-home-v3 .portal-grid .domain-card:nth-child(4) .domain-image{background:#edf2ee}
+.atlas-home-v3 .portal-grid .domain-card:nth-child(4) .domain-image img{object-fit:contain}
+@media(min-width:801px) and (max-width:1049px){
+ .atlas-home-v3 .portal-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .atlas-home-v3 .portal-grid .domain-card{grid-column:span 2}
+ .atlas-home-v3 .portal-grid .domain-card:nth-child(4){grid-column:2/span 2}
+ .atlas-home-v3 .portal-grid .domain-card:nth-child(5){grid-column:4/span 2}
+}
+@media(min-width:431px) and (max-width:800px){
+ .atlas-home-v3 .portal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .atlas-home-v3 .portal-grid .domain-card{grid-column:span 2}
+ .atlas-home-v3 .portal-grid .domain-card:nth-child(5){grid-column:2/span 2}
+}
+@media(max-width:800px){
+ .atlas-home-v3 .mast-nav{flex-wrap:wrap;overflow:visible;gap:.3rem 1rem}
+ .atlas-home-v3 #tab-about{margin-left:0}
+ .atlas-home-v3 .home-tabs a{padding:.5rem .65rem}
+}
+@media(max-width:430px){
+ .atlas-home-v3 .home-tabs{gap:.1rem}
+ .atlas-home-v3 .home-tabs a{font-size:.79rem;padding:.48rem .52rem}
+}

@@ -227,3 +227,18 @@ main.atlas-home{max-width:58rem;padding-top:1rem;padding-bottom:1.6rem}
  .atlas-nav a{justify-content:center;grid-column:span 2}
  .atlas-nav a:nth-child(n+4){grid-column:span 3}
 }
+
+/* Portal v4.1 common archive header, scoped to the main archive directories. */
+body.atlas-archive-page{background:#fafbf8;color:#173d45}
+.atlas-archive-page .atlas-archive-header{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.1rem;border-bottom:1px solid #d5dddc;padding:0 0 .85rem;margin:0 0 1.35rem}
+.atlas-archive-page .archive-brand{display:flex;align-items:center;gap:.6rem;flex-shrink:0;color:#173d45;font-weight:800;letter-spacing:.1em;font-size:.78rem;line-height:1.2;text-decoration:none}
+.atlas-archive-page .archive-brand small{display:block;font-size:.53rem;letter-spacing:.11em;color:#53666b;font-weight:650;margin-top:.2rem}
+.atlas-archive-page .archive-brand svg{flex:none}
+.atlas-archive-page .atlas-archive-header .atlas-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .35rem;margin:0;padding:0;border:0;flex:1 1 24rem}
+.atlas-archive-page .atlas-archive-header .atlas-nav a{font-size:.81rem;min-height:2.25rem;padding:.23rem .45rem;white-space:normal}
+.atlas-archive-page .archive-start{display:inline-flex;align-items:center;min-height:2.3rem;background:#173d45;color:white!important;border-radius:5px;padding:0 .78rem;font-size:.81rem;font-weight:650;text-decoration:none}
+.atlas-archive-page .archive-start[aria-current="page"]{outline:2px solid #b98a48;outline-offset:2px}
+.atlas-archive-page .atlas-archive-header .atlas-nav a[aria-current="page"]{border-color:#b2cdbd;background:#dcebe0;color:#103e39}
+.atlas-archive-page .idea-related{font-size:.88rem;padding:.55rem .75rem;border-left:3px solid #b98a48;background:#edf3ef;color:#35575a}
+@media(max-width:640px){.atlas-archive-page .atlas-archive-header .atlas-nav{order:3;flex-basis:100%}.atlas-archive-page .archive-start{margin-left:auto}}
+@media print{.atlas-archive-header{display:none!important}}

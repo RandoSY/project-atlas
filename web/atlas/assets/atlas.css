@@ -19,3 +19,10 @@ input,select{display:block;box-sizing:border-box;font:inherit;max-width:100%;pad
 #repo-list li{margin:.75rem 0}
 .kind{color:#3e5653;font-size:.86rem}
 article{overflow-wrap:anywhere}
+
+/* Repository controls: equal heights and readable mobile stacking. */
+.atlas-archive-page #search-options{align-items:flex-end}
+.atlas-archive-page #search-options>div{min-width:0}
+.atlas-archive-page #repo-search,.atlas-archive-page #repo-type{height:2.55rem;line-height:1.2;padding:.35rem .65rem;max-width:100%}
+.atlas-archive-page #repo-type{min-width:9rem}
+@media(max-width:460px){.atlas-archive-page #search-options>div{width:100%}.atlas-archive-page #repo-search,.atlas-archive-page #repo-type{width:100%}}
