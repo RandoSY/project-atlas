@@ -61,13 +61,13 @@ class NavigationMarkup(HTMLParser):
         self.global_count = 0
         self.feed(source)
 
-    def offset(self):
+    def source_position(self):
         line, col = self.getpos()
         return self.offsets[line-1] + col
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        start = self.offset()
+        start = self.source_position()
         if tag == 'body':
             self.body_end = start + len(self.get_starttag_text())
         if tag == 'h1' and self.first_heading is None:
@@ -86,7 +86,7 @@ class NavigationMarkup(HTMLParser):
                 self.global_links.append(a['href'])
 
     def handle_endtag(self, tag):
-        start = self.offset()
+        start = self.source_position()
         end = self.source.find('>', start) + 1
         if tag == 'head':
             self.head_close = start
