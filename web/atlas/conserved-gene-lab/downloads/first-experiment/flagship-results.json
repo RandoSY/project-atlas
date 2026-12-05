@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-05",
+  "version": "1.1",
+  "biopython": "1.86",
+  "data_sha256": "b44249a2ab7c770ed0cfd0a43388e8cbf8a27e1b8a41c99f57ffbfa5c2fb9190",
+  "source": [
+    "P05042 SV1",
+    "P07954 SV3"
+  ],
+  "method": "Smith–Waterman local alignment, BLOSUM62, gap open -11, extension -1",
+  "criteria": {
+    "identity_min": 55,
+    "coverage_min": 80
+  },
+  "actual": {
+    "identical": 280,
+    "columns": 462,
+    "identity": 60.60606060606061,
+    "ecoli_coverage": 98.5,
+    "human_coverage": 90.39,
+    "score": 1436,
+    "passes": true,
+    "ecoli_aligned": "NTVRSEKDSMGAIDVPADKLWGAQTQRSLEHFRIS--TEKMPTSLIHALALTKRAAAKVNEDLGLLSEEKASAIRQAADEVLAGQHDDEFPLAIWQTGSGTQSNMNMNEVLANRASELLGGVRGMERKVHPNDDVNKSQSSNDVFPTAMHVAALLALRKQLIPQLKTLTQTLNEKSRAFADIVKIGRTHLQDATPLTLGQEISGWVAMLEHNLKHIEYSLPHVAELALGGTAVGTGLNTHPEYARRVADELAVITCAPFVTAPNKFEALATCDALVQAHGALKGLAASLMKIANDVRWLASGPRCGIGEISIPENEPGSSIMPGKVNPTQCEALTMLCCQVMGNDVAINMGGASGNFELNVFRPMVIHNFLQSVRLLADGMESFNKHCAVGIEPNRERINQLLNESLMLVTALNTHIGYDKAAEIAKKAHKEGLTLKAAALALGYLSEAEFDSWVRPEQMVG",
+    "human_aligned": "NSFRIEYDTFGELKVPNDKYYGAQTVRSTMNFKIGGVTERMPTPVIKAFGILKRAAAEVNQDYG-LDPKIANAIMKAADEVAEGKLNDHFPLVVWQTGSGTQTNMNVNEVISNRAIEMLGGELGSKIPVHPNDHVNKSQSSNDTFPTAMHIAAAIEVHEVLLPGLQKLHDALDAKSKEFAQIIKIGRTHTQDAVPLTLGQEFSGYVQQVKYAMTRIKAAMPRIYELAAGGTAVGTGLNTRIGFAEKVAAKVAALTGLPFVTAPNKFEALAAHDALVELSGAMNTTACSLMKIANDIRFLGSGPRSGLGELILPENEPGSSIMPGKVNPTQCEAMTMVAAQVMGNHVAVTVGGSNGHFELNVFKPMMIKNVLHSARLLGDASVSFTENCVVGIQANTERINKLMNESLMLVTALNPHIGYDKAAKIAKTAHKNGSTLKETAIELGYLTAEQFDEWVKPKDMLG",
+    "mask": "|..|.|.|..|...||.||..||||.||...|.|.  ||.|||..|.|....|||||.||.|.| |....|.||..|||||..|...|.|||..||||||||.|||.|||..|||.|.|||..|....|||||.|||||||||.||||||.||.......|.|.|..|...|..||..||.|.||||||.|||.|||||||.||.|.........|....|...|||.|||||||||||....|..||...|..|..|||||||||||||..||||...||....|.||||||||.|.|.||||.|.||...|||||||||||||||||||||.||...|||||.||...||..|.||||||.||.|.|.|.|.|||.|...||...|.|||..|.||||.|.|||||||||||.||||||||.|||.|||.|.|||..|..||||....||.||.|..|.|"
+  },
+  "controls": [
+    {
+      "seed": 42,
+      "identical": 22,
+      "columns": 85,
+      "identity": 25.88235294117647,
+      "ecoli_coverage": 18.2,
+      "human_coverage": 15.1,
+      "score": 35,
+      "passes": false
+    },
+    {
+      "seed": 100,
+      "identical": 11,
+      "columns": 51,
+      "identity": 21.568627450980394,
+      "ecoli_coverage": 10.49,
+      "human_coverage": 10,
+      "score": 33,
+      "passes": false
+    },
+    {
+      "seed": 101,
+      "identical": 12,
+      "columns": 27,
+      "identity": 44.44444444444444,
+      "ecoli_coverage": 5.78,
+      "human_coverage": 5.29,
+      "score": 43,
+      "passes": false
+    },
+    {
+      "seed": 102,
+      "identical": 14,
+      "columns": 43,
+      "identity": 32.55813953488372,
+      "ecoli_coverage": 8.78,
+      "human_coverage": 8.24,
+      "score": 31,
+      "passes": false
+    },
+    {
+      "seed": 103,
+      "identical": 10,
+      "columns": 33,
+      "identity": 30.303030303030305,
+      "ecoli_coverage": 7.07,
+      "human_coverage": 6.47,
+      "score": 33,
+      "passes": false
+    },
+    {
+      "seed": 104,
+      "identical": 15,
+      "columns": 49,
+      "identity": 30.612244897959183,
+      "ecoli_coverage": 10.49,
+      "human_coverage": 8.24,
+      "score": 36,
+      "passes": false
+    },
+    {
+      "seed": 105,
+      "identical": 11,
+      "columns": 29,
+      "identity": 37.93103448275862,
+      "ecoli_coverage": 6.21,
+      "human_coverage": 5.69,
+      "score": 44,
+      "passes": false
+    },
+    {
+      "seed": 106,
+      "identical": 14,
+      "columns": 41,
+      "identity": 34.146341463414636,
+      "ecoli_coverage": 8.78,
+      "human_coverage": 7.45,
+      "score": 38,
+      "passes": false
+    },
+    {
+      "seed": 107,
+      "identical": 11,
+      "columns": 30,
+      "identity": 36.666666666666664,
+      "ecoli_coverage": 6.42,
+      "human_coverage": 5.88,
+      "score": 42,
+      "passes": false
+    },
+    {
+      "seed": 108,
+      "identical": 23,
+      "columns": 93,
+      "identity": 24.731182795698924,
+      "ecoli_coverage": 18.63,
+      "human_coverage": 18.04,
+      "score": 37,
+      "passes": false
+    },
+    {
+      "seed": 109,
+      "identical": 12,
+      "columns": 51,
+      "identity": 23.529411764705884,
+      "ecoli_coverage": 10.71,
+      "human_coverage": 9.02,
+      "score": 32,
+      "passes": false
+    }
+  ],
+  "notes": "Executed replay 5 December 2026 in Biopython 1.86; eleven deterministic composition-preserving controls including original seed 42. Selected positive pair; no genome-wide inference or formal significance claim."
+}
