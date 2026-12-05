@@ -354,6 +354,36 @@ jobs:
           with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.10:',len(pdf.pages),'pages',target.stat().st_size,'bytes')
           PY
+      - name: Build and verify illustrated handbook v2.11
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import re, html, hashlib
+          root = Path('_site/atlas/handbook')
+          source = root / 'v2.11.html'
+          target = root / 'Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf'
+          markup = source.read_text(encoding='utf-8')
+          public = 'https://randosy.github.io/project-atlas/atlas/handbook/v2.11.html'
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public, html.unescape(m[2])),quote=True)+m[3], markup, flags=re.I)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          texts = [' '.join((p.extract_text() or '').split()) for p in pdf.pages]
+          print('v2.11 page headings:', [(i+1,t[:180]) for i,t in enumerate(texts)])
+          assert len(pdf.pages)==29, f'Unexpected v2.11 pagination: {len(pdf.pages)}'
+          for number, phrase in [(1,'Successor'),(2,'Five levels. One method.'),(24,'From Circuits to Genomes'),(25,'DNA: The Biological Time Machine'),(26,'Measure biological relationships'),(27,'Challenge the inference'),(28,'The 24-week learning itinerary'),(29,'Keep the ideas alive')]:
+              assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          for number, phrases in [(25,['59','Evidence of understanding','Original PNAS study']),(26,['16,578','28','Newick tree']),(27,['61%','CUDA','Evidence of understanding'])]:
+              if number==25: phrases=['Evidence of understanding','Original PNAS study','49 previously published']
+              for phrase in phrases: assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          for phrase in ['Coordinated research capstone','Illustrated reader','Architectures of Information Integrity','Artificial Perception','The Augmented Investigator','124-fold','checksum','0/110']:
+              assert phrase.casefold() in texts[23].casefold(), ('v2.11 research capstone',phrase)
+          assert target.stat().st_size>200000
+          with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          print('Validated v2.11:',len(pdf.pages),'pages',target.stat().st_size,'bytes')
+          PY
       - name: Render reconstructed Quick Start and enforce final local link audit
         run: |
           python3 - <<'PY'
@@ -469,6 +499,22 @@ jobs:
                   assert 0<=x0<=x1<=p.rect.width+1 and 0<=y0<=y1<=p.rect.height+1, (i+1,block)
               print('Rendered',i+1, 'page bounds checked')
           PY
+      - name: Render and inspect v2.11 research capstone page
+        run: |
+          python3 - <<'PY'
+          import fitz
+          from pathlib import Path
+          pdf=fitz.open('_site/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf')
+          dest=Path('handbook-qa/v2.11');dest.mkdir(parents=True,exist_ok=True)
+          for i in [1,23,24,25,26,27,28]:
+              p=pdf[i]
+              pix=p.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False)
+              pix.save(dest/f'page-{i+1:02}.png')
+              assert len(p.get_text().strip())>150, f'Unexpected blank page {i+1}'
+              for block in p.get_text('blocks'):
+                  x0,y0,x1,y1,*_=block
+                  assert 0<=x0<=x1<=p.rect.width+1 and 0<=y0<=y1<=p.rect.height+1, (i+1,block)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: successor-handbook-v2.0.10-qa
@@ -499,10 +545,12 @@ jobs:
           expected = {
               'atlas/': ('Choose something to investigate', 'Atlas Portal v4.1', 'from-idea-to-publication/'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
-              'atlas/handbook/': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
+              'atlas/handbook/': ('v2.11', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'Challenge the inference'),
               'atlas/handbook/v2.0.10.html': ('v2.0.10', 'Your First Experiment in Computational Biology'),
               'atlas/from-idea-to-publication/': ('From idea to publication', 'AI-assisted administration across all three stages'),
               'atlas/handbook/v2.10.html': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
+              'atlas/handbook/v2.11.html': ('v2.11', 'Coordinated research capstone', '124-fold'),
+              'atlas/circuits-to-genomes/readers-edition/': ('From Circuits', 'And the checksum?', 'The augmented investigator'),
           }
           for attempt in range(12):
               failed = []
