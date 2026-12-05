@@ -227,6 +227,11 @@ assert tabs == panels and 'computing' in tabs, 'Homepage tab/panel mismatch'
 assert 'href="exhibits/"' in home and 'Learning pathways' not in home, 'Canonical gallery navigation missing'
 assert 'id="quick-start"' in home and 'href="handbook/"' in home and 'handbook/v2.0.10.html' in home
 assert 'from-idea-to-publication/' in home
-assert 'v2.10' in (root / 'atlas/handbook/index.html').read_text(encoding='utf-8')
+current_handbook = (root / 'atlas/handbook/index.html').read_text(encoding='utf-8')
+assert 'Release v2.11' in current_handbook and 'Coordinated research capstone' in current_handbook
+assert 'v2.11' in (root / 'atlas/handbook/v2.11.html').read_text(encoding='utf-8')
+assert 'v2.10' in (root / 'atlas/handbook/v2.10.html').read_text(encoding='utf-8')
+assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf').stat().st_size > 200000
+assert 'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf' in home
 assert 'v2.0.10' in (root / 'atlas/handbook/v2.0.10.html').read_text(encoding='utf-8')
 print(f'Atlas navigation audit: {len(targets)} unique exhibits, five galleries and {len(tabs)} homepage tabs')
