@@ -28,7 +28,15 @@ The estate is **not a file backup. It is an idea backup.** Files, repositories, 
 
 [Discoverability and outreach plan](DISCOVERABILITY.md)
 
-## Current intellectual checkpoint — 28 November 2026
+## Current coordinated release — 5 December 2026
+
+[Atlas Handbook v2.11](https://randosy.github.io/project-atlas/atlas/handbook/) · [Illustrated reader's edition](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) · [Complete six-chapter monograph](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/monograph/) · [Current scientific publication inventory](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md).
+
+The research capstone is organized into six conceptual stages: origination, organization, continuity, integrity, discovery and synthesis. Original paper identifiers remain 4 → 1 → 2 → 6 → 5 → 3; the Augmented Investigator concludes the sequence. The checksum investigation preserves the negative results of the limited computational tests and the published physical-integrity evidence. No general genomic checksum or novel biological mechanism has been demonstrated. These are working manuscripts, not peer-reviewed publications.
+
+The public site is built from the [atlas-web-preview publishing branch](https://github.com/RandoSY/project-atlas/tree/atlas-web-preview). This main branch preserves the intellectual estate and its historical checkpoints.
+
+## Historical intellectual checkpoint — 28 November 2026
 
 **[Circuits to Genomes](ideas/circuits-to-genomes.md)** unifies the estate's progression from one-bit electronics through physical and historical computing to genomic organization and AI-augmented inquiry.
 
@@ -71,7 +79,7 @@ Each canonical repository now carries an `IDEAS.md` record where appropriate so 
 | [embedded-tools](https://github.com/RandoSY/embedded-tools) | Debuggers, programmers, bridges, protocols, embedded infrastructure |
 | [works-and-publications](https://github.com/RandoSY/works-and-publications) | Papers, manuals, essays, guides, illustrated briefs, conceptual transmission |
 | [architectural-economy](https://github.com/RandoSY/architectural-economy) | Historical paper-specific archive; current portfolio tracked in circuits-to-genomes |
-| [circuits-to-genomes](https://github.com/RandoSY/circuits-to-genomes) | Current three-paper research portfolio and preserved companion studies |
+| [circuits-to-genomes](https://github.com/RandoSY/circuits-to-genomes) | Current six-chapter research portfolio and preserved companion studies |
 | **project-atlas** | Idea map, governance, status, lineage, recovery and handoff |
 
 ## Governance

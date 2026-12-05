@@ -257,9 +257,11 @@ Project Atlas, manuals, source, validation records, comics, and this Idea Index 
 
 ## 34. Circuits to Genomes / Architectural Economy
 
+**Current research release (5 December 2026):** [Illustrated six-chapter capstone](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) · [Technical monograph](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/monograph/) · [Canonical current scientific repository](https://github.com/RandoSY/circuits-to-genomes). The original account below is retained as historical provenance.
+
 **Central idea:** composition, reuse, coordination, emergence, robustness and functional continuity connect investigations from one-bit logic to computing architecture and regulatory genomics. This is an educational and research framework, not a claim of mechanistic equivalence.
 
-**Evidence and limits:** V7 reports computational benchmarks supporting model-specific trade-offs and an exploratory genomic pilot not supporting H2 as operationalized. H3/H3-M remain prospective. [Idea record](ideas/circuits-to-genomes.md); [canonical scientific repository](https://github.com/RandoSY/architectural-economy).
+**Evidence and limits:** V7 reports computational benchmarks supporting model-specific trade-offs and an exploratory genomic pilot not supporting H2 as operationalized. H3/H3-M remain prospective. [Idea record](ideas/circuits-to-genomes.md); [historical Architectural Economy repository](https://github.com/RandoSY/architectural-economy).
 
 ## 35. The Augmented Investigator / Scientific Agility
 

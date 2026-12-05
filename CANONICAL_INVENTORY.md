@@ -1,6 +1,8 @@
 # Canonical Public Project Inventory
 
-**Control date:** 15 September 2026
+**Original control date:** 15 September 2026
+
+**Current public research addendum (5 December 2026):** The [six-chapter Circuits to Genomes capstone](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) and [Handbook v2.11](https://randosy.github.io/project-atlas/atlas/handbook/) are published. See the [current research inventory](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md) for exact manuscript versions and limitations. This addendum does not reclassify unrelated historical maturity records.
 
 This is the public decision inventory derived from Project Atlas. Platform ports, experiments, and historical names are folded beneath durable systems rather than treated as separate current obligations.
 
