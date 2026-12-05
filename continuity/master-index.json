@@ -1,0 +1,1043 @@
+{
+  "schema_version": 1,
+  "scope": "Imported historical baseline records; not a complete estate census",
+  "artifacts": [
+    {
+      "repo": "RandoSY/core-10",
+      "path": "kitchen-inquiry-lab/CORE10_Microwave_Water_Heating_Handoff_Packet_v0.1.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "ec24f66781c5a1cb39c1f83a6b2b1fc90f3047af",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "kitchen-inquiry-lab/Kitchen_Inquiry_Lab_Canonical_Map.md",
+      "branch": "main",
+      "expected_git_blob_sha1": null,
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "measurement-ladder/itty-bitty/Itty_Bitty_Teacher_Guide.pdf",
+      "branch": "main",
+      "expected_git_blob_sha1": "5d868ded14e13a1622cfb06f816164cf3bedd90a",
+      "expected_sha256": "180304f948fc1f23a3a2817226030d8f99cd39b4838fb416703e1dc604cb809c",
+      "expected_size_bytes": 15857,
+      "expected_pdf_pages": 5,
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-01.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "e38f7a8a170f51a03ddd69ea43427dac07e91620",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-02.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "0f9ff95a072f8a044ac1ea859e4d29c5678ecfd7",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-03.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "40234fbf94c74e0030be327d79dc470d02a6bba4",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-04.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "02807e782cd76ae55d5ca9971acfd7cdb68f6eb1",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-05.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "756686e7f4ff405370303ea9868de15b41621b6e",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-06.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "9aa893b5120df74a45befbe0513e086a55eab104",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-07.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "5a5c4a9943a23a636c20ed5894193077e6749fd8",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-08.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "83ee49824158498dd6317a3fe83297e5a535b023",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-09.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "664c2108498ddf3736994590d9df240133a3645d",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Student_Lab_Book_v0.2/part-10.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "77bf9af631bbef6a7f9f05ce30e7d4141e9dbcee",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-01.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "fc5df121391aa84d02cad74c58f5f542ad17ddc7",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-02.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "d6e28e99b8ced8b58bc815d7b4ae5b6f3eb3e080",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-03.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "9a6ecdec36f358b6b1d1149b25faa2c53d185e1e",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-04.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "3e26325b035d4aed6490865c2133587f0a63d79c",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-05.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "d2499ede14e8f0537a2534cb9d714b08170d4196",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-06.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "db87feb13c7e468801b284d6cbd6e99b5973b2f3",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-07.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "2fb66f94f3e6fb2452c21c3906c0e1f6d6bbbf68",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/archive/Teacher_Manual_v0.2/part-08.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "65336230aaad44404de87ccd5dc6fef59db9366f",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "one-cup-chemistry/Teacher_Manual_v0.2_OCC17_Revised_Canonical_Map.md",
+      "branch": "main",
+      "expected_git_blob_sha1": null,
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Its_All_About_the_Flux.text.txt",
+      "branch": "main",
+      "expected_git_blob_sha1": "22c738ab5fe5d5234c548a0410d49b9d63af726e",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/measured-world-lab",
+      "path": "archive/itty-bitty/Itty_Bitty_Teacher_Guide.pdf",
+      "branch": "main",
+      "expected_git_blob_sha1": "5d868ded14e13a1622cfb06f816164cf3bedd90a",
+      "expected_sha256": "180304f948fc1f23a3a2817226030d8f99cd39b4838fb416703e1dc604cb809c",
+      "expected_size_bytes": 15857,
+      "expected_pdf_pages": 5,
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/project-atlas",
+      "path": "baselines/CORE10_CORE12_PUBLIC_PRESERVATION_BASELINE_2026-11-03.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "d862fd6c87ac5f0255709c6e455f48270b320755",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "path": "platforms/lab12-pdp12-linc/v1.2/dashboard/lab12_dashboard.html",
+      "branch": "main",
+      "expected_git_blob_sha1": "e456feacd5a506682c0e20a27036a5debc5fafd1",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json",
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "path": "platforms/lab12-pdp12-linc/v1.2/documentation/PRECISION_GRAPH_GUIDE.md",
+      "branch": "main",
+      "expected_git_blob_sha1": "75d20e5ae696d095add3939aaf94e5e7275bd191",
+      "baseline_sources": [
+        "verified_public_files_2026-11-03.json",
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-00_Measure_Like_a_Chemist_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "7c71efbca195220af98a1f7d4ca9085c9c2796c7",
+      "size_bytes": 3171,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-01_Water_as_the_First_Standard_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "c953190cf6a376aa9dc8ae5e64e9a01ff6722828",
+      "size_bytes": 2872,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-02_Newton_Cooling_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "44e24e281a2153d6ba63cb341aaab96ea3e860f7",
+      "size_bytes": 3062,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-03_Salt_Changes_the_Curve_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "f7eb0174a008ec7ed598cb938685adb43fc626a2",
+      "size_bytes": 3142,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-04_The_Heat_Capacity_Trap_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "6ce6960e9c67c0505cdf35071aed269ac62ee935",
+      "size_bytes": 2972,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-05_Heat_of_Dissolution_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "b51c5c9de84063b759bd499c808fd18ec5c2d922",
+      "size_bytes": 3349,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-06_Grams_Are_Not_Moles_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "236953696242f9d87156d315615c4a0b3d856ca5",
+      "size_bytes": 2926,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-07_Conductivity_Reveals_Ions_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "ac295a50b2e2373fdffaca95476de1382c546a4c",
+      "size_bytes": 3143,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-08_Freezing_and_Deicing_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "2c0bef8386cce32949fa60b48be8ed1ba4454600",
+      "size_bytes": 3070,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-09_From_Saturated_Solution_to_Crystal_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "880eba1d89966d14b9dbfa39f91a07815a6b6f94",
+      "size_bytes": 2936,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-10_Water_Inside_a_Solid_Hydrates_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "c9e240b056be77d7312e8b077cbe1b05864994f8",
+      "size_bytes": 3204,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-11_See_the_Lattice_Diffraction_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "9d415d7be7b2a893ea0868dd79d73b0ec4fa7a99",
+      "size_bytes": 3282,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-13_Make_a_Solid_from_Two_Clear_Solutions_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "73082cc8815b85f2b7a5cee508e2fb7f1264fc92",
+      "size_bytes": 2963,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-16_Light_Becomes_Concentration_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "c36d12bd047ba7c9ac51a22bf2aef2a9f469db3f",
+      "size_bytes": 3069,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/OCC-19_Can_the_Reasoner_Find_the_Flaw_Teacher_Guide_v0.2.md",
+      "expected_git_blob_sha1": "a2cb17dd720ee4e90c192fab5b2f92c1de56c55f",
+      "size_bytes": 3369,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/README.md",
+      "expected_git_blob_sha1": "8fdf41aecbb2185ab479fb01a0a6a44e017c06b8",
+      "size_bytes": 4282,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/experiments/Teacher_Experiment_Compendium_OCC00_to_OCC19_v0.2.md",
+      "expected_git_blob_sha1": "a7a6145380b54a5fbf750668ac0191c966e9606e",
+      "size_bytes": 59103,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/original-editions/Cooling_Curves_Brines_AI_Reasoning_Teachers_Guide.pdf",
+      "expected_git_blob_sha1": "fada54ba71580007b2619fd33249fd390650a490",
+      "size_bytes": 492368,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/original-editions/One_Cup_Chemistry_Student_Lab_Book_v0_2_BRANDED.pdf",
+      "expected_git_blob_sha1": "213a3ae7d4f82345e4ddcccab6c0112bc12e6a8d",
+      "size_bytes": 1411599,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/original-editions/One_Cup_Chemistry_Teacher_Manual_v0_2_BRANDED.pdf",
+      "expected_git_blob_sha1": "877331f68252ef0cdb3cf0dfde2155b896cb1800",
+      "size_bytes": 1678510,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/releases/v0.2/archive-parts/One_Cup_Chemistry_Complete_Bundle_v0_2.zip.part01",
+      "expected_git_blob_sha1": "736d7e118dcfb349f8154744c8ce1d545e0c4822",
+      "size_bytes": 1050000,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/releases/v0.2/archive-parts/One_Cup_Chemistry_Complete_Bundle_v0_2.zip.part02",
+      "expected_git_blob_sha1": "3970e1a00ba6de612747b1196f3a23decc0557b6",
+      "size_bytes": 1050000,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/releases/v0.2/archive-parts/One_Cup_Chemistry_Complete_Bundle_v0_2.zip.part03",
+      "expected_git_blob_sha1": "32e207689b178ec7d7c1df3fcfe0f5cba6299a42",
+      "size_bytes": 1050000,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/releases/v0.2/archive-parts/One_Cup_Chemistry_Complete_Bundle_v0_2.zip.part04",
+      "expected_git_blob_sha1": "981afb7c4b4651ef33417157dceafc93ae255265",
+      "size_bytes": 1050000,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/releases/v0.2/archive-parts/One_Cup_Chemistry_Complete_Bundle_v0_2.zip.part05",
+      "expected_git_blob_sha1": "6e582af56155c1f8d42ef27229f3deafc8dbcaf1",
+      "size_bytes": 111975,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/releases/v0.2/README.md",
+      "expected_git_blob_sha1": "5126bb2daa5087764f59cffc1c5cc1857aff19cb",
+      "size_bytes": 1498,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/releases/v0.2/rebuild_one_cup_bundle.py",
+      "expected_git_blob_sha1": "807abfe0b225c07c5f0019c908641a28a85371ad",
+      "size_bytes": 2282,
+      "baseline_sources": [
+        "verified_core10_original_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/documentation/PROTOCOL.md",
+      "expected_git_blob_sha1": "868dcdd7239d795e59af4aea0beb53affc20389f",
+      "size_bytes": 3636,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/releases/LAB12_v1_2_Portable_Source_and_Protocol_2026-11-03.zip",
+      "expected_git_blob_sha1": "8af56a36afc0bc9948f8d4746ee335c05bb9ed79",
+      "size_bytes": 93091,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part01",
+      "expected_git_blob_sha1": "ce95128f076200417f816d9af8f8090fcda4919f",
+      "size_bytes": 900000,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part02",
+      "expected_git_blob_sha1": "210d5cd48b1e0f87bc9f6b1c1ce4bbdaa62979f5",
+      "size_bytes": 900000,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part03",
+      "expected_git_blob_sha1": "7036ce01d515a73b0788fc63a8e37e2a98a9f694",
+      "size_bytes": 900000,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part04",
+      "expected_git_blob_sha1": "97d567a2e0626bb57f5d62df7936ccd040d342b0",
+      "size_bytes": 900000,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part05",
+      "expected_git_blob_sha1": "3ea52f035ca79b5663ad9c71c918684f54027ae3",
+      "size_bytes": 900000,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part06",
+      "expected_git_blob_sha1": "2fd1e6e4c9e6d09b607aae120d7e7046bdd307ad",
+      "size_bytes": 900000,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part07",
+      "expected_git_blob_sha1": "5175408ded01ab13eb760d0f9913501b8cc1580e",
+      "size_bytes": 900000,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/archive-parts/CORE12_PRO_Unit_8_Its_All_About_the_Flux.pdf.part08",
+      "expected_git_blob_sha1": "969bca4c949aae8d569052a093db74e6192de485",
+      "size_bytes": 852568,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/README.md",
+      "expected_git_blob_sha1": "a8bfeb569afdd63757f76e302f777d450004dd45",
+      "size_bytes": 921,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "recovered-publications/CORE12_PRO_Unit_8_Flux_Original_2026/rebuild_flux_pdf.py",
+      "expected_git_blob_sha1": "d3479e40217d81dea440126ca163727f3378f9da",
+      "size_bytes": 2222,
+      "baseline_sources": [
+        "verified_core12_flux_and_lab12_portable_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "kitchen-inquiry-lab/original-editions/Kitchen-Inquiry-Lab.docx",
+      "expected_git_blob_sha1": "3f8dbd3d084097587aa26ab9e88fc4b04cf78138",
+      "size_bytes": 729356,
+      "baseline_sources": [
+        "verified_kitchen_historical_originals_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "kitchen-inquiry-lab/original-editions/Measured_Energy_Teacher_Guide_v4.pdf",
+      "expected_git_blob_sha1": "cd9f5aa7fa0005c328fc9967aa4d929e7f84bb31",
+      "size_bytes": 142459,
+      "baseline_sources": [
+        "verified_kitchen_historical_originals_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "kitchen-inquiry-lab/original-editions/UMA_KitchenLab_Human_Candle_Learning_Guide_v2.pdf",
+      "expected_git_blob_sha1": "38090baf258508debe1a6c0b6b4c6ca5e35fb5b2",
+      "size_bytes": 945981,
+      "baseline_sources": [
+        "verified_kitchen_historical_originals_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "kitchen-inquiry-lab/original-editions/UMA_Learning_Sequence_Corrected_Experiment_Listing_v1_2.pdf",
+      "expected_git_blob_sha1": "0e90b87d3e1abfdb3539fee05cb6620391bd808c",
+      "size_bytes": 23876,
+      "baseline_sources": [
+        "verified_kitchen_historical_originals_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "kitchen-inquiry-lab/original-editions/UMA_Phenomena_First_Experiment_Order_v1_1.pdf",
+      "expected_git_blob_sha1": "6b9109b14e34487fbf6974097dcc733b65b0e6a1",
+      "size_bytes": 1186086,
+      "baseline_sources": [
+        "verified_kitchen_historical_originals_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "one-cup-chemistry/original-editions/From_Cooling_Water_to_Living_Molecules.pdf",
+      "expected_git_blob_sha1": "27fa82563bfc34ecd43c84fd961108ee5c1aa9e3",
+      "size_bytes": 834740,
+      "baseline_sources": [
+        "verified_kitchen_historical_originals_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "nothing-is-free/releases/v0.3/NIF_Web_Lab_v0_3_Phone_First.zip",
+      "expected_git_blob_sha1": "3f99f96d8d6660447ea34797ca5ac099ec2c8497",
+      "size_bytes": 1745478,
+      "baseline_sources": [
+        "verified_nif_super_uno_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/core-10",
+      "branch": "main",
+      "path": "nothing-is-free/releases/v0.3/README.md",
+      "expected_git_blob_sha1": "ec926355ce4467d60a60b0252bc6044ad88895c8",
+      "size_bytes": 1166,
+      "baseline_sources": [
+        "verified_nif_super_uno_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "archive/super-sdl-v0.5.0/README.md",
+      "expected_git_blob_sha1": "dd08f04bf301c7a65cd7d57ff57da64e205618ab",
+      "size_bytes": 938,
+      "baseline_sources": [
+        "verified_nif_super_uno_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "archive/super-sdl-v0.5.0/SUPER_CircuitPython_MCP_Dynamic_Lab_v0_5.zip",
+      "expected_git_blob_sha1": "a2262113d06bdd1af9a27b7e406e0a8f117496e2",
+      "size_bytes": 92070,
+      "baseline_sources": [
+        "verified_nif_super_uno_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/nugget-physical-computing",
+      "branch": "main",
+      "path": "archive/uno-mfs-desktop-lab-controller/v1.2.0/docs/UNO_MFS_Desktop_Lab_Controller_Professional_User_Guide_v1.2.0.pdf",
+      "expected_git_blob_sha1": "8c54a8f3236f14ca37d5d6a34cfb4c603dc74974",
+      "size_bytes": 610228,
+      "baseline_sources": [
+        "verified_nif_super_uno_releases_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/README.md",
+      "expected_git_blob_sha1": "d1053da17c84cc06f17e76e3b6cfed421870368c",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/RELEASE_MANIFEST.json",
+      "expected_git_blob_sha1": "9321be711dd7414180e4a619f6c7844e98555fb9",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/dashboard/OPEN_IN_CHROME.cmd",
+      "expected_git_blob_sha1": "ef912eb3ba92bd4d993d510b06ac78f5f28da564",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/documentation/RELEASE_NOTES.md",
+      "expected_git_blob_sha1": "1297a9d77df7344e224072dea0079e54f03bf1ee",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/documentation/TEACHER_OPERATOR_GUIDE.md",
+      "expected_git_blob_sha1": "572b7f1ab2ab2416e228e7c2bacf2a229f8c3216",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/documentation/WIRING.md",
+      "expected_git_blob_sha1": "96369807386c236a69910c1f0aafd2939c96d108",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/msp430_new/README.md",
+      "expected_git_blob_sha1": "8d4e68ddd31e635291f35ff2f8216413cdc78912",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/msp430_new/cooling_main.c",
+      "expected_git_blob_sha1": "89ce653098f73f4c6918b2c8e0f9269adcb4df2c",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/pico_w/labcore.py",
+      "expected_git_blob_sha1": "9541ad7423a6fb64b3783a9686e819eb88d24af2",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/pico_w/main.py",
+      "expected_git_blob_sha1": "ae3abc7ec265f013f6ff323e1019d60872042ef2",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/pico_w/protocol.py",
+      "expected_git_blob_sha1": "9c9d6e871169c9e56db28d2a22d7c3d83dcd1b04",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    },
+    {
+      "repo": "RandoSY/software-defined-laboratory",
+      "branch": "main",
+      "path": "platforms/lab12-pdp12-linc/v1.2/tests/test_lab12.py",
+      "expected_git_blob_sha1": "bd8f087bca1c27c5989b8664f240d8b58dcae7b2",
+      "baseline_sources": [
+        "verified_LAB12_source_2026-11-03.json"
+      ],
+      "verification": "historical_baseline_not_rechecked",
+      "classification": "review_required"
+    }
+  ]
+}
