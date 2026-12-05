@@ -1,0 +1,3 @@
+# Independent recovery
+
+Use a separate offline drive. For each approved public repository, run `git clone --mirror https://github.com/OWNER/REPO.git OWNER/REPO.git` in a backup directory. Preserve Git LFS objects, submodules, release assets and external datasets separately where authorized. Record SHA-256 for exported files. Restore into a clean directory using `git clone PATH_TO_MIRROR restored-repo`; run `git fsck --full`, verify manifests and representative builds. Record date, failures and missing dependencies. Do not overwrite originals. Keep a second independent copy. No restoration has yet been performed.
