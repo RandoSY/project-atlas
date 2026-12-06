@@ -28,9 +28,9 @@ The estate is **not a file backup. It is an idea backup.** Files, repositories, 
 
 [Discoverability and outreach plan](DISCOVERABILITY.md)
 
-## Current coordinated release — 5 December 2026
+## Current coordinated release — 6 December 2026
 
-[Atlas Handbook v2.11](https://randosy.github.io/project-atlas/atlas/handbook/) · [Illustrated reader's edition](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) · [Complete six-chapter monograph](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/monograph/) · [Current scientific publication inventory](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md).
+[Atlas Handbook v2.12](https://randosy.github.io/project-atlas/atlas/handbook/) · [Illustrated reader's edition](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) · [Complete six-chapter monograph](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/monograph/) · [Current scientific publication inventory](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md).
 
 The research capstone is organized into six conceptual stages: origination, organization, continuity, integrity, discovery and synthesis. Original paper identifiers remain 4 → 1 → 2 → 6 → 5 → 3; the Augmented Investigator concludes the sequence. The checksum investigation preserves the negative results of the limited computational tests and the published physical-integrity evidence. No general genomic checksum or novel biological mechanism has been demonstrated. These are working manuscripts, not peer-reviewed publications.
 
