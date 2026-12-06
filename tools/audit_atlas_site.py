@@ -239,9 +239,12 @@ assert 'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf' in home
 computing_panel = re.search(r'<section[^>]*id="panel-computing"[^>]*>[\s\S]*?</section>', home)
 assert computing_panel, 'Missing computing panel'
 panel_text = computing_panel.group()
-assert panel_text.index('href="tiny-to-titan/"') < panel_text.index('href="silicon-to-intelligence/"'), 'Capstone must follow Tiny to Titan'
-assert home.count('href="silicon-to-intelligence/"><img') == 1, 'Duplicate capstone card'
-assert targets.count('../silicon-to-intelligence/') == 1, 'Missing or duplicate technical capstone exhibit'
+# Tab anchors are valid entry points; compare canonical exhibit paths for order and uniqueness.
+capstone_link = re.search(r'href="silicon-to-intelligence/(?:#[^"]*)?"', panel_text)
+assert capstone_link and panel_text.index('href="tiny-to-titan/"') < capstone_link.start(), 'Capstone must follow Tiny to Titan'
+assert len(re.findall(r'href="silicon-to-intelligence/(?:#[^"]*)?"><img', home)) == 1, 'Duplicate capstone card'
+assert [urlsplit(t).path for t in targets].count('../silicon-to-intelligence/') == 1, 'Missing or duplicate technical capstone exhibit'
+assert len(set(urlsplit(t).path for t in targets)) == len(targets), 'Duplicate canonical exhibit paths'
 for key in ('science','computing','engineering','human','research'):
     group = re.search(r'<section class="learning-level" id="' + key + r'"[^>]*>[\s\S]*?</section>', directory)
     assert group, key
