@@ -411,6 +411,28 @@ jobs:
           with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.12:',len(pdf.pages),'pages',target.stat().st_size,'bytes')
           PY
+      - name: Render and validate Silicon to Intelligence teacher guide
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import html, re
+          source = Path('_site/atlas/silicon-to-intelligence/teacher-guide.html')
+          target = source.with_suffix('.pdf')
+          markup = source.read_text(encoding='utf-8')
+          public = 'https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/teacher-guide.html'
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public, html.unescape(m[2])),quote=True)+m[3], markup, flags=re.I)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          text = ' '.join(' '.join((p.extract_text() or '').split()) for p in pdf.pages)
+          assert len(pdf.pages) >= 16, len(pdf.pages)
+          for phrase in ['Teacher’s Guide','Fair-minded research design','Sixteen development labs','Reproducible research packet','SparkFun XRP','References and stewardship']:
+              assert phrase.casefold() in text.casefold(), phrase
+          assert target.stat().st_size > 30000
+          print('Teacher guide validated:', len(pdf.pages), 'pages;', target.stat().st_size, 'bytes')
+          PY
       - name: Render reconstructed Quick Start and enforce final local link audit
         run: |
           python3 - <<'PY'
@@ -590,6 +612,7 @@ jobs:
               'atlas/handbook/': ('v2.12', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
               'atlas/handbook/v2.12.html': ('v2.12', 'From Silicon to Intelligence', 'Train a miniature language model'),
               'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot', 'Starter release v0.5', 'Comparative control, not AI advocacy', 'SparkFun XRP'),
+              'atlas/silicon-to-intelligence/teacher-guide.html': ('Teacher’s Guide', 'Fair-minded research design', 'References and stewardship'),
               'atlas/handbook/v2.0.10.html': ('v2.0.10', 'Your First Experiment in Computational Biology'),
               'atlas/from-idea-to-publication/': ('From idea to publication', 'AI-assisted administration across all three stages'),
               'atlas/handbook/v2.10.html': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
