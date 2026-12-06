@@ -236,7 +236,27 @@ assert 'v2.11' in (root / 'atlas/handbook/v2.11.html').read_text(encoding='utf-8
 assert 'v2.10' in (root / 'atlas/handbook/v2.10.html').read_text(encoding='utf-8')
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf').stat().st_size > 200000
 assert 'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf' in home
-assert 'silicon-to-intelligence/' in home
+computing_panel = re.search(r'<section[^>]*id="panel-computing"[^>]*>[\s\S]*?</section>', home)
+assert computing_panel, 'Missing computing panel'
+panel_text = computing_panel.group()
+assert panel_text.index('href="tiny-to-titan/"') < panel_text.index('href="silicon-to-intelligence/"'), 'Capstone must follow Tiny to Titan'
+assert home.count('href="silicon-to-intelligence/"><img') == 1, 'Duplicate capstone card'
+assert targets.count('../silicon-to-intelligence/') == 1, 'Missing or duplicate technical capstone exhibit'
+for key in ('science','computing','engineering','human','research'):
+    group = re.search(r'<section class="learning-level" id="' + key + r'"[^>]*>[\s\S]*?</section>', directory)
+    assert group, key
+    count = len(re.findall(r'<article class="atlas-exhibit[^>]*>', group.group()))
+    label = re.search(r'<a href="#' + key + r'"[^>]*>[\s\S]*?<small>(\d+) exhibits</small>', directory)
+    assert label and int(label.group(1)) == count, ('Stale gallery count', key, count)
+assert f'{len(targets)} public exhibits · one subject home each.' in directory
+assert 'n+\' of 27 public exhibits\'' not in directory, 'Stale search count'
+assert 'Current illustrated handbook v2.12' in directory
+assert 'handbook/v2.11.html">Current' not in directory
+for page in ('start-here/index.html','explore/index.html','ideas/index.html','inventory/index.html','tiny-to-titan/index.html','one-bit/index.html','von-neumann-1945/index.html','cuda-genomics/index.html','circuits-to-genomes/index.html','cutebot-scientific-lab/index.html','cutebot-motion-evidence/index.html','continuity/index.html','estate-explorer/index.html'):
+    assert 'silicon-to-intelligence/' in (root / 'atlas' / page).read_text(encoding='utf-8'), ('Missing capstone cross-reference', page)
+assert 'handbook/#silicon-capstone' in (root / 'atlas/silicon-to-intelligence/index.html').read_text(encoding='utf-8')
+assert '../silicon-to-intelligence/' in current_handbook
+assert 'v2.12' in (root / 'atlas/portal-v4.html').read_text(encoding='utf-8')
 assert (root / 'atlas/silicon-to-intelligence/benchmark.py').is_file()
 assert (root / 'atlas/silicon-to-intelligence/matmul.cu').is_file()
 assert 'v2.0.10' in (root / 'atlas/handbook/v2.0.10.html').read_text(encoding='utf-8')
