@@ -11,3 +11,5 @@
 **Safety:** the model never directly drives motors. Deterministic validated structured commands, human confirmation, firmware speed/duration limits, watchdog, independent stop, obstacle checks and communication-loss shutdown are required before supervised physical tests.
 **Next action:** run Lab 01 CPU first, compile sm_52 CUDA source, compare identical seeded matrices, capture actual timings and numerical agreement; only then advance.
 **Recovery:** [public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) and [pinned publishing source](https://github.com/RandoSY/project-atlas/tree/bb6ed86acaa06a7274f972caf7d338544db03648/web/atlas/silicon-to-intelligence). The pinned source preserves the full 16-stage guide, two executable-source files, and cover.
+
+**Handbook:** [Successor’s Curriculum Handbook v2.12, technical capstone chapter (pp. 28–31)](https://randosy.github.io/project-atlas/atlas/handbook/v2.12.html#silicon-capstone); [current handbook](https://randosy.github.io/project-atlas/atlas/handbook/). The chapter and exhibit retain distinct planned versus verified status.

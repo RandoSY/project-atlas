@@ -2,7 +2,9 @@
 
 **Original control date:** 15 September 2026
 
-**Current public research addendum (5 December 2026):** The [six-chapter Circuits to Genomes capstone](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) and [Handbook v2.11](https://randosy.github.io/project-atlas/atlas/handbook/) are published. See the [current research inventory](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md) for exact manuscript versions and limitations. This addendum does not reclassify unrelated historical maturity records.
+**Current public research addendum (5 December 2026):** The [six-chapter Circuits to Genomes capstone](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) and [Handbook v2.11 (historical edition)](https://randosy.github.io/project-atlas/atlas/handbook/v2.11.html) are published. See the [current research inventory](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md) for exact manuscript versions and limitations. This addendum does not reclassify unrelated historical maturity records.
+
+**Current technical curriculum addendum (6 December 2026):** [From Silicon to Intelligence](ideas/silicon-to-intelligence.md) is a starter release v0.1 / incubator, with Lab 01 source and a 16-stage roadmap. See [public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) and [Handbook v2.12](https://randosy.github.io/project-atlas/atlas/handbook/#silicon-capstone), the current handbook edition. The 5 December research release and original control date are retained as historical records. Physical GPU validation, model training and robot integration remain pending. Next: execute and record Lab 01 on the existing M4000.
 
 This is the public decision inventory derived from Project Atlas. Platform ports, experiments, and historical names are folded beneath durable systems rather than treated as separate current obligations.
 

@@ -269,6 +269,12 @@ Project Atlas, manuals, source, validation records, comics, and this Idea Index 
 
 **Evidence and limits:** selected manuscript versions and author statements support feasibility, not causal speed gains. Complete trace audit and independent reproduction pending. [Idea record](ideas/augmented-investigator.md); [working manuscript](research/augmented-investigator/The_Augmented_Investigator_v0.1.md).
 
+## Technical synthesis — From Silicon to Intelligence (6 December 2026)
+
+[Technical capstone idea record](ideas/silicon-to-intelligence.md) · [Public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) · [Handbook v2.12, technical chapter](https://randosy.github.io/project-atlas/atlas/handbook/#silicon-capstone).
+
+A 16-laboratory synthesis of Progressive Computational Transparency, Computing Observatories, Bargain Bin Robotics, Robot Passport and Low Cost. CPU reference → CUDA numerical primitives → neural learning → miniature language model → validated wireless robot commands and telemetry. Lab 01 source supplied; physical CUDA execution, later model training and robot integration remain unverified/planned. This synthesis cross-references established ideas rather than creating a new numbered idea.
+
 ## Protected idea estate
 
 A separate protected body of work exists outside public GitHub. Project Atlas deliberately records the existence of that boundary without publishing protected implementation material. Public recovery must never treat absence from this index as permission to expose protected material.
