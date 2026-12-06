@@ -228,10 +228,16 @@ assert 'href="exhibits/"' in home and 'Learning pathways' not in home, 'Canonica
 assert 'id="quick-start"' in home and 'href="handbook/"' in home and 'handbook/v2.0.10.html' in home
 assert 'from-idea-to-publication/' in home
 current_handbook = (root / 'atlas/handbook/index.html').read_text(encoding='utf-8')
-assert 'Release v2.11' in current_handbook and 'Coordinated research capstone' in current_handbook
+assert 'Release v2.12' in current_handbook and 'Coordinated research capstone' in current_handbook
+assert all(marker in current_handbook for marker in ('From Silicon to Intelligence', 'Make the machine learn', 'Train a miniature language model', 'Express intelligence through action'))
+assert 'v2.12' in (root / 'atlas/handbook/v2.12.html').read_text(encoding='utf-8')
+assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf').stat().st_size > 200000
 assert 'v2.11' in (root / 'atlas/handbook/v2.11.html').read_text(encoding='utf-8')
 assert 'v2.10' in (root / 'atlas/handbook/v2.10.html').read_text(encoding='utf-8')
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf').stat().st_size > 200000
-assert 'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf' in home
+assert 'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf' in home
+assert 'silicon-to-intelligence/' in home
+assert (root / 'atlas/silicon-to-intelligence/benchmark.py').is_file()
+assert (root / 'atlas/silicon-to-intelligence/matmul.cu').is_file()
 assert 'v2.0.10' in (root / 'atlas/handbook/v2.0.10.html').read_text(encoding='utf-8')
 print(f'Atlas navigation audit: {len(targets)} unique exhibits, five galleries and {len(tabs)} homepage tabs')
