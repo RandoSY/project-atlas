@@ -384,6 +384,33 @@ jobs:
           with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.11:',len(pdf.pages),'pages',target.stat().st_size,'bytes')
           PY
+      - name: Build and verify illustrated handbook v2.12
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import re, html, hashlib
+          root = Path('_site/atlas/handbook')
+          source = root / 'v2.12.html'
+          target = root / 'Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf'
+          markup = source.read_text(encoding='utf-8')
+          public = 'https://randosy.github.io/project-atlas/atlas/handbook/v2.12.html'
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public, html.unescape(m[2])),quote=True)+m[3], markup, flags=re.I)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          texts = [' '.join((p.extract_text() or '').split()) for p in pdf.pages]
+          print('v2.12 page headings:', [(i+1,t[:180]) for i,t in enumerate(texts)])
+          assert len(pdf.pages)==33, f'Unexpected v2.12 pagination: {len(pdf.pages)}'
+          for number, phrase in [(1,'Successor'),(2,'Five levels. One method.'),(24,'From Circuits to Genomes'),(25,'DNA: The Biological Time Machine'),(26,'Measure biological relationships'),(27,'Challenge the inference'),(28,'From Silicon to Intelligence'),(29,'Make the machine learn'),(30,'Train a miniature language model'),(31,'Express intelligence through action'),(32,'The 24-week learning itinerary'),(33,'Keep the ideas alive')]:
+              assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          for number, phrases in [(28,['sm_52','benchmark.py','Completion gate']),(29,['Vector processing','Backpropagation']),(30,['Tokenization','Pretraining','Conversational inference']),(31,['CuteBot','Arduino Alvik','SparkFun SRP','watchdog','Completion gate'])]:
+              for phrase in phrases: assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          assert target.stat().st_size>200000
+          with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          print('Validated v2.12:',len(pdf.pages),'pages',target.stat().st_size,'bytes')
+          PY
       - name: Render reconstructed Quick Start and enforce final local link audit
         run: |
           python3 - <<'PY'
@@ -515,6 +542,21 @@ jobs:
                   x0,y0,x1,y1,*_=block
                   assert 0<=x0<=x1<=p.rect.width+1 and 0<=y0<=y1<=p.rect.height+1, (i+1,block)
           PY
+      - name: Render and inspect v2.12 technical capstone
+        run: |
+          python3 - <<'PY'
+          import fitz
+          from pathlib import Path
+          pdf=fitz.open('_site/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf')
+          dest=Path('handbook-qa/v2.12');dest.mkdir(parents=True,exist_ok=True)
+          for i in [1,27,28,29,30,31,32]:
+              p=pdf[i]
+              p.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(dest/f'page-{i+1:02}.png')
+              assert len(p.get_text().strip())>150, f'Unexpected blank page {i+1}'
+              for block in p.get_text('blocks'):
+                  x0,y0,x1,y1,*_=block
+                  assert 0<=x0<=x1<=p.rect.width+1 and 0<=y0<=y1<=p.rect.height+1, (i+1,block)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: successor-handbook-v2.0.10-qa
@@ -545,7 +587,9 @@ jobs:
           expected = {
               'atlas/': ('Choose something to investigate', 'Atlas Portal v4.1', 'from-idea-to-publication/'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
-              'atlas/handbook/': ('v2.11', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'Challenge the inference'),
+              'atlas/handbook/': ('v2.12', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
+              'atlas/handbook/v2.12.html': ('v2.12', 'From Silicon to Intelligence', 'Train a miniature language model'),
+              'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot'),
               'atlas/handbook/v2.0.10.html': ('v2.0.10', 'Your First Experiment in Computational Biology'),
               'atlas/from-idea-to-publication/': ('From idea to publication', 'AI-assisted administration across all three stages'),
               'atlas/handbook/v2.10.html': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
