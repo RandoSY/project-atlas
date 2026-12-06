@@ -8,9 +8,11 @@ The governing questions are: **How much? Enough?** Measure reality, then judge s
 
 The estate is **not a file backup. It is an idea backup.** Files, repositories, manuals, code, comics, experiments, and validation records are evidence containers whose purpose is to preserve enough meaning for the work to survive its original author.
 
-## Current public release — 5 December 2026
+## Current public release — 6 December 2026
 
-[Open Project Atlas](https://randosy.github.io/project-atlas/atlas/) · [Handbook v2.11](https://randosy.github.io/project-atlas/atlas/handbook/) · [Illustrated six-chapter research capstone](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) · [Technical monograph](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/monograph/) · [Current research sources](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md).
+[Open Project Atlas](https://randosy.github.io/project-atlas/atlas/) · [Handbook v2.12](https://randosy.github.io/project-atlas/atlas/handbook/) · [Illustrated six-chapter research capstone](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/readers-edition/) · [Technical monograph](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/monograph/) · [Current research sources](https://github.com/RandoSY/circuits-to-genomes/blob/main/docs/PUBLICATION_STATUS.md).
+
+[From Silicon to Intelligence](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) is the new self-paced 16-laboratory technical capstone; Handbook v2.12 adds a four-part detailed chapter while retaining the scientific research capstone and the original 24-week itinerary.
 
 This branch is the public website publishing source; the main branch remains the intellectual estate's canonical archive. Historical editions are preserved.
 
