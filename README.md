@@ -36,6 +36,10 @@ The research capstone is organized into six conceptual stages: origination, orga
 
 The public site is built from the [atlas-web-preview publishing branch](https://github.com/RandoSY/project-atlas/tree/atlas-web-preview). This main branch preserves the intellectual estate and its historical checkpoints.
 
+## Technical learning capstone — 6 December 2026
+
+[From Silicon to Intelligence](ideas/silicon-to-intelligence.md) · [Public introductory laboratory and zero-to-hero guide](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/). A 16-laboratory trajectory from CUDA arithmetic through miniature language model training and conversational inference to validated wireless robot control, using existing modest hardware. Starter source supplied; GPU execution and robotics remain unverified. Complements the scientific research capstone without replacing it.
+
 ## Historical intellectual checkpoint — 28 November 2026
 
 **[Circuits to Genomes](ideas/circuits-to-genomes.md)** unifies the estate's progression from one-bit electronics through physical and historical computing to genomic organization and AI-augmented inquiry.
