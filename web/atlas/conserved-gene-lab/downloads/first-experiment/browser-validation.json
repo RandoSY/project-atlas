@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-05",
+  "method": "Independent JavaScript local alignment cross-check against archived Biopython 1.86 result",
+  "real": {
+    "score": 1436,
+    "matches": 280,
+    "columns": 462,
+    "identity": 60.60606060606061,
+    "coverageA": 98.50107066381156,
+    "coverageB": 90.3921568627451,
+    "passes": true
+  },
+  "controls": [
+    {
+      "seed": 2026,
+      "score": 45,
+      "matches": 28,
+      "columns": 123,
+      "identity": 22.764227642276424,
+      "coverageA": 25.481798715203425,
+      "coverageB": 24.11764705882353,
+      "passes": false
+    },
+    {
+      "seed": 2027,
+      "score": 33,
+      "matches": 10,
+      "columns": 41,
+      "identity": 24.390243902439025,
+      "coverageA": 8.779443254817988,
+      "coverageB": 7.0588235294117645,
+      "passes": false
+    },
+    {
+      "seed": 2028,
+      "score": 34,
+      "matches": 12,
+      "columns": 41,
+      "identity": 29.26829268292683,
+      "coverageA": 8.779443254817988,
+      "coverageB": 5.490196078431373,
+      "passes": false
+    }
+  ],
+  "notes": "Executed algorithm in JavaScript before commit; browser DOM and layout not independently tested. Browser PRNG differs from Python; controls are new deterministic shuffles. Archived results and original Python program remain unchanged."
+}
