@@ -1,0 +1,13 @@
+# From Silicon to Intelligence — technical capstone
+
+**Lifecycle:** incubator / starter release v0.1 (2026-12-06).
+**Author direction:** Randall S. Young. AI-assisted curriculum development.
+**Problem:** Can an ordinary investigator learn how intelligence is constructed, from digital computation to a physically acting machine, with existing modest hardware?
+**Central idea:** a single progressively transparent laboratory trajectory, not a collection of unrelated CUDA and AI courses. Keep a CPU reference, migrate numerical primitives to CUDA, assemble a miniature transformer, train locally, then use validated wireless robot commands and returned telemetry.
+**Constraints:** Quadro M4000 (8 GB, Maxwell sm_52), compatible CUDA 12.x or earlier, single GPU, FP32, small licensed datasets, local computation, existing CuteBot micro:bit V2, Arduino Alvik, ESP32 robots, SparkFun SRP (interface unverified). No cloud requirement, paid APIs, hardware upgrade or general-purpose LLM claim.
+**Curricular lineage:** What Could One Bit Do? → von Neumann 1945 → COSMAC ELF → LINC/PDP scientific computing → Tiny to Titan → this technical capstone. Complementary scientific capstone: Circuits to Genomes. Also connects Bargain Bin Robotics, Robot Passport, SDL, and CAP (Capture, Analyze, Publish).
+**Laboratories:** 01 CPU/GPU; 02 vector processing; 03 matrix multiplication and numerical primitives; 04 artificial neuron; 05 multilayer neural networks; 06 backpropagation; 07 tokenization; 08 attention; 09 miniature GPT; 10 pretraining; 11 supervised fine-tuning; 12 conversational inference; 13 performance evaluation; 14 language to robot commands; 15 wireless integration; 16 embodied AI.
+**Evidence status:** Lab 01 Python/NumPy and CUDA C++ sources supplied; browser arithmetic and rule-based command validation supplied. No verified GPU timing, trained model, or physical robotics integration yet. Later labs are plans with completion gates.
+**Safety:** the model never directly drives motors. Deterministic validated structured commands, human confirmation, firmware speed/duration limits, watchdog, independent stop, obstacle checks and communication-loss shutdown are required before supervised physical tests.
+**Next action:** run Lab 01 CPU first, compile sm_52 CUDA source, compare identical seeded matrices, capture actual timings and numerical agreement; only then advance.
+**Recovery:** [public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) and [pinned publishing source](https://github.com/RandoSY/project-atlas/tree/bb6ed86acaa06a7274f972caf7d338544db03648/web/atlas/silicon-to-intelligence). The pinned source preserves the full 16-stage guide, two executable-source files, and cover.
