@@ -405,7 +405,7 @@ jobs:
           assert len(pdf.pages)==33, f'Unexpected v2.12 pagination: {len(pdf.pages)}'
           for number, phrase in [(1,'Successor'),(2,'Five levels. One method.'),(24,'From Circuits to Genomes'),(25,'DNA: The Biological Time Machine'),(26,'Measure biological relationships'),(27,'Challenge the inference'),(28,'From Silicon to Intelligence'),(29,'Make the machine learn'),(30,'Train a miniature language model'),(31,'Express intelligence through action'),(32,'The 24-week learning itinerary'),(33,'Keep the ideas alive')]:
               assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
-          for number, phrases in [(28,['sm_52','benchmark.py','Completion gate']),(29,['Vector processing','Backpropagation']),(30,['Tokenization','Pretraining','Conversational inference']),(31,['CuteBot','Arduino Alvik','SparkFun SRP','watchdog','Completion gate'])]:
+          for number, phrases in [(28,['sm_52','benchmark.py','Completion gate']),(29,['Vector processing','Backpropagation']),(30,['Tokenization','Pretraining','Conversational inference']),(31,['CuteBot','Arduino Alvik','SparkFun XRP','watchdog','Completion gate'])]:
               for phrase in phrases: assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
           assert target.stat().st_size>200000
           with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
@@ -589,7 +589,7 @@ jobs:
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
               'atlas/handbook/': ('v2.12', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
               'atlas/handbook/v2.12.html': ('v2.12', 'From Silicon to Intelligence', 'Train a miniature language model'),
-              'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot'),
+              'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot', 'Starter release v0.5', 'Comparative control, not AI advocacy', 'SparkFun XRP'),
               'atlas/handbook/v2.0.10.html': ('v2.0.10', 'Your First Experiment in Computational Biology'),
               'atlas/from-idea-to-publication/': ('From idea to publication', 'AI-assisted administration across all three stages'),
               'atlas/handbook/v2.10.html': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
