@@ -427,10 +427,33 @@ jobs:
           HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
           pdf = PdfReader(target)
           text = ' '.join(' '.join((p.extract_text() or '').split()) for p in pdf.pages)
-          assert len(pdf.pages) >= 16, len(pdf.pages)
+          assert len(pdf.pages) == 17, len(pdf.pages)
+          # Check every TOC annotation, including wrapped lines, against its
+          # correct column and its actual destination. Fail on a narrow gutter.
+          first = pdf.pages[0]
+          mid = float(first.mediabox.width) / 2
+          chapters = {}
+          for annot in first.get('/Annots', []):
+              link = annot.get_object()
+              dest = str(link.get('/Dest', ''))
+              if not re.fullmatch(r'chapter-(?:[1-9]|1[0-6])', dest):
+                  continue
+              number = int(dest.split('-')[1])
+              x0, _, x1, _ = map(float, link['/Rect'])
+              lo, hi = sorted((x0, x1))
+              chapters.setdefault(number, []).append((lo, hi))
+              assert (hi <= mid - 8 if number <= 9 else lo >= mid + 8), (dest, lo, hi, 'TOC encroaches into central gutter')
+          assert set(chapters) == set(range(1, 17)), 'Missing TOC chapter links'
+          for number in range(1, 17):
+              dest = pdf.named_destinations[f'chapter-{number}']
+              assert pdf.get_destination_page_number(dest) == number, ('Incorrect chapter destination', number)
+          print('TOC: all 16 chapter destinations correct; central gutter clear')
           for phrase in ['Teacher’s Guide','Fair-minded research design','Sixteen development labs','Reproducible research packet','SparkFun XRP','References and stewardship']:
               assert phrase.casefold() in text.casefold(), phrase
           assert target.stat().st_size > 30000
+          corrected = source.parent / 'teacher-guide-v1.0-corrected.pdf'
+          corrected.write_bytes(target.read_bytes())
+          assert corrected.read_bytes() == target.read_bytes()
           print('Teacher guide validated:', len(pdf.pages), 'pages;', target.stat().st_size, 'bytes')
           PY
       - name: Render reconstructed Quick Start and enforce final local link audit
@@ -614,7 +637,7 @@ jobs:
               'atlas/handbook/': ('v2.12', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
               'atlas/handbook/v2.12.html': ('v2.12', 'From Silicon to Intelligence', 'Train a miniature language model'),
               'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot', 'Starter release v0.5', 'Comparative control, not AI advocacy', 'SparkFun XRP', 'Getting started is easier than you might think', 'teacher-guide-access'),
-              'atlas/silicon-to-intelligence/teacher-guide.html': ('Teacher’s Guide', 'Fair-minded research design', 'References and stewardship'),
+              'atlas/silicon-to-intelligence/teacher-guide.html': ('Teacher’s Guide', 'Fair-minded research design', 'References and stewardship', 'fixed-two-column', 'teacher-guide-v1.0-corrected.pdf'),
               'atlas/handbook/v2.0.10.html': ('v2.0.10', 'Your First Experiment in Computational Biology'),
               'atlas/from-idea-to-publication/': ('From idea to publication', 'AI-assisted administration across all three stages'),
               'atlas/handbook/v2.10.html': ('v2.10', 'DNA: The Biological Time Machine', 'Challenge the inference'),
@@ -641,4 +664,15 @@ jobs:
               if attempt == 11:
                   raise SystemExit('Public site did not return the expected release')
               time.sleep(10)
+          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf']
+          pdf_bytes = []
+          for path in pdf_paths:
+              url = urljoin(base, path)
+              req = Request(url + '?verify=' + os.environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache', 'User-Agent':'Project-Atlas-release-verifier/1.0'})
+              with urlopen(req, timeout=30) as response:
+                  data = response.read()
+              assert data.startswith(b'%PDF-') and len(data) > 30000, ('Invalid public PDF', url)
+              pdf_bytes.append(data)
+          assert pdf_bytes[0] == pdf_bytes[1], 'Corrected PDF and canonical PDF differ'
+          print('Verified both public teacher-guide PDF downloads match')
           PY
