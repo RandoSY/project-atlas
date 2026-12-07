@@ -225,7 +225,12 @@ assert 'galleryRoutes={experiments:' in home, 'Legacy gallery bookmarks missing'
 assert len(re.findall(r'class="domain-more" href="exhibits/#', home)) == 5, 'Missing five gallery entry points'
 assert not re.search(r'<article class="atlas-item"', home), 'Duplicated homepage exhibit catalog'
 assert 'Ten places to begin' not in (root / 'atlas/start-here/index.html').read_text(encoding='utf-8'), 'Duplicated beginner exhibit catalog'
-assert 'href="exhibits/"' in home and 'Learning pathways' not in home, 'Canonical gallery navigation missing'
+assert './exhibits/' in NavigationMarkup(home).global_links and 'Learning pathways' not in home, 'Canonical gallery navigation missing'
+assert home.count('id="recursive-inquiry"') == 1, 'Missing or duplicate recursive inquiry section'
+about_start = home.index('id="panel-about"')
+future_start = home.index('id="panel-future"')
+assert about_start < home.index('id="recursive-inquiry"') < future_start, 'Recursive cycle not on About'
+assert all(marker in home for marker in ('Atlas Recursive Inquiry Cycle', 'Meter · kilogram · second', 'self-correcting, not merely self-reinforcing', 'recursive-cycle-desc')), 'Incomplete recursive inquiry figure or explanation'
 assert 'id="quick-start"' in home and 'href="handbook/"' in home and 'handbook/v2.0.10.html' in home
 assert 'from-idea-to-publication/' in home
 current_handbook = (root / 'atlas/handbook/index.html').read_text(encoding='utf-8')

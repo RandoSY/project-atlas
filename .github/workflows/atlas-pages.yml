@@ -668,7 +668,7 @@ jobs:
           import os, time
           base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
           expected = {
-              'atlas/': ('Choose something to investigate', 'Atlas Portal v4.2', 'from-idea-to-publication/', 'galleryRoutes={experiments:', 'Five subject galleries'),
+              'atlas/': ('Choose something to investigate', 'Atlas Portal v4.2', 'from-idea-to-publication/', 'galleryRoutes={experiments:', 'Five subject galleries', 'id="recursive-inquiry"', 'Atlas Recursive Inquiry Cycle', 'recursive-cycle-desc'),
               'atlas/exhibits/': ('silicon-to-intelligence-feature', 'From Silicon to Intelligence', 'silicon-to-intelligence/teacher-guide.html', 'exhibit-first-move'),
               'atlas/start-here/': ('Explore AI and robotics without new hardware', 'silicon-to-intelligence/teacher-guide.html'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
