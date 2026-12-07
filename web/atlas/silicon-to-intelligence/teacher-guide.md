@@ -27,6 +27,8 @@ Preparation: open the exhibit and try its browser controls, assign operator/reco
 
 This capstone follows Atlas's progression from One-Bit and stored-program machines to COSMAC ELF, LINC/PDP, Tiny to Titan, Software-Defined Laboratory and Circuits to Genomes. Biological behavior supplies an authentic phenomenon; a robot makes consequences observable; conventional control provides strong alternatives; CUDA exposes numerical computation; the small language model makes learning and inference inspectable.
 
+**From everyday programming to AI.** Demystify AI: a language model is a continuation of ordinary programming. Arrays, loops, functions, lookup tables, arithmetic and sampling implement its operations. Training changes numerical weights from examples instead of requiring every response rule to be written explicitly. Have learners compare a hard-coded AND rule with the trained neuron in the CPU starter. Both can give the same answers; their mechanisms differ. CUDA accelerates arithmetic, not intelligence. Scale may enable new capabilities, but neither accuracy nor superiority is guaranteed.
+
 | Design choice | Educational reason | Guard against |
 |---|---|---|
 | Experience before equation | See behavior, then formalize objective and error | Mistaking plausible animation for data |
@@ -218,6 +220,8 @@ Suggested teaching mini-exercises: add [1,2,3]+[4,5,6] = [5,7,9]; calculate sigm
 Model development can stop after a single verified network. If training is unstable, inspect data, scaling, gradients, learning rate, seed and model capacity; do not hide the failure. A small reference model is more educational than an opaque external API for this pathway.
 
 ## 11. Training and evaluating a language model
+
+Before training, ask students to identify familiar programming operations in the source: encode with a dictionary, retrieve arrays, calculate scores, update weights, sample a token and repeat. Then ask what is learned rather than explicitly specified. The same code executes the computations before and after training; its parameter values change.
 
 Start with names or tiny licensed text, then reviewed STEM question/answer pairs and robot instructions. Record source URL, license, date, bytes, hash and permissions. Do not redistribute restricted text or include private student data. Split by document or intent/paraphrase family before training; freeze held-out test data and avoid tuning on it. Tiny Shakespeare and TinyStories are resources to check for appropriate licensing, not required corpora.
 
