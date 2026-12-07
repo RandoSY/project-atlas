@@ -411,6 +411,43 @@ jobs:
           with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.12:',len(pdf.pages),'pages',target.stat().st_size,'bytes')
           PY
+      - name: Verify Atlas CPU learning starter and detailed laboratory resources
+        run: |
+          python3 _site/atlas/silicon-to-intelligence/atlas_learning_starter.py --self-test
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+          from concurrent.futures import ThreadPoolExecutor
+          class Labs(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.current=None
+                  self.labs={}
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='details' and a.get('id','').startswith('lab-'):
+                      self.current=a['id']
+                      self.labs[self.current]=[]
+                  if self.current and tag=='a' and a.get('href'):
+                      self.labs[self.current].append(a['href'])
+              def handle_endtag(self,tag):
+                  if tag=='details': self.current=None
+          p=Labs()
+          p.feed(Path('_site/atlas/silicon-to-intelligence/index.html').read_text(encoding='utf-8'))
+          assert set(p.labs)=={f'lab-{i:02d}' for i in range(1,17)}
+          assert all(len(v)>=3 for v in p.labs.values())
+          urls=sorted({u for refs in p.labs.values() for u in refs if urlsplit(u).scheme=='https'})
+          def check(u):
+              try:
+                  req=Request(u,headers={'User-Agent':'Mozilla/5.0','Range':'bytes=0-1023'})
+                  with urlopen(req,timeout=12) as r: return f'HTTP {r.status}: {u}'
+              except Exception as exc: return f'UNVERIFIED: {u} ({exc})'
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              for line in pool.map(check,urls): print(line)
+          print('All 16 lab sections have direct resource links; external reachability reported above.')
+          PY
       - name: Render and validate Silicon to Intelligence teacher guide
         run: |
           python3 - <<'PY'
@@ -636,7 +673,7 @@ jobs:
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
               'atlas/handbook/': ('v2.12', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
               'atlas/handbook/v2.12.html': ('v2.12', 'From Silicon to Intelligence', 'Train a miniature language model'),
-              'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot', 'Starter release v0.5', 'Comparative control, not AI advocacy', 'SparkFun XRP', 'Getting started is easier than you might think', 'teacher-guide-access'),
+              'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot', 'Starter release v0.6', 'Comparative control, not AI advocacy', 'SparkFun XRP', 'sixteen detailed laboratory guides', 'atlas_learning_starter.py', 'Getting started is easier than you might think', 'teacher-guide-access'),
               'atlas/silicon-to-intelligence/teacher-guide.html': ('Teacher’s Guide', 'Fair-minded research design', 'References and stewardship', 'fixed-two-column', 'teacher-guide-v1.0-corrected.pdf'),
               'atlas/handbook/v2.0.10.html': ('v2.0.10', 'Your First Experiment in Computational Biology'),
               'atlas/from-idea-to-publication/': ('From idea to publication', 'AI-assisted administration across all three stages'),
