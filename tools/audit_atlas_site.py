@@ -20,11 +20,8 @@ MENU = [
     ('Handbook', 'handbook/'), ('AI: Full Disclosure', 'purpose/'),
     ('About', '#about'), ('Future', '#future'),
 ]
-GALLERIES = [
-    ('Experiments', '#experiments'), ('Computing', '#computing'),
-    ('Instruments', '#instruments'), ('Movement', '#movement'),
-    ('Research', '#research'),
-]
+# Subject navigation belongs to the single Exhibits directory, not every page.
+GALLERIES = []
 NAV_STYLE = """
 <style id="atlas-global-nav-style">
 #atlas-global-nav{box-sizing:border-box;display:block;flex:0 0 auto;min-width:0;width:100%;max-width:none;margin:0 0 .65rem;padding:.35rem clamp(.5rem,2vw,1.15rem);background:#f4f6ef;color:#173d45;border-bottom:1px solid #b9cac1;font:600 13px/1.35 system-ui,Arial,sans-serif;text-align:left;position:relative;z-index:2}
@@ -126,7 +123,7 @@ def install_navigation(site):
             attrs = (' class="atlas-global-home"' if home_link else '') + (' aria-current="page"' if current else '')
             content = ('ATLAS · Home' if home_link else html.escape(label))
             return f'<a href="{html.escape(prefix+dest,quote=True)}"{attrs}>{content}</a>'
-        nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner"><div class="atlas-global-links">' + ''.join(link(label,dest,label=='Home') for label,dest in MENU) + '</div><div class="atlas-global-galleries"><span class="atlas-global-label">Galleries</span>' + ''.join(link(label,dest) for label,dest in GALLERIES) + '</div></div></nav>'
+        nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner"><div class="atlas-global-links">' + ''.join(link(label,dest,label=='Home') for label,dest in MENU) + '</div></div></nav>'
         # Preserve legacy exhibit-specific links and simulator controls. Replace
         # only known site mastheads or an entirely redundant top archive menu.
         edits = []
@@ -223,7 +220,11 @@ assert all(f'id="{key}"' in directory for key in ('science','computing','enginee
 home = (root / 'atlas/index.html').read_text(encoding='utf-8')
 tabs = re.findall(r'data-tab="([^"]+)"', home)
 panels = re.findall(r'data-panel="([^"]+)"', home)
-assert tabs == panels and 'computing' in tabs, 'Homepage tab/panel mismatch'
+assert tabs == panels == ['overview','about','future'], 'Homepage tab/panel mismatch'
+assert 'galleryRoutes={experiments:' in home, 'Legacy gallery bookmarks missing'
+assert len(re.findall(r'class="domain-more" href="exhibits/#', home)) == 5, 'Missing five gallery entry points'
+assert not re.search(r'<article class="atlas-item"', home), 'Duplicated homepage exhibit catalog'
+assert 'Ten places to begin' not in (root / 'atlas/start-here/index.html').read_text(encoding='utf-8'), 'Duplicated beginner exhibit catalog'
 assert 'href="exhibits/"' in home and 'Learning pathways' not in home, 'Canonical gallery navigation missing'
 assert 'id="quick-start"' in home and 'href="handbook/"' in home and 'handbook/v2.0.10.html' in home
 assert 'from-idea-to-publication/' in home
@@ -236,13 +237,12 @@ assert 'v2.11' in (root / 'atlas/handbook/v2.11.html').read_text(encoding='utf-8
 assert 'v2.10' in (root / 'atlas/handbook/v2.10.html').read_text(encoding='utf-8')
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf').stat().st_size > 200000
 assert 'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf' in home
-computing_panel = re.search(r'<section[^>]*id="panel-computing"[^>]*>[\s\S]*?</section>', home)
-assert computing_panel, 'Missing computing panel'
+# The computing sequence is now checked in its canonical gallery, not a second catalog.
+computing_panel = re.search(r'<section class="learning-level" id="computing"[^>]*>[\s\S]*?</section>', directory)
+assert computing_panel, 'Missing computing gallery'
 panel_text = computing_panel.group()
-# Tab anchors are valid entry points; compare canonical exhibit paths for order and uniqueness.
-capstone_link = re.search(r'href="silicon-to-intelligence/(?:#[^"]*)?"', panel_text)
-assert capstone_link and panel_text.index('href="tiny-to-titan/"') < capstone_link.start(), 'Capstone must follow Tiny to Titan'
-assert len(re.findall(r'href="silicon-to-intelligence/(?:#[^"]*)?"><img', home)) == 1, 'Duplicate capstone card'
+assert panel_text.index('href="../tiny-to-titan/"') < panel_text.index('href="../silicon-to-intelligence/#start"'), 'Capstone must follow Tiny to Titan'
+assert directory.count('class="exhibit-first-move"') == 10, 'Lost beginner first-move prompts'
 assert [urlsplit(t).path for t in targets].count('../silicon-to-intelligence/') == 1, 'Missing or duplicate technical capstone exhibit'
 assert len(set(urlsplit(t).path for t in targets)) == len(targets), 'Duplicate canonical exhibit paths'
 for key in ('science','computing','engineering','human','research'):

@@ -664,11 +664,12 @@ jobs:
           python3 - <<'PY'
           from urllib.request import Request, urlopen
           from urllib.parse import urljoin
+          from html.parser import HTMLParser
           import os, time
           base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
           expected = {
-              'atlas/': ('Choose something to investigate', 'Atlas Portal v4.1', 'from-idea-to-publication/', 'silicon-to-intelligence/teacher-guide.html'),
-              'atlas/exhibits/': ('silicon-to-intelligence-feature', 'Open exhibit · Start Here', 'silicon-to-intelligence/teacher-guide.html'),
+              'atlas/': ('Choose something to investigate', 'Atlas Portal v4.2', 'from-idea-to-publication/', 'galleryRoutes={experiments:', 'Five subject galleries'),
+              'atlas/exhibits/': ('silicon-to-intelligence-feature', 'From Silicon to Intelligence', 'silicon-to-intelligence/teacher-guide.html', 'exhibit-first-move'),
               'atlas/start-here/': ('Explore AI and robotics without new hardware', 'silicon-to-intelligence/teacher-guide.html'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
               'atlas/handbook/': ('v2.12', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
@@ -701,6 +702,25 @@ jobs:
               if attempt == 11:
                   raise SystemExit('Public site did not return the expected release')
               time.sleep(10)
+          class MenuCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.inside=False
+                  self.links=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=='nav' and a.get('id')=='atlas-global-nav': self.inside=True
+                  if self.inside and tag=='a': self.links.append(a.get('href'))
+              def handle_endtag(self, tag):
+                  if tag=='nav' and self.inside: self.inside=False
+          for path in ('atlas/', 'atlas/exhibits/', 'atlas/start-here/', 'atlas/silicon-to-intelligence/'):
+              req=Request(urljoin(base,path)+'?verify='+os.environ['GITHUB_SHA'],headers={'Cache-Control':'no-cache','User-Agent':'Project-Atlas-release-verifier/1.0'})
+              with urlopen(req,timeout=20) as response: body=response.read().decode('utf-8')
+              parser=MenuCheck()
+              parser.feed(body)
+              assert len(parser.links)==10, (path,parser.links)
+              assert 'atlas-global-galleries"><span' not in body, path
+          print('Public navigation: ten links, no redundant gallery bar')
           pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf']
           pdf_bytes = []
           for path in pdf_paths:
