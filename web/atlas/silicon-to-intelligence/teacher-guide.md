@@ -1,6 +1,6 @@
 # From Silicon to Intelligence — Teacher’s Guide
 
-Project Atlas · v1.0 · 6 December 2026 · Companion to exhibit v0.5
+Project Atlas · v1.0 · 6 December 2026 · Companion to exhibit v0.6
 
 **Comparative control, not AI advocacy.** An instructor’s guide to biological behavior, physical computing, conventional feedback, GPU computation and locally trained language models.
 
@@ -63,7 +63,7 @@ The interface has three subject groups. Use these direct bookmarks; the sequence
 
 Recommended order for first-time learners: Overview → Biological principles → Virtual organism → Search comparison → LDR experiment → Physical experiments. Proceed to CUDA and model training only if desired. Use the browser Back/Forward buttons or Previous/Next controls. The sixteen numbered development labs, twelve tabs and Experiment Zero are distinct numbering systems.
 
-Evidence inventory: browser matrix arithmetic, LDR simulation, virtual organism, local/sweep comparison and command validator are implemented. CPU and CUDA source for Lab 01 is supplied. Static search software checks returned 324/363 and 363/363 optimum cases. Physical analog/P/PID tests, target-GPU benchmarking, Labs 02–16 implementations, trained models and robot adapters are not verified. No claim of AI superiority, biological equivalence or measured GPU speedup is established.
+Evidence inventory: browser matrix arithmetic, LDR simulation, virtual organism, local/sweep comparison and command validator are implemented. Lab 01 CPU/CUDA source and a CPU starter for Labs 04 and 07 are supplied. Static search software checks returned 324/363 and 363/363 optimum cases. Physical P/PID tests, target-GPU benchmarking, full transformer training and robot adapters are not verified. No claim of AI superiority, biological equivalence or measured GPU speedup is established.
 
 ## 4. Biological foundations
 
@@ -190,26 +190,28 @@ Checkpoint: explain one dot product, retain the CPU result, and if GPU work is a
 
 ## 10. Sixteen development labs: what to teach and when to stop
 
-Only Lab 01 has supplied runnable CPU/CUDA sources in the exhibit. Later stages are development tasks, not turnkey packages. Work with reference implementations and small examples. Do not skip correctness gates to arrive at the robot.
+Lab 01 supplies CPU/CUDA code; Labs 04 and 07 supply a CPU starter. All 16 labs now have detailed web procedures and direct resources. Other implementations remain development tasks. Do not skip correctness gates.
+
+[Open all sixteen detailed lab guides](./#road) · [Download the CPU starter](atlas_learning_starter.py).
 
 | Lab | Activity and purpose | Completion evidence |
 |---|---|---|
-| 01 CPU/GPU | Dot products and timing | Numerical agreement and logs |
-| 02 Vectors | Thread indexing and vector addition | Compare every element; throughput |
-| 03 Primitives | Tiling, reduction, stable softmax | Reference agreement and timing |
-| 04 Neuron | Weights/bias; learn AND | Learned weights and predictions |
-| 05 Network | Linear/nonlinear XOR | Four cases, loss curve; tiny-data caveat |
-| 06 Backpropagation | Gradient descent and finite differences | Gradient check, loss decrease |
-| 07 Tokenization | Encode/decode, split documents | Exact round-trip, vocabulary, manifest |
-| 08 Attention | Q/K/V, causal mask, softmax | No future leakage; numerical check |
-| 09 Tiny GPT | Embedding, attention, MLP, residuals, normalization | Forward trace, parameter count |
-| 10 Pretraining | Small licensed corpus, seeds | Held-out loss, checkpoint, samples |
-| 11 Fine-tuning | Reviewed instructions | Held-out intent and rejection results |
-| 12 Inference | Token sampling, temperature, limit | Local response, latency, settings |
-| 13 Evaluation | Compare cost, accuracy, speed | Reproducible report including failures |
-| 14 Language/actions | Structured command examples | Exact accuracy, ambiguity and safety tests |
-| 15 Wireless | Read-only discovery and bounded motion | Acknowledgments and verified STOP/watchdog |
-| 16 Embodied behavior | Objective → plan → safe action → evidence | Matched comparisons and documented limitations |
+| [01 CPU/GPU](./#lab-01) | Dot products and timing | Numerical agreement and logs |
+| [02 Vectors](./#lab-02) | Thread indexing and vector addition | Compare every element; throughput |
+| [03 Primitives](./#lab-03) | Tiling, reduction, stable softmax | Reference agreement and timing |
+| [04 Neuron](./#lab-04) | Weights/bias; learn AND | Learned weights and predictions |
+| [05 Network](./#lab-05) | Linear/nonlinear XOR | Four cases, loss curve; tiny-data caveat |
+| [06 Backpropagation](./#lab-06) | Gradient descent and finite differences | Gradient check, loss decrease |
+| [07 Tokenization](./#lab-07) | Encode/decode, split documents | Exact round-trip, vocabulary, manifest |
+| [08 Attention](./#lab-08) | Q/K/V, causal mask, softmax | No future leakage; numerical check |
+| [09 Tiny GPT](./#lab-09) | Embedding, attention, MLP, residuals, normalization | Forward trace, parameter count |
+| [10 Pretraining](./#lab-10) | Small licensed corpus, seeds | Held-out loss, checkpoint, samples |
+| [11 Fine-tuning](./#lab-11) | Reviewed instructions | Held-out intent and rejection results |
+| [12 Inference](./#lab-12) | Token sampling, temperature, limit | Local response, latency, settings |
+| [13 Evaluation](./#lab-13) | Compare cost, accuracy, speed | Reproducible report including failures |
+| [14 Language/actions](./#lab-14) | Structured command examples | Exact accuracy, ambiguity and safety tests |
+| [15 Wireless](./#lab-15) | Read-only discovery and bounded motion | Acknowledgments and verified STOP/watchdog |
+| [16 Embodied behavior](./#lab-16) | Objective → plan → safe action → evidence | Matched comparisons and documented limitations |
 
 Suggested teaching mini-exercises: add [1,2,3]+[4,5,6] = [5,7,9]; calculate sigmoid or threshold outputs for AND; show why one linear decision boundary cannot solve XOR; use finite differences to check a scalar derivative; encode a short string with a reversible character dictionary; mask future tokens in a 3×3 attention table. Introduce the mathematical operation when the learner has a need for it. A truth table with all four inputs is not evidence of broad out-of-distribution generalization.
 
@@ -308,7 +310,7 @@ Teacher readiness: can you explain the task, separate simulation from measuremen
 
 ## 16. References and stewardship
 
-Primary instructional source: [From Silicon to Intelligence v0.5](./), [pinned exhibit source](https://github.com/RandoSY/project-atlas/blob/03780f6d758c0455920a7d10b3e784529243e1d2/web/atlas/silicon-to-intelligence/index.html), [Atlas handbook](../handbook/#silicon-capstone), [Tiny to Titan](../tiny-to-titan/), [Circuits to Genomes](../circuits-to-genomes/), [Robot Mathematics & Motion Lab](../cutebot-scientific-lab/).
+Primary instructional source: [From Silicon to Intelligence v0.6](./), [pinned exhibit source](https://github.com/RandoSY/project-atlas/blob/2680bf78f02d67e5fa0d95e93186c1e2fc701eb9/web/atlas/silicon-to-intelligence/index.html), [Atlas handbook](../handbook/#silicon-capstone), [Tiny to Titan](../tiny-to-titan/), [Circuits to Genomes](../circuits-to-genomes/), [Robot Mathematics & Motion Lab](../cutebot-scientific-lab/).
 
 Biological context: [Why flying insects gather at artificial light](https://doi.org/10.1038/s41467-024-44785-3), [Euglena phototaxis reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC4460502/), [light-dependent flagellar switching reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC11588070/), [Braitenberg, Vehicles](https://mitpress.mit.edu/9780262521123/vehicles/). These are the exhibit's starting references; consult the original papers for actual experimental conditions and interpretation.
 
