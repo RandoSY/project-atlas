@@ -84,3 +84,15 @@ assert.ok(addresses(meta,5).length>1);assert.equal(sourceBreakpoints(meta,5).len
 const serialMeta=compileAtlasBasicDetailed(bas('counter.bas'));dbgCPU=new CPU(assemble(serialMeta.asm));let inherited=false;for(let i=0;i<30000;i++){if(serialMeta.map[dbgCPU.pc]===0&&dbgCPU.stack.length&&lineAt(dbgCPU,serialMeta)>0){inherited=true;break;}dbgCPU.step();}assert.ok(inherited,'UART helper inherits caller');
 dbgCPU=new CPU(assemble(meta.asm));const bp=new Set(sourceBreakpoints(meta,4));assert.equal(sourceStep(dbgCPU,meta,100000,bp).reason,'breakpoint');
 console.log('PASS: BASIC maps for six programs; source stepping, watch addresses, breakpoints and UART caller attribution');
+
+const {identity,fromBasic}=require('./live-program.js');
+const changed=compileAtlasBasicDetailed(bas('reaction.bas').replace('DelayTicks = DelayTicks + 80','DelayTicks = DelayTicks + 10').replace('If Score <> 250','If Score <> 20').replace('Dim Seed As Byte','Dim Extra As Byte\nDim Seed As Byte'));
+const changedWords=assemble(changed.asm),contract=fromBasic(changed);
+assert.ok(identity(changedWords)!==identity(assemble(LABS[12].source)));
+assert.equal(contract.state,20);assert.equal(contract.score,18);
+const modified=new CPU(changedWords);modified.run(100);const live=new ReactionDriver(modified,0,contract.state);let time=0;
+while(live.state===6&&time<200){time+=10;live.advance(time);}assert.equal(live.state,0);live.press(time);assert.equal(live.state,1);
+while(live.state!==2&&time<2500){time+=10;live.advance(time);}assert.equal(live.state,2);const cueAt=time;
+while(live.state===2&&time<cueAt+500){time+=10;live.advance(time);}assert.equal(live.state,5);
+for(let j=0;j<5;j++){time+=10;live.advance(time);}const modifiedWire=new AtlasSerialReceiver();modifiedWire.scan(modified.trace,modified.cycles);assert.equal(modifiedWire.messages.at(-1)?.raw,'R,5,0200\r\n');
+console.log('PASS: edited BASIC firmware, shifted STATE/SCORE addresses, changed timeout, genuine UART report and distinct executable identity');
