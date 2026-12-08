@@ -32,7 +32,7 @@ function refresh(){
  if($('basicdebug').hidden)return;const ok=valid();
  for(const id of ['bdRun','bdStepBasic','bdStepAsm','bdReset','bdExport','bdTraceSave'])$(id).disabled=!ok;
  if(!ok){$('bdStatus').textContent='Compile BASIC first, or recompile after editing ASM.';$('bdExplain').textContent='No valid source map for the current machine program.';for(const id of ['bdWatch','bdCPU','bdIO','bdTrace'])$(id).textContent='';return;}
- bind();$('bdStatus').textContent=p.length+' / 255 words · '+cpu.steps+' instructions · '+cpu.cycles+' cycles';
+ bind();$('bdStatus').textContent=executableId()+' · '+p.length+' / 255 words · '+cpu.steps+' instructions · '+cpu.cycles+' cycles';
  const line=dbg.lineAt(cpu,meta);if(cpu.pc!==lastPC||line!==lastLine)selected=0;highlight(cpu.pc!==lastPC||line!==lastLine);lastPC=cpu.pc;lastLine=line;
  const table=node('table',null,'bd-watch'),head=node('tr',null);for(const s of ['Name','Addr','Dec','Hex'])head.append(node('th',s));table.append(head);
  for(const v of [...meta.variables,...meta.temporaries]){const value=cpu.r[v.address],r=node('tr',null);if(previousValues.has(v.address)&&previousValues.get(v.address)!==value)r.className='changed';previousValues.set(v.address,value);for(const s of [v.name.replace('__TEMP_','scratch '),'0x'+hex(v.address),String(value),hex(value)])r.append(node('td',s));table.append(r);}
