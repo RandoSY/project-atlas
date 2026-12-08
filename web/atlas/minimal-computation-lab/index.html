@@ -133,17 +133,16 @@ for(const [i,pin,y,side] of chipPins){
  const g=node('g',{transform:'translate('+(side<0?249:411)+' '+y+') scale('+side+' 1)'});
  const wire=path(g,'M0 0H130');
  const led=node('g',{},g);
- path(led,'M55 0v15h14l4 -5 8 10 8 -10 8 10 8 -10 4 5h17v-15','comp');
- node('rect',{x:61,y:9,width:48,height:13,rx:3,fill:'#c5ab70',stroke:'#554a32'},led);
- path(led,'M66 10v11m8-11v11m25-11v11','comp');
+ node('rect',{x:62,y:-7,width:48,height:14,rx:3,fill:'#c5ab70',stroke:'#554a32'},led);
+ path(led,'M69 -6v12m9-12v12m22-12v12','comp');
  // LED in series with resistor and ground; the digital visual omits analog loading.
- path(led,'M130 0h18m34 0h12v20');
+ path(led,'M110 0H148M182 0h12v20');
  node('circle',{cx:165,cy:0,r:17,class:'bulb'},led);
  const bulb=led.querySelector('circle');
  node('path',{d:'M155 -4l7 4-7 4zM163 -5v10M163 0h8',stroke:'#dbe8da','stroke-width':1.5,fill:'none'},led);
  ground(led,194,20);
  const sw=node('g',{},g);
- path(sw,'M130 0h12m36 0h15v-15','wire high');
+ path(sw,'M130 0h12','wire');path(sw,'M178 0h15v-15m-5 0h10m-5 -5v10','wire high');
  node('circle',{cx:142,cy:0,r:5,class:'contact'},sw);
  node('circle',{cx:178,cy:0,r:5,class:'contact'},sw);
  const lever=node('path',{d:'M142 0L178 -19',class:'lever'},sw);
@@ -164,7 +163,7 @@ for(const [i,pin,y,side] of chipPins){
  });
  views[i]={wire,led,bulb,sw,lever,clk,state,label,btn};
 }
-const gamePulses=[0,0,0,0],seen=[0,0,0,0];
+const gamePulses=[0,0,0,0];
 let lastCPU=null,lastSteps=-1;
 function circuitRender(){
  if(!cpu)return;
@@ -174,14 +173,14 @@ function circuitRender(){
  const host=game?$('game').querySelector('.gameHelp'):bench?$('bench').querySelector('.panel'):$('program').querySelectorAll('.panel')[1];
  if(board.parentNode!==host){const before=game?host.querySelector('h2'):bench?$('pins'):host.querySelector('.editorFrame');host.insertBefore(board,before);}
  $('circuitSpeedLabel').hidden=game;
- if(lastCPU!==cpu||cpu.steps<lastSteps){gamePulses.fill(0);seen.fill(0);lastCPU=cpu;}
+ if(lastCPU!==cpu||cpu.steps<lastSteps){gamePulses.fill(0);lastCPU=cpu;}
  lastSteps=cpu.steps;
  const value=cpu.read(6),now=performance.now(),playing=game&&gameTimer!==null;
  for(let i=0;i<4;i++){
   const v=views[i],input=!!(cpu.tris&(1<<i)),high=!!(value&(1<<i)),clock=input&&i===2&&(playing||!!cpu.clockHz);
   const isGameSwitch=game&&(i===1||i===3),momentary=playing&&isGameSwitch;
   const hold=momentary&&now<gamePulses[i],closed=high||hold;
-  v.wire.setAttribute('class','wire '+(high?'high':'low'));
+  v.wire.setAttribute('d',input?'M0 0H130':'M0 0H62');v.wire.setAttribute('class','wire '+(high?'high':'low'));
   v.led.style.display=input?'none':'';
   v.sw.style.display=input&&!clock?'':'none';
   v.clk.style.display=clock?'':'none';
@@ -191,7 +190,7 @@ function circuitRender(){
   v.label.textContent=clock?(playing?'100 Hz clock':'Clock input'):input?(hold&&!high?'Pulse seen':closed?'SPST closed':'SPST open'):(high?'LED ON':'LED OFF');
   v.btn.disabled=game?(!isGameSwitch||(i===1&&!playing)):(!input||clock);
   v.btn.setAttribute('aria-pressed',String(game?hold:input&&!clock&&$('sw'+i).checked));
-  v.btn.textContent=game&&isGameSwitch?(i===3?'GP3 · START':'GP1 · REACT'):clock?'GP'+i+' · clock':input?'GP'+i+' · '+(high?'close / 1':'open / 0'):'GP'+i+' · '+(high?'ON':'OFF');
+  v.btn.textContent=game&&isGameSwitch?(i===3?'GP3 · START':'GP1 · REACT'):clock?'GP'+i+' · clock':input?'GP'+i+' · '+(high?'closed / 1':'open / 0'):'GP'+i+' · '+(high?'ON':'OFF');
  }
  note.textContent=game?(playing?'GPIO from running PIC · brief START/REACT pulses are visually held; numeric pin levels are actual samples. 100 Hz clock sampled, not visually reproduced at full rate.':'Load or START the reaction capstone to see the cue and momentary inputs.'): 'Yellow = high · blue = low · open switches read 0 via ideal pull-down. LEDs appear on output pins. Slow Run or Step to see rapid changes; normal Run shows sampled states.';
 }
