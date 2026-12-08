@@ -45,6 +45,8 @@ FalseStart:
 State = 4
 Finish:
 GPIO = 0
+Gosub Tick
+SerialReport State, Score
 Goto ReleaseButton
 Tick:
 OuterCount = 13

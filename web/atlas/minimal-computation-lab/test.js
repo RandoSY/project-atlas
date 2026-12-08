@@ -26,9 +26,9 @@ c.input=0;const released=c.cycles;until(c,()=>c.r[19]===2);
 assert.ok(c.cycles-released>=799000&&c.cycles-released<2080000);
 assert.equal(c.read(6)&5,5);advance(c,230000);c.input=2;until(c,()=>c.r[19]===3);
 advance(c,20);assert.equal(c.r[17],23);assert.equal(c.read(6)&5,0);
-c.input=0;advance(c,100);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
+c.input=0;advance(c,30000);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
 advance(c,20000);c.input=2;until(c,()=>c.r[19]===4);
-c.input=0;advance(c,100);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
+c.input=0;advance(c,30000);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
 until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);assert.equal(c.r[17],250);
 console.log('PASS: 13 labs, single-button start/release, cue, hit, restart, false start, timeout');
 
@@ -40,3 +40,10 @@ let b=new CPU(assemble(compileAtlasBasic(bas('reactive.bas'))));
 b.run(30);assert.equal(b.read(6)&1,0);b.input=2;b.run(30);assert.equal(b.read(6)&1,1);b.input=0;b.run(30);assert.equal(b.read(6)&1,0);
 assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\nPRINT 1'));
 console.log('PASS: BASIC compilation, reaction capstone identity, reactive GPIO, unsupported syntax');
+
+const {AtlasSerialReceiver}=require('./serial.js');
+const rx=new AtlasSerialReceiver();c=make(12);advance(c,100);c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);rx.scan(c.trace,c.cycles);advance(c,230000);c.input=2;until(c,()=>c.r[19]===3);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);
+assert.equal(rx.messages[0]?.raw,'R,3,0230\r\n');assert.equal(rx.messages[0].ms,230);
+c.input=2;until(c,()=>c.r[19]===1);c.input=0;advance(c,23000);c.input=2;until(c,()=>c.r[19]===4);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(rx.messages[1]?.raw,'R,4,0000\r\n');assert.equal(rx.messages[1].ms,null);
+c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(rx.messages[2]?.raw,'R,5,2500\r\n');
+console.log('PASS: actual GP0 serial waveform, ASCII hit/false start/timeout');
