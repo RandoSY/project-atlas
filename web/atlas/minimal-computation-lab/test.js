@@ -96,3 +96,19 @@ while(live.state!==2&&time<2500){time+=10;live.advance(time);}assert.equal(live.
 while(live.state===2&&time<cueAt+500){time+=10;live.advance(time);}assert.equal(live.state,5);
 for(let j=0;j<5;j++){time+=10;live.advance(time);}const modifiedWire=new AtlasSerialReceiver();modifiedWire.scan(modified.trace,modified.cycles);assert.equal(modifiedWire.messages.at(-1)?.raw,'R,5,0200\r\n');
 console.log('PASS: edited BASIC firmware, shifted STATE/SCORE addresses, changed timeout, genuine UART report and distinct executable identity');
+
+
+// Project-workbench independent deterministic tests.
+const {validateProject,parseTests,runTests}=require('./project-core.js');
+const projectCases=parseTests('Low,0,100,GP0,0\nHigh,2,100,GP0,1\nDeliberate failure,0,100,GP0,1');
+const projectResults=runTests(assemble(LABS[2].source),projectCases,CPU,AtlasSerialReceiver);
+assert.equal(projectResults.map(x=>x.pass).join(','),'true,true,false');
+const arithmeticResults=runTests(assemble(LABS[1].source),parseTests('Wrap,0,12,RAM:0x10,0\nCarry,0,12,C,1\nZero,0,12,Z,1'),CPU,AtlasSerialReceiver);
+assert.ok(arithmeticResults.every(x=>x.pass));
+const printResults=runTests(assemble(compileAtlasBasic(bas('counter.bas'))),parseTests('Sum,0,30000,RAM:0x11,55\nSerial,0,30000,UART,Sum=055'),CPU,AtlasSerialReceiver);
+assert.ok(printResults.every(x=>x.pass));
+const projectFile=validateProject({format:'atlas-pic-project-v1',name:'Switch',language:'asm',source:LABS[2].source,contract:null,tests:'Low,0,100,GP0,0'});
+assert.equal(JSON.stringify(validateProject(JSON.parse(JSON.stringify(projectFile)))),JSON.stringify(projectFile));
+assert.throws(()=>parseTests('bad,0,100001,W,0'));
+assert.throws(()=>validateProject({format:'atlas-pic-project-v1',language:'asm',source:'NOP',contract:{state:19,score:19}}));
+console.log('PASS: project round-trip, test limits, GPIO positive/negative tests, carry/zero and UART tests');
