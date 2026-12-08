@@ -112,3 +112,16 @@ assert.equal(JSON.stringify(validateProject(JSON.parse(JSON.stringify(projectFil
 assert.throws(()=>parseTests('bad,0,100001,W,0'));
 assert.throws(()=>validateProject({format:'atlas-pic-project-v1',language:'asm',source:'NOP',contract:{state:19,score:19}}));
 console.log('PASS: project round-trip, test limits, GPIO positive/negative tests, carry/zero and UART tests');
+
+const {state:reactionBoardState,markup:reactionBoardMarkup}=require('./reaction-circuit.js');
+const schematicCpu=new CPU(assemble(LABS[12].source));
+assert.equal(reactionBoardState(schematicCpu).led,false);
+assert.equal(reactionBoardState(schematicCpu).buzzer,false);
+schematicCpu.tris=10;schematicCpu.r[6]=1;schematicCpu.input=2;
+assert.equal(reactionBoardState(schematicCpu).led,true);assert.equal(reactionBoardState(schematicCpu).buzzer,true);assert.equal(reactionBoardState(schematicCpu).switchClosed,true);assert.equal(reactionBoardState(schematicCpu).gp0,1);
+schematicCpu.r[6]=4;schematicCpu.input=0;assert.equal(reactionBoardState(schematicCpu).led,false);assert.equal(reactionBoardState(schematicCpu).buzzer,false);assert.equal(reactionBoardState(schematicCpu).switchClosed,false);
+assert.equal((reactionBoardMarkup.match(/data-rc-switch=/g)||[]).length,1);
+assert.equal((reactionBoardMarkup.match(/data-rc-lamp="led"/g)||[]).length,1);
+assert.equal((reactionBoardMarkup.match(/data-rc-lamp="buzzer"/g)||[]).length,1);
+assert.ok(reactionBoardMarkup.includes('RX ← GP0 TX'));
+console.log('PASS: canonical board, single SPST, active-low buzzer, shared LED/TX, real GPIO states');
