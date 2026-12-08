@@ -19,7 +19,7 @@ class ReactionDriver{
   return true;
  }
  press(now){
-  if(this.interrupted||this.pending)return false;
+  if(this.interrupted||this.pending||this.state===6)return false;
   const visible=this.state;
   if(visible===2&&!this.advance(now))return false;
   if(visible===2&&this.state!==2)return false;

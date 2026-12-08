@@ -20,7 +20,7 @@ c=make(11);c.run(2500);assert.equal(c.r[16],8);
 // Single-button capstone: actual internal instruction-cycle timing.
 function advance(c,n){const target=c.cycles+n;while(c.cycles<target)c.step();}
 function until(c,fn,max=3000000){const end=c.cycles+max;while(!fn()&&c.cycles<end)c.step();assert.ok(fn(),'state reached');}
-c=make(12);for(let i=0;i<4;i++){c.step();if(!(c.tris&4))assert.equal(c.read(6)&4,4,'No buzzer pulse at startup');}advance(c,100);c.input=2;until(c,()=>c.r[19]===1);
+c=make(12);for(let i=0;i<4;i++){c.step();if(!(c.tris&4))assert.equal(c.read(6)&4,4,'No buzzer pulse at startup');}advance(c,100);assert.equal(c.r[19],6);assert.equal(c.read(6)&5,1);const bootAt=c.cycles;until(c,()=>c.r[19]===0);assert.ok(c.cycles-bootAt>99000&&c.cycles-bootAt<101000);assert.equal(c.read(6)&5,4);assert.equal(c.r[17],0);advance(c,100);c.input=2;until(c,()=>c.r[19]===1);
 advance(c,20000);assert.equal(c.r[19],1);assert.equal(c.read(6)&5,4);
 c.input=0;const released=c.cycles;until(c,()=>c.r[19]===2);
 assert.ok(c.cycles-released>=799000&&c.cycles-released<2080000);
@@ -42,7 +42,7 @@ assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\nPRINT 1'));
 console.log('PASS: BASIC compilation, reaction capstone identity, reactive GPIO, unsupported syntax');
 
 const {AtlasSerialReceiver}=require('./serial.js');
-const rx=new AtlasSerialReceiver();c=make(12);advance(c,100);c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);rx.scan(c.trace,c.cycles);advance(c,230000);c.input=2;until(c,()=>c.r[19]===3);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);
+const rx=new AtlasSerialReceiver();c=make(12);advance(c,110000);c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);rx.scan(c.trace,c.cycles);advance(c,230000);c.input=2;until(c,()=>c.r[19]===3);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);
 assert.equal(c.read(6)&4,4,'Buzzer off after serial');assert.equal(rx.messages[0]?.raw,'R,3,0230\r\n');assert.equal(rx.messages[0].ms,230);
 c.input=2;until(c,()=>c.r[19]===1);c.input=0;advance(c,23000);c.input=2;until(c,()=>c.r[19]===4);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(c.read(6)&4,4,'Buzzer off after false start');assert.equal(rx.messages[1]?.raw,'R,4,0000\r\n');assert.equal(rx.messages[1].ms,null);
 c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(c.read(6)&4,4,'Buzzer off after timeout');assert.equal(rx.messages[2]?.raw,'R,5,2500\r\n');
@@ -50,7 +50,7 @@ console.log('PASS: actual GP0 serial waveform, ASCII hit/false start/timeout');
 
 const {ReactionDriver}=require('./reaction-driver.js');
 for(const wanted of [100,230,410,650,1400,2400]){
- const target=make(12);target.run(100);
+ const target=make(12);advance(target,100);const startup=new ReactionDriver(target,0);assert.equal(startup.press(0),false);advance(target,110000);
  const driver=new ReactionDriver(target,0),wire=new AtlasSerialReceiver();
  assert.ok(driver.press(0));let now=0;
  while(driver.state!==2&&now<3000){now+=10;assert.ok(driver.advance(now));}

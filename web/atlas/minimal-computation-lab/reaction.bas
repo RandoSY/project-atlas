@@ -13,6 +13,14 @@ Dir GPIO.2 Out
 Dir GPIO.3 In
 Seed = 0
 Score = 0
+State = 6 ' Power-on self-test (not a trial)
+GPIO = 1
+DelayTicks = 10
+StartupPulse:
+Gosub Tick
+DelayTicks = DelayTicks - 1
+If DelayTicks <> 0 Then Goto StartupPulse
+GPIO = 4
 State = 0
 ReleaseButton:
 If GPIO.1 = 1 Then Goto ReleaseButton
