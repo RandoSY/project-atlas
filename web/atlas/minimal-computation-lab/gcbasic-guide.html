@@ -1,13 +1,450 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GC BASIC pathway | Atlas</title><style>body{font:16px/1.55 system-ui;max-width:850px;margin:32px auto;padding:0 18px;color:#173a54}pre{background:#e8eff5;padding:16px;overflow:auto}h1,h2{color:#15364a}a{color:#145b8a}</style></head><body><a href="./">← Minimal Computation Laboratory</a><h1>GC BASIC pathway</h1><p>Write a higher-level program, compile it to PIC instructions, then compare the instruction count and GPIO behavior with the hand-written assembly. GC BASIC (formerly Great Cow BASIC) is an external compiler; the browser now includes Atlas BASIC, a small independent GC BASIC-inspired compiler for this circuit, not the full GC BASIC compiler.</p><h2>Browser workflow</h2><p>Open Program → BASIC editor, load the reaction game or reactive logic, edit and Compile → ASM. The existing assembler and PIC CPU execute the result. The standard reaction example works with the human-play dashboard; modified programs are tested using Run and Step in Program. <a href="reaction.bas" download>Download the complete reaction-game BASIC source</a>.</p><h2>Atlas BASIC 0.3 — language reference</h2><p>Case-insensitive statements, case-preserving ASCII strings, comments with apostrophe, decimal/0x hex/0b binary literals. Declarations precede executable code. <code>#chip 10F200, 4</code>; <code>#define LED GPIO.0</code>; <code>Dim N As Byte</code>; <code>Dir LED Out</code>; <code>#gpioinit 4</code> (Atlas-only optional output latch preload before TRIS; bit 2 HIGH keeps the capstone buzzer off). Bytes wrap modulo 256.</p><table style="border-collapse:collapse;width:100%"><tr><th align="left">Family</th><th align="left">Supported syntax</th></tr><tr><td>GPIO</td><td>Set pin On/Off; Toggle pin; GPIO = literal; N = GPIO.1; PulseOut pin, 100 ms</td></tr><tr><td>Arithmetic</td><td>N = A + B; N = A - 2; N = A And B; Or, Xor, Not; one operator per statement</td></tr><tr><td>Branches</td><td>If A &gt;= 4 Then Goto Label; multiline If / Else / End If; =, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=; GPIO comparisons =/ &lt;&gt; 0/1 or On/Off</td></tr><tr><td>Loops</td><td>Do / Loop; Do While/Until condition; Loop While/Until condition; While/Wend; For I = 1 To 10 Step 1 or -1; Next I; Repeat 5 / End Repeat; Exit Do/For/Repeat/While</td></tr><tr><td>Timing</td><td>Wait 100 ms, Wait 50 us, Wait 1 s (literal); Wait Until/While condition; approximate cycle-counted delay</td></tr><tr><td>Procedures</td><td>Labels, Goto, Gosub, Return, End / Stop (idle loop)</td></tr><tr><td>Serial</td><td>Print "Sum=", N (ASCII, zero-padded three-digit bytes, CRLF); SerialReport State, Score (Atlas extension); inverted GP0 at 9600 baud</td></tr></table><h2>Example programs</h2><ul><li><a href="structured.bas" download>structured.bas</a></li><li><a href="blink.bas" download>blink.bas</a></li><li><a href="counter.bas" download>counter.bas</a></li><li><a href="logic.bas" download>logic.bas</a></li></ul><p>Resource limits: 255 program words; 16 total allocated bytes; serial reserves addresses 0x1A–0x1F (10 bytes available for variables and temporaries), delays use two scratch bytes, Repeat uses one scratch byte, stack depth two. Literal FOR bounds, step ±1 only. PRINT strings are compile-time constants, not string variables. No floating point, arrays, multiplication/division, ADC, hardware UART, arbitrary expressions or full GC BASIC library compatibility. Serial calls must be at top-level because the transmitter uses both return stack levels. END is an idle loop; stop the CPU via dashboard. Generated assembly is authoritative.</p><h2>First experiment: reactive logic</h2><p><a href="reactive.bas" download>Download reactive.bas</a> · <a href="https://gcbasic.sourceforge.io/Typesetter/">GCStudio and GC BASIC</a> · <a href="https://gcbasic.sourceforge.io/help/output/html/gcbasic.html">Documentation</a></p><pre>' ATLAS BASIC — reactive logic
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Programmer's guide | Project Atlas</title><style>:root{color-scheme:light;--ink:#16364b;--muted:#476276;--rule:#d4e0e9;--blue:#155987}*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;color:var(--ink);max-width:940px;margin:auto;padding:24px 24px 56px}header{border-bottom:2px solid var(--blue);padding-bottom:18px;margin-bottom:24px}h1{font-size:clamp(27px,4vw,40px);line-height:1.15;margin:12px 0}h2{font-size:23px;margin-top:36px;border-bottom:1px solid var(--rule);padding-bottom:5px}h3{font-size:18px;margin-top:25px}a{color:var(--blue)}nav{display:flex;gap:10px 20px;flex-wrap:wrap}small,.muted{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--blue)}.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0}.flow span{padding:8px 12px;border:1px solid var(--rule);background:#f3f7fa;border-radius:6px;font-weight:650}.callout{border-left:3px solid var(--blue);padding:10px 16px;background:#f4f8fa;margin:16px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{background:#eaf1f6}pre{font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;background:#eef3f7;padding:15px;border-radius:6px}code{font-family:ui-monospace,Consolas,monospace}summary{cursor:pointer;color:var(--blue);font-weight:650}details{padding:12px 0;border-bottom:1px solid var(--rule)}li{margin:6px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.action{background:#155987;color:white;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:650}.action.secondary{background:#eaf1f6;color:var(--ink)}@media print{body{padding:0;font-size:10.5pt}nav,.actions{display:none}h2,h3{break-after:avoid}pre,table{break-inside:avoid}details{display:block}a{color:inherit}}</style></head><body><header><div class="eyebrow">Project Atlas · Minimal Computation Laboratory · Atlas BASIC 0.3</div><h1>Programmer's guide</h1><p>A practical workflow, worked examples and technical reference for the browser PIC10F200 toolchain.</p><nav><a href="./?v=0.3#program">Open simulator</a><a href="teacher-guide.html">Teacher guide</a><a href="gcbasic-guide.html">Programmer guide</a></nav></header><nav aria-label="Contents"><a href="#workflow">Workflow</a><a href="#debug">Debugging</a><a href="#examples">Examples</a><a href="#language">Language</a><a href="#reaction">Reaction capstone</a><a href="#hardware">Hardware and troubleshooting</a></nav>
+<h2 id="workflow">01 · Two ways to begin</h2><p>Atlas BASIC is an independent GC BASIC-inspired compiler, not GCStudio. Both BASIC and hand-written assembly execute on the same instruction-level PIC emulator. Begin with BASIC if your question is about the program; begin with ASM if it is about the machine.</p><div class="flow"><span>Predict</span> → <span>Write BASIC</span> → <span>Compile</span> → <span>Trace ASM</span> → <span>Test I/O</span> → <span>Capture evidence</span> → <span>Explain</span></div><table><tr><th>Action</th><th>BASIC pathway</th><th>Assembly pathway</th></tr><tr><td>Start</td><td>Program → BASIC editor; load example or type source.</td><td>Program → choose investigation → Load.</td></tr><tr><td>Translate</td><td>Compile → ASM assembles and loads the generated program automatically, then opens BASIC / ASM debug.</td><td>Modify assembly source and click Assemble. The assembler generates machine words and resets execution.</td></tr><tr><td>Inspect</td><td>Source, ASM listing, hexadecimal machine words, live variables.</td><td>Disassembly, program memory, file registers, W, STATUS and hardware stack.</td></tr><tr><td>Execute</td><td>Step BASIC, Step ASM, Run, Pause, Reset.</td><td>Step, Run, Pause, Reset; use existing instruction breakpoints.</td></tr><tr><td>Observe</td><td>Physical I/O controls in debug; Program / Virtual bench for circuit, logic analyzer and COM-SIM.</td><td>Program / Virtual bench for circuit and logic analyzer.</td></tr><tr><td>Preserve</td><td>Save BASIC in editor; Export mapping CSV and Save trace in debugger.</td><td>Save ASM, Save HEX (program-only), Export CSV / evidence.</td></tr></table><div class="callout">Keep your BASIC source as the authoritative program. The generated ASM is editable in Program, but manual changes invalidate its BASIC source map. Recompile to restore a valid dual-language debug session. Reset resets the current executable; loading a different investigation replaces it.</div>
+<h2 id="debug">02 · Read the dual-language debugger</h2><p>Compile an example first. The amber row is the next instruction to execute, not the instruction that just executed. Click any BASIC line to highlight the generated instructions in blue; click its dot to set or clear a breakpoint at a mapped instruction entry. Comments, declarations and labels can have no executable location. The trace reports executed instructions; W and variable watches show current values.</p><table><tr><th>Control</th><th>Meaning</th></tr><tr><td>Step ASM</td><td>Exactly one PIC instruction. Branches and skips may consume two cycles.</td></tr><tr><td>Step BASIC</td><td>Run until source line changes, a breakpoint is reached, the starting PC repeats, or 100,000 instructions are executed. Enters user subroutines; shared UART helpers inherit the calling line.</td></tr><tr><td>Run / Pause</td><td>Execute batches of actual instructions, or stop. Run in debug is not human reaction-time mode.</td></tr><tr><td>Reset</td><td>Reassemble the current unchanged ASM and reset CPU state.</td></tr><tr><td>Physical I/O</td><td>Click enabled input buttons to toggle a logic level. Output buttons report values; GP3 is input-only.</td></tr><tr><td>Export mapping CSV / Save trace</td><td>Static PC-to-line mapping, and the last 160 executed instruction rows respectively. Save trace before switching programs.</td></tr></table>
+<h3>Trace a single assignment</h3><p>Load Counting + serial PRINT. Set a breakpoint on line 8, <code>Total = Total + I</code>, and run. At the first iteration I=1, TOTAL=0. Predict the updates and press Step ASM three times. The actual machine words in this compiled example are:</p><table><thead><tr><th>PC (hex)</th><th>12-bit word (hex)</th><th>Assembly</th><th>First iteration after execution</th></tr></thead><tbody><tr><td>06</td><td>210</td><td><code>MOVF 16,W</code></td><td>W=1; TOTAL=0</td></tr><tr><td>07</td><td>1D1</td><td><code>ADDWF 17,W</code></td><td>W=1; TOTAL=0</td></tr><tr><td>08</td><td>031</td><td><code>MOVWF 17</code></td><td>W=1; TOTAL=1</td></tr></tbody></table><p>Clear the breakpoint and Run; watch TOTAL reach 55 (hex 37). The console receives <code>Sum=055</code> followed by CRLF. Observe it in Program or Virtual bench; it is decoded from GP0 transitions, not copied from a variable. For the reaction game the software UART has a structured R,state,mmmm protocol.</p>
+<h2 id="examples">03 · Worked examples</h2><h3>Switch → LED · 10 words</h3><p>Compile Structured switch, Run and toggle GP1. Pause to trace the conditional branch.</p><pre>' Switch drives LED — structured BASIC
+#chip 10F200, 4
+#define LED GPIO.0
+#define Button GPIO.1
+Dir LED Out
+Dir Button In
+Do
+  If Button = On Then
+    Set LED On
+  Else
+    Set LED Off
+  End If
+Loop
+</pre><p><b>Expected:</b> GP0 follows GP1; the IF test maps to a bit-test and a branch.</p><details><summary>Inspect full generated assembly (10 words)</summary><pre>; Generated by Atlas BASIC — PIC10F200, 4 MHz
+MOVLW 14
+TRIS GPIO
+CLRF GPIO
+__DO_1:
+BTFSS GPIO,1
+GOTO __B_2_ELSE
+BSF GPIO,0
+GOTO __B_2_END
+__B_2_ELSE:
+BCF GPIO,0
+__B_2_END:
+GOTO __DO_1
+__DO_1_END:
+__B_3:
+GOTO __B_3</pre></details><p><a href="structured.bas" download>Download structured.bas</a></p><h3>Timed output · 28 words</h3><p>Compile Timed LED pulses. Run and inspect the logic analyzer in Virtual bench. At 4 MHz each instruction cycle is 1 µs; the simulated 100 ms pulse requires about 100,000 cycles.</p><pre>' Three 100 ms flashes
+#chip 10F200, 4
+#define LED GPIO.0
+Dir LED Out
+Repeat 3
+  PulseOut LED, 100 ms
+  Wait 100 ms
+End Repeat
+End
+</pre><p><b>Expected:</b> Three pulses, approximately 100 ms on and 100 ms off. The CPU ends in an idle loop; Pause when finished.</p><details><summary>Inspect full generated assembly (28 words)</summary><pre>; Generated by Atlas BASIC — PIC10F200, 4 MHz
+MOVLW 14
+TRIS GPIO
+CLRF GPIO
+MOVLW 3
+MOVWF 16
+__B_1:
+BSF GPIO,0
+MOVLW 100
+MOVWF 17
+__B_2:
+MOVLW 249
+MOVWF 18
+__B_3:
+NOP
+DECFSZ 18,F
+GOTO __B_3
+DECFSZ 17,F
+GOTO __B_2
+BCF GPIO,0
+MOVLW 100
+MOVWF 17
+__B_4:
+MOVLW 249
+MOVWF 18
+__B_5:
+NOP
+DECFSZ 18,F
+GOTO __B_5
+DECFSZ 17,F
+GOTO __B_4
+DECFSZ 16,F
+GOTO __B_1
+__B_1_END:
+__B_6:
+GOTO __B_6</pre></details><p><a href="blink.bas" download>Download blink.bas</a></p><h3>Arithmetic and UART · 81 words</h3><p>Compile Counting + serial PRINT. Follow the trace above; Run to complete the output.</p><pre>' Sum 1 through 10; send result over GP0
+#chip 10F200, 4
+Dir GPIO.0 Out
+Dim I As Byte
+Dim Total As Byte
+Total = 0
+For I = 1 To 10
+  Total = Total + I
+Next I
+Print "Sum=", Total
+End
+</pre><p><b>Expected:</b> TOTAL=55; COM-SIM receives Sum=055 plus CRLF. GP0 is shared with the LED and may flicker.</p><details><summary>Inspect full generated assembly (81 words)</summary><pre>; Generated by Atlas BASIC — PIC10F200, 4 MHz
+MOVLW 14
+TRIS GPIO
+CLRF GPIO
+CLRF 17
+MOVLW 1
+MOVWF 16
+__B_1:
+MOVF 16,W
+ADDWF 17,W
+MOVWF 17
+MOVLW 10
+SUBWF 16,W
+BTFSC STATUS,0
+GOTO __B_1_END
+INCF 16,F
+GOTO __B_1
+__B_1_END:
+BCF GPIO,0
+CALL __ATLAS_BIT
+CALL __ATLAS_BIT
+MOVLW 83
+CALL __ATLAS_TX
+MOVLW 117
+CALL __ATLAS_TX
+MOVLW 109
+CALL __ATLAS_TX
+MOVLW 61
+CALL __ATLAS_TX
+MOVF 17,W
+MOVWF 29
+CLRF 30
+__B_2_H:
+MOVLW 100
+SUBWF 29,W
+BTFSS STATUS,0
+GOTO __B_2_HD
+MOVWF 29
+INCF 30,F
+GOTO __B_2_H
+__B_2_HD:
+MOVF 30,W
+IORLW 48
+CALL __ATLAS_TX
+CLRF 30
+__B_2_T:
+MOVLW 10
+SUBWF 29,W
+BTFSS STATUS,0
+GOTO __B_2_TD
+MOVWF 29
+INCF 30,F
+GOTO __B_2_T
+__B_2_TD:
+MOVF 30,W
+IORLW 48
+CALL __ATLAS_TX
+MOVF 29,W
+IORLW 48
+CALL __ATLAS_TX
+MOVLW 13
+CALL __ATLAS_TX
+MOVLW 10
+CALL __ATLAS_TX
+__B_3:
+GOTO __B_3
+GOTO __ATLAS_TX_END
+__ATLAS_TX:
+MOVWF 26
+MOVLW 8
+MOVWF 27
+BSF GPIO,0
+CALL __ATLAS_BIT
+__ATLAS_TX_LOOP:
+RRF 26,F
+BTFSC STATUS,0
+BCF GPIO,0
+BTFSS STATUS,0
+BSF GPIO,0
+CALL __ATLAS_BIT
+DECFSZ 27,F
+GOTO __ATLAS_TX_LOOP
+BCF GPIO,0
+CALL __ATLAS_BIT
+RETLW 0
+__ATLAS_BIT:
+MOVLW 30
+MOVWF 28
+__ATLAS_BIT_LOOP:
+DECFSZ 28,F
+GOTO __ATLAS_BIT_LOOP
+RETLW 0
+__ATLAS_TX_END:
+GOTO __ATLAS_TX_END</pre></details><p><a href="counter.bas" download>Download counter.bas</a></p><h3>Two-input AND · 14 words</h3><p>Compile Two-input logic. Run and toggle GP1 and GP3 using Physical I/O.</p><pre>' Two-input AND gate with nested conditions
 #chip 10F200, 4
 Dir GPIO.0 Out
 Dir GPIO.1 In
+Dir GPIO.3 In
 Do
-If GPIO.1 = 1 Then Goto LedOn
-Set GPIO.0 Off
-Goto RepeatLoop
-LedOn:
-Set GPIO.0 On
-RepeatLoop:
+  If GPIO.1 = 1 Then
+    If GPIO.3 = 1 Then
+      Set GPIO.0 On
+    Else
+      Set GPIO.0 Off
+    End If
+  Else
+    Set GPIO.0 Off
+  End If
 Loop
-</pre><ol><li>Install GCStudio and select PIC10F200 at 4 MHz. Open the BASIC file and compile externally; actual device support and generated code must be checked on your installed release.</li><li>Inspect the assembler listing and code size. Compare with Investigation 03, Reactive Logic, in Atlas.</li><li>For an Atlas simulation, translate compatible instructions and labels into the restricted browser dialect; remove compiler directives and resolve symbolic register addresses. Do not remove startup code blindly. The simulator does not support arbitrary compiler output, Timer0, OPTION, SLEEP, or configuration fuses.</li><li>Paste the compatible assembly into the Program source editor, Assemble, Step and observe the same live circuit. A direct listing/HEX importer, full GC BASIC compatibility remains future work.</li></ol><h2>One-button reaction capstone</h2><p>GP0 drives an LED through a 330 Ω resistor, GP1 receives a normally-open momentary pushbutton to VDD with 10 kΩ pull-down to VSS, GP2 sinks current from a 5 V active piezo buzzer, positive terminal to VDD and negative terminal to GP2 (LOW = ON, HIGH = OFF; select a part drawing no more than 5 mA including startup, or use a driver). The capstone preloads GPIO = 4 before setting TRIS, uses GPIO = 1 for the cue and GPIO = 4 when finished. GP2 remains HIGH during GP0 serial reporting. At power-on, state 6 produces an approximately 100 ms simultaneous LED wink and chirp, followed by quiet READY (state 0). It is not a measured trial. In the browser, first click starts the virtual PIC and unlocks audio; wait for READY before arming. A 10 kΩ pull-up from GP2 to VDD is optional to keep the pin defined at reset, GP3 is unused. Place a 100 nF decoupling capacitor across supply pins. The assembly uses internal instruction-cycle timing, not an external oscillator or external 100 Hz signal. The same circuit can be targeted by a later GC BASIC implementation after code size, timing and I/O have been checked.</p><p>Preserve factory oscillator calibration and verify configuration and electrical current limits before programming hardware. The provided BASIC example has not been compiled with GCStudio in this environment.</p><h2>Serial reporting</h2><p><code>SerialReport State, Score</code> is an Atlas BASIC extension, not standard GC BASIC syntax. It generates software serial instructions on GP0, idle low, inverted 9600 baud, 8N1. Score is measured in 10 ms ticks; the transmitted ASCII record reports milliseconds: <code>R,3,0230</code> means a 230 ms hit. State 4 means false start (time invalid); state 5 is timeout. The virtual terminal decodes the GPIO trace independently. For physical hardware use a compatible logic-level receiver with inversion (or an inverter), common ground, and voltage matching; not RS-232 levels. GP0 is shared with the LED so it can flicker during transmission. GP3 is input-only. The browser does not create an operating-system COM device.</p><h2>Trace BASIC → assembly → machine code (v0.3)</h2><p>Open Program → BASIC editor, load Counting + serial PRINT, and compile. The BASIC / ASM debug tab opens with the original lines, generated instructions and 12-bit words, live variable watches, GPIO controls and execution trace. Click a BASIC line to see its generated words; click its dot to set a source breakpoint. Step ASM executes one instruction. Step BASIC runs to the next distinct source line, a breakpoint, repeat, or 100,000 instruction limit. User subroutines are entered; shared UART library code inherits its caller. Labels and declarations may have no executable address. Line 0 denotes generated code; the optimized decrement-and-branch pair spans two BASIC lines.</p><p><b>Worked investigation:</b> Set a breakpoint at <code>Total = Total + I</code> in counter.bas. Run, inspect I and TOTAL, then Step ASM repeatedly to see MOVF, ADDWF, MOVWF. Step BASIC to advance to NEXT; continue until TOTAL is 55. Run PRINT; the virtual serial monitor receives <code>Sum=055</code> plus CRLF from GP0. Export the source mapping CSV and trace to compare source, assembly and binary word. The same simulated CPU runs both views. Editing assembly invalidates the BASIC map until recompilation. The trace is bounded to 160 exported rows.</p></body></html>
+</pre><p><b>Expected:</b> GP0 is high only when both inputs are high. Test all four combinations.</p><details><summary>Inspect full generated assembly (14 words)</summary><pre>; Generated by Atlas BASIC — PIC10F200, 4 MHz
+MOVLW 14
+TRIS GPIO
+CLRF GPIO
+__DO_1:
+BTFSS GPIO,1
+GOTO __B_2_ELSE
+BTFSS GPIO,3
+GOTO __B_3_ELSE
+BSF GPIO,0
+GOTO __B_3_END
+__B_3_ELSE:
+BCF GPIO,0
+__B_3_END:
+GOTO __B_2_END
+__B_2_ELSE:
+BCF GPIO,0
+__B_2_END:
+GOTO __DO_1
+__DO_1_END:
+__B_4:
+GOTO __B_4</pre></details><p><a href="logic.bas" download>Download logic.bas</a></p><h2 id="language">04 · Language reference</h2><p>Case-insensitive statements, case-preserving ASCII strings, comments with apostrophe, decimal/0x hex/0b binary literals. Declarations precede executable code. <code>#chip 10F200, 4</code>; <code>#define LED GPIO.0</code>; <code>Dim N As Byte</code>; <code>Dir LED Out</code>; <code>#gpioinit 4</code> (Atlas-only optional output latch preload before TRIS; bit 2 HIGH keeps the capstone buzzer off). Bytes wrap modulo 256.</p><table style="border-collapse:collapse;width:100%"><tr><th align="left">Family</th><th align="left">Supported syntax</th></tr><tr><td>GPIO</td><td>Set pin On/Off; Toggle pin; GPIO = literal; N = GPIO.1; PulseOut pin, 100 ms</td></tr><tr><td>Arithmetic</td><td>N = A + B; N = A - 2; N = A And B; Or, Xor, Not; one operator per statement</td></tr><tr><td>Branches</td><td>If A &gt;= 4 Then Goto Label; multiline If / Else / End If; =, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=; GPIO comparisons =/ &lt;&gt; 0/1 or On/Off</td></tr><tr><td>Loops</td><td>Do / Loop; Do While/Until condition; Loop While/Until condition; While/Wend; For I = 1 To 10 Step 1 or -1; Next I; Repeat 5 / End Repeat; Exit Do/For/Repeat/While</td></tr><tr><td>Timing</td><td>Wait 100 ms, Wait 50 us, Wait 1 s (literal); Wait Until/While condition; approximate cycle-counted delay</td></tr><tr><td>Procedures</td><td>Labels, Goto, Gosub, Return, End / Stop (idle loop)</td></tr><tr><td>Serial</td><td>Print "Sum=", N (ASCII, zero-padded three-digit bytes, CRLF); SerialReport State, Score (Atlas extension); inverted GP0 at 9600 baud</td></tr></table><p>For exact statement support, compile small examples. Resource limits: 255 usable program words, 16 allocated RAM bytes; UART reserves addresses 0x1A–0x1F (10 bytes available for user variables and scratch allocations). Repeat uses one temporary, delays use two; FOR literal bounds, step ±1. Arithmetic wraps modulo 256. No full GC BASIC libraries, arrays, floating point or general expressions. PRINT accepts ASCII literals and byte values, zero-padded to three digits; serial calls must be top-level because the transmitter uses both stack levels.</p>
+<h2 id="reaction">05 · Reaction-time capstone</h2><p>140 of 255 usable instruction words (54.9%), 11 RAM bytes touched by the reaction application, with six declared variables and five UART workspace bytes. The compiler reserves six UART workspace addresses; the hardware return stack has only two levels. This is the current version with the unscored startup self-test. Load the canonical Reaction game in the BASIC editor to debug it. Only the unchanged canonical assembled program is eligible for human-play timing.</p><table><tr><th>State</th><th>Meaning</th></tr><tr><td>6</td><td>Unscored power-on LED wink and chirp (about 100 ms).</td></tr><tr><td>0</td><td>Ready; wait for start.</td></tr><tr><td>1</td><td>Armed; variable delay after release.</td></tr><tr><td>2</td><td>Cue active, measuring response.</td></tr><tr><td>3 / 4 / 5</td><td>Hit / false start / timeout.</td></tr></table><ol><li>Compile Reaction game. Step through initialization and inspect STATE, GPIO and the clock cycles. Step into Tick to see the delay loop. A source breakpoint can pause virtual time; this is debugging, not a human trial.</li><li>For human play, select Reaction game, initialize the virtual machine and audio with START / REACT, wait for READY, then press to arm, release and react to the cue. A startup blink is not a valid cue.</li><li>Observe the trial record and COM-SIM. <code>R,3,0230</code> is a 230 ms hit, <code>R,4,0000</code> a false start, and <code>R,5,2500</code> a timeout. Export trials in the game or analyze them in Reaction analysis.</li></ol><details><summary>Complete current BASIC source</summary><pre>' ATLAS BASIC — one-button reaction game
+#chip 10F200, 4
+#gpioinit 4 ' GP2 HIGH = buzzer off before TRIS
+Dim Seed As Byte
+Dim Score As Byte
+Dim DelayTicks As Byte
+Dim State As Byte
+Dim OuterCount As Byte
+Dim InnerCount As Byte
+Dir GPIO.0 Out
+Dir GPIO.1 In
+Dir GPIO.2 Out
+Dir GPIO.3 In
+Seed = 0
+Score = 0
+State = 6 ' Power-on self-test (not a trial)
+GPIO = 1
+DelayTicks = 10
+StartupPulse:
+Gosub Tick
+DelayTicks = DelayTicks - 1
+If DelayTicks &lt;&gt; 0 Then Goto StartupPulse
+GPIO = 4
+State = 0
+ReleaseButton:
+If GPIO.1 = 1 Then Goto ReleaseButton
+Ready:
+Seed = Seed + 1
+If GPIO.1 = 0 Then Goto Ready
+Score = 0
+DelayTicks = Seed And 127
+DelayTicks = DelayTicks + 80
+State = 1
+ArmRelease:
+If GPIO.1 = 1 Then Goto ArmRelease
+WaitCue:
+If GPIO.1 = 1 Then Goto FalseStart
+Gosub Tick
+DelayTicks = DelayTicks - 1
+If DelayTicks &lt;&gt; 0 Then Goto WaitCue
+GPIO = 1 ' LED on, active-low buzzer on
+State = 2
+GoLoop:
+If GPIO.1 = 1 Then Goto Hit
+Gosub Tick
+Score = Score + 1
+If Score &lt;&gt; 250 Then Goto GoLoop
+State = 5
+Goto Finish
+Hit:
+State = 3
+Goto Finish
+FalseStart:
+State = 4
+Finish:
+GPIO = 4 ' LED off, buzzer off
+Gosub Tick
+SerialReport State, Score
+Goto ReleaseButton
+Tick:
+OuterCount = 13
+OuterLoop:
+InnerCount = 255
+InnerLoop:
+InnerCount = InnerCount - 1
+If InnerCount &lt;&gt; 0 Then Goto InnerLoop
+OuterCount = OuterCount - 1
+If OuterCount &lt;&gt; 0 Then Goto OuterLoop
+Return
+</pre></details><details><summary>Complete generated capstone assembly (140 words)</summary><pre>; Generated by Atlas BASIC — PIC10F200, 4 MHz
+MOVLW 4
+MOVWF GPIO
+MOVLW 10
+TRIS GPIO
+CLRF 16
+CLRF 17
+MOVLW 6
+MOVWF 19
+MOVLW 1
+MOVWF GPIO
+MOVLW 10
+MOVWF 18
+STARTUPPULSE:
+CALL TICK
+DECFSZ 18,F
+GOTO STARTUPPULSE
+MOVLW 4
+MOVWF GPIO
+CLRF 19
+RELEASEBUTTON:
+BTFSC GPIO,1
+GOTO RELEASEBUTTON
+READY:
+INCF 16,F
+BTFSS GPIO,1
+GOTO READY
+CLRF 17
+MOVF 16,W
+ANDLW 127
+MOVWF 18
+MOVLW 80
+ADDWF 18,F
+MOVLW 1
+MOVWF 19
+ARMRELEASE:
+BTFSC GPIO,1
+GOTO ARMRELEASE
+WAITCUE:
+BTFSC GPIO,1
+GOTO FALSESTART
+CALL TICK
+DECFSZ 18,F
+GOTO WAITCUE
+MOVLW 1
+MOVWF GPIO
+MOVLW 2
+MOVWF 19
+GOLOOP:
+BTFSC GPIO,1
+GOTO HIT
+CALL TICK
+INCF 17,F
+MOVLW 250
+SUBWF 17,W
+BTFSS STATUS,2
+GOTO GOLOOP
+MOVLW 5
+MOVWF 19
+GOTO FINISH
+HIT:
+MOVLW 3
+MOVWF 19
+GOTO FINISH
+FALSESTART:
+MOVLW 4
+MOVWF 19
+FINISH:
+MOVLW 4
+MOVWF GPIO
+CALL TICK
+BCF GPIO,0
+CALL __ATLAS_BIT
+CALL __ATLAS_BIT
+MOVLW 82
+CALL __ATLAS_TX
+MOVLW 44
+CALL __ATLAS_TX
+MOVF 19,W
+ANDLW 7
+IORLW 48
+CALL __ATLAS_TX
+MOVLW 44
+CALL __ATLAS_TX
+MOVF 17,W
+MOVWF 29
+CLRF 30
+__REP_1_H:
+MOVLW 100
+SUBWF 29,W
+BTFSS STATUS,0
+GOTO __REP_1_HD
+MOVWF 29
+INCF 30,F
+GOTO __REP_1_H
+__REP_1_HD:
+MOVF 30,W
+IORLW 48
+CALL __ATLAS_TX
+CLRF 30
+__REP_1_T:
+MOVLW 10
+SUBWF 29,W
+BTFSS STATUS,0
+GOTO __REP_1_TD
+MOVWF 29
+INCF 30,F
+GOTO __REP_1_T
+__REP_1_TD:
+MOVF 30,W
+IORLW 48
+CALL __ATLAS_TX
+MOVF 29,W
+IORLW 48
+CALL __ATLAS_TX
+MOVLW 48
+CALL __ATLAS_TX
+MOVLW 13
+CALL __ATLAS_TX
+MOVLW 10
+CALL __ATLAS_TX
+GOTO RELEASEBUTTON
+TICK:
+MOVLW 13
+MOVWF 20
+OUTERLOOP:
+MOVLW 255
+MOVWF 21
+INNERLOOP:
+DECFSZ 21,F
+GOTO INNERLOOP
+DECFSZ 20,F
+GOTO OUTERLOOP
+RETLW 0
+GOTO __ATLAS_TX_END
+__ATLAS_TX:
+MOVWF 26
+MOVLW 8
+MOVWF 27
+BSF GPIO,0
+CALL __ATLAS_BIT
+__ATLAS_TX_LOOP:
+RRF 26,F
+BTFSC STATUS,0
+BCF GPIO,0
+BTFSS STATUS,0
+BSF GPIO,0
+CALL __ATLAS_BIT
+DECFSZ 27,F
+GOTO __ATLAS_TX_LOOP
+BCF GPIO,0
+CALL __ATLAS_BIT
+RETLW 0
+__ATLAS_BIT:
+MOVLW 30
+MOVWF 28
+__ATLAS_BIT_LOOP:
+DECFSZ 28,F
+GOTO __ATLAS_BIT_LOOP
+RETLW 0
+__ATLAS_TX_END:
+GOTO __ATLAS_TX_END</pre></details><p><a href="reaction.bas" download>Download reaction.bas</a></p><h3>Wiring and active-low logic</h3><p>GP0 drives an LED through a 330 Ω resistor, GP1 receives a normally-open momentary pushbutton to VDD with 10 kΩ pull-down to VSS, GP2 sinks current from a 5 V active piezo buzzer, positive terminal to VDD and negative terminal to GP2 (LOW = ON, HIGH = OFF; select a part drawing no more than 5 mA including startup, or use a driver). The capstone preloads GPIO = 4 before setting TRIS, uses GPIO = 1 for the cue and GPIO = 4 when finished. GP2 remains HIGH during GP0 serial reporting. At power-on, state 6 produces an approximately 100 ms simultaneous LED wink and chirp, followed by quiet READY (state 0). It is not a measured trial. In the browser, first click starts the virtual PIC and unlocks audio; wait for READY before arming. A 10 kΩ pull-up from GP2 to VDD is optional to keep the pin defined at reset, GP3 is unused. Place a 100 nF decoupling capacitor across supply pins. The assembly uses internal instruction-cycle timing, not an external oscillator or external 100 Hz signal. The same circuit can be targeted by a later GC BASIC implementation after code size, timing and I/O have been checked.</p><p>Preserve factory oscillator calibration and verify configuration and electrical current limits before programming hardware. The provided BASIC example has not been compiled with GCStudio in this environment.</p><h3>Serial reporting</h3><p><code>SerialReport State, Score</code> is an Atlas BASIC extension, not standard GC BASIC syntax. It generates software serial instructions on GP0, idle low, inverted 9600 baud, 8N1. Score is measured in 10 ms ticks; the transmitted ASCII record reports milliseconds: <code>R,3,0230</code> means a 230 ms hit. State 4 means false start (time invalid); state 5 is timeout. The virtual terminal decodes the GPIO trace independently. For physical hardware use a compatible logic-level receiver with inversion (or an inverter), common ground, and voltage matching; not RS-232 levels. GP0 is shared with the LED so it can flicker during transmission. GP3 is input-only. The browser does not create an operating-system COM device.</p>
+<h2 id="hardware">06 · Real hardware, boundaries and troubleshooting</h2><p>Use MPLAB X / XC8 pic-as for an actual PIC. Save the XC8 .S draft in Program; it is not validated by an official hardware build. Preserve the oscillator calibration word at 0xFF and check configuration, voltage and loading. Do not flash the browser program-only HEX directly. The model omits Timer0, analog behavior, configuration fuses, watchdog and realistic electrical loading. See <a href="https://www.microchip.com/en-us/product/PIC10F200">Microchip device documentation</a> and <a href="https://gcbasic.sourceforge.io/Typesetter/">GCStudio</a> for external toolchains. Atlas-only extensions such as SerialReport and #gpioinit require adaptation in GC BASIC.</p><table><tr><th>Problem</th><th>Recovery</th></tr><tr><td>No BASIC map</td><td>Reopen BASIC editor and compile the original source. Manual ASM edits invalidate the map.</td></tr><tr><td>Step BASIC appears stuck</td><td>The program may be polling a pin or repeating a delay. Toggle input or Run; inspect PC and trace. END intentionally idles.</td></tr><tr><td>Breakpoint fires repeatedly</td><td>Clear the breakpoint or step past it; loops revisit the same address.</td></tr><tr><td>No serial output</td><td>Run enough instructions for PRINT or SerialReport to complete. Open Program or Virtual bench. GP0 must be output; COM-SIM is not a hardware COM port.</td></tr><tr><td>Program too large or RAM exhausted</td><td>Shorten literal strings, reduce variables and delay/repetition code; inspect emitted ASM and resource count.</td></tr><tr><td>Reaction game won't arm</td><td>Load the canonical capstone, initialize audio/CPU and wait for READY. A modified executable is intended for debugging.</td></tr></table><p class="muted">Version 0.3 · examples compiled against the current repository source. Physical target, classroom timings and browser appearance remain unverified.</p><div class="actions"><a class="action" href="./?v=0.3#program">Open laboratory</a><a class="action secondary" href="teacher-guide.html">Teacher's guide</a></div></body></html>
