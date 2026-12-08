@@ -12,7 +12,7 @@ function compileDetailed(src){
   s=s.split(/("(?:[^"]|"")*")/).map((p,j)=>j%2?p:p.replace(/\b[A-Z][A-Z0-9_]*\b/g,w=>aliases.get(w)||w).replace(/\b(?:0X[0-9A-F]+|0B[01]+)\b/g,v=>String(Number(v.toLowerCase())))).join('');
   lines.push({s,n:i+1});
  }
- const vars=new Map(),code=[],dirs=new Map();let started=false,chip=false,serial=0,txUsed=false,gpioInit=null;
+ const vars=new Map(),code=[],dirs=new Map();let started=false,chip=false,serial=0,txUsed=false,gpioInit=null,txPin=0,txDeclared=false;
  const locations=[];let origin=0;
  const emit=(...v)=>{for(const s of v){code.push(s);locations.push(origin);}},err=(l,m)=>{throw Error('BASIC line '+l.n+': '+m)};
  function reg(v,l){if(!vars.has(v))err(l,'Unknown byte '+v);return vars.get(v);}
@@ -44,7 +44,7 @@ function compileDetailed(src){
   for(let j=0;j<rest;j++)emit('NOP');
  }
  function output(pin,on,l){if(!dirs.get(+pin))err(l,'Requires output pin');emit((on?'BSF':'BCF')+' GPIO,'+pin);}
- function startTX(l){if(!dirs.get(0))err(l,'Serial output requires GP0 output');txUsed=true;emit('BCF GPIO,0','CALL __ATLAS_BIT','CALL __ATLAS_BIT');}
+ function startTX(l){if(!dirs.get(txPin))err(l,'Serial output requires GP'+txPin+' output');txUsed=true;emit('BCF GPIO,'+txPin,'CALL __ATLAS_BIT','CALL __ATLAS_BIT');}
  const tx=n=>emit('MOVLW '+n,'CALL __ATLAS_TX');
  function decimal(v,l){const tag=fresh();loadW(v,l);emit('MOVWF 29','CLRF 30',tag+'_H:','MOVLW 100','SUBWF 29,W','BTFSS STATUS,0','GOTO '+tag+'_HD','MOVWF 29','INCF 30,F','GOTO '+tag+'_H',tag+'_HD:','MOVF 30,W','IORLW 48','CALL __ATLAS_TX','CLRF 30',tag+'_T:','MOVLW 10','SUBWF 29,W','BTFSS STATUS,0','GOTO '+tag+'_TD','MOVWF 29','INCF 30,F','GOTO '+tag+'_T',tag+'_TD:','MOVF 30,W','IORLW 48','CALL __ATLAS_TX','MOVF 29,W','IORLW 48','CALL __ATLAS_TX');}
 
@@ -53,6 +53,7 @@ function compileDetailed(src){
   if((m=s.match(/^#CHIP\s+10F200\s*,\s*4$/))){if(started||chip)err(l,'Chip declaration must appear once at top');chip=true;continue;}
   if((m=s.match(/^DIM\s+([A-Z][A-Z0-9_]*)\s+AS\s+BYTE$/))){if(started||vars.has(m[1])||vars.size>=16)err(l,'Declare up to 16 unique bytes at top');vars.set(m[1],16+vars.size);continue;}
   if((m=s.match(/^DIR\s+GPIO\.([0-3])\s+(IN|OUT)$/))){if(started||m[1]==='3'&&m[2]==='OUT')err(l,'Declare directions at top; GP3 is input-only');dirs.set(+m[1],m[2]==='OUT');continue;}
+  if((m=s.match(/^#SERIALPIN\s+([0-2])$/))){if(started||txDeclared)err(l,'Declare #serialpin 0–2 once before executable code');txPin=Number(m[1]);txDeclared=true;continue;}
   if((m=s.match(/^#GPIOINIT\s+([0-7])$/))){if(started||gpioInit!==null)err(l,'Declare #gpioinit 0–7 once before executable code');gpioInit=Number(m[1]);continue;}
   init();
   if((m=s.match(/^([A-Z][A-Z0-9_]*):$/))){emit(m[1]+':');continue;}
@@ -94,10 +95,10 @@ function compileDetailed(src){
   if((m=s.match(/^([A-Z][A-Z0-9_]*)\s*=\s*([A-Z][A-Z0-9_]*)$/))){emit('MOVF '+reg(m[2],l)+',W','MOVWF '+reg(m[1],l));continue;}
 
   if((m=s.match(/^SERIALREPORT\s+([A-Z][A-Z0-9_]*)\s*,\s*([A-Z][A-Z0-9_]*)$/))){
-   if(!dirs.get(0))err(l,'SerialReport requires GP0 output');if(vars.size>10)err(l,'SerialReport reserves RAM 0x1A–0x1F; declare at most 10 bytes');
+   if(!dirs.get(txPin))err(l,'SerialReport requires GP'+txPin+' output');if(vars.size>10)err(l,'SerialReport reserves RAM 0x1A–0x1F; declare at most 10 bytes');
    txUsed=true;const state=reg(m[1],l),score=reg(m[2],l),tag='__REP_'+(++serial);
    const send=n=>emit('MOVLW '+n,'CALL __ATLAS_TX');
-   emit('BCF GPIO,0','CALL __ATLAS_BIT','CALL __ATLAS_BIT');
+   emit('BCF GPIO,'+txPin,'CALL __ATLAS_BIT','CALL __ATLAS_BIT');
    send(82);send(44);emit('MOVF '+state+',W','ANDLW 7','IORLW 48','CALL __ATLAS_TX');send(44);
    emit('MOVF '+score+',W','MOVWF 29','CLRF 30',tag+'_H:','MOVLW 100','SUBWF 29,W','BTFSS STATUS,0','GOTO '+tag+'_HD','MOVWF 29','INCF 30,F','GOTO '+tag+'_H',tag+'_HD:','MOVF 30,W','IORLW 48','CALL __ATLAS_TX','CLRF 30',tag+'_T:','MOVLW 10','SUBWF 29,W','BTFSS STATUS,0','GOTO '+tag+'_TD','MOVWF 29','INCF 30,F','GOTO '+tag+'_T',tag+'_TD:','MOVF 30,W','IORLW 48','CALL __ATLAS_TX','MOVF 29,W','IORLW 48','CALL __ATLAS_TX');
    send(48);send(13);send(10);continue;
@@ -108,8 +109,8 @@ function compileDetailed(src){
  }
  origin=0;
  if(block.length)throw Error('Unclosed '+block.at(-1).kind+' block');if(txUsed&&vars.size>10)throw Error('Serial output reserves RAM 0x1A–0x1F; maximum 10 allocated bytes');if(code.at(-1)?.endsWith(':')){const tag=fresh();emit(tag+':','GOTO '+tag);}if(!started)throw Error('No executable BASIC statements');
- if(txUsed)emit('GOTO __ATLAS_TX_END','__ATLAS_TX:','MOVWF 26','MOVLW 8','MOVWF 27','BSF GPIO,0','CALL __ATLAS_BIT','__ATLAS_TX_LOOP:','RRF 26,F','BTFSC STATUS,0','BCF GPIO,0','BTFSS STATUS,0','BSF GPIO,0','CALL __ATLAS_BIT','DECFSZ 27,F','GOTO __ATLAS_TX_LOOP','BCF GPIO,0','CALL __ATLAS_BIT','RETLW 0','__ATLAS_BIT:','MOVLW 30','MOVWF 28','__ATLAS_BIT_LOOP:','DECFSZ 28,F','GOTO __ATLAS_BIT_LOOP','RETLW 0','__ATLAS_TX_END:','GOTO __ATLAS_TX_END');
- return {asm:'; Generated by Atlas BASIC — PIC10F200, 4 MHz\n'+code.join('\n'),source:src,map:code.flatMap((s,i)=>s.endsWith(':')?[]:[locations[i]]),variables:[...vars].filter(([name])=>!name.startsWith('__TEMP_')).map(([name,address])=>({name,address})),temporaries:[...vars].filter(([name])=>name.startsWith('__TEMP_')).map(([name,address])=>({name,address}))};
+ if(txUsed)emit('GOTO __ATLAS_TX_END','__ATLAS_TX:','MOVWF 26','MOVLW 8','MOVWF 27','BSF GPIO,'+txPin,'CALL __ATLAS_BIT','__ATLAS_TX_LOOP:','RRF 26,F','BTFSC STATUS,0','BCF GPIO,'+txPin,'BTFSS STATUS,0','BSF GPIO,'+txPin,'CALL __ATLAS_BIT','DECFSZ 27,F','GOTO __ATLAS_TX_LOOP','BCF GPIO,'+txPin,'CALL __ATLAS_BIT','RETLW 0','__ATLAS_BIT:','MOVLW 30','MOVWF 28','__ATLAS_BIT_LOOP:','DECFSZ 28,F','GOTO __ATLAS_BIT_LOOP','RETLW 0','__ATLAS_TX_END:','GOTO __ATLAS_TX_END');
+ return {asm:'; Generated by Atlas BASIC — PIC10F200, 4 MHz\n'+ (txUsed&&txPin!==0?'; UART TX GP'+txPin+'\n':'')+code.join('\n'),source:src,txPin:txUsed?txPin:null,map:code.flatMap((s,i)=>s.endsWith(':')?[]:[locations[i]]),variables:[...vars].filter(([name])=>!name.startsWith('__TEMP_')).map(([name,address])=>({name,address})),temporaries:[...vars].filter(([name])=>name.startsWith('__TEMP_')).map(([name,address])=>({name,address}))};
 }
 function compileBasic(src){return compileDetailed(src).asm;}
 root.compileAtlasBasic=compileBasic;root.compileAtlasBasicDetailed=compileDetailed;

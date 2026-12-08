@@ -4,7 +4,7 @@
 class ReactionDriver{
  constructor(cpu,now,stateAddress=19){this.cpu=cpu;this.stateAddress=stateAddress;this.wall=now;this.pending=false;this.from=-1;this.carry=0;this.interrupted=false;}
  get state(){return this.cpu.r[this.stateAddress];}
- step(){const c=this.cpu;c.clockHz=0;c.input=this.pending?2:0;c.step();
+ step(){const c=this.cpu;c.clockHz=0;c.input=this.pending?8:0;c.step();
   if(this.pending&&this.state!==this.from){this.pending=false;c.input=0;c.sample();}
  }
  advance(now){

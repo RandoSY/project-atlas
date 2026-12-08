@@ -1,14 +1,14 @@
-/* Inverted 9600 baud 8N1 from actual emulated GP0. */
+/* Inverted 9600 baud 8N1 from selected emulated GPIO. */
 (function(root){
 'use strict';
 const BIT=1000000/9600;
 class AtlasSerialReceiver{
- constructor(){this.reset();}
+ constructor(pin=0){if(![0,1,2].includes(pin))throw Error('UART TX must be GP0–GP2');this.pin=pin;this.reset();}
  reset(){this.cursor=-1;this.pending='';this.raw='';this.messages=[];}
  scan(trace,cycles){
-  const at=(t,start)=>{let v=trace[start][1]&1;for(let j=start+1;j<trace.length&&trace[j][0]<=t;j++)v=trace[j][1]&1;return v;};
+  const at=(t,start)=>{let v=(trace[start][1]>>this.pin)&1;for(let j=start+1;j<trace.length&&trace[j][0]<=t;j++)v=(trace[j][1]>>this.pin)&1;return v;};
   for(let i=1;i<trace.length;i++){
-   const t=trace[i][0];if(t<=this.cursor||!(trace[i][1]&1)||(trace[i-1][1]&1))continue;
+   const t=trace[i][0];if(t<=this.cursor||!(((trace[i][1]>>this.pin)&1))||(((trace[i-1][1]>>this.pin)&1)))continue;
    if(cycles<t+BIT*10)break;
    if(at(t+BIT*.5,i)!==1||at(t+BIT*9.5,i)!==0){this.cursor=t;continue;}
    let byte=0;for(let b=0;b<8;b++)byte|=(1-at(t+BIT*(1.5+b),i))<<b;
