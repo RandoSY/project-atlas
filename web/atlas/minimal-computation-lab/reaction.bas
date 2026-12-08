@@ -1,5 +1,6 @@
 ' ATLAS BASIC — one-button reaction game
 #chip 10F200, 4
+#gpioinit 4 ' GP2 HIGH = buzzer off before TRIS
 Dim Seed As Byte
 Dim Score As Byte
 Dim DelayTicks As Byte
@@ -29,7 +30,7 @@ If GPIO.1 = 1 Then Goto FalseStart
 Gosub Tick
 DelayTicks = DelayTicks - 1
 If DelayTicks <> 0 Then Goto WaitCue
-GPIO = 5
+GPIO = 1 ' LED on, active-low buzzer on
 State = 2
 GoLoop:
 If GPIO.1 = 1 Then Goto Hit
@@ -44,7 +45,7 @@ Goto Finish
 FalseStart:
 State = 4
 Finish:
-GPIO = 0
+GPIO = 4 ' LED off, buzzer off
 Gosub Tick
 SerialReport State, Score
 Goto ReleaseButton

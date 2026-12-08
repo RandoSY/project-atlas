@@ -12,12 +12,12 @@ function compileDetailed(src){
   s=s.split(/("(?:[^"]|"")*")/).map((p,j)=>j%2?p:p.replace(/\b[A-Z][A-Z0-9_]*\b/g,w=>aliases.get(w)||w).replace(/\b(?:0X[0-9A-F]+|0B[01]+)\b/g,v=>String(Number(v.toLowerCase())))).join('');
   lines.push({s,n:i+1});
  }
- const vars=new Map(),code=[],dirs=new Map();let started=false,chip=false,serial=0,txUsed=false;
+ const vars=new Map(),code=[],dirs=new Map();let started=false,chip=false,serial=0,txUsed=false,gpioInit=null;
  const locations=[];let origin=0;
  const emit=(...v)=>{for(const s of v){code.push(s);locations.push(origin);}},err=(l,m)=>{throw Error('BASIC line '+l.n+': '+m)};
  function reg(v,l){if(!vars.has(v))err(l,'Unknown byte '+v);return vars.get(v);}
  function val(v,l){if(!/^\d+$/.test(v)||Number(v)>255)err(l,'Expected byte literal 0–255');return Number(v);}
- function init(){if(started)return;started=true;if(!chip)throw Error('Use #chip 10F200, 4');let mask=15;for(const [pin,out] of dirs)if(out)mask&=~(1<<pin);const previous=origin;origin=0;emit('MOVLW '+mask,'TRIS GPIO','CLRF GPIO');origin=previous;}
+ function init(){if(started)return;started=true;if(!chip)throw Error('Use #chip 10F200, 4');let mask=15;for(const [pin,out] of dirs)if(out)mask&=~(1<<pin);const previous=origin;origin=0;if(gpioInit===null)emit('MOVLW '+mask,'TRIS GPIO','CLRF GPIO');else{if(gpioInit&mask)throw Error('#gpioinit may only set output bits');emit('MOVLW '+gpioInit,'MOVWF GPIO','MOVLW '+mask,'TRIS GPIO');}origin=previous;}
  const block=[];let delayRegs=null;
  const fresh=()=> '__B_'+(++serial);
  function temp(l){if(vars.size>=16)err(l,'RAM exhausted (16 bytes)');const r=16+vars.size;vars.set('__TEMP_'+r,r);return r;}
@@ -53,6 +53,7 @@ function compileDetailed(src){
   if((m=s.match(/^#CHIP\s+10F200\s*,\s*4$/))){if(started||chip)err(l,'Chip declaration must appear once at top');chip=true;continue;}
   if((m=s.match(/^DIM\s+([A-Z][A-Z0-9_]*)\s+AS\s+BYTE$/))){if(started||vars.has(m[1])||vars.size>=16)err(l,'Declare up to 16 unique bytes at top');vars.set(m[1],16+vars.size);continue;}
   if((m=s.match(/^DIR\s+GPIO\.([0-3])\s+(IN|OUT)$/))){if(started||m[1]==='3'&&m[2]==='OUT')err(l,'Declare directions at top; GP3 is input-only');dirs.set(+m[1],m[2]==='OUT');continue;}
+  if((m=s.match(/^#GPIOINIT\s+([0-7])$/))){if(started||gpioInit!==null)err(l,'Declare #gpioinit 0–7 once before executable code');gpioInit=Number(m[1]);continue;}
   init();
   if((m=s.match(/^([A-Z][A-Z0-9_]*):$/))){emit(m[1]+':');continue;}
   if(s==='DO'){const tag='__DO_'+(++serial);block.push({kind:'DO',tag,end:tag+'_END'});emit(tag+':');continue;}
