@@ -346,4 +346,4 @@ setTab(['referent','water','ramp','bridge'].includes(firstTab) ? firstTab : 'ref
 for(const id of controls){$(id).addEventListener("input",()=>{updateLabels();render();});$(id).addEventListener("change",()=>{updateLabels();render();});}
 $("playBtn").addEventListener("click",toggleRun);$("resetBtn").addEventListener("click",reset);$("stepBtn").addEventListener("click",step);$("csvBtn").addEventListener("click",exportCSV);
 updateLabels();reset();requestAnimationFrame(animate);
-</script></body></html>
+</script><script src="../assets/device-help.js" defer></script></body></html>
