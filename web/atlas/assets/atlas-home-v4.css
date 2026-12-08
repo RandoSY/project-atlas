@@ -47,5 +47,5 @@ main.atlas-home-v3{width:min(1240px,calc(100% - 64px));max-width:none;margin:0 a
  .atlas-home-v3 .home-tabs{gap:.1rem}
  .atlas-home-v3 .home-tabs a{font-size:.79rem;padding:.48rem .52rem}
 }
-/* Home page: slightly larger type (about 6%). Most sizes are rem, so scaling the root scales them proportionally. */
-html.atlas-home{font-size:106.25%}html.atlas-home main.atlas-home-v3{font-size:16px}
+/* Home page: slightly larger type (about 12%). Most sizes are rem, so scaling the root scales them proportionally. */
+html.atlas-home{font-size:112.5%}html.atlas-home main.atlas-home-v3{font-size:17px}
