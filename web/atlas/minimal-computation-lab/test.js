@@ -62,3 +62,13 @@ for(const wanted of [100,230,410,650,1400,2400]){
  wire.scan(target.trace,target.cycles);assert.equal(wire.messages[0]?.ms,result);
 }
 console.log('PASS: browser-style button input and serial scores at six reaction delays');
+
+let q=new CPU(assemble(compileAtlasBasic(bas('structured.bas'))));q.run(50);assert.equal(q.read(6)&1,0);q.input=2;q.run(50);assert.equal(q.read(6)&1,1);q.input=0;q.run(50);assert.equal(q.read(6)&1,0);
+q=new CPU(assemble(compileAtlasBasic(bas('counter.bas'))));q.run(30000);assert.equal(q.r[17],55);const general=new AtlasSerialReceiver();general.scan(q.trace,q.cycles);assert.equal(general.raw,'Sum=055\r\n');
+q=new CPU(assemble(compileAtlasBasic(bas('blink.bas'))));q.run(450000);assert.equal(q.edges.length,6);assert.ok(Math.abs(q.edges[1][0]-q.edges[0][0]-100000)<500);
+q=new CPU(assemble(compileAtlasBasic(bas('logic.bas'))));for(const input of [0,2,8,10,0]){q.input=input;q.run(60);assert.equal(q.read(6)&1,input===10?1:0);const k=q.edges.length;q.run(100);assert.equal(q.edges.length,k);}
+q=new CPU(assemble(compileAtlasBasic('#chip 10F200, 4\nDim I As Byte\nDim N As Byte\nN=0\nFor I=254 To 255\n N=N+1\nNext I\nFor I=1 To 0 Step -1\n N=N+1\nNext I\nRepeat 0\n N=N+1\nEnd Repeat\nEnd\n')));q.run(1000);assert.equal(q.r[17],4);
+q=new CPU(assemble(compileAtlasBasic('#chip 10F200, 4\nDim A As Byte\nDim B As Byte\nA=3\nB=0\nWhile A > 0\nB=B+A\nA=A-1\nWend\nIf B >= 6 Then\nB=B XOR 3\nElse\nB=0\nEnd If\nEnd\n')));q.run(1000);assert.equal(q.r[17],5);
+q=new CPU(assemble(compileAtlasBasic('#chip 10F200, 4\nDir GPIO.0 Out\nDir GPIO.1 In\nWait Until GPIO.1 = On\nSet GPIO.0 On\nEnd\n')));q.run(30);assert.equal(q.read(6)&1,0);q.input=2;q.run(30);assert.equal(q.read(6)&1,1);
+assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\nDo\nEnd\n'));
+console.log('PASS: structured BASIC, aliases, loop bounds, timed GPIO, stable AND, ASCII PRINT, conditional WAIT, invalid block rejection');
