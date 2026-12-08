@@ -17,23 +17,17 @@ c=make(9);c.run(3500);assert.ok(c.edges.length>10);
 c=make(10);for(const v of [0,2,8,10,0]){c.input=v;c.run(50);const k=c.edges.length;c.run(50);assert.equal(c.read(6)&1,v===10?1:0);assert.equal(c.edges.length,k);}
 c=make(11);c.run(2500);assert.equal(c.r[16],8);
 
-// Reaction capstone: deterministic externally driven GPIO clock.
-function reactionRig(){
-  const c=new CPU(assemble(LABS[12].source));let input=0;
-  const apply=()=>{c.input=input;c.run(100)};
-  const pulse=b=>{input|=1<<b;apply();input&=~(1<<b);apply()};
-  const tick=()=>{input&=~4;apply();input|=4;apply();input&=~4;apply()};
-  apply();return {c,pulse,tick};
-}
-let g=reactionRig();
-for(let i=0;i<17;i++)g.tick();
-g.pulse(3);assert.equal(g.c.r[19],1);assert.equal(g.c.r[18],97);
-for(let i=0;i<96;i++)g.tick();assert.equal(g.c.r[19],1);
-g.tick();assert.equal(g.c.r[19],2);assert.equal(g.c.read(6)&1,1);
-for(let i=0;i<23;i++)g.tick();
-g.pulse(1);assert.equal(g.c.r[19],3);assert.equal(g.c.r[17],23);assert.equal(g.c.read(6)&1,0);
-g.pulse(3);assert.equal(g.c.r[19],1);g.pulse(1);assert.equal(g.c.r[19],4);
-g.pulse(3);for(let i=0;g.c.r[19]===1&&i<210;i++)g.tick();assert.equal(g.c.r[19],2);
-for(let i=0;i<250;i++)g.tick();assert.equal(g.c.r[19],5);assert.equal(g.c.r[17],250);
-assert.equal(assemble(LABS[12].source).length,61);
-console.log('PASS: 13 labs, including capstone cue, reaction score, restart, false start and timeout');
+// Single-button capstone: actual internal instruction-cycle timing.
+function advance(c,n){const target=c.cycles+n;while(c.cycles<target)c.step();}
+function until(c,fn,max=3000000){const end=c.cycles+max;while(!fn()&&c.cycles<end)c.step();assert.ok(fn(),'state reached');}
+c=make(12);advance(c,100);c.input=2;until(c,()=>c.r[19]===1);
+advance(c,20000);assert.equal(c.r[19],1);assert.equal(c.read(6)&5,0);
+c.input=0;const released=c.cycles;until(c,()=>c.r[19]===2);
+assert.ok(c.cycles-released>=799000&&c.cycles-released<2080000);
+assert.equal(c.read(6)&5,5);advance(c,230000);c.input=2;until(c,()=>c.r[19]===3);
+advance(c,20);assert.equal(c.r[17],23);assert.equal(c.read(6)&5,0);
+c.input=0;advance(c,100);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
+advance(c,20000);c.input=2;until(c,()=>c.r[19]===4);
+c.input=0;advance(c,100);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
+until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);assert.equal(c.r[17],250);
+console.log('PASS: 13 labs, single-button start/release, cue, hit, restart, false start, timeout');
