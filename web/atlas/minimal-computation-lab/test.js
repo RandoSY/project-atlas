@@ -72,3 +72,15 @@ q=new CPU(assemble(compileAtlasBasic('#chip 10F200, 4\nDim A As Byte\nDim B As B
 q=new CPU(assemble(compileAtlasBasic('#chip 10F200, 4\nDir GPIO.0 Out\nDir GPIO.1 In\nWait Until GPIO.1 = On\nSet GPIO.0 On\nEnd\n')));q.run(30);assert.equal(q.read(6)&1,0);q.input=2;q.run(30);assert.equal(q.read(6)&1,1);
 assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\nDo\nEnd\n'));
 console.log('PASS: structured BASIC, aliases, loop bounds, timed GPIO, stable AND, ASCII PRINT, conditional WAIT, invalid block rejection');
+
+const {compileAtlasBasicDetailed}=require('./atlas-basic.js');
+const {lineAt,sourceStep,addresses,sourceBreakpoints}=require('./basic-debug-core.js');
+for(const name of ['structured.bas','blink.bas','counter.bas','logic.bas','reaction.bas','reactive.bas']){
+ const meta=compileAtlasBasicDetailed(bas(name));const words=assemble(meta.asm);assert.equal(meta.map.length,words.length);assert.equal(meta.asm,compileAtlasBasic(bas(name)));assert.equal(meta.map[0],0);assert.ok(meta.map.every(l=>l>=0&&l<=meta.source.split('\n').length));
+}
+const meta=compileAtlasBasicDetailed('#chip 10F200, 4\nDim A As Byte\nDim B As Byte\nA=7\nB=A+3\nEnd\n');
+let dbgCPU=new CPU(assemble(meta.asm));assert.equal(meta.variables[0].address,16);assert.equal(lineAt(dbgCPU,meta),0);let step=sourceStep(dbgCPU,meta);assert.equal(step.steps,3);assert.equal(step.line,4);step=sourceStep(dbgCPU,meta);assert.equal(dbgCPU.r[16],7);assert.equal(step.line,5);step=sourceStep(dbgCPU,meta);assert.equal(dbgCPU.r[17],10);assert.equal(step.line,6);assert.equal(sourceStep(dbgCPU,meta).reason,'repeat');
+assert.ok(addresses(meta,5).length>1);assert.equal(sourceBreakpoints(meta,5).length,1);
+const serialMeta=compileAtlasBasicDetailed(bas('counter.bas'));dbgCPU=new CPU(assemble(serialMeta.asm));let inherited=false;for(let i=0;i<30000;i++){if(serialMeta.map[dbgCPU.pc]===0&&dbgCPU.stack.length&&lineAt(dbgCPU,serialMeta)>0){inherited=true;break;}dbgCPU.step();}assert.ok(inherited,'UART helper inherits caller');
+dbgCPU=new CPU(assemble(meta.asm));const bp=new Set(sourceBreakpoints(meta,4));assert.equal(sourceStep(dbgCPU,meta,100000,bp).reason,'breakpoint');
+console.log('PASS: BASIC maps for six programs; source stepping, watch addresses, breakpoints and UART caller attribution');
