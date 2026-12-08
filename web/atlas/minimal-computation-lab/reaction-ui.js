@@ -37,4 +37,4 @@ if(statView==='sessions'){let list=sessionList(),v=list.map(a=>ReactionStats.ana
 if(statView==='raw'){detail.innerHTML=table(['Trial','Outcome','ms','IQR','MAD'],selectedRows().map((r,i)=>{const f=flags.find(f=>f.r===r);return '<tr class="'+(f?.flag?'flaggedRow':'')+'"><td>'+(i+1)+'</td><td>'+r.outcome+(r.practice?' (practice)':'')+'</td><td>'+fmt(r.ms)+'</td><td>'+(f?.tukey?'Flag':'—')+'</td><td>'+(f?.mad?'Flag':'—')+'</td></tr>';}));}
 svg.innerHTML=out||label(310,88,'No recorded data yet');
 }
-refreshSessions();gameHistory();if(location.hash==='#learn')document.querySelector('[data-tab="learn"]').click();else if(location.hash!=='#program')document.querySelector('[data-tab="game"]').click();
+refreshSessions();gameHistory();if(location.hash==='#workbench')document.querySelector('[data-tab="workbench"]').click();else if(location.hash==='#learn')document.querySelector('[data-tab="learn"]').click();else if(location.hash!=='#program')document.querySelector('[data-tab="game"]').click();

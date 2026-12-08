@@ -8,7 +8,7 @@ document.head.append(css);
 host.innerHTML='<div class="bd-toolbar"><button id="bdEdit">Edit / compile BASIC</button><button id="bdRun" class="primary">Run</button><button id="bdPause">Pause</button><button id="bdStepBasic">Step BASIC</button><button id="bdStepAsm">Step ASM</button><button id="bdReset">Reset</button><button id="bdHelp">? Help</button><button id="bdExport">Export mapping CSV</button><button id="bdTraceSave">Save trace</button><span id="bdStatus" role="status" class="muted"></span></div><div class="bd-detail" id="bdExplain">Compile a BASIC program to see the source-to-machine mapping.</div><div class="bd-grid"><div class="bd-panel"><div class="bd-title">01 · BASIC source &amp; breakpoints</div><div id="bdSource" class="bd-scroll bd-code"></div></div><div class="bd-panel"><div class="bd-title">02 · Generated assembly / machine word</div><div id="bdAsm" class="bd-scroll bd-code"></div></div><div class="bd-panel"><div class="bd-title">03 · Live variable watches</div><div id="bdWatch" class="bd-scroll"></div><div id="bdCPU" class="bd-detail"></div><div class="bd-title">Physical I/O</div><div id="bdIO" class="bd-detail"></div></div></div><div class="bd-title">04 · Actual instruction trace <label style="margin-left:12px;font-weight:400"><input type="checkbox" id="bdTraceOn" checked> Record</label> <button id="bdClear">Clear</button></div><pre id="bdTrace" class="bd-trace"></pre><div class="bd-foot">Amber = next instruction / source statement. Blue = associated instructions. ● = breakpoint. Startup and UART helpers have no direct BASIC line. Trace retains the last 160 executed instructions.</div>';
 let meta=null,bound=null,sourceRows=[],asmRows=[],lastPC=-1,lastLine=-1,selected=0,trace=[],previousValues=new Map();
 const dbg=AtlasBasicDebug, node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;return e;};
-const valid=()=>meta&&cpu&&!dirty&&$('source').value===meta.asm;
+const valid=()=>meta&&cpu&&!dirty&&!draftPending&&$('source').value===meta.asm;
 function row(parent){const r=node('div',null,'bd-row');parent.append(r);return r;}
 function buildRows(){
  $('bdSource').replaceChildren();$('bdAsm').replaceChildren();sourceRows=[];asmRows=[];lastPC=-1;lastLine=-1;selected=0;
@@ -46,7 +46,7 @@ $('bdRun').onclick=()=>{if(valid())$('run').click();};
 $('bdPause').onclick=()=>{$('stop').click();refresh();};
 $('bdStepAsm').onclick=()=>guarded(()=>{if(!valid())return;pause();execute(1);});
 $('bdStepBasic').onclick=()=>guarded(()=>{if(!valid())return;pause();inputs();const result=dbg.sourceStep(cpu,meta,100000,breakpoints);render();status('BASIC step: '+result.steps+' PIC instructions, '+result.cycles+' cycles · '+result.reason);$('bdStatus').textContent='Step: '+result.steps+' instructions / '+result.cycles+' cycles · '+result.reason;});
-$('bdReset').onclick=()=>guarded(()=>{if(valid())build();});
+$('bdReset').onclick=()=>guarded(()=>{if(valid())resetCurrent();});
 $('bdClear').onclick=()=>{trace=[];refresh();};
 $('bdExport').onclick=()=>{if(valid())download('atlas-source-map.csv','pc,word,basic_line,assembly\n'+p.map((ins,i)=>[hex(i),hex(ins.word,3),meta.map[i]||'', '"'+ins.source.replace(/"/g,'""')+'"'].join(',')).join('\n'),'text/csv');};
 $('bdTraceSave').onclick=()=>download('atlas-instruction-trace.csv','cycle,basic_line,pc,word,asm,next_pc,w\n'+trace.slice(-160).map(t=>[t.cycle,t.line,hex(t.pc),hex(t.word,3),'"'+t.op.replace(/"/g,'""')+'"',hex(t.next),hex(t.w)].join(',')).join('\n'),'text/csv');
