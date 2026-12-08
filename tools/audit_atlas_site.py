@@ -8,7 +8,7 @@ public = 'https://randosy.github.io/project-atlas/'
 
 # Install a single, complete static site menu in every staged HTML page.
 # This runs after the PDF editions have been rendered, preserving print pagination.
-# No JavaScript is required for navigation; every link is relative to the Atlas root.
+# All links remain available without JavaScript; the mobile disclosure is progressively enhanced.
 import html
 import posixpath
 import re
@@ -30,7 +30,11 @@ NAV_STYLE = """
 #atlas-global-nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:30px;margin:0;padding:.24rem .45rem;color:#173d45!important;background:transparent;border:1px solid transparent;border-radius:4px;text-decoration:none!important;font:600 12.5px/1.25 system-ui,Arial,sans-serif;white-space:nowrap;letter-spacing:normal;max-width:100%}
 #atlas-global-nav a:hover,#atlas-global-nav a:focus-visible{background:#e1ebe2;border-color:#9fb8aa;outline:2px solid #17685f;outline-offset:1px}
 #atlas-global-nav a[aria-current=page]{background:#dcebe0;border-color:#b2cdbd}
-#atlas-global-nav a.atlas-global-home{color:#fff!important;background:#173d45;border-color:#173d45;font-weight:750;padding:.32rem .6rem;letter-spacing:.025em;gap:.4rem}
+#atlas-global-nav a.atlas-global-home{color:#173d45!important;font-weight:800;padding:.32rem .6rem;letter-spacing:.025em;gap:.4rem}
+#atlas-global-nav .atlas-global-toggle{display:none;appearance:none;border:1px solid #9fb8aa;border-radius:4px;background:#fff;color:#173d45;font:inherit;padding:.4rem .75rem;min-height:40px;cursor:pointer}
+#atlas-global-nav .atlas-global-toggle:focus-visible{outline:2px solid #17685f;outline-offset:2px}
+@media(min-width:641px){#atlas-global-nav{width:min(calc(100vw - 32px),1440px);margin-inline:calc((100% - min(calc(100vw - 32px),1440px))/2)}#atlas-global-nav .atlas-global-inner{gap:.15rem .35rem}#atlas-global-nav .atlas-global-links{gap:.1rem .18rem}#atlas-global-nav a{padding:.24rem .36rem}}
+@media(max-width:640px){#atlas-global-nav .atlas-global-inner{justify-content:space-between}#atlas-global-nav .atlas-global-links{flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem}#atlas-global-nav .atlas-global-links a{justify-content:flex-start;white-space:normal;min-height:44px}#atlas-global-nav.atlas-menu-ready .atlas-global-toggle{display:inline-flex;align-items:center}#atlas-global-nav.atlas-menu-ready .atlas-global-links[hidden]{display:none!important}}
 #atlas-global-nav .atlas-global-galleries{flex:1 1 100%;border-top:1px solid #d6e0d9;padding-top:.15rem}
 #atlas-global-nav .atlas-global-galleries a{font-size:11.5px;min-height:25px}
 #atlas-global-nav .atlas-global-label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#586f63;padding:0 .45rem}
@@ -123,7 +127,21 @@ def install_navigation(site):
             attrs = (' class="atlas-global-home"' if home_link else '') + (' aria-current="page"' if current else '')
             content = ('ATLAS · Home' if home_link else html.escape(label))
             return f'<a href="{html.escape(prefix+dest,quote=True)}"{attrs}>{content}</a>'
-        nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner"><div class="atlas-global-links">' + ''.join(link(label,dest,label=='Home') for label,dest in MENU) + '</div></div></nav>'
+        nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner">' + link(*MENU[0],home_link=True) + '<button type="button" class="atlas-global-toggle" aria-expanded="false" aria-controls="atlas-global-links" hidden>Menu</button><div class="atlas-global-links" id="atlas-global-links">' + ''.join(link(label,dest) for label,dest in MENU[1:]) + '</div></div></nav>'
+        nav += """<script>
+        (()=>{const nav=document.getElementById('atlas-global-nav'),button=nav.querySelector('button'),links=document.getElementById('atlas-global-links'),mobile=matchMedia('(max-width:640px)');
+        function setOpen(open){links.hidden=mobile.matches&&!open;button.setAttribute('aria-expanded',String(!links.hidden));}
+        function resize(){if(mobile.matches&&links.contains(document.activeElement))button.focus();setOpen(!mobile.matches);}
+        button.hidden=false;nav.classList.add('atlas-menu-ready');resize();
+        button.addEventListener('click',()=>setOpen(links.hidden));
+        nav.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&!links.hidden){setOpen(false);button.focus();}});
+        if(mobile.addEventListener)mobile.addEventListener('change',resize);else mobile.addListener(resize);
+        const home=nav.querySelector('.atlas-global-home');
+        if(home.hasAttribute('aria-current')){function current(){const hash=location.hash;const selected=hash==='#about'||hash==='#future'?Array.from(links.querySelectorAll('a')).find(a=>a.hash===hash):home;nav.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-current'));selected.setAttribute('aria-current','page');}window.addEventListener('hashchange',current);current();}
+        links.addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a')){setOpen(false);if(e.target.closest('a').pathname===location.pathname)button.focus();}});
+        })();
+        </script>"""
+
         # Preserve legacy exhibit-specific links and simulator controls. Replace
         # only known site mastheads or an entirely redundant top archive menu.
         edits = []
@@ -152,6 +170,25 @@ def install_navigation(site):
         # Insert above the page's own title or tool header. Special full-window
         # simulations keep their own controls and allocate space for the menu.
         css = NAV_STYLE
+        # Keep handbook utilities with the cover, not as a second site menu.
+        # This is a staged HTML-only change, after all PDF rendering.
+        if rel.startswith('handbook/'):
+            for old in parsed.navs:
+                if old['attrs'].get('class') != 'nav':
+                    continue
+                fragment = source[old['start']:old['end']]
+                if 'Download illustrated PDF' not in fragment or 'href="#map"' not in fragment:
+                    continue
+                cover = re.search(r'<section class="cover"[^>]*>', source[old['end']:])
+                if not cover:
+                    continue
+                fragment = re.sub(r'<a href="\.\./">[^<]*</a>', '', fragment, count=1)
+                fragment = fragment.replace('<nav class="nav">', '<nav class="nav handbook-utilities" aria-label="Handbook tools">', 1)
+                cover_start = old['end'] + cover.end()
+                edits.append((old['start'], old['end'], ''))
+                edits.append((cover_start, cover_start, fragment))
+                css += '<style>.cover .handbook-utilities{margin:0 0 1.25rem;padding:0 0 .65rem;border-bottom:1px solid #78948a}.cover .handbook-utilities a{color:#fff1ce}.cover .handbook-utilities .action{background:#fff1ce;color:#173d45!important}.cover .handbook-utilities .small{color:#d8e7df}@media print{.handbook-utilities{display:none!important}}</style>'
+                break
         if rel == 'lazy-lidar/model.html':
             css += '<style>@media(min-width:901px){body{grid-template-rows:auto 54px minmax(0,1fr) 28px}#atlas-global-nav{margin:0}main>aside{max-height:100%}}</style>'
         if rel == 'teatime/model.html':

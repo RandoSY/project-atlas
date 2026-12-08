@@ -14,7 +14,8 @@
 .sg-guide :is(.sg-routes,.sg-exhibits,.sg-method ol){
   margin:0;padding:0;list-style:none;display:grid;gap:.7rem
 }
-.sg-routes,.sg-method ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sg-routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sg-method ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sg-exhibits{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sg-guide :is(.sg-routes,.sg-exhibits)>li{
   min-width:0;display:flex;flex-direction:column;margin:0;padding:.85rem;

@@ -33,7 +33,9 @@
 .learning-level .atlas-exhibit-body{display:flex;flex-direction:column;flex:1;padding:.85rem .95rem 1rem}
 .learning-level .atlas-exhibit-body h3{font-family:Georgia,serif;line-height:1.14;font-size:clamp(1.2rem,2vw,1.6rem);margin:.32rem 0 .5rem}
 .learning-level .atlas-exhibit-body h3 a{color:#0e4742;text-decoration:none}.learning-level .atlas-exhibit-body h3 a:hover{text-decoration:underline}
-.learning-level .atlas-exhibit-visual img{aspect-ratio:1.7;object-fit:contain;background:#173d40}
+.learning-level .atlas-exhibit-visual{background:#eef2ee;overflow:hidden}
+.learning-level .atlas-exhibit-visual img{width:100%;height:auto;aspect-ratio:1.7;object-fit:cover;background:#eef2ee}
+.learning-level .atlas-exhibit-visual img[src$=".svg"],.learning-level .atlas-exhibit-visual img[src*="/screens/"]{object-fit:contain}
 .exhibit-facts{margin:auto 0 0;padding:.8rem 0 0;font-size:.77rem;line-height:1.35;color:#38574f}
 .exhibit-facts div{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.4rem;padding:.28rem 0;border-top:1px solid #d7dfd5}
 .exhibit-facts dt{font-weight:700}.exhibit-facts dd{margin:0;overflow-wrap:anywhere}
