@@ -31,3 +31,12 @@ advance(c,20000);c.input=2;until(c,()=>c.r[19]===4);
 c.input=0;advance(c,100);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
 until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);assert.equal(c.r[17],250);
 console.log('PASS: 13 labs, single-button start/release, cue, hit, restart, false start, timeout');
+
+const {compileAtlasBasic}=require('./atlas-basic.js');
+const fs=require('node:fs'),path=require('node:path');
+const bas=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
+assert.equal(compileAtlasBasic(bas('reaction.bas')),LABS[12].source);
+let b=new CPU(assemble(compileAtlasBasic(bas('reactive.bas'))));
+b.run(30);assert.equal(b.read(6)&1,0);b.input=2;b.run(30);assert.equal(b.read(6)&1,1);b.input=0;b.run(30);assert.equal(b.read(6)&1,0);
+assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\nPRINT 1'));
+console.log('PASS: BASIC compilation, reaction capstone identity, reactive GPIO, unsupported syntax');

@@ -1,12 +1,12 @@
-' Project ATLAS - GC BASIC reactive logic example
-' External compiler example; compile and inspect on your installed GCStudio.
+' ATLAS BASIC — reactive logic
 #chip 10F200, 4
 Dir GPIO.0 Out
 Dir GPIO.1 In
 Do
-  If GPIO.1 = 1 Then
-    Set GPIO.0 On
-  Else
-    Set GPIO.0 Off
-  End If
+If GPIO.1 = 1 Then Goto LedOn
+Set GPIO.0 Off
+Goto RepeatLoop
+LedOn:
+Set GPIO.0 On
+RepeatLoop:
 Loop
