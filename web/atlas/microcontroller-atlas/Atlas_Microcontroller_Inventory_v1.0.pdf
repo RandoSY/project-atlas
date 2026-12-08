@@ -1,0 +1,415 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [5 0 R 8 0 R 14 0 R 19 0 R 21 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 6 0 R /Annots [7 0 R] >>
+endobj
+6 0 obj
+<< /Length 4129 >>
+stream
+0.08 0.23 0.27 rg 0 744 612 48 re f
+BT /B 11 Tf 1 1 1 rg 1 0 0 1 42 762 Tm (PROJECT ATLAS   /   CURRICULUM REFERENCE) Tj ET
+BT /B 10 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 716 Tm (01 / OVERVIEW) Tj ET
+BT /B 25 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 682 Tm (The Microcontroller Atlas) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 660 Tm (Inventory, curricular coverage and comparative laboratory opportunities) Tj ET
+0.08 0.43 0.41 rg 42 648 528 2 re f
+0.75 0.81 0.81 rg 42 42 528 1 re f
+BT /R 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 27 Tm (Version 1.0  |  07 December 2026  |  AI-assisted curriculum audit) Tj ET
+BT /B 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 534 27 Tm (1 / 5) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 620 Tm (Purpose) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 598 Tm (Atlas spans minimal 8-bit computation, 16-bit instrumentation, modern ARM and RISC-V) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 583 Tm (devices, wireless systems and heterogeneous computing. The aim is not to collect more) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 568 Tm (boards, but to assign each a distinctive scientific or engineering purpose. Need before) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 553 Tm (Technology.) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 514 Tm (A proposed learning progression) Tj ET
+0.08 0.23 0.27 rg 42 471 528 23 re f
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 48 479 Tm (STAGE) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 183 479 Tm (REPRESENTATIVE PLATFORM) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 353 479 Tm (LEARNING PURPOSE) Tj ET
+0.98 0.98 0.97 rg 42 445 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 456 Tm (01 Minimal) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 183 456 Tm (PIC10F200, ATtiny85) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 353 456 Tm (Instruction economy and constraints) Tj ET
+0.94 0.96 0.96 rg 42 421 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 432 Tm (02 Embedded) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 183 432 Tm (PIC16, AVR, 8051) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 353 432 Tm (Registers, timers, interrupts) Tj ET
+0.98 0.98 0.97 rg 42 397 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 408 Tm (03 Instruments) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 183 408 Tm (MSP430, RP2040) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 353 408 Tm (Timing, acquisition, calibration) Tj ET
+0.94 0.96 0.96 rg 42 373 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 384 Tm (04 Physical computing) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 183 384 Tm (micro:bit, Arduino) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 353 384 Tm (Sensors and classroom inquiry) Tj ET
+0.98 0.98 0.97 rg 42 349 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 360 Tm (05 Modern architecture) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 183 360 Tm (STM32, CH32V003, RP2350) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 353 360 Tm (ARM, RISC-V and debugging) Tj ET
+0.94 0.96 0.96 rg 42 325 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 336 Tm (06 Connected instruments) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 183 336 Tm (ESP32 family) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 353 336 Tm (BLE, Wi-Fi, Zigbee) Tj ET
+0.98 0.98 0.97 rg 42 301 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 312 Tm (07 Distributed systems) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 183 312 Tm (Alvik, UNO Q, GPU host) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 353 312 Tm (Robotics and heterogeneous computing) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 276 Tm (How to read the inventory) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 254 Tm (Strong = a substantial documented teaching context. Partial = an existing or archived) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 239 Tm (context needing development. Proposed = a prospective context, not a verified exhibit.) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 224 Tm (Ratings describe curriculum coverage, not hardware qualification. The list is provisional,) Tj ET
+BT /R 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 209 Tm (not an exhaustive firmware or physical-stock audit.) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 182 Tm (Project Atlas homepage) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 179 570 192] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/) >> >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 9 0 R /Annots [10 0 R 11 0 R 12 0 R 13 0 R] >>
+endobj
+9 0 obj
+<< /Length 5056 >>
+stream
+0.08 0.23 0.27 rg 0 744 612 48 re f
+BT /B 11 Tf 1 1 1 rg 1 0 0 1 42 762 Tm (PROJECT ATLAS   /   CURRICULUM REFERENCE) Tj ET
+BT /B 10 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 716 Tm (02 / INVENTORY) Tj ET
+BT /B 25 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 682 Tm (Foundational architectures) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 660 Tm (Controller models and families | documented and proposed contexts) Tj ET
+0.08 0.43 0.41 rg 42 648 528 2 re f
+0.75 0.81 0.81 rg 42 42 528 1 re f
+BT /R 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 27 Tm (Version 1.0  |  07 December 2026  |  AI-assisted curriculum audit) Tj ET
+BT /B 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 534 27 Tm (2 / 5) Tj ET
+0.08 0.23 0.27 rg 42 599 528 23 re f
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 48 607 Tm (CONTROLLER) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 161 607 Tm (ATLAS CONTEXT) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 310 607 Tm (DISTINCTIVE PURPOSE) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 498 607 Tm (COVERAGE) Tj ET
+0.98 0.98 0.97 rg 42 561 528 36 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 584 Tm (PIC10F200) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 584 Tm (Minimal computation /) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 572 Tm (reaction time) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 584 Tm (Assembly and resource economy) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 584 Tm (Strong) Tj ET
+0.94 0.96 0.96 rg 42 537 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 548 Tm (PIC12F1571) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 548 Tm (RP2040 programmer) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 548 Tm (Programming protocol, PWM) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 548 Tm (Partial) Tj ET
+0.98 0.98 0.97 rg 42 513 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 524 Tm (PIC16F18424) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 524 Tm (NUGGET firmware) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 524 Tm (Peripheral abstraction) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 524 Tm (Partial) Tj ET
+0.94 0.96 0.96 rg 42 489 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 500 Tm (ATtiny85) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 500 Tm (Tiny to Titan) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 500 Tm (Computational scaling) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 500 Tm (Strong) Tj ET
+0.98 0.98 0.97 rg 42 465 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 476 Tm (ATmega328P) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 476 Tm (UNO / AVR observatory) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 476 Tm (Timers, interrupts, debugging) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 476 Tm (Strong) Tj ET
+0.94 0.96 0.96 rg 42 441 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 452 Tm (AVR DA) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 452 Tm (Debugger investigation) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 452 Tm (UPDI, event system, modern AVR) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 452 Tm (Proposed) Tj ET
+0.98 0.98 0.97 rg 42 417 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 428 Tm (MSP430G2553) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 428 Tm (NUGGET / eForth / LAB-12) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 428 Tm (Low power, precision timing, ADC) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 428 Tm (Strong) Tj ET
+0.94 0.96 0.96 rg 42 381 528 36 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 404 Tm (RP2040) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 404 Tm (Pico W / instrument bench) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 392 Tm (/ XRP / LINC) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 404 Tm (PIO, acquisition, concurrency) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 404 Tm (Strong) Tj ET
+0.98 0.98 0.97 rg 42 357 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 368 Tm (RP2350) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 368 Tm (Architecture comparison) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 368 Tm (ARM versus RISC-V) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 368 Tm (Proposed) Tj ET
+0.94 0.96 0.96 rg 42 333 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 344 Tm (nRF52833) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 344 Tm (micro:bit v2 / CuteBot) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 344 Tm (Accessible BLE and sensors) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 344 Tm (Strong) Tj ET
+0.98 0.98 0.97 rg 42 309 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 320 Tm (STC15W / 8051) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 320 Tm (Bargain Bin Robotics) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 320 Tm (Low-cost control, sufficiency) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 320 Tm (Strong) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 284 Tm (Reference exhibits) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 262 Tm (Minimal Computation Laboratory) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 245 Tm (Tiny to Titan) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 228 Tm (Virtual Instruments) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 211 Tm (NUGGET Physical Computing repository) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 259 570 272] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/minimal-computation-lab/) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 242 570 255] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/tiny-to-titan/) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 225 570 238] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 208 570 221] /Border [0 0 0] /A << /S /URI /URI (https://github.com/RandoSY/nugget-physical-computing) >> >>
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 15 0 R /Annots [16 0 R 17 0 R 18 0 R] >>
+endobj
+15 0 obj
+<< /Length 5172 >>
+stream
+0.08 0.23 0.27 rg 0 744 612 48 re f
+BT /B 11 Tf 1 1 1 rg 1 0 0 1 42 762 Tm (PROJECT ATLAS   /   CURRICULUM REFERENCE) Tj ET
+BT /B 10 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 716 Tm (03 / INVENTORY) Tj ET
+BT /B 25 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 682 Tm (Modern and connected systems) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 660 Tm (Wireless controllers, ARM and RISC-V | additional board mapping) Tj ET
+0.08 0.43 0.41 rg 42 648 528 2 re f
+0.75 0.81 0.81 rg 42 42 528 1 re f
+BT /R 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 27 Tm (Version 1.0  |  07 December 2026  |  AI-assisted curriculum audit) Tj ET
+BT /B 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 534 27 Tm (3 / 5) Tj ET
+0.08 0.23 0.27 rg 42 599 528 23 re f
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 48 607 Tm (CONTROLLER) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 161 607 Tm (ATLAS CONTEXT) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 310 607 Tm (DISTINCTIVE PURPOSE) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 498 607 Tm (COVERAGE) Tj ET
+0.98 0.98 0.97 rg 42 573 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 584 Tm (ESP8266) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 584 Tm (Wireless robot archive) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 584 Tm (Minimal Wi-Fi control) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 584 Tm (Partial) Tj ET
+0.94 0.96 0.96 rg 42 537 528 36 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 560 Tm (ESP32) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 560 Tm (ATOM Matrix / StickC) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 548 Tm (Plus2) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 560 Tm (Wireless instruments) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 560 Tm (Strong) Tj ET
+0.98 0.98 0.97 rg 42 513 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 524 Tm (ESP32-C3) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 524 Tm (Virtual DMM) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 524 Tm (Low-cost RISC-V wireless) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 524 Tm (Strong) Tj ET
+0.94 0.96 0.96 rg 42 489 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 500 Tm (ESP32-S3) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 500 Tm (SQM+ / Alvik) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 500 Tm (Wearables, robotics, DSP) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 500 Tm (Strong) Tj ET
+0.98 0.98 0.97 rg 42 465 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 476 Tm (ESP32-C6) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 476 Tm (Zigbee coordinator) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 476 Tm (Multiprotocol networking) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 476 Tm (Partial) Tj ET
+0.94 0.96 0.96 rg 42 441 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 452 Tm (ESP32-H2) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 452 Tm (Zigbee development) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 452 Tm (Low-power sensor network) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 452 Tm (Partial) Tj ET
+0.98 0.98 0.97 rg 42 417 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 428 Tm (STM32G0) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 428 Tm (CLI Explorer / px-fwlib) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 428 Tm (Bare-metal ARM) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 428 Tm (Partial) Tj ET
+0.94 0.96 0.96 rg 42 393 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 404 Tm (STM32F405/F407) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 404 Tm (Pyboard / eForth archive) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 404 Tm (DSP, Forth, observability) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 404 Tm (Partial) Tj ET
+0.98 0.98 0.97 rg 42 369 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 380 Tm (STM32WB55) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 380 Tm (Archived development) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 380 Tm (Low-power wireless ARM) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 380 Tm (Proposed) Tj ET
+0.94 0.96 0.96 rg 42 345 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 356 Tm (STM32U585) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 356 Tm (UNO Q Spirit) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 356 Tm (Real-time MCU alongside Linux) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 356 Tm (Partial) Tj ET
+0.98 0.98 0.97 rg 42 321 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 332 Tm (CH32V003) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 161 332 Tm (RISC-V observatory) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 310 332 Tm (Low-cost 32-bit computing) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 498 332 Tm (Partial) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 299 Tm (Reference exhibits) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 277 Tm (Galileo's Water Clock) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 260 Tm (The Singing Rule) Tj ET
+BT /B 10 Tf 0.08 0.33 0.58 rg 1 0 0 1 42 243 Tm (SQM+ Personal) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 222 Tm (Alvik and UNO Q combine multiple processors. The Linux application processor and GPU are) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 208 Tm (not counted as microcontrollers. Exact board revisions and MCU part numbers require) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 194 Tm (physical verification.) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 274 570 287] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/water-clock/) >> >>
+endobj
+17 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 257 570 270] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/singing-rule/) >> >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 240 570 253] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/sqm-personal/) >> >>
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 4127 >>
+stream
+0.08 0.23 0.27 rg 0 744 612 48 re f
+BT /B 11 Tf 1 1 1 rg 1 0 0 1 42 762 Tm (PROJECT ATLAS   /   CURRICULUM REFERENCE) Tj ET
+BT /B 10 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 716 Tm (04 / DEVELOPMENT) Tj ET
+BT /B 25 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 682 Tm (Boards and teaching priorities) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 660 Tm (Representative hardware | candidate signature activities) Tj ET
+0.08 0.43 0.41 rg 42 648 528 2 re f
+0.75 0.81 0.81 rg 42 42 528 1 re f
+BT /R 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 27 Tm (Version 1.0  |  07 December 2026  |  AI-assisted curriculum audit) Tj ET
+BT /B 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 534 27 Tm (4 / 5) Tj ET
+0.08 0.23 0.27 rg 42 599 528 23 re f
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 48 607 Tm (BOARD / PROCESSOR) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 308 607 Tm (SIGNATURE ACTIVITY) Tj ET
+0.98 0.98 0.97 rg 42 573 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 584 Tm (Digispark / ATtiny85) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 584 Tm (Tiny to Titan; Rule 30) Tj ET
+0.94 0.96 0.96 rg 42 549 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 560 Tm (UNO R3, classic Nano / ATmega328P) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 560 Tm (Ultrasonic ranging; optical pendulum) Tj ET
+0.98 0.98 0.97 rg 42 525 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 536 Tm (TI LaunchPad G2 / MSP430G2553) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 536 Tm (Precision timing and bare-metal programming) Tj ET
+0.94 0.96 0.96 rg 42 489 528 36 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 512 Tm (Pico W / RP2040; Pico 2 / RP2350) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 512 Tm (Virtual instruments; dual-ISA comparison) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 500 Tm (\(proposed\)) Tj ET
+0.98 0.98 0.97 rg 42 465 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 476 Tm (micro:bit v2 / nRF52833; CuteBot) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 476 Tm (Classroom motion and experimental calculus) Tj ET
+0.94 0.96 0.96 rg 42 441 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 452 Tm (ATOM Matrix; StickC Plus2; Core2 / ESP32) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 452 Tm (Water clock; Singing Rule; console \(proposed\)) Tj ET
+0.98 0.98 0.97 rg 42 417 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 428 Tm (M5Stick S3 / ESP32-S3; WeAct C6) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 428 Tm (Gait measurement; wireless coordination) Tj ET
+0.94 0.96 0.96 rg 42 393 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 404 Tm (XRP \(original\); Maker Pi RP2040) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 404 Tm (Encoder robotics; low-cost robot control) Tj ET
+0.98 0.98 0.97 rg 42 357 528 36 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 380 Tm (Alvik; UNO Q / multi-processor) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 380 Tm (Distributed robotics; Linux plus real-time) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 308 368 Tm (acquisition) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 335 Tm (Six priority improvements) Tj ET
+BT /B 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 313 Tm (CH32V003) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 144 313 Tm (Repeat PIC reaction-time task; compare cost, size and performance.) Tj ET
+BT /B 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 295 Tm (AVR DA) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 144 295 Tm (Use MPLAB SNAP/UPDI to inspect registers, breakpoints and events.) Tj ET
+BT /B 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 277 Tm (RP2350) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 144 277 Tm (Run equivalent code on ARM and Hazard3; compare instructions.) Tj ET
+BT /B 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 259 Tm (STM32G0) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 144 259 Tm (Build a register-level instrument; reveal library abstractions.) Tj ET
+BT /B 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 241 Tm (ESP32-C6/H2) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 144 241 Tm (Measure latency, reliability, missing data and sensor energy.) Tj ET
+BT /B 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 223 Tm (UNO Q) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 144 223 Tm (Separate deterministic acquisition from Linux/Python analysis.) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 3687 >>
+stream
+0.08 0.23 0.27 rg 0 744 612 48 re f
+BT /B 11 Tf 1 1 1 rg 1 0 0 1 42 762 Tm (PROJECT ATLAS   /   CURRICULUM REFERENCE) Tj ET
+BT /B 10 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 716 Tm (05 / NEXT EXPERIMENT) Tj ET
+BT /B 25 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 682 Tm (One Job - Many Machines) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 660 Tm (A common experimental protocol for comparative physical computing) Tj ET
+0.08 0.43 0.41 rg 42 648 528 2 re f
+0.75 0.81 0.81 rg 42 42 528 1 re f
+BT /R 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 27 Tm (Version 1.0  |  07 December 2026  |  AI-assisted curriculum audit) Tj ET
+BT /B 8 Tf 0.13 0.22 0.26 rg 1 0 0 1 534 27 Tm (5 / 5) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 620 Tm (Five standardized tasks) Tj ET
+0.08 0.23 0.27 rg 42 577 528 23 re f
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 48 585 Tm (TASK) Tj ET
+BT /B 9 Tf 1 1 1 rg 1 0 0 1 238 585 Tm (MEASURABLE LEARNING OBJECTIVE) Tj ET
+0.98 0.98 0.97 rg 42 551 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 562 Tm (Generate 1 kHz) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 238 562 Tm (Frequency and jitter; timer efficiency) Tj ET
+0.94 0.96 0.96 rg 42 527 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 538 Tm (Measure frequency) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 238 538 Tm (Counters, interrupts and acquisition) Tj ET
+0.98 0.98 0.97 rg 42 503 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 514 Tm (Record a cooling curve) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 238 514 Tm (Sensor interface, sampling and logging) Tj ET
+0.94 0.96 0.96 rg 42 479 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 490 Tm (Measure reaction time) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 238 490 Tm (Computational sufficiency and timing) Tj ET
+0.98 0.98 0.97 rg 42 455 528 24 re f
+BT /B 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 48 466 Tm (Control a DC motor) Tj ET
+BT /R 9 Tf 0.13 0.22 0.26 rg 1 0 0 1 238 466 Tm (Feedback and real-time control) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 430 Tm (Common architecture) Tj ET
+0.08 0.23 0.27 rg 84 375 444 31 re f
+BT /B 11 Tf 1 1 1 rg 1 0 0 1 96 387 Tm (PIC / AVR / MSP430 / ARM / RISC-V / ESP32) Tj ET
+BT /B 12 Tf 0.13 0.22 0.26 rg 1 0 0 1 300 361 Tm (|) Tj ET
+0.88 0.94 0.93 rg 84 327 444 31 re f
+BT /B 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 96 339 Tm (Shared measurement protocol: USB / BLE / Wi-Fi) Tj ET
+BT /B 12 Tf 0.13 0.22 0.26 rg 1 0 0 1 300 313 Tm (|) Tj ET
+0.88 0.94 0.93 rg 84 279 444 31 re f
+BT /B 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 96 291 Tm (Universal JavaScript dashboard: control, plot, export) Tj ET
+BT /B 12 Tf 0.13 0.22 0.26 rg 1 0 0 1 300 265 Tm (|) Tj ET
+0.88 0.94 0.93 rg 84 231 444 31 re f
+BT /B 11 Tf 0.13 0.22 0.26 rg 1 0 0 1 96 243 Tm (Comparative evidence and publication) Tj ET
+BT /B 15 Tf 0.08 0.43 0.41 rg 1 0 0 1 42 203 Tm (Evidence to collect) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 181 Tm (Record board cost, flash and RAM use, speed and jitter, energy, debug convenience,) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 167 Tm (accuracy, repeatability and implementation complexity. Keep stimulus and acceptance) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 153 Tm (tolerances constant. Record toolchain, firmware revision, wiring and measured results. Use) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 139 Tm (an external calibrated instrument where practical.) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 115 Tm (Suggested citation: Project Atlas. The Microcontroller Atlas: Inventory, Curricular) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 101 Tm (Coverage and Comparative Laboratory Opportunities. Version 1.0, 7 December 2026.) Tj ET
+BT /R 10 Tf 0.13 0.22 0.26 rg 1 0 0 1 42 87 Tm (AI-assisted curriculum audit.) Tj ET
+endstream
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000142 00000 n 
+0000000212 00000 n 
+0000000287 00000 n 
+0000000437 00000 n 
+0000004617 00000 n 
+0000004776 00000 n 
+0000004948 00000 n 
+0000010055 00000 n 
+0000010239 00000 n 
+0000010413 00000 n 
+0000010585 00000 n 
+0000010751 00000 n 
+0000010918 00000 n 
+0000016142 00000 n 
+0000016314 00000 n 
+0000016487 00000 n 
+0000016660 00000 n 
+0000016796 00000 n 
+0000020975 00000 n 
+0000021111 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+24850
+%%EOF
