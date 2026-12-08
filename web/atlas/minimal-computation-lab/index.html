@@ -333,7 +333,7 @@ function circuitRender(){
  if(cap){const s=AtlasReactionCircuit.render(reactionSvg,boardProfile?cpu:null);for(let i=0;i<4;i++){const b=views[i].btn;b.hidden=i!==3;if(i===3){b.disabled=game?!capLoaded():!(cpu.tris&8);b.setAttribute('aria-pressed',String(s.switchClosed));b.textContent=game?'GP3 · START / REACT':'GP3 · SPST test level '+(s.switchClosed?'CLOSED':'OPEN');}}note.textContent=game&&!boardProfile?'Reference reaction wiring. Load or compile compatible firmware; no unrelated circuit is shown.':'GP0: LED · GP1: dedicated TX → Virtual COM · GP2: active-low buzzer (+ to +5 V) · GP3: one SPST with 10 kΩ pull-down. 100 nF supply decoupling assumed. The diagram displays actual pin levels; UART bytes appear in COM-SIM.';return;}
  for(let i=0;i<4;i++){
   const v=views[i],input=!!(cpu.tris&(1<<i)),high=!!(value&(1<<i)),clock=!cap&&input&&i===2&&!!cpu.clockHz;
-  const isGameSwitch=cap&&i===1,hold=game&&isGameSwitch&&now<gamePulses[i],closed=high;
+  const isGameSwitch=cap&&i===3,hold=game&&isGameSwitch&&now<gamePulses[i],closed=high;
   const showLED=cap?i===0:!input,showSwitch=cap?i===1:input&&!clock,showBuzzer=cap&&i===2,unused=cap&&i===3;
   v.wire.style.display=unused?'none':'';
   v.wire.setAttribute('d',showLED?'M0 0H62':'M0 0H130');v.wire.setAttribute('class','wire '+(high?'high':'low'));

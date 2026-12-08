@@ -20,15 +20,15 @@ c=make(11);c.run(2500);assert.equal(c.r[16],8);
 // Single-button capstone: actual internal instruction-cycle timing.
 function advance(c,n){const target=c.cycles+n;while(c.cycles<target)c.step();}
 function until(c,fn,max=3000000){const end=c.cycles+max;while(!fn()&&c.cycles<end)c.step();assert.ok(fn(),'state reached');}
-c=make(12);for(let i=0;i<4;i++){c.step();if(!(c.tris&4))assert.equal(c.read(6)&4,4,'No buzzer pulse at startup');}advance(c,100);assert.equal(c.r[19],6);assert.equal(c.read(6)&5,1);const bootAt=c.cycles;until(c,()=>c.r[19]===0);assert.ok(c.cycles-bootAt>99000&&c.cycles-bootAt<101000);assert.equal(c.read(6)&5,4);assert.equal(c.r[17],0);advance(c,100);c.input=2;until(c,()=>c.r[19]===1);
+c=make(12);for(let i=0;i<4;i++){c.step();if(!(c.tris&4))assert.equal(c.read(6)&4,4,'No buzzer pulse at startup');}advance(c,100);assert.equal(c.r[19],6);assert.equal(c.read(6)&5,1);const bootAt=c.cycles;until(c,()=>c.r[19]===0);assert.ok(c.cycles-bootAt>99000&&c.cycles-bootAt<101000);assert.equal(c.read(6)&5,4);assert.equal(c.r[17],0);advance(c,100);c.input=8;until(c,()=>c.r[19]===1);
 advance(c,20000);assert.equal(c.r[19],1);assert.equal(c.read(6)&5,4);
 c.input=0;const released=c.cycles;until(c,()=>c.r[19]===2);
 assert.ok(c.cycles-released>=799000&&c.cycles-released<2080000);
-assert.equal(c.read(6)&5,1);advance(c,230000);c.input=2;until(c,()=>c.r[19]===3);
+assert.equal(c.read(6)&5,1);advance(c,230000);c.input=8;until(c,()=>c.r[19]===3);
 advance(c,20);assert.equal(c.r[17],23);assert.equal(c.read(6)&5,4);
-c.input=0;advance(c,30000);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
-advance(c,20000);c.input=2;until(c,()=>c.r[19]===4);
-c.input=0;advance(c,30000);c.input=2;until(c,()=>c.r[19]===1);c.input=0;
+c.input=0;advance(c,30000);c.input=8;until(c,()=>c.r[19]===1);c.input=0;
+advance(c,20000);c.input=8;until(c,()=>c.r[19]===4);
+c.input=0;advance(c,30000);c.input=8;until(c,()=>c.r[19]===1);c.input=0;
 until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);assert.equal(c.r[17],250);
 console.log('PASS: 13 labs, single-button start/release, cue, hit, restart, false start, timeout');
 
@@ -42,16 +42,16 @@ assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\nPRINT 1'));
 console.log('PASS: BASIC compilation, reaction capstone identity, reactive GPIO, unsupported syntax');
 
 const {AtlasSerialReceiver}=require('./serial.js');
-const rx=new AtlasSerialReceiver();c=make(12);advance(c,110000);c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);rx.scan(c.trace,c.cycles);advance(c,230000);c.input=2;until(c,()=>c.r[19]===3);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);
+const rx=new AtlasSerialReceiver(1);c=make(12);advance(c,110000);c.input=8;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);rx.scan(c.trace,c.cycles);advance(c,230000);c.input=8;until(c,()=>c.r[19]===3);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);
 assert.equal(c.read(6)&4,4,'Buzzer off after serial');assert.equal(rx.messages[0]?.raw,'R,3,0230\r\n');assert.equal(rx.messages[0].ms,230);
-c.input=2;until(c,()=>c.r[19]===1);c.input=0;advance(c,23000);c.input=2;until(c,()=>c.r[19]===4);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(c.read(6)&4,4,'Buzzer off after false start');assert.equal(rx.messages[1]?.raw,'R,4,0000\r\n');assert.equal(rx.messages[1].ms,null);
-c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(c.read(6)&4,4,'Buzzer off after timeout');assert.equal(rx.messages[2]?.raw,'R,5,2500\r\n');
-console.log('PASS: actual GP0 serial waveform, ASCII hit/false start/timeout');
+c.input=8;until(c,()=>c.r[19]===1);c.input=0;advance(c,23000);c.input=8;until(c,()=>c.r[19]===4);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(c.read(6)&4,4,'Buzzer off after false start');assert.equal(rx.messages[1]?.raw,'R,4,0000\r\n');assert.equal(rx.messages[1].ms,null);
+c.input=8;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(c.read(6)&4,4,'Buzzer off after timeout');assert.equal(rx.messages[2]?.raw,'R,5,2500\r\n');
+console.log('PASS: actual GP1 serial waveform, ASCII hit/false start/timeout');
 
 const {ReactionDriver}=require('./reaction-driver.js');
 for(const wanted of [100,230,410,650,1400,2400]){
  const target=make(12);advance(target,100);const startup=new ReactionDriver(target,0);assert.equal(startup.press(0),false);advance(target,110000);
- const driver=new ReactionDriver(target,0),wire=new AtlasSerialReceiver();
+ const driver=new ReactionDriver(target,0),wire=new AtlasSerialReceiver(1);
  assert.ok(driver.press(0));let now=0;
  while(driver.state!==2&&now<3000){now+=10;assert.ok(driver.advance(now));}
  assert.equal(driver.state,2);const cue=now;
@@ -94,7 +94,7 @@ const modified=new CPU(changedWords);modified.run(100);const live=new ReactionDr
 while(live.state===6&&time<200){time+=10;live.advance(time);}assert.equal(live.state,0);live.press(time);assert.equal(live.state,1);
 while(live.state!==2&&time<2500){time+=10;live.advance(time);}assert.equal(live.state,2);const cueAt=time;
 while(live.state===2&&time<cueAt+500){time+=10;live.advance(time);}assert.equal(live.state,5);
-for(let j=0;j<5;j++){time+=10;live.advance(time);}const modifiedWire=new AtlasSerialReceiver();modifiedWire.scan(modified.trace,modified.cycles);assert.equal(modifiedWire.messages.at(-1)?.raw,'R,5,0200\r\n');
+for(let j=0;j<5;j++){time+=10;live.advance(time);}const modifiedWire=new AtlasSerialReceiver(1);modifiedWire.scan(modified.trace,modified.cycles);assert.equal(modifiedWire.messages.at(-1)?.raw,'R,5,0200\r\n');
 console.log('PASS: edited BASIC firmware, shifted STATE/SCORE addresses, changed timeout, genuine UART report and distinct executable identity');
 
 
@@ -117,11 +117,20 @@ const {state:reactionBoardState,markup:reactionBoardMarkup}=require('./reaction-
 const schematicCpu=new CPU(assemble(LABS[12].source));
 assert.equal(reactionBoardState(schematicCpu).led,false);
 assert.equal(reactionBoardState(schematicCpu).buzzer,false);
-schematicCpu.tris=10;schematicCpu.r[6]=1;schematicCpu.input=2;
+schematicCpu.tris=8;schematicCpu.r[6]=1;schematicCpu.input=8;
 assert.equal(reactionBoardState(schematicCpu).led,true);assert.equal(reactionBoardState(schematicCpu).buzzer,true);assert.equal(reactionBoardState(schematicCpu).switchClosed,true);assert.equal(reactionBoardState(schematicCpu).gp0,1);
 schematicCpu.r[6]=4;schematicCpu.input=0;assert.equal(reactionBoardState(schematicCpu).led,false);assert.equal(reactionBoardState(schematicCpu).buzzer,false);assert.equal(reactionBoardState(schematicCpu).switchClosed,false);
 assert.equal((reactionBoardMarkup.match(/data-rc-switch=/g)||[]).length,1);
 assert.equal((reactionBoardMarkup.match(/data-rc-lamp="led"/g)||[]).length,1);
 assert.equal((reactionBoardMarkup.match(/data-rc-lamp="buzzer"/g)||[]).length,1);
-assert.ok(reactionBoardMarkup.includes('RX ← GP0 TX'));
-console.log('PASS: canonical board, single SPST, active-low buzzer, shared LED/TX, real GPIO states');
+assert.ok(reactionBoardMarkup.includes('RX ← GP1 TX'));
+console.log('PASS: canonical board, single SPST, active-low buzzer, dedicated LED and TX, real GPIO states');
+
+const dedicated=compileAtlasBasicDetailed(bas('reaction.bas'));
+assert.equal(dedicated.txPin,1);
+assert.equal(fromBasic(dedicated).board,'reaction-v2');
+assert.equal(compileAtlasBasicDetailed(bas('counter.bas')).txPin,0);
+assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\n#serialpin 3\nDir GPIO.3 In\nPrint "X"'));
+assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\n#serialpin 1\nDir GPIO.0 Out\nPrint "X"'));
+const isolated=new CPU(assemble(dedicated.asm));advance(isolated,110000);assert.equal(isolated.tris,8);isolated.input=8;until(isolated,()=>isolated.r[19]===1);isolated.input=0;until(isolated,()=>isolated.r[19]===2);advance(isolated,230000);isolated.input=8;until(isolated,()=>isolated.r[19]===3);isolated.input=0;advance(isolated,20);const serialStart=isolated.cycles;advance(isolated,30000);const separateRx=new AtlasSerialReceiver(1);separateRx.scan(isolated.trace,isolated.cycles);assert.equal(separateRx.messages[0]?.raw,'R,3,0230\r\n');assert.ok(!isolated.edges.some(([time,level])=>time>serialStart&&level===1),'LED stays off while GP1 transmits');
+console.log('PASS: dedicated GP1 UART, input-only GP3 SPST, no LED flicker; GP0 UART compatibility');
