@@ -134,3 +134,16 @@ assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\n#serialpin 3\nDir GPIO.3 I
 assert.throws(()=>compileAtlasBasic('#chip 10F200, 4\n#serialpin 1\nDir GPIO.0 Out\nPrint "X"'));
 const isolated=new CPU(assemble(dedicated.asm));advance(isolated,110000);assert.equal(isolated.tris,8);isolated.input=8;until(isolated,()=>isolated.r[19]===1);isolated.input=0;until(isolated,()=>isolated.r[19]===2);advance(isolated,230000);isolated.input=8;until(isolated,()=>isolated.r[19]===3);isolated.input=0;advance(isolated,20);const serialStart=isolated.cycles;advance(isolated,30000);const separateRx=new AtlasSerialReceiver(1);separateRx.scan(isolated.trace,isolated.cycles);assert.equal(separateRx.messages[0]?.raw,'R,3,0230\r\n');assert.ok(!isolated.edges.some(([time,level])=>time>serialStart&&level===1),'LED stays off while GP1 transmits');
 console.log('PASS: dedicated GP1 UART, input-only GP3 SPST, no LED flicker; GP0 UART compatibility');
+
+const {asmMetadata,sourceFile,exportSource}=require('./project-core.js');
+const testASM='; comment\nSTART: MOVLW 14\n\nTRIS GPIO\nBSF GPIO,0\nHOLD: GOTO HOLD\n';
+const testWords=assemble(testASM),asmMap=asmMetadata(testASM,testWords);
+assert.equal(asmMap.map.join(','),'2,4,5,6');assert.equal(asmMap.variables.length,16);
+assert.equal(sourceBreakpoints(asmMap,5).join(','),'2');
+const asmCPU=new CPU(testWords);assert.equal(lineAt(asmCPU,asmMap),2);asmCPU.step();assert.equal(lineAt(asmCPU,asmMap),4);
+assert.throws(()=>assemble('NOP\nBROKEN'),/ASM line 2/);
+const basicFile=sourceFile('my-program.bas',bas('structured.bas'));assert.equal(basicFile.language,'basic');assert.equal(exportSource(basicFile).source,bas('structured.bas'));
+const asmFile=sourceFile('led.asm',testASM);assert.equal(asmFile.language,'asm');assert.equal(exportSource(asmFile).source,testASM);
+const capFile=exportSource({...asmFile,source:LABS[12].source,contract:{state:19,score:17,board:'reaction-v2'}});assert.equal(sourceFile(capFile.name,capFile.source).contract.board,'reaction-v2');
+assert.equal(assemble(capFile.source).map(x=>x.word).join(','),assemble(LABS[12].source).map(x=>x.word).join(','));
+console.log('PASS: local BASIC/ASM source round trips, ASM source-line maps and breakpoints, reaction metadata preserved');
