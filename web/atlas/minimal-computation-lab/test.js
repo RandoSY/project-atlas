@@ -47,3 +47,18 @@ assert.equal(rx.messages[0]?.raw,'R,3,0230\r\n');assert.equal(rx.messages[0].ms,
 c.input=2;until(c,()=>c.r[19]===1);c.input=0;advance(c,23000);c.input=2;until(c,()=>c.r[19]===4);c.input=0;advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(rx.messages[1]?.raw,'R,4,0000\r\n');assert.equal(rx.messages[1].ms,null);
 c.input=2;until(c,()=>c.r[19]===1);c.input=0;until(c,()=>c.r[19]===2);until(c,()=>c.r[19]===5);advance(c,30000);rx.scan(c.trace,c.cycles);assert.equal(rx.messages[2]?.raw,'R,5,2500\r\n');
 console.log('PASS: actual GP0 serial waveform, ASCII hit/false start/timeout');
+
+const {ReactionDriver}=require('./reaction-driver.js');
+for(const wanted of [100,230,410,650,1400,2400]){
+ const target=make(12);target.run(100);
+ const driver=new ReactionDriver(target,0),wire=new AtlasSerialReceiver();
+ assert.ok(driver.press(0));let now=0;
+ while(driver.state!==2&&now<3000){now+=10;assert.ok(driver.advance(now));}
+ assert.equal(driver.state,2);const cue=now;
+ while(now+7<cue+wanted){now+=7;assert.ok(driver.advance(now));}
+ now=cue+wanted;assert.ok(driver.press(now));assert.equal(driver.state,3);
+ const result=target.r[17]*10;assert.ok(Math.abs(result-wanted)<=10);
+ for(let i=0;i<5;i++){now+=10;assert.ok(driver.advance(now));}
+ wire.scan(target.trace,target.cycles);assert.equal(wire.messages[0]?.ms,result);
+}
+console.log('PASS: browser-style button input and serial scores at six reaction delays');
