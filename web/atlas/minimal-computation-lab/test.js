@@ -155,3 +155,11 @@ assert.equal(circuitContext({draft:true,pending:true}).reaction,true);
 assert.equal(circuitContext({draft:true,pending:true,loaded:{board:'reaction-v2'}}).live,false);
 assert.equal(circuitContext({loaded:null,draft:false}).reaction,false);
 console.log('PASS: reaction circuit selection is fixed at reset and previews pending reaction source without claiming live operation');
+
+const {choose:chooseAnimation,snapshot:animationSnapshot,wave:animationWave}=require('./animation-core.js');
+const animationLabs=LABS.map(l=>({...l,words:assemble(l.source)}));
+for(const lab of animationLabs){const a=new CPU(lab.words);a.clockHz=lab.clock||0;a.run(lab.steps);const profile=lab.id==='13'?{state:19,score:17,board:'reaction-v2'}:null;assert.equal(chooseAnimation(lab.words,animationLabs,null,{},profile),lab.id);assert.equal(animationSnapshot(a,lab.id,null,profile).cells.length>0,true);}
+const av=new CPU(animationLabs[1].words);av.run(4);assert.equal(animationSnapshot(av,'02').cells.find(x=>x.label==='RAM 10').value,0);
+assert.equal(animationWave([[0,0],[5,1],[10,0],[15,1]],0).duty,50);
+assert.equal(chooseAnimation(assemble('NOP\nGOTO 0'),animationLabs,null,{},null),'custom');
+console.log('PASS: all 13 animation views use actual CPU state; measured duty and custom fallback');
