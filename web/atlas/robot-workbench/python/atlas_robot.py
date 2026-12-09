@@ -10,12 +10,12 @@ ROOT_NOTIFY = UART.replace("0001-", "0003-")
 BRIDGE = "a71a5001-c006-4210-a00a-000000000001"
 BRIDGE_WRITE = BRIDGE.replace("5001-", "5002-")
 BRIDGE_NOTIFY = BRIDGE.replace("5001-", "5003-")
-# Nordic UART in micro:bit MakeCode uses the micro:bit profile's reversed UUID roles.
+# All three programmable chassis use the same ATLAS BLE service.
 PROFILES = {
     "rt0": (ROOT_SERVICE, UART, ROOT_WRITE, ROOT_NOTIFY),
     "alvik": (BRIDGE, BRIDGE, BRIDGE_WRITE, BRIDGE_NOTIFY),
     "xrp": (BRIDGE, BRIDGE, BRIDGE_WRITE, BRIDGE_NOTIFY),
-    "cutebot": (UART, UART, ROOT_NOTIFY, ROOT_WRITE),
+    "cutebot": (BRIDGE, BRIDGE, BRIDGE_WRITE, BRIDGE_NOTIFY),
 }
 
 
@@ -52,6 +52,28 @@ class Robot:
                 await self.stop()
         else:
             await self.bridge(f"D {left} {right} {ms}")
+
+    async def wall_trace(self, demand=25, ms=1000):
+        """Capture onboard sonar during a bounded forward drive, then fetch its records."""
+        if self.model != "cutebot" or not isinstance(demand, int) or not 1 <= demand <= 40:
+            raise ValueError("Select CuteBot and a forward demand from 1 to 40")
+        if not isinstance(ms, int) or not 200 <= ms <= 1500:
+            raise ValueError("Use a 200..1500 ms pulse")
+        async def ask(command):
+            data = await self.exchange((command+"\n").encode(), b"", 4)
+            text = data.decode().strip()
+            if text.startswith("ERR"):
+                raise RuntimeError(text)
+            return text.split()
+        label, number = await ask(f"W {demand} {ms}")
+        if label != "N" or not 2 <= int(number) <= 32:
+            raise ValueError("Invalid buffered trace count")
+        samples = []
+        for i in range(int(number)):
+            phase, stamp, mm = await ask(f"G {i}")
+            samples.append({"phase": {"B":"baseline","M":"driving","E":"settled"}[phase],
+                            "time_ms": int(stamp), "range_mm": int(mm) if int(mm)>=0 else None})
+        return samples
 
     async def stop(self):
         if self.model == "rt0":
@@ -128,6 +150,14 @@ class ExampleTransport:
         self.start = time.monotonic()
 
     async def exchange(self, data, prefix, timeout):
+        if self.model == "cutebot" and data.startswith(b"W "):
+            _, power, duration = map(bytes.decode, data.split())
+            times = [0, *range(80,int(duration),80), int(duration)+180]
+            self.wall = [f"{'B' if i==0 else 'E' if i==len(times)-1 else 'M'} {t} {round(800-min(t,int(duration))*int(power)/250)}".encode()
+                         for i,t in enumerate(times)]
+            return f"N {len(times)}".encode()
+        if self.model == "cutebot" and data.startswith(b"G "):
+            return self.wall[int(data.split()[1])]
         if self.model != "rt0":
             return (self.model if data == b"I\n" else "OK").encode()
         if prefix is None:

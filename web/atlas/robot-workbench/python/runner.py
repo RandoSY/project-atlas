@@ -23,8 +23,7 @@ async def run(args):
     if args.live:
         from bleak import BleakClient, BleakScanner
         found = await BleakScanner.discover(timeout=6, return_adv=True)
-        matches = [d for d,adv in found.values() if profile[0] in (adv.service_uuids or [])
-                   or (args.model == "cutebot" and "micro:bit" in (adv.local_name or ""))]
+        matches = [d for d,adv in found.values() if profile[0] in (adv.service_uuids or [])]
         if args.address:
             matches = [d for d in matches if d.address.lower()==args.address.lower()]
         if len(matches)!=1:
