@@ -33,7 +33,7 @@ case '09':add('Input GP2 (Hz)',fmt(b.hz));add('Output GP0 (Hz)',fmt(a.hz));add('
 case '10':case 'blink':add('GP0',bit(0),'bit');add('Measured GP0 (Hz)',fmt(a.hz));add('Period (µs)',a.period??'Not yet measured');break;
 case '11':add('GP1 switch',bit(1),'bit');add('GP3 switch',bit(3),'bit');add('Expected AND',bit(1)&bit(3),'bit');add('Actual GP0',bit(0),'bit');break;
 case '12':add('GP2 clock',bit(2),'bit');add('Count RAM 10',r[16],'byte');add('GP0 low bit',bit(0),'bit');break;
-case '13':{const state=r[contract.state],score=r[contract.score];add('Firmware state',({0:'READY',1:'ARMED / WAIT',2:'GO',3:'HIT',4:'FALSE START',5:'TIMEOUT',6:'SELF TEST'})[state]??state);add('Score ticks',score,'byte');add('Score × 10 (ms)',score*10);add('GP0 LED',output(0)&&bit(0)?'ON':'OFF','signal');add('GP2 buzzer',output(2)&&!bit(2)?'ON':'OFF','signal');add('GP3 switch',bit(3),'bit');break;}
+case '13':{const state=r[contract.state],score=r[contract.score];add('Firmware state',({0:'READY',1:'ARMED / WAIT',2:'GO',3:'HIT',4:'FALSE START',5:'TIMEOUT',6:'SELF TEST'})[state]??state);add('Score ticks',score,'byte');add('Score × 10 (nominal ms)',score*10);add('GP0 LED',output(0)&&bit(0)?'ON':'OFF','signal');add('GP2 buzzer',output(2)&&!bit(2)?'ON':'OFF','signal');add('GP3 switch',bit(3),'bit');break;}
 case 'counter':for(const v of meta?.variables||[])add(v.name,r[v.address],'byte');break;
 default:add('W',cpu.w,'byte');add('STATUS',r[3],'byte');add('Return stack depth',cpu.stack.length);
 }return {id,title:descriptions[id][0],description:descriptions[id][1],cells,pc:cpu.pc,next:cpu.p[cpu.pc]?.source||'Outside program',steps:cpu.steps,cycles:cpu.cycles,pins:Array.from({length:4},(_,i)=>({pin:i,input:!output(i),bit:bit(i)})),ram:Array.from(r).slice(16,32),wave:a,clock:b};}
