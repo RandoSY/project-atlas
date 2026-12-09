@@ -147,3 +147,11 @@ const asmFile=sourceFile('led.asm',testASM);assert.equal(asmFile.language,'asm')
 const capFile=exportSource({...asmFile,source:LABS[12].source,contract:{state:19,score:17,board:'reaction-v2'}});assert.equal(sourceFile(capFile.name,capFile.source).contract.board,'reaction-v2');
 assert.equal(assemble(capFile.source).map(x=>x.word).join(','),assemble(LABS[12].source).map(x=>x.word).join(','));
 console.log('PASS: local BASIC/ASM source round trips, ASM source-line maps and breakpoints, reaction metadata preserved');
+
+const {circuitContext}=require('./live-program.js');
+assert.equal(circuitContext({loaded:{board:'reaction-v2'}}).live,true);
+assert.equal(circuitContext({game:true}).preview,true);
+assert.equal(circuitContext({draft:true,pending:true}).reaction,true);
+assert.equal(circuitContext({draft:true,pending:true,loaded:{board:'reaction-v2'}}).live,false);
+assert.equal(circuitContext({loaded:null,draft:false}).reaction,false);
+console.log('PASS: reaction circuit selection is fixed at reset and previews pending reaction source without claiming live operation');
