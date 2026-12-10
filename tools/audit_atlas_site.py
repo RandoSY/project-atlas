@@ -284,7 +284,8 @@ computing_panel = re.search(r'<section class="learning-level" id="computing"[^>]
 assert computing_panel, 'Missing computing gallery'
 panel_text = computing_panel.group()
 assert panel_text.index('href="../tiny-to-titan/"') < panel_text.index('href="../silicon-to-intelligence/#start"'), 'Capstone must follow Tiny to Titan'
-assert directory.count('class="exhibit-first-move"') == 10, 'Lost beginner first-move prompts'
+assert directory.count('class="exhibit-first-move"') == 11, 'Missing or unexpected beginner first-move prompts'
+assert [urlsplit(t).path for t in targets].count('../rescuing-the-root/') == 1, 'Missing or duplicate Rescuing the ROOT exhibit'
 assert [urlsplit(t).path for t in targets].count('../silicon-to-intelligence/') == 1, 'Missing or duplicate technical capstone exhibit'
 assert len(set(urlsplit(t).path for t in targets)) == len(targets), 'Duplicate canonical exhibit paths'
 for key in ('science','computing','engineering','human','research'):
