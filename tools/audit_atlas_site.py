@@ -31,6 +31,7 @@ NAV_STYLE = """
 #atlas-global-nav a:hover,#atlas-global-nav a:focus-visible{background:#e1ebe2;border-color:#9fb8aa;outline:2px solid #17685f;outline-offset:1px}
 #atlas-global-nav a[aria-current=page]{background:#dcebe0;border-color:#b2cdbd}
 #atlas-global-nav a.atlas-global-home{color:#173d45!important;font-weight:800;padding:.32rem .6rem;letter-spacing:.025em;gap:.4rem}
+#atlas-global-nav .atlas-global-home img{display:block;width:26px;height:26px;max-width:none;flex:none;object-fit:contain;border-radius:50%}
 #atlas-global-nav .atlas-global-toggle{display:none;appearance:none;border:1px solid #9fb8aa;border-radius:4px;background:#fff;color:#173d45;font:inherit;padding:.4rem .75rem;min-height:40px;cursor:pointer}
 #atlas-global-nav .atlas-global-toggle:focus-visible{outline:2px solid #17685f;outline-offset:2px}
 @media(min-width:641px){#atlas-global-nav{width:min(calc(100vw - 32px),1440px);margin-inline:calc((100% - min(calc(100vw - 32px),1440px))/2)}#atlas-global-nav .atlas-global-inner{gap:.15rem .35rem}#atlas-global-nav .atlas-global-links{gap:.1rem .18rem}#atlas-global-nav a{padding:.24rem .36rem}}
@@ -125,7 +126,7 @@ def install_navigation(site):
         def link(label,dest,home_link=False):
             current = (rel == (dest+'index.html' if dest else 'index.html')) if not dest.startswith('#') else False
             attrs = (' class="atlas-global-home"' if home_link else '') + (' aria-current="page"' if current else '')
-            content = ('ATLAS · Home' if home_link else html.escape(label))
+            content = (f'<img src="{html.escape(prefix + "assets/logo.png", quote=True)}" width="26" height="26" alt="">ATLAS · Home' if home_link else html.escape(label))
             return f'<a href="{html.escape(prefix+dest,quote=True)}"{attrs}>{content}</a>'
         nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner">' + link(*MENU[0],home_link=True) + '<button type="button" class="atlas-global-toggle" aria-expanded="false" aria-controls="atlas-global-links" hidden>Menu</button><div class="atlas-global-links" id="atlas-global-links">' + ''.join(link(label,dest) for label,dest in MENU[1:]) + '</div></div></nav>'
         nav += """<script>
