@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="PIC12F1571 11-Exercise Laboratory: GCBASIC to real compiled assembly and phototropic 2WD robotics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#173d45"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <g opacity="0.16" stroke="#93c5fd" stroke-width="1">
+    <path d="M0 140H1200M0 280H1200M0 420H1200M0 560H1200M200 0V700M400 0V700M600 0V700M800 0V700M1000 0V700"/>
+  </g>
+  <rect x="64" y="54" width="236" height="34" rx="17" fill="#d97706"/>
+  <text x="182" y="76" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff">NUGGET RUNGS 2 · v1.4.1</text>
+  <text x="64" y="138" font-family="Georgia,serif" font-size="44" font-weight="700" fill="#f8fafc">PIC12F1571: 11-Lab Curriculum</text>
+  <text x="64" y="176" font-family="system-ui,Arial,sans-serif" font-size="22" fill="#cbd5e1">GCBASIC Source → Real Compiled Assembly → MPLAB X + SNAP → 2WD Robot</text>
+
+  <!-- Left: 8-Pin PIC12F1571 DIP Package -->
+  <g transform="translate(88,236)">
+    <rect x="115" y="0" width="160" height="310" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="195" cy="24" r="14" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+    <text x="195" y="152" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">PIC12F1571</text>
+    <text x="195" y="178" text-anchor="middle" font-family="monospace" font-size="14" fill="#93c5fd">32 MHz · 14-Bit</text>
+    <text x="195" y="200" text-anchor="middle" font-family="monospace" font-size="13" fill="#fbbf24">APFCON P1=1,P2=1</text>
+    <!-- Pins left -->
+    <rect x="87" y="48" width="28" height="22" rx="3" fill="#f59e0b"/>
+    <rect x="87" y="116" width="28" height="22" rx="3" fill="#38bdf8"/>
+    <rect x="87" y="184" width="28" height="22" rx="3" fill="#38bdf8"/>
+    <rect x="87" y="252" width="28" height="22" rx="3" fill="#94a3b8"/>
+    <text x="76" y="64" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#fbbf24">1 VDD (+5V)</text>
+    <text x="76" y="132" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#bae6fd">2 RA5 PWM1</text>
+    <text x="76" y="200" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#bae6fd">3 RA4 PWM2</text>
+    <text x="76" y="268" text-anchor="end" font-family="monospace" font-size="14" fill="#cbd5e1">4 MCLR (LVP)</text>
+    <!-- Pins right -->
+    <rect x="275" y="48" width="28" height="22" rx="3" fill="#64748b"/>
+    <rect x="275" y="116" width="28" height="22" rx="3" fill="#64748b"/>
+    <rect x="275" y="184" width="28" height="22" rx="3" fill="#64748b"/>
+    <rect x="275" y="252" width="28" height="22" rx="3" fill="#34d399"/>
+    <text x="314" y="64" font-family="monospace" font-size="14" fill="#cbd5e1">8 VSS (GND)</text>
+    <text x="314" y="132" font-family="monospace" font-size="14" fill="#cbd5e1">7 RA0 PGD/TRIG</text>
+    <text x="314" y="200" font-family="monospace" font-size="14" fill="#cbd5e1">6 RA1 PGC/ECHO</text>
+    <text x="314" y="268" font-family="monospace" font-size="14" font-weight="700" fill="#6ee7b7">5 RA2 AN2/LDR</text>
+  </g>
+
+  <!-- Right: Ladder & Specs Cards -->
+  <g transform="translate(560,236)">
+    <rect x="0" y="0" width="576" height="92" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <text x="22" y="34" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="#fbbf24">Labs 1–8 · Silicon Transparency</text>
+    <text x="22" y="66" font-family="monospace" font-size="15" fill="#e2e8f0">LATA · decfsz · ANSELA · FSR0 (0x2067) · TMR0 ISR · ADC · DACCON0</text>
+
+    <rect x="0" y="109" width="576" height="92" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <text x="22" y="143" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="#38bdf8">Labs 9–10 · Bank 27 16-Bit PWM + APFCON</text>
+    <text x="22" y="175" font-family="monospace" font-size="15" fill="#e2e8f0">10 kHz PWM1 (RA5) · 20 kHz 180° Interleaved PWM1/2 (PWMLD/PWMEN)</text>
+
+    <rect x="0" y="218" width="576" height="92" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+    <text x="22" y="252" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="#6ee7b7">Lab 11 Capstone · Phototropic 2WD Robot</text>
+    <text x="22" y="284" font-family="monospace" font-size="15" fill="#e2e8f0">DRV8833 H-Bridge · Fixed-Point PID (665 W) · Phase 2 HC-SR04 (733 W)</text>
+  </g>
+
+  <text x="64" y="646" font-family="system-ui,Arial,sans-serif" font-size="16" fill="#94a3b8">Compiled &amp; verified with GCBASIC 2026.11.26 / GCASM · 16-Page Manual, Schematic &amp; MPLAB X Workflow</text>
+</svg>

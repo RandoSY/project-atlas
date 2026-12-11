@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIC12F1571: 11-Exercise Laboratory &amp; Phototropic Robot | Project Atlas</title>
+<meta name="description" content="Eleven staged PIC12F1571 laboratories bridging GCBASIC to genuine compiled assembly, MPLAB X + Microchip SNAP debugging, and a DRV8833 + HC-SR04 phototropic 2WD robot capstone.">
+<style>
+  :root{--navy:#0f172a;--teal:#173d45;--accent:#126763;--amber:#d97706;--bg:#f7f8f4;--card:#ffffff;--border:#cbd5e1;--muted:#516668}
+  body{font:16.5px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:#173d45;background:var(--bg);margin:0}
+  main{max-width:960px;margin:auto;padding:1.5rem 1.25rem 3rem}
+  a{color:var(--accent)}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:1.25rem;align-items:center;background:var(--navy);color:#f8fafc;padding:1.5rem;border-radius:.75rem;border-bottom:4px solid #f59e0b}
+  .hero h1{margin:.35rem 0 .45rem;font-family:Georgia,serif;font-size:clamp(1.6rem,3.6vw,2.35rem);line-height:1.15;color:#fff}
+  .hero p{margin:.35rem 0;color:#cbd5e1}
+  .kicker{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24;font-weight:700;margin:0}
+  .hero img{width:168px;height:168px;border-radius:.65rem;display:block;background:#0b1220}
+  .ladder{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;font-size:.86rem}
+  .ladder a,.ladder span{padding:.32rem .62rem;border-radius:999px;background:#eef2e9;border:1px solid #c4d2c6;text-decoration:none;color:#173d45}
+  .ladder strong{background:#173d45;color:#fff;padding:.32rem .62rem;border-radius:999px}
+  .downloads{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+  .btn{display:inline-block;background:var(--teal);color:#fff;padding:.65rem 1rem;border-radius:.4rem;text-decoration:none;font-weight:700;font-size:.92rem}
+  .btn.amber{background:var(--amber)}
+  .btn.outline{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:.65rem;padding:1.1rem 1.25rem;margin-top:1.25rem}
+  .card h2{margin:0 0 .65rem;font-size:1.22rem;color:var(--navy)}
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+  .kpi{background:#fff;border:1px solid var(--border);border-radius:.5rem;padding:.75rem;text-align:center}
+  .kpi b{display:block;font-size:1.15rem;color:var(--navy)}.kpi small{color:var(--muted);font-size:.78rem}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.5rem}
+  th,td{border:1px solid var(--border);padding:.48rem .55rem;text-align:left;vertical-align:top}
+  th{background:#1e293b;color:#fff}
+  tr:nth-child(even) td{background:#f8fafc}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86em;background:#eef2f6;padding:.1rem .3rem;border-radius:3px}
+  .note{background:#fef9c3;border-left:4px solid #f59e0b;padding:.75rem 1rem;border-radius:.35rem;font-size:.92rem;margin-top:.9rem}
+  @media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{width:128px;height:128px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div>
+      <p class="kicker">Computing &middot; Nugget Learning Ladder &middot; Rung 2 &middot; v1.4.1</p>
+      <h1>PIC12F1571: 11-Exercise Laboratory</h1>
+      <p>Bridge high-level <strong>GCBASIC</strong> directly to genuine compiled <strong>Enhanced Mid-Range assembly</strong>, MPLAB X + Microchip SNAP hardware debugging, 16-bit hardware PWM, and a <strong>DRV8833 + HC-SR04</strong> phototropic 2WD robot capstone.</p>
+    </div>
+    <img src="PIC12F1571_Lab_Logo.png" width="168" height="168" alt="PIC12F1571 phototropic ultrasonic robot hexagonal badge">
+  </section>
+
+  <nav class="ladder" aria-label="Nugget Physical Computing ladder">
+    <a href="../one-bit/">&larr; Rung 0: 1-Bit Curriculum</a>
+    <a href="../minimal-computation-lab/">&larr; Rung 1: PIC10F200 Lab</a>
+    <strong>Rung 2: PIC12F1571 (This Exhibit)</strong>
+    <a href="https://github.com/RandoSY/nugget-physical-computing/tree/main/msp430g2553-learning-labs">Rung 3: MSP430G2553 &rarr;</a>
+    <a href="../exhibits/#computing">Back to Computing Gallery</a>
+  </nav>
+
+  <div class="grid4">
+    <div class="kpi"><b>32 MHz INTOSC</b><small>T<sub>cy</sub> = 125 ns (8 MIPS)</small></div>
+    <div class="kpi"><b>1,024 Words</b><small>Flash &bull; 128 B SRAM</small></div>
+    <div class="kpi"><b>3 &times; 16-Bit PWM</b><small>Bank 27 + APFCON Routing</small></div>
+    <div class="kpi"><b>LVP = ON</b><small>Zero-Contention SNAP ICSP</small></div>
+  </div>
+
+  <section class="downloads" aria-label="Downloads and source repository">
+    <a class="btn amber" href="PIC12F1571_11_Lab_Manual_v1.4.1.pdf">16-Page Lab Manual (PDF)</a>
+    <a class="btn" href="Lab11_Phototropic_Bot_Schematic_v1.4.1.pdf">Lab 11 Schematic (PDF)</a>
+    <a class="btn" href="GCBASIC_to_MPLAB_X_Workflow_v1.4.1.pdf">MPLAB X Workflow (PDF)</a>
+    <a class="btn outline" href="PIC12F1571_11_Lab_Complete_Bundle_v1.4.1.zip">Complete Bundle v1.4.1 (ZIP)</a>
+    <a class="btn outline" href="https://github.com/RandoSY/nugget-physical-computing/tree/main/pic12f1571-learning-labs">Source on GitHub &rarr;</a>
+  </section>
+
+  <section class="card">
+    <h2>Why This Rung Follows the PIC10F200</h2>
+    <p>The <a href="../minimal-computation-lab/">PIC10F200 Minimal Computation Laboratory</a> exposes bare 12-bit Baseline execution inside 256 words and 16 bytes of RAM&mdash;with no interrupts, no ADC, and no hardware PWM. Moving up to the 8-pin <strong>PIC12F1571</strong> keeps the same DIP-8 physical simplicity while introducing the architecture that scales into full embedded engineering: separate <code>LATA</code> output latches, banked SFRs, 16-bit <code>FSR0</code> linear RAM pointers, hardware interrupts, 10-bit ADC, 5-bit DAC + comparator, and synchronized 16-bit PWMs.</p>
+    <p>Every exercise pairs the short <code>.gcb</code> program side-by-side with the <strong>exact assembly output emitted by GCBASIC <code>/K:A</code></strong> (not hand-written textbook abstractions), so learners trace real compiler decisions (<code>SysDoLoop_S1</code>, <code>Delay_MS</code>, <code>SysForLoop1</code>, <code>INTERRUPT</code>, <code>FN_READAD107</code>) directly inside MPLAB X and on silicon.</p>
+  </section>
+
+  <section class="card">
+    <h2>11-Exercise Curriculum &amp; Verified GCBASIC Resource Footprint</h2>
+    <table>
+      <thead>
+        <tr><th>Lab</th><th>Title &amp; Silicon Focus</th><th>Flash (Words)</th><th>RAM (Bytes)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Lab 1</strong></td><td>The Atomic Bit Flip (<code>TRISA</code>, <code>LATA</code>, <code>BASPROGRAMEND</code>)</td><td>27 / 1,024 (2.64%)</td><td>0 / 128</td></tr>
+        <tr><td><strong>Lab 2</strong></td><td>Deterministic Cycle-Counting Delays (<code>Delay_MS</code> 14&times;189 <code>decfsz</code>)</td><td>56 / 1,024 (5.47%)</td><td>1 / 128</td></tr>
+        <tr><td><strong>Lab 3</strong></td><td>Conditional Skip Logic (<code>ANSELA</code> cleared by <code>INITSYS</code>, <code>btfss PORTA,1</code>)</td><td>34 / 1,024 (3.32%)</td><td>0 / 128</td></tr>
+        <tr><td><strong>Lab 4</strong></td><td>Indirect Memory Addressing (<code>FSR0H:L</code>, <code>INDF0</code>, Linear RAM <code>0x2067</code>)</td><td>55 / 1,024 (5.37%)</td><td>11 / 128</td></tr>
+        <tr><td><strong>Lab 5</strong></td><td>Hardware Timer0 Free-Running Overflow (8.192 ms polling)</td><td>78 / 1,024 (7.62%)</td><td>4 / 128</td></tr>
+        <tr><td><strong>Lab 6</strong></td><td>Hardware Interrupts &amp; Context Saving (<code>ORG 4</code> <code>INTERRUPT</code> + <code>ISR_TICK</code>)</td><td>120 / 1,024 (11.72%)</td><td>8 / 128</td></tr>
+        <tr><td><strong>Lab 7</strong></td><td>10-Bit Analog-to-Digital Conversion (<code>FN_READAD107</code> on <code>AN3</code>)</td><td>168 / 1,024 (16.41%)</td><td>6 / 128</td></tr>
+        <tr><td><strong>Lab 8</strong></td><td>5-Bit DAC &amp; Analog Comparator (<code>DACCON0/1</code> 50% V<sub>DD</sub>, <code>C1IN0-</code> on <code>RA1</code>)</td><td>37 / 1,024 (3.61%)</td><td>0 / 128</td></tr>
+        <tr><td><strong>Lab 9</strong></td><td>Independent 16-Bit Hardware PWM (<code>APFCON.P1SEL=1</code> &rarr; <code>RA5</code>, 10.0 kHz)</td><td>45 / 1,024 (4.39%)</td><td>0 / 128</td></tr>
+        <tr><td><strong>Lab 10</strong></td><td>Phase-Shifted 180&deg; Interleaved PWMs (<code>PWM2DC=0x04B0</code>, atomic <code>PWMLD</code>/<code>PWMEN</code>)</td><td>66 / 1,024 (6.45%)</td><td>0 / 128</td></tr>
+        <tr><td><strong>Lab 11</strong></td><td><strong>Capstone:</strong> Phototropic 2WD Robot (<code>DRV8833</code> + Fixed-Point PID + Optional <code>HC-SR04</code>)</td><td>535&ndash;733 / 1,024</td><td>28&ndash;34 / 128</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <strong>Lab 11 Verified Build Matrix:</strong>
+      <code>USE_PID=0, USE_SONAR=0</code> (535 W / 28 B) &bull;
+      <code>USE_PID=1, USE_SONAR=0</code> default Phase 1 (665 W / 32 B) &bull;
+      <code>USE_PID=0, USE_SONAR=1</code> (603 W / 30 B) &bull;
+      <code>USE_PID=1, USE_SONAR=1</code> full PID + sonar (733 W / 34 B).
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Verification &amp; Hardware Qualification Status</h2>
+    <p>All 11 labs and all 4 Lab 11 build-flag combinations compiled cleanly under <strong>GCBASIC 2026.11.26 (Build 1681 / GCASM)</strong>, passed Intel HEX checksum validation, and passed automated <code>.asm</code> register audits against <code>12f1571.dat</code>. All three PDFs (16-page manual, landscape schematic, and single-page workflow guide) were verified programmatically and visually.</p>
+    <p><strong>Qualification boundary:</strong> Compiler builds and static silicon checks are complete; physical hardware bench bring-up on a PIC12F1571 + Microchip SNAP + DRV8833 chassis remains pending hardware assembly.</p>
+  </section>
+</main>
+</body>
+</html>
