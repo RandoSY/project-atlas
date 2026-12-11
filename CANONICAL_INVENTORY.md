@@ -56,6 +56,7 @@ Maturity labels describe the strongest currently recorded state, not a promise t
 | System | Maturity | Priority / disposition | Canonical home |
 |---|---|---|---|
 | Nugget / Initiator Learning Ladder | Bench-tested | P2 PACKAGE | `nugget-physical-computing` |
+| PIC12F1571 11-Exercise Laboratory (v1.4.1) | Compiled & verified | P2 PUBLISH | `nugget-physical-computing` (`pic12f1571-learning-labs`) |
 | nugget-fwlib | Validated / deployed | P2 PUBLISH | `nugget-physical-computing` lineage |
 | px-fwlib STM32G0 / CLI Explorer | Validated / deployed | P3 UPSTREAM | `computing-observatories` / upstream |
 | CH32V003 Observatory / CLI Explorer | Validated / deployed | P3 PACKAGE | `computing-observatories` |
