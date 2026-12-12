@@ -2,7 +2,7 @@
 
 **The conclusion of Project ATLAS · Randall S. Young, Ed.S. · 12 December 2026**
 
-[Interactive investigation](https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/) · [Handbook v2.14, page 35](https://randosy.github.io/project-atlas/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.14.pdf#page=35) · [Preserved exhibit source](https://github.com/RandoSY/project-atlas/tree/ed299fa9ff712267a6d311969b950181139574c4/web/atlas/neurons-to-silicon)
+[Interactive investigation](https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/) · [Handbook v2.15, page 35](https://randosy.github.io/project-atlas/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.15.pdf#page=35) · [Preserved exhibit source](https://github.com/RandoSY/project-atlas/tree/c53929630ac33d3de2e9d08fc973e7a615591ef6/web/atlas/neurons-to-silicon)
 
 ## The idea that holds the curriculum together
 
