@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RT0 Motion Recorder · Project ATLAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;font:15px/1.45 system-ui,Segoe UI,sans-serif;color:#153848}main{max-width:1200px;padding:16px 22px;margin:auto}
+header,.row,.toolbar,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{color:white;background:#10354a;border-radius:15px;padding:17px 22px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.24}h2{font-size:18px}small,.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.08em}
+.eyebrow{color:#85e8d2}#label{padding:7px 13px;border:1px solid #88bcce;border-radius:7px;font-size:13px;font-weight:700}
+#label.demo{background:#ffe29b;border-color:#ffe29b;color:#593700}
+button,select,input{font:inherit;color:inherit}button,select{background:white;border:1px solid #9ab4c0;border-radius:8px;padding:8px 13px;font-size:14px;font-weight:650;box-shadow:0 2px 0 #d2dfe4;cursor:pointer}
+button:disabled{opacity:.48;cursor:default;box-shadow:none}button:enabled:hover{filter:brightness(.95)}.primary{background:#076858;color:white;border-color:#076858}.blue{background:#135c9b;color:white;border-color:#135c9b}
+.stop{color:white;background:#b5312b;border-color:#b5312b}.toolbar{margin:15px 0;gap:8px}.end{margin-left:auto}
+#notice{background:#e0edf6;border-radius:7px;margin-bottom:13px;padding:9px 14px;font-size:14px;color:#133f60}
+#notice.warn{background:#fff1cf;color:#6b3a00}.metrics{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:10px}
+article,.metric{border:1px solid #d3e0e6;background:white;border-radius:12px;padding:15px;min-width:0}.metric{padding:10px 15px}.metric small{color:#526e7b;font-size:11px}.metric strong{display:block;font-size:clamp(16px,1.6vw,21px);color:#096655;font-variant-numeric:tabular-nums}.metric strong.warn{color:#9c3a11}
+.layout{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(265px,1fr);gap:12px;margin-top:12px}.tabs{gap:4px;margin-bottom:12px}.tabs button{font-size:14px;padding:7px 12px;border:0;background:#edf3f5;box-shadow:none}.tabs button[aria-pressed=true]{background:#163e54;color:#fff}
+.scroll{overflow:auto;max-height:312px}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}td,th{padding:9px 8px;border-bottom:1px solid #e2eaef}th{position:sticky;top:0;color:#4c6776;background:#f0f5f7;font-size:12px}td:last-child{font-weight:650;color:#006453}td.bad{color:#ac3918}svg{width:100%;height:245px;display:block;margin:6px auto}svg text{font:12px system-ui;fill:#3c5663}.minor{color:#4e6876;font-size:13px}.instructions{padding:9px 4px 0;font-size:14px}.instructions ol{margin:7px 0 10px;padding-left:22px}.instructions li{margin-bottom:9px}
+textarea{width:100%;height:217px;display:block;margin:10px 0;border:1px solid #a3b7c0;border-radius:7px;font:12px/1.5 monospace;padding:10px;white-space:pre;resize:vertical}
+footer{margin:14px 2px;color:#496673;font-size:13px}summary{cursor:pointer;font-weight:bold;color:#19506b}details{margin:10px 0}details p{margin:7px 0}
+#usb{padding:10px;background:white;border:1px solid #c7dadd;border-radius:10px}#usb[hidden],[hidden]{display:none!important}
+@media(max-width:840px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.end{margin-left:0}main{padding:12px}article{padding:12px}button{padding:8px 10px}.tabs button{padding:8px}}@media(max-width:450px){.metric{padding:8px}header{padding:14px}.tabs button{font-size:13px}select{max-width:100%}}
+@media(min-width:841px) and (max-height:850px){main{padding:10px 18px}header{padding:10px 19px}.toolbar{margin:10px 0}article{padding:12px}.metric{padding:7px 12px}#notice{margin-bottom:10px}.layout{margin-top:10px}footer{margin:8px 2px}details{margin:4px 0}svg{height:220px}.instructions{font-size:13px}.instructions li{margin-bottom:6px}}
+</style></head><body><main>
+<header><div><div class="eyebrow">PROJECT ATLAS &nbsp; / &nbsp; RESCUING THE ROOT</div><h1>RT0 Motion Recorder</h1></div><span id="label">No data</span></header>
+<div class="toolbar">
+<button class="primary" id="connect">Connect USB</button>
+<button id="load">Open log</button><input type="file" id="file" hidden>
+<button id="demo" class="blue">Try simulation</button>
+<button id="clear">Clear</button>
+<button class="end" id="save">Save log</button><button id="csv">Export CSV</button>
+</div>
+<div id="usb" class="toolbar" hidden>
+<button id="stop" class="stop">STOP &amp; disarm</button><button id="wheels">Read wheels</button><button id="pose">Read pose</button><label><input id="poll" type="checkbox"> Sample wheels every 250 ms</label>
+<button id="disconnect" class="end">Close USB</button></div>
+<div id="notice" role="status">Use SAM Root for Bluetooth. Open this recorder on the same computer to watch the adapter over USB.</div>
+<div class="metrics">
+<div class="metric"><small>COMMAND SEQUENCE</small><strong id="summary">Waiting</strong></div>
+<div class="metric"><small>MOTION REPLIES</small><strong id="count">–</strong></div>
+<div class="metric"><small>TRACE ISSUES</small><strong id="errors">–</strong></div>
+<div class="metric"><small>LAST X, Y · MM</small><strong id="last">–</strong></div>
+</div>
+<div class="layout"><article>
+<div class="tabs"><button data-id="events">Commands</button><button data-id="wheel">Wheels</button><button data-id="raw">USB log</button><button data-id="setup">First run</button></div>
+<section id="events"><div class="scroll"><table><thead><tr><th>RX/TX ms</th><th>ID</th><th>Action</th><th>Reply ms</th><th>Result</th></tr></thead><tbody id="body"></tbody></table></div><p id="detail" class="minor" style="margin-top:12px"></p></section>
+<section id="wheel"><h2>Wheel travel from first sample</h2><svg id="plot" viewBox="0 0 500 240" role="img" aria-label="Left and right wheel travel by sample"></svg><p id="wheelstats" class="minor"></p></section>
+<section id="raw"><p class="minor">Paste serial output below or open a saved text log. Imported data stays on this device.</p><textarea id="stream" spellcheck="false" aria-label="Serial output"></textarea><button id="parse">Analyze pasted log</button></section>
+<section id="setup" class="instructions"><h2>First run on Arduino Alvik</h2>
+<ol><li>Flash the SDK’s <b>alvik</b> build. Support the powered base with both wheels clear. Close other USB monitors.</li>
+<li>In desktop Chrome or Edge, choose <b>Connect USB</b> and select the adapter. The port opens at 115200 baud and may reset the board.</li>
+<li>In a second tab, connect SAM Root via Bluetooth. Leave motors disarmed for the first light test. Choose <b>Read wheels</b> or enable sampling.</li>
+<li>For movement, release and hold Alvik’s <b>OK</b> pad for 1.8 s. Confirm arming in the USB log. Verify <b>Cancel</b>, SAM Stop and BLE disconnect with wheels raised before floor trials.</li>
+<li>Run the sequence under Reported pose. Save the log before clearing it. Record the physical endpoint separately.</li></ol>
+<p class="minor">This page never arms a robot or sends motion commands. The physical stop and power switch are primary. Closing the serial port does not stop Bluetooth motion.</p></section>
+</article>
+<article><div class="row"><h2>Reported pose</h2><small>MM</small></div>
+<svg id="map" viewBox="0 0 340 245" role="img" aria-label="Ideal L path and reported motion endpoints"></svg>
+<p class="minor" id="mapcaption">Dashed path shows the ideal result. The robot starts at (0, 0) facing +Y.</p>
+<p style="margin-top:10px;font-size:14px"><b>Light on → 100 mm → right 90° → 100 mm → light off</b></p></article></div>
+<footer><b>Packet replies describe odometry.</b> Wheel slip and a lifted chassis can make displacement on the floor very different.
+<details><summary>How to interpret a trace</summary><p>Each motion row pairs a valid 20-byte RX packet with a TX packet using the same motor command and request ID. Times are the firmware’s USB log timestamps, in milliseconds. The reply column gives elapsed time. TX records acceptance by the BLE stack, with no guarantee that the browser received it. A move can also reply on interruption.</p>
+<p>Early next RX means another movement was logged before the prior reply. Inspect the log for intentional interruption, queued writes or early sequencing. Corrupt frames, stalls, unpaired replies and controller warnings are flagged. An incomplete trace cannot establish failure. Keep one trial per file.</p>
+<p>Reported pose joins sampled endpoints for the last movement segment. It assumes a reset origin. The wheel graph uses sample number because SDK 0.2.0 wheel lines carry no timestamp. L sequence observed checks packet order and requested dimensions only. Check the physical result on a marked floor.</p>
+<p>SDK 0.2.0 Alvik and CuteBot Pro print packet traces. For CuteBot use a saved serial log from PlatformIO where you can arm deliberately. C3 movement is virtual. XRP 0.2.0 emits wheel and status lines only. Its packet table will remain empty. No radio connection or firmware upgrade is performed here.</p></details>Bench tool 1.0 · compatible with ATLAS RT0 SDK 0.2.0 · no analytics or automatic uploads</footer>
+</main><script>
+function decodeTrace(input){
+ const rows=[],points=[],samples=[],open=new Map();
+ let seq=0,bad=0,orphan=0,faults=0,overlaps=0,stops=0,frames=0,ambiguous=0;
+ let active=null,sim=/^# SIMULATED|BENCH SIMULATOR|BENCH name=|SIM: movement started|SIM: movement completed/im.test(input),running=false;
+ function mark(flag){
+  for(const m of open.values())if(m.state==='Pending')m.state=flag;
+  open.clear();active=null;
+ }
+ function boundary(reason){mark(reason);seq++;running=false}
+ function event(t,label,state='Observed',id='–'){let r={seq,t,label,id,state,delay:null,pose:null};rows.push(r);return r}
+ function supersede(){
+  if(active){active.state='Overlap';overlaps++;active=null;}
+ }
+ function checksum(b){
+  let x=0;for(let i=0;i<19;i++){x^=b[i];for(let k=0;k<8;k++)x=(x&128)?((x<<1)^7)&255:(x<<1)&255}return x;
+ }
+ for(const line of input.split(/\r?\n/)){
+  const session=line.match(/\bSESSION\s+\d+\s+(CONNECTED|DISCONNECTED)/);
+  if(session){boundary('Session ended');event(null,session[1]==='CONNECTED'?'BLE connected':'BLE disconnected');continue}
+  if(/Drive fault:|FAULT:|Wheel read failed|Chassis setup failed|^DROP:/.test(line)){
+   faults++;mark('Fault');event(null,'Controller warning','Check log');continue;
+  }
+  if(/Local STOP:|STOP\. Disarmed/.test(line)){mark('Stopped');event(null,'Local stop','Stopped');continue}
+  const w=line.match(/Wheel mm L=(-?\d+(?:\.\d+)?) R=(-?\d+(?:\.\d+)?)/);
+  if(w){const l=+w[1],r=+w[2];if(Number.isFinite(l)&&Number.isFinite(r))samples.push({seq,l,r});continue}
+  let m=line.match(/(?:^|\s)(\d{1,10})\s+(RX|TX)\s+(\S+)/);if(!m)continue;
+  const t=+m[1],rx=m[2]==='RX';
+  if(!/^[\da-f]{40}$/i.test(m[3])||t>0xffffffff){bad++;event(null,'Invalid packet length or time','Rejected');continue}
+  const b=Uint8Array.from(m[3].match(/../g),s=>parseInt(s,16)),view=new DataView(b.buffer);
+  if(checksum(b)!==b[19]){bad++;event(t,'Bad CRC','Rejected');continue}
+  frames++;
+  let [dev,cmd,id]=b,k=cmd+'-'+id,number=i=>view.getInt32(i,false);
+  if(dev===1&&[8,12,27].includes(cmd)){
+   if(rx){
+    supersede();
+    if(open.has(k)){open.get(k).state='Duplicate ID';ambiguous++;open.delete(k);}
+    let label=cmd===8?'Drive '+number(3)+' mm':cmd===12?'Turn '+(number(3)/10)+'°':'Arc '+(number(3)/10)+'° · '+number(7)+' mm';
+    active=event(t,label,'Pending',id);active.move=true;active.cmd=cmd;active.value=number(3);
+    open.set(k,active);running=true;
+   }else{
+    const row=open.get(k);
+    if(!row){orphan++;event(t,'Unmatched reply','Check ID',id);continue}
+    row.delay=(t-row.t)>>>0;row.tx=t;
+    if(row.delay>0x7fffffff){row.delay=null;row.state='Clock changed';ambiguous++}
+    else row.state=row===active?'Replied':'Early next RX';
+    if(row===active)active=null;
+    open.delete(k);
+    row.pose={x:number(7),y:number(11),h:view.getUint16(15,false)/10};
+    points.push({seq,...row.pose});
+   }
+  }else if(dev===1&&rx&&[4,6,7,15].includes(cmd)){
+    supersede();
+    if(cmd===15){event(t,'Reset pose','Observed',id);seq++;running=false}
+    else event(t,cmd===4?'Wheels '+number(3)+' / '+number(7)+' mm/s':(cmd===6?'Left ':'Right ')+number(3)+' mm/s','Observed',id);
+  }else if(dev===0&&((rx&&[3,6].includes(cmd))||(!rx&&cmd===4))){
+    mark('Stopped');stops++;event(t,cmd===3?'SAM stop / reset':cmd===4?'Stop project':'Disconnect request','Stopped',id);seq++;running=false;
+  }else if(dev===1&&!rx&&cmd===29){
+    faults++;mark('Stall');event(t,(['Left','Right','Pen'][b[7]]||'Motor')+' stall · cause '+b[8],'Fault',id);
+  }else if(dev===3&&rx&&cmd===2){
+    if(active&&running){active.ledBefore=true}
+    let row=event(t,'Light '+(['off','on','blink','spin'][b[3]]||'pattern'),'Observed',id);row.light=b[3];
+  }else if(dev===17&&!rx&&cmd===0){event(t,'Touch 0x'+b[7].toString(16).toUpperCase(),'Observed',id)}
+  else if(dev===12&&!rx&&cmd===0){event(t,'Bumper 0x'+b[7].toString(16).toUpperCase(),'Observed',id)}
+ }
+ const moves=rows.filter(x=>x.move),matched=moves.filter(x=>x.state==='Replied').length;
+ const errors=bad+orphan+faults+ambiguous+overlaps;
+ const shape=moves.length===3 && moves.every((r,i)=>r.seq===moves[0].seq&&r.cmd===[8,12,8][i]&&r.value===[100,900,100][i]);
+ const lights=shape && rows.slice(0,rows.indexOf(moves[0])).some(r=>r.seq===moves[0].seq&&r.light>0) &&
+   rows.slice(rows.indexOf(moves[2])+1).some(r=>r.seq===moves[0].seq&&r.light===0)&&!moves[2].ledBefore;
+ const summary=errors?'Review trace':!moves.length?'No motion packets':matched!==moves.length?'Incomplete sequence':shape&&lights?'L sequence observed':shape?'Three moves replied':'Replies matched';
+ return {rows,moves,points,samples,matched,errors,bad,orphan,overlaps,faults,stops,frames,sim,summary,shape,lights};
+}
+
+const example="# SIMULATED ATLAS RT0 bench example | no device connected\nSESSION 1 CONNECTED\n1000 RX 03022801FFB400000000000000000000000000C6 dev=3 cmd=2 id=40\nWheel mm L=0.00 R=0.00\n1080 RX 0108290000006400000000000000000000000063 dev=1 cmd=8 id=41\n1080 Encoder move started\nWheel mm L=0.00 R=0.00\nWheel mm L=19.20 R=19.20\nWheel mm L=38.40 R=38.40\nWheel mm L=57.60 R=57.60\nWheel mm L=76.80 R=76.80\nWheel mm L=91.31 R=91.31\nWheel mm L=96.81 R=96.81\n2760 TX 01082900000AC8000000000000006303840000EE dev=1 cmd=8 id=41\n2760 Motion reply: measured pose\nWheel mm L=98.89 R=98.89\n2860 RX 010C2A0000038400000000000000000000000005 dev=1 cmd=12 id=42\n2860 Encoder move started\nWheel mm L=98.89 R=98.89\nWheel mm L=118.09 R=79.69\nWheel mm L=137.29 R=60.49\nWheel mm L=155.39 R=42.38\nWheel mm L=163.86 R=33.91\nWheel mm L=167.36 R=30.41\n4160 TX 010C2A000010400000000000000063000F00004E dev=1 cmd=12 id=42\n4160 Motion reply: measured pose\nWheel mm L=167.62 R=30.15\n4260 RX 01082B000000640000000000000000000000007F dev=1 cmd=8 id=43\n4260 Encoder move started\nWheel mm L=167.62 R=30.15\nWheel mm L=186.82 R=49.35\nWheel mm L=206.02 R=68.55\nWheel mm L=225.22 R=87.75\nWheel mm L=244.42 R=106.95\nWheel mm L=258.93 R=121.46\nWheel mm L=264.43 R=126.96\n5940 TX 01082B000017340000006300000065000F0000AE dev=1 cmd=8 id=43\n5940 Motion reply: measured pose\nWheel mm L=266.51 R=129.04\n6040 RX 03022C00000000000000000000000000000000A6 dev=3 cmd=2 id=44\n";
+const $=id=>document.getElementById(id);
+let port=null,reader=null,readJob=null,source='',log='',rest='',timer=0,model=decodeTrace(''),writing=false,closing=false;
+const msg=(s,w=false)=>{$('notice').textContent=s;$('notice').classList.toggle('warn',w)};
+function tab(id){document.querySelectorAll('[data-id]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.id===id));$(b.dataset.id).hidden=b.dataset.id!==id})}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>tab(b.dataset.id));
+function svg(id){let g=$(id);g.replaceChildren();return (type,attrs,label)=>{
+ let s=document.createElementNS('http://www.w3.org/2000/svg',type);for(let [k,v] of Object.entries(attrs))s.setAttribute(k,v);
+ if(label!==undefined)s.textContent=label;g.append(s)
+}}
+function graph(m){
+ const nodes=m.points.slice(-300).filter(p=>p.seq===m.points.at(-1).seq);
+ const put=svg('map'),xs=[0,100,...nodes.map(p=>p.x)],ys=[0,100,...nodes.map(p=>p.y)];
+ const lowX=Math.min(...xs),highX=Math.max(...xs),lowY=Math.min(...ys),highY=Math.max(...ys),span=Math.max(highX-lowX,highY-lowY),scale=168/span;
+ const x=v=>169+(v-(lowX+highX)/2)*scale,y=v=>122-((v-(lowY+highY)/2)*scale);
+ function line(x1,y1,x2,y2,stroke,width=1){put('line',{x1,y1,x2,y2,stroke,'stroke-width':width})}
+ for(let j=0;j<=4;j++){let d=j*span/4;line(x(lowX+d),y(lowY),x(lowX+d),y(lowY+span),'#dae5e9');line(x(lowX),y(lowY+d),x(lowX+span),y(lowY+d),'#dae5e9')}
+ put('polyline',{points:[[0,0],[0,100],[100,100]].map(([a,b])=>x(a)+','+y(b)).join(' '),stroke:'#658091',fill:'none','stroke-width':3,'stroke-dasharray':'6 4'});
+ put('text',{x:x(0),y:y(0)+21,'text-anchor':'middle'},'0, 0');
+ put('text',{x:x(100),y:y(100)-16,'text-anchor':'middle'},'100, 100');
+ if(nodes.length)put('polyline',{points:[{x:0,y:0},...nodes].map(p=>x(p.x)+','+y(p.y)).join(' '),stroke:'#007565',fill:'none','stroke-width':2.5});
+ put('circle',{cx:x(0),cy:y(0),r:5,fill:'#173b51'});
+ for(const p of nodes)put('circle',{cx:x(p.x),cy:y(p.y),r:5,fill:'#047863',stroke:'white','stroke-width':1.5});
+ const last=nodes.at(-1);
+ if(last){const a=last.h*Math.PI/180;line(x(last.x),y(last.y),x(last.x)+18*Math.cos(a),y(last.y)-18*Math.sin(a),'#cf7806',3)}
+ $('mapcaption').textContent=last?'Last heading '+last.h+'°. Green joins reported endpoints. Gold shows direction. Dashed lines show the ideal path.':'Dashed lines show the ideal path. Start at (0, 0) facing +Y.';
+ const w=svg('plot'),samples=m.samples.filter(s=>s.seq===m.samples.at(-1).seq);
+ if(!samples.length){w('text',{x:250,y:115,'text-anchor':'middle'},'No wheel samples in this trace.');$('wheelstats').textContent='Read wheels or enable USB sampling on the actual board.';return}
+ let a=samples.map(s=>s.l-samples[0].l),b=samples.map(s=>s.r-samples[0].r),lo=0,hi=1;
+ for(let i=0;i<a.length;i++){lo=Math.min(lo,a[i],b[i]);hi=Math.max(hi,a[i],b[i])}
+ let Y=v=>195-(v-lo)*158/(hi-lo),X=i=>61+410*i/Math.max(1,a.length-1);
+ for(let i=0;i<5;i++){
+  let v=lo+(hi-lo)*i/4;
+  w('line',{x1:60,x2:476,y1:Y(v),y2:Y(v),stroke:'#dae5e9'});
+  w('text',{x:53,y:Y(v)+4,'text-anchor':'end'},v.toFixed(1))
+ }
+ for(let [arr,col] of [[a,'#006d5c'],[b,'#b75b00']]){
+  w('polyline',{points:arr.map((u,i)=>X(i)+','+Y(u)).join(' '),fill:'none',stroke:col,'stroke-width':2.6});
+  w('circle',{cx:X(arr.length-1),cy:Y(arr.at(-1)),r:3,fill:col})
+ }
+ w('text',{x:60,y:22},'Relative travel (mm)');w('text',{x:60,y:220},'First');w('text',{x:475,y:220,'text-anchor':'end'},'Sample '+samples.length);
+ $('wheelstats').textContent='Left (green) '+a.at(-1).toFixed(1)+' mm · Right (orange) '+b.at(-1).toFixed(1)+' mm · Sample order only';
+}
+function render(){
+ const m=model=decodeTrace(log),last=m.points.at(-1);
+ $('label').textContent=m.sim?'SIMULATION · NO PHYSICAL RESULT':source||'No data';
+ $('label').className=m.sim?'demo':'';
+ $('summary').textContent=log?m.summary:'Waiting';
+ $('count').textContent=m.matched+' / '+m.moves.length;
+ $('errors').textContent=m.errors;$('errors').className=m.errors?'warn':'';
+ $('last').textContent=last?last.x+', '+last.y:'–';
+ $('body').replaceChildren();
+ for(const r of m.rows.slice(-250)){
+  let tr=document.createElement('tr');
+  for(const t of [r.t??'–',r.id,r.label,r.delay??'–',r.state]){const d=document.createElement('td');d.textContent=t;tr.append(d)}
+  if(!['Observed','Replied'].includes(r.state))tr.lastChild.className='bad';
+  $('body').append(tr)
+ }
+ $('detail').textContent=m.frames+' valid packets · '+m.bad+' rejected · '+m.overlaps+' overlaps · '+m.faults+' warnings · '+m.orphan+' unmatched replies.'+(m.rows.length>250?' Showing latest 250 rows.':'');
+ $('csv').disabled=!m.rows.length;$('save').disabled=!log;
+ if($('stream').value!==log){$('stream').value=log;$('stream').scrollTop=$('stream').scrollHeight}
+ if(port)$('body').closest('.scroll').scrollTop=1e7;
+ graph(m);
+}
+function replaceLog(raw,label){
+ if(raw.length>1024*1024)return msg('Log exceeds 1 MiB. Select one trial.',true);
+ log=raw;source=label;render();tab('events');
+ msg(model.sim?'Simulated data from the SDK test harness. No physical movement was measured.':model.frames?'Imported trace. Inspect command IDs, wheel samples and reported positions.':'No packet lines found. Check Wheels and USB log.',!model.frames);
+}
+$('demo').onclick=()=>replaceLog(example,'Simulation');
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||port)return;if(f.size>1048576)return msg('Use a text file under 1 MiB.',true);let data=await f.text();if(!port)replaceLog(data,'Imported log')};
+$('clear').onclick=()=>{if(port)return;log='';source='';render();tab('setup');msg('Ready for a new trial.')};
+$('parse').onclick=()=>{if(!port)replaceLog($('stream').value,'Pasted log')};
+function save(data,type,ext){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download='RT0-'+(model.sim?'SIM-':'')+new Date().toISOString().replace(/[:.]/g,'-')+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+$('save').onclick=()=>save(log,'text/plain','.log');
+$('csv').onclick=()=>{
+ let lines=[['source','segment','ms','id','action','reply_ms','elapsed_ms','result','x_mm','y_mm','heading_deg']];
+ for(let r of model.rows)lines.push([model.sim?'simulated':source,r.seq,r.t,r.id,r.label,r.tx,r.delay,r.state,r.pose?.x,r.pose?.y,r.pose?.h]);
+ save(lines.map(row=>row.map(s=>'"'+String(s??'').replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n','text/csv','.csv')
+};
+function setOnline(on){
+ $('usb').hidden=!on;$('stream').readOnly=on;
+ for(const id of ['demo','load','connect','parse','clear'])$(id).disabled=on;
+ $('poll').checked=false;
+}
+let refresh=0,pendingStop=false;
+function append(data){
+ if(data.length+log.length>1048576){$('poll').checked=false;msg('1 MiB trace limit reached. Stop the robot and save this log.',true);return}
+ log+=data;
+ if(!refresh)refresh=setTimeout(()=>{refresh=0;render()},120);
+}
+async function readUSB(current){
+ const decoder=new TextDecoder();reader=current.readable.getReader();
+ try{
+  while(!closing){
+   let {value,done}=await reader.read();if(done)break;
+   rest+=decoder.decode(value,{stream:true});
+   let j=rest.lastIndexOf('\n');if(j>=0){append(rest.slice(0,j+1));rest=rest.slice(j+1)}
+   if(rest.length>8192)throw Error('Invalid serial data');
+  }
+ }catch(e){if(!closing)msg('Serial read stopped. Check the robot and use the local stop.',true)}
+ finally{
+  if(rest)append(rest);rest='';reader.releaseLock();reader=null;
+  if(!closing){clearInterval(timer);try{await current.close()}catch{}port=null;source='USB ended';setOnline(false);render();msg('USB ended. Check the robot directly. BLE may still be active.',true)}
+ }
+}
+async function write(key){
+ if(!port?.writable||closing||!'swp'.includes(key)||key.length!==1)return;
+ if(writing){if(key==='s'){msg('USB busy. Use the physical stop immediately.',true);pendingStop=true}return}
+ writing=true;let out;
+ try{out=port.writable.getWriter();await out.write(new TextEncoder().encode(key));
+ if(key==='s')msg('Stop requested via USB. Verify a physical stop. Use the local switch if necessary.',true)}
+ catch{msg('USB write failed. Use the physical stop.',true);$('poll').checked=false}
+ finally{out?.releaseLock();writing=false;if(pendingStop){pendingStop=false;write('s')}}
+}
+$('connect').onclick=async()=>{
+ if(!navigator.serial)return msg('USB unavailable here. Use desktop Chrome or Edge, or import a serial log.',true);
+ if(port||closing)return;
+ let chosen;
+ $('connect').disabled=true;
+ try{
+  chosen=await navigator.serial.requestPort();await chosen.open({baudRate:115200});
+  if(!chosen.readable)throw Error('No serial input');
+  log='';source='USB · 115200';rest='';port=chosen;setOnline(true);tab('events');render();
+  readJob=readUSB(chosen);
+  timer=setInterval(()=>{if($('poll').checked)write('w')},250);
+  msg('USB open. Confirm the correct ATLAS adapter before using controls. Keep the physical stop within reach.')
+ }catch(e){if(chosen)try{await chosen.close()}catch{}port=null;setOnline(false);msg(e.name==='NotFoundError'?'No device selected.':'USB could not open. Close other serial monitors or import a log.',true)}
+};
+$('wheels').onclick=()=>write('w');$('pose').onclick=()=>write('p');
+$('stop').onclick=()=>{$('poll').checked=false;write('s')};
+$('disconnect').onclick=async()=>{
+ if(!port||closing)return;closing=true;clearInterval(timer);$('poll').checked=false;
+ try{await reader?.cancel();await readJob;await port.close()}catch{}
+ port=null;source='USB capture';closing=false;setOnline(false);render();msg('USB closed. Bluetooth motion may still be active. Save your log.',true)
+};
+tab('setup');render()
+</script></body></html>
