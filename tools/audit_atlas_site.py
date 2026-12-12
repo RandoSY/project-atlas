@@ -292,7 +292,10 @@ assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.1
 assert 'v2.11' in (root / 'atlas/handbook/v2.11.html').read_text(encoding='utf-8')
 assert 'v2.10' in (root / 'atlas/handbook/v2.10.html').read_text(encoding='utf-8')
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf').stat().st_size > 200000
-assert 'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf' in home
+expected_pdf = 'https://randosy.github.io/project-atlas/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf'
+for markup in (current_handbook, versioned_handbook):
+    assert re.search(r'<a\b[^>]*\bid="handbook-pdf-v213"[^>]*\bhref="' + re.escape(expected_pdf) + r'"[^>]*>Download illustrated PDF · v2\.13</a>', markup), 'Wrong handbook download button'
+assert re.search(r'<a\b[^>]*\bid="home-handbook-pdf-v213"[^>]*\bhref="' + re.escape(expected_pdf) + r'"[^>]*>Download PDF · v2\.13</a>', home), 'Wrong homepage handbook download'
 # The computing sequence is now checked in its canonical gallery, not a second catalog.
 computing_panel = re.search(r'<section class="learning-level" id="computing"[^>]*>[\s\S]*?</section>', directory)
 assert computing_panel, 'Missing computing gallery'

@@ -750,6 +750,23 @@ jobs:
               assert len(parser.links)==10, (path,parser.links)
               assert 'atlas-global-galleries"><span' not in body, path
           print('Public navigation: ten links, no redundant gallery bar')
+          class HandbookDownload(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'a' and a.get('id') in ('handbook-pdf-v213', 'home-handbook-pdf-v213'):
+                      self.links.append(a.get('href'))
+          expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf')
+          for path in ('atlas/', 'atlas/handbook/', 'atlas/handbook/v2.13.html'):
+              req = Request(urljoin(base, path)+'?verify='+os.environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache','User-Agent':'Project-Atlas-release-verifier/1.0'})
+              with urlopen(req, timeout=20) as response:
+                  body = response.read().decode('utf-8')
+              parser = HandbookDownload()
+              parser.feed(body)
+              assert parser.links == [expected_pdf], ('Incorrect public handbook download button', path, parser.links)
+              print('Verified v2.13 PDF button:', path, parser.links[0])
           pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf']
           pdf_bytes = []
           for path in pdf_paths:
