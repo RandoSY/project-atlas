@@ -411,6 +411,34 @@ jobs:
           with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f: f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.12:',len(pdf.pages),'pages',target.stat().st_size,'bytes')
           PY
+      - name: Build and verify illustrated handbook v2.13
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import re, html, hashlib
+          root = Path('_site/atlas/handbook')
+          source = root / 'v2.13.html'
+          target = root / 'Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf'
+          markup = source.read_text(encoding='utf-8')
+          public = 'https://randosy.github.io/project-atlas/atlas/handbook/v2.13.html'
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public, html.unescape(m[2])),quote=True)+m[3], markup, flags=re.I)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          texts = [' '.join((p.extract_text() or '').split()) for p in pdf.pages]
+          print('v2.13 page headings:', [(i+1,t[:120]) for i,t in enumerate(texts)])
+          assert len(pdf.pages)==34, f'Unexpected v2.13 pagination: {len(pdf.pages)}'
+          for number, phrase in [(2,'Five levels. One method.'),(24,'From Circuits to Genomes'),(25,'DNA: The Biological Time Machine'),(28,'From Silicon to Intelligence'),(31,'Express intelligence through action'),(32,'Predictive BioMathematics'),(33,'The 24-week learning itinerary'),(34,'Keep the ideas alive')]:
+              assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          for phrase in ['GULO','Completion gate','CPU only','negative results']:
+              assert phrase.casefold() in texts[31].casefold(), phrase
+          assert target.stat().st_size > 200000
+          with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f:
+              f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          print('Validated v2.13:', len(pdf.pages), 'pages', target.stat().st_size, 'bytes')
+          PY
       - name: Verify Atlas CPU learning starter and detailed laboratory resources
         run: |
           python3 _site/atlas/silicon-to-intelligence/atlas_learning_starter.py --self-test
@@ -668,11 +696,12 @@ jobs:
           import os, time
           base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
           expected = {
-              'atlas/': ('Choose something to investigate', 'Atlas Portal v4.2', 'from-idea-to-publication/', 'galleryRoutes={experiments:', 'Five subject galleries', 'id="recursive-inquiry"', 'Atlas Recursive Inquiry Cycle', 'recursive-cycle-desc'),
+              'atlas/': ('Choose something to investigate', 'Atlas Portal v4.2', 'from-idea-to-publication/', 'galleryRoutes={experiments:', 'Five subject galleries', 'id="recursive-inquiry"', 'Atlas Recursive Inquiry Cycle', 'recursive-cycle-desc', 'id="biological-computation"', 'Predictive BioMathematics'),
               'atlas/exhibits/': ('silicon-to-intelligence-feature', 'From Silicon to Intelligence', 'silicon-to-intelligence/teacher-guide.html', 'exhibit-first-move'),
               'atlas/start-here/': ('Explore AI and robotics without new hardware', 'silicon-to-intelligence/teacher-guide.html'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
-              'atlas/handbook/': ('v2.12', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
+              'atlas/handbook/': ('v2.13', 'Predictive BioMathematics', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
+              'atlas/handbook/v2.13.html': ('v2.13', 'Predictive BioMathematics', 'GULO'),
               'atlas/handbook/v2.12.html': ('v2.12', 'From Silicon to Intelligence', 'Train a miniature language model'),
               'atlas/silicon-to-intelligence/': ('From Silicon to Intelligence', 'Zero to hero', 'CuteBot', 'Starter release v0.6', 'Comparative control, not AI advocacy', 'SparkFun XRP', 'sixteen detailed laboratory guides', 'atlas_learning_starter.py', 'ordinary-programming', 'From everyday code to language models', 'Getting started is easier than you might think', 'teacher-guide-access'),
               'atlas/silicon-to-intelligence/teacher-guide.html': ('Teacher’s Guide', 'Fair-minded research design', 'References and stewardship', 'fixed-two-column', 'teacher-guide-v1.0-corrected.pdf', 'From everyday programming to AI'),
@@ -721,7 +750,7 @@ jobs:
               assert len(parser.links)==10, (path,parser.links)
               assert 'atlas-global-galleries"><span' not in body, path
           print('Public navigation: ten links, no redundant gallery bar')
-          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf']
+          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf']
           pdf_bytes = []
           for path in pdf_paths:
               url = urljoin(base, path)
