@@ -4,45 +4,71 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#17383c;font:17px/1.55 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:clamp(14px,3vw,36px)}main a{color:#09655e;text-underline-offset:3px}h1,h2,h3{font-family:Georgia,serif;line-height:1.08;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.7rem);margin:15px 0}h2{font-size:clamp(1.65rem,4vw,2.25rem);margin:.35em 0}h3{font-size:1.35rem}main section{padding:2rem 0;border-bottom:1px solid #c8d4ce}.tag{font-weight:750;font-size:.78rem;letter-spacing:.11em;color:#8a501b}.lead{font:1.32rem/1.48 Georgia,serif}main img{width:100%}.lab,details{background:white;padding:clamp(14px,3vw,26px);border:1px solid #ccdcd4;border-radius:14px;margin:1rem 0}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}button,select,textarea{font:inherit;padding:9px;border:1px solid #829c96;border-radius:7px;max-width:100%}button{background:#10635a;color:white;font-weight:650;box-shadow:0 3px #083e39;cursor:pointer}button:active{transform:translateY(2px)}button.alt{background:#f8e7bd;color:#183e40}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:7px 2px;border-bottom:1px solid #dae6de}.miss{background:#fff1d5}output{display:block;font-weight:650;color:#115b53;margin:1rem 0}summary{cursor:pointer;font-weight:bold}input[type=range]{width:100%;accent-color:#11645c}textarea{width:100%;min-height:5.2em;margin:.35rem 0 1rem}small{display:block}blockquote{border-left:4px solid #c88a36;padding-left:1em;margin:1.3em 0;font:1.34rem/1.45 Georgia}#paper{display:none}li{margin:.45em 0}
 @media print{body>*:not(main),main>*:not(#record),#record>*:not(#paper):not(h2){display:none!important}#paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere}body{background:white;font-size:11pt}}
-</style></head><body><main>
-<div class="tag">PROJECT ATLAS &nbsp; / &nbsp; CLOSING INVESTIGATION</div>
+</style><link rel="stylesheet" href="bench.css"></head><body><main>
+<div class="mast"><div class="tag">PROJECT ATLAS &nbsp; / &nbsp; FINAL INVESTIGATION</div><a href="../handbook/#neurons">Closing essay ↗</a></div>
 <h1>From Neurons to Silicon and Back Again</h1>
-<p class="lead">The nerve cell inspired a mathematical model. Now an investigator can use a descendant of that model to ask how living systems evolved. What survives each step of that journey?</p>
-<img src="arc.svg" alt="A branching neuron, a threshold circuit and DNA mark three stages of the inquiry.">
-<div class="row"><a href="#switches">1 · Train</a><a href="#evidence">2 · Test</a><a href="#record">3 · Publish</a><small>30–45 minutes · Browser only</small></div>
+<noscript>Enable JavaScript to operate the bench. The essay and sources follow the experiment.</noscript>
+<div id="tabs" aria-label="Investigation steps">
+<button data-page="0">1 · Switches</button><button data-page="1">2 · Teach OR</button><button data-page="2">3 · Try XOR</button><button data-page="3">4 · Network</button><button data-page="4">5 · Biology</button><button data-page="5">6 · Record</button>
+</div>
+<section id="switches">
+<h2 id="question"></h2><p id="instruction"></p>
+<div class="bench">
+<div class="instrument">
+<div class="rail"><span id="mode"></span><span id="live">● READY</span></div>
+<div class="hardware">
+<div class="inputs"><button class="toggle" id="A" aria-pressed="false"><span>A</span><i></i><small>Open · 0</small></button>
+<button class="toggle" id="B" aria-pressed="false"><span>B</span><i></i><small>Open · 0</small></button></div>
+<svg id="circuit" viewBox="0 0 360 232" aria-label="Live signal paths from the two switches to the output" role="img"></svg>
+<div class="output"><div class="bulb" id="led"></div><b id="lamp"></b><small id="want"></small></div>
+</div>
+<div id="signal"></div></div>
+<div class="readout"><div class="rail"><strong id="tableTitle"></strong><strong id="score"></strong></div>
+<table><thead id="columns"></thead><tbody id="cases"></tbody></table>
+<small id="hint"></small></div></div>
+<div class="controls" id="controls"><button id="step">Step one row</button><button id="play">▶ Slow run</button><button id="pass" class="alt">One pass</button><button id="ten" class="alt">10 passes</button><button id="reset" class="plain">Reset</button></div>
+<div class="explain" aria-live="polite" id="explain"></div>
+<div class="bottom"><button aria-controls="guide" id="more" class="plain">How does this work?</button><button id="next"></button></div>
+<div id="guide" hidden></div>
+<details id="history"><summary>Training log · every calculation</summary><div id="log"></div></details>
+</section>
+<div id="biology">
+<p><a href="#ruler" id="toRuler">Skip to the ruler experiment ↓</a></p><div class="lead">What did the machine learn, and what did we give it?</div>
+<img src="arc.svg" alt="A branching nerve cell, a circuit and DNA show the journey back to biology.">
+<p>We supplied the switches, the answers, and a way to correct errors. During training the single neuron adjusts two weights and a bias. For the network, we chose the intermediate questions and set the numbers ourselves. That distinction matters when we ask a computer to explain an observation.</p>
+<details><summary>What came from biology? Follow the ATLAS journey</summary><p>In 1943 <a href="https://doi.org/10.1007/BF02478259">McCulloch and Pitts</a> used simplified nerve cells to study logic. Our trainable unit belongs to the later <a href="https://doi.org/10.1037/h0042519">perceptron tradition</a>. It retains signal combination and a threshold. It leaves out spike timing, chemistry and the branching structure of a cell.</p>
+<p>The <a href="../von-neumann-1945/">stored program</a> lets us change a rule. The <a href="../pdp/">PDP family</a> makes instructions visible. <a href="../tiny-to-titan/">Tiny to Titan</a> changes the scale of computation. None of those changes alone resolves the contradiction you just found. For a network that learns in layers, continue to <a href="../silicon-to-intelligence/">From Silicon to Intelligence</a>.</p>
+
 <p>Start at the <a href="../one-bit/">one-bit bench</a>. A switch tells you whether a circuit is closed. It tells you nothing about the force of a finger or the intention of the person who pressed it. Choosing what to leave out is the first act of building a model.</p>
 <p>That choice follows us across ATLAS. A <a href="../rescuing-the-root/">robot</a> may register a bump without knowing what it hit. A <a href="../sqm-plus/">mobility instrument</a> can time a walk without explaining why it took longer. The Independence Assurance System (IAS) can register movement while a person’s well-being remains an open question. In each case, ask <strong>what did we actually measure, and how far can that measurement take us?</strong></p>
-<noscript>Enable JavaScript for the calculations and notebook. The essay and sources remain available below.</noscript>
-<section id="switches"><div class="tag">01 / BIOLOGY INSPIRES COMPUTATION</div><h2>Change one word in the rule</h2>
-<p>Two switches control a lamp. First, light it when <strong>at least one</strong> switch closes. Predict how many of the four cases a single unit can get right. Train it, then try <strong>exactly one</strong>. Each pass visits all four rows in order. A 1 means closed or lit. <a href="#record">Write your prediction</a> before training.</p>
-<div class="lab"><div class="row"><label>Rule <select id="rule"><option value="OR">At least one · OR</option><option value="XOR">Exactly one · XOR</option></select></label><button id="step">Train once</button><button id="train">10 passes</button><button class="alt" id="reset">Reset</button></div>
-<output id="score"></output><table><thead><tr><th>A</th><th>B</th><th>Target</th><th>Lamp</th><th>Check</th></tr></thead><tbody id="cases"></tbody></table>
-<p id="weights"></p><small>Changing the rule starts fresh. Your latest trained result for each rule stays in the record below until you reload.</small></div>
-<details><summary>Why more passes cannot solve XOR</summary>
-<p>Light the lamp when w₁A + w₂B + b ≥ 0. Start all three numbers at zero. For each row set e = target − lamp, add eA and eB to the two weights, then add e to the bias b. This is the perceptron learning rule with step size 1.</p>
-<p>For XOR, the dark row (0,0) requires b &lt; 0. To light each switch alone, both weights must be at least −b. Together their sum plus b must then be positive. Yet (1,1) needs darkness. That contradiction rules out every choice of weights.</p>
-<p>Change the architecture. Use one unit to detect OR and another to detect AND. A third lights when OR − AND ≥ 1. Check all four rows by hand. What changed when you gave the circuit an intermediate result?</p></details>
-<p>In 1943 <a href="https://doi.org/10.1007/BF02478259">McCulloch and Pitts</a> used simplified nerve cells to study logic. Our trainable unit belongs to the later <a href="https://doi.org/10.1037/h0042519">perceptron tradition</a>. It retains signal combination and a threshold. It leaves out spike timing, chemistry and the branching structure of a cell.</p>
-<p>The <a href="../von-neumann-1945/">stored program</a> lets us change a rule. The <a href="../pdp/">PDP family</a> makes instructions visible. <a href="../tiny-to-titan/">Tiny to Titan</a> changes the scale of computation. None of those changes alone resolves the contradiction you just found. For a network that learns in layers, continue to <a href="../silicon-to-intelligence/">From Silicon to Intelligence</a>.</p>
-</section>
-<section id="evidence"><div class="tag">02 / COMPUTATION RETURNS TO BIOLOGY</div><h2>What did a yes-or-no answer erase?</h2>
+</details><section id="evidence"><div class="tag">PUBLISHED DATA / COMPUTATION RETURNS TO BIOLOGY</div><h2>What did a yes-or-no answer erase?</h2>
 <p>Human and bovine catalase both break down hydrogen peroxide into water and oxygen. Predict whether the two enzymes work at the same maximum rate. Then compare published measurements.</p>
 <div class="lab"><strong>Observation · Purified catalases</strong><p>Maximum observed turnover in thousands of hydrogen peroxide molecules per heme per second. Human reference = 548.</p>
 <label>Comparison <select id="cat"><option value="181">Bovine · 181</option><option value="278">Baker’s yeast · 278</option><option value="315">Aspergillus niger · 315</option></select></label>
-<output id="ratio"></output><small>Selected values from the <a href="../catalase-fem/">ATLAS analysis</a> of <a href="https://pubmed.ncbi.nlm.nih.gov/12054464/">Switala &amp; Loewen (2002)</a>. The ratio compares these assays. Whole organisms may differ in enzyme abundance and many other ways.</small></div>
+<div class="bars"><span>Human · 548</span><span id="compare"></span></div><output id="ratio"></output><small>Selected values from the <a href="../catalase-fem/">ATLAS analysis</a> of <a href="https://pubmed.ncbi.nlm.nih.gov/12054464/">Switala &amp; Loewen (2002)</a>. The ratio compares these assays. Whole organisms may differ in enzyme abundance and many other ways.</small></div>
 <h3>What would it take to explain a loss?</h3>
 <p>Humans depend on dietary vitamin C because the gene for the final synthesis step, GULO, has lost function. <a href="https://pubmed.ncbi.nlm.nih.gov/15112110/">Loss of enzyme activity</a> is one kind of claim. Explaining why a loss spread is harder. Could plentiful dietary vitamin C have weakened selection to retain synthesis? Was there a separate benefit to losing it?</p>
 <div class="lab"><strong>Hypothesis · A deliberately simplified model</strong><p>Predict what will happen as dietary supply increases. Move the slider, then remove the assumed benefit. Does abundant supply alone make loss beneficial?</p>
 <label>Dietary sufficiency <strong id="pct"></strong><input type="range" id="diet" min="0" max="100" value="75"></label>
 <label><input type="checkbox" checked id="benefit"> Assume a 2% benefit from loss</label><output id="effect"></output>
 <small>Relative fitness effect for two loss copies = assumed benefit − 4% × (1 − dietary fraction). Both constants are invented for teaching. This sensitivity test estimates no ancestral diet or historical fitness.</small></div>
-<p>Continue in <a href="../biomathematics/">Predictive BioMathematics</a>, the experimental capstone. In BM-04 compare repeated simulations under the two assumptions. If you have CUDA, run the same model on CPU and GPU with matched parameters and trial counts. Record elapsed times separately from fixation estimates. Random streams may differ. Ask whether sampling variation explains the gap before interpreting a speedup.</p></section>
-<section id="reflection"><div class="tag">03 / THE AUGMENTED INVESTIGATOR</div><h2>Who changed the question?</h2>
+<p>The advantage changes when we change a number we supplied. The model has exposed a dependency in our reasoning. Finding out what happened in nature would require independent historical evidence.</p><p>Continue in <a href="../biomathematics/">Predictive BioMathematics</a>, the experimental capstone. In BM-04 compare repeated simulations under the two assumptions. If you have CUDA, run the same model on CPU and GPU with matched parameters and trial counts. Record elapsed times separately from fixation estimates. Random streams may differ. Ask whether sampling variation explains the gap before interpreting a speedup.</p></section>
+<section id="reflection"><div class="tag">REFLECTION / THE AUGMENTED INVESTIGATOR</div><h2>Who changed the question?</h2>
 <p>Imagine asking an AI why humans lost vitamin C synthesis. It offers a plausible story. Then you uncheck a box and the advantage disappears. You have discovered something precise about the story. Its conclusion depends on a benefit someone put into the model.</p>
 <p>A language model may help you find that assumption, write a simulation or suggest a competing explanation. Its <a href="https://arxiv.org/abs/1706.03762">attention mechanism</a> is an engineering solution for relating information across a sequence. How closely the brain’s learning mechanisms resemble <a href="https://doi.org/10.1038/s41583-020-0277-3">backpropagation</a> remains an open research question. The history of an idea alone cannot tell us how intelligence works.</p>
 <blockquote>We began by asking how little machinery it takes to make a decision. We end by asking how much evidence it takes to trust one.</blockquote>
 <p>That is the wager of <a href="../circuits-to-genomes/papers/03/">The Augmented Investigator</a>. An independent learner can take a serious question further with affordable instruments, open evidence and computational help. The test comes when someone else can trace the decisions, find a weakness and carry the question further still.</p></section>
-<section id="record"><div class="tag">CAPTURE · ANALYZE · PUBLISH</div><h2>Leave a reproducible record</h2><p><a href="#switches">Return to switches</a> · <a href="#evidence">Return to biology</a></p><p>Write your prediction before each trial. Results are collected below. Notes stay in this tab until you reload. Save a copy before leaving.</p>
+<section id="ruler"><div class="tag">THE LAST EXPERIMENT</div><h2>Back to the kitchen table</h2>
+<p>Return to <a href="../singing-rule/">The Singing Rule</a>. Ask an AI to predict how the pitch will change if you halve the length of ruler extending beyond the table. Have it state the assumptions behind its prediction. Keep a copy before you touch the clamp.</p>
+<p>Measure the two frequencies independently. Divide the new frequency by the old one. If the prediction misses, check the free length, the clamp and the way you identified the frequency. Save the first answer alongside the correction. Someone following you deserves to see both.</p>
+<div class="lab"><h3>Compare the prediction with your measurements</h3>
+<label>Predicted frequency ratio <input id="predict" type="number" min="0" step="any" placeholder="Before measuring"></label>
+<label>Longer free length · Hz <input id="long" type="number" min="0" step="any"></label>
+<label>Half the free length · Hz <input id="short" type="number" min="0" step="any"></label>
+<output id="freq"></output><details><summary>Check the ideal model after you predict</summary><p>With the same uniform ruler, a rigid clamp and small deflections, the fundamental frequency scales as 1/L². Halving the free length predicts four times the frequency. Check the <a href="https://www.highpoint.edu/physics/files/2014/08/paper-template.pdf">cantilever study</a>. What could make your result different?</p></details></div>
+<p>When you first plucked that ruler, you were learning to use an instrument. This time you are evaluating one. The instrument under examination is the partnership between you and a machine.</p>
+<blockquote>The investigator has acquired a powerful new collaborator. The ruler still gets the last word.</blockquote></section>
+<button data-page="5">Take my results to the record →</button></div><section id="record"><div class="tag">CAPTURE · ANALYZE · PUBLISH</div><h2>Leave a reproducible record</h2><p><a href="#switches">Return to switches</a> · <a href="#evidence">Return to biology</a></p><p>Save your predictions before each trial. You can return to any step using the buttons above. Results are collected below. Notes stay in this tab until you reload. Save a copy before leaving.</p>
 <label>My predictions for the switches, catalase and GULO<textarea></textarea></label>
 <pre id="summary" style="white-space:pre-wrap"></pre>
 <label>Which result surprised me? What did the model leave out?<textarea></textarea></label>
@@ -51,11 +77,6 @@
 <div class="row"><button id="save">Save record (.txt)</button><button class="alt" id="print">Print record / PDF</button></div><div id="paper"></div>
 <details><summary>Teacher’s check and handoff</summary><p>Give one point each for a four-row OR result with the XOR contradiction, a correctly oriented ratio with units canceled, two model runs isolating one assumption, and an independently checked claim with a stated limit. Ask a partner to reproduce one number from the record alone.</p><p>Checks at the defaults after training both rules: OR reaches 4/4, XOR cannot. Human/bovine ≈ 3.03. At 75% sufficiency the effect moves from +1% to −1% when the benefit is removed. With no benefit and full sufficiency it reaches zero.</p></details>
 </section>
-<section><div class="tag">THE LAST EXPERIMENT</div><h2>Back to the kitchen table</h2>
-<p>Return to <a href="../singing-rule/">The Singing Rule</a>. Ask an AI to predict how the pitch will change if you halve the length of ruler extending beyond the table. Have it state the assumptions behind its prediction. Keep a copy before you touch the clamp.</p>
-<p>Measure the two frequencies independently. Divide the new frequency by the old one. If the prediction misses, check the free length, the clamp and the way you identified the frequency. Save the first answer alongside the correction. Someone following you deserves to see both.</p>
-<p>When you first plucked that ruler, you were learning to use an instrument. This time you are evaluating one. The instrument under examination is the partnership between you and a machine.</p>
-<blockquote>The investigator has acquired a powerful new collaborator. The ruler still gets the last word.</blockquote></section>
 <p><a href="../handbook/#neurons">Handbook · Closing essay</a> · <a href="../circuits-to-genomes/">Circuits to Genomes</a> · <a href="../purpose/">AI disclosure</a> · <a href="../">ATLAS home</a></p>
 <small>Project ATLAS · Randall S. Young, Ed.S. · 12 December 2026<br>Concept and direction by Randall S. Young. AI assisted with writing, code and verification. This educational synthesis reports no new biological findings.</small>
-</main><script src="lab.js"></script></body></html>
+</main><script src="lab.js?v=2"></script></body></html>
