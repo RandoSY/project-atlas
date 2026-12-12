@@ -1,0 +1,9 @@
+experiment,condition,trials,fixed_or_matches,lost,unresolved
+BM01,ACGT,1000000,3882,,
+BM02,neutral,50000,504,49496,0
+BM03,s=0.02 h=0.5,50000,1983,48017,0
+BM04,diet=0,50000,220,49779,1
+BM04,diet=0.25,50000,344,49655,1
+BM04,diet=0.5,50000,502,49498,0
+BM04,diet=0.75,50000,670,49330,0
+BM04,diet=1,50000,819,49181,0
