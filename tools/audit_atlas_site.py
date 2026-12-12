@@ -275,7 +275,9 @@ current_handbook = (root / 'atlas/handbook/index.html').read_text(encoding='utf-
 assert 'Release v2.13' in current_handbook and 'Coordinated research capstone' in current_handbook
 assert all(marker in current_handbook for marker in ('Predictive BioMathematics', 'GULO', 'id="predictive-biomath"')), 'Missing predictive biological computation capstone'
 assert about_start < home.index('id="biological-computation"') < future_start, 'Biological computation section not on About'
-assert current_handbook == (root / 'atlas/handbook/v2.13.html').read_text(encoding='utf-8'), 'Current handbook differs from v2.13'
+versioned_handbook = (root / 'atlas/handbook/v2.13.html').read_text(encoding='utf-8')
+# Staging adds distinct canonical URLs and social metadata to the two pages.
+assert current_handbook.split('</head>', 1)[1] == versioned_handbook.split('</head>', 1)[1], 'Current handbook content differs from v2.13'
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf').stat().st_size > 200000
 assert all(marker in current_handbook for marker in ('From Silicon to Intelligence', 'Make the machine learn', 'Train a miniature language model', 'Express intelligence through action'))
 assert 'v2.12' in (root / 'atlas/handbook/v2.12.html').read_text(encoding='utf-8')
