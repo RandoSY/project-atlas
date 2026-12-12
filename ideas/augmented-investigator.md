@@ -18,3 +18,7 @@
 **Reconstruction:** [V0.1 working manuscript](../research/augmented-investigator/The_Augmented_Investigator_v0.1.md); [trace audit protocol](../research/augmented-investigator/TRACE_AUDIT.md); [checkpoint](../research/2026-11-24-circuits-to-genomes.md); [V7 source](https://github.com/RandoSY/architectural-economy/blob/main/publication/Architectural_Economy_v7.txt).
 
 **Disposition:** active evidence recovery; independent peer review and prospective controlled studies needed before strong performance claims.
+
+## Curriculum conclusion · 12 December 2026
+
+[From Neurons to Silicon and Back Again](../research/augmented-investigator/ATLAS_CONCLUSION.md) translates the research question into a reproducible classroom exercise. Its record separates the learner’s prediction, the machine’s suggestion, the independent check and the resulting revision. The exercise is a teaching application. The research claims and limitations of the archived manuscripts remain unchanged.

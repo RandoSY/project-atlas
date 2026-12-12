@@ -282,3 +282,9 @@ A separate protected body of work exists outside public GitHub. Project Atlas de
 ## Maintenance rule
 
 When a newly recovered artifact reveals a genuinely new idea or a major change in an existing idea, update this index. Do **not** add an entry merely because another file or version was found.
+
+## Curriculum conclusion · From Neurons to Silicon and Back Again
+
+[The closing investigation](https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/) · [Handbook v2.14, page 35](https://randosy.github.io/project-atlas/atlas/handbook/v2.14.html#neurons) · [Purpose, evidence and successor’s test](research/augmented-investigator/ATLAS_CONCLUSION.md)
+
+The final investigation brings the technical and experimental capstones back to the instrument bench. A learner uses a machine to make a prediction and a physical measurement to judge it.
