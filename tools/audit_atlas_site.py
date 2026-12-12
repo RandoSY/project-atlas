@@ -276,8 +276,15 @@ assert 'Release v2.13' in current_handbook and 'Coordinated research capstone' i
 assert all(marker in current_handbook for marker in ('Predictive BioMathematics', 'GULO', 'id="predictive-biomath"')), 'Missing predictive biological computation capstone'
 assert about_start < home.index('id="biological-computation"') < future_start, 'Biological computation section not on About'
 versioned_handbook = (root / 'atlas/handbook/v2.13.html').read_text(encoding='utf-8')
-# Staging adds distinct canonical URLs and social metadata to the two pages.
-assert current_handbook.split('</head>', 1)[1] == versioned_handbook.split('</head>', 1)[1], 'Current handbook content differs from v2.13'
+# Check the original release files, before staging adds page-specific SEO and active navigation.
+source_handbook = Path(__file__).resolve().parents[1] / 'web/atlas/handbook'
+assert (source_handbook / 'index.html').read_bytes() == (source_handbook / 'v2.13.html').read_bytes(), 'Current handbook source differs from v2.13'
+# Both public pages must retain identical curriculum content; their site menus may differ.
+for section_id in ('s14', 'capstone', 'silicon-capstone', 'predictive-biomath', 's15', 's16'):
+    pattern = r'<section\b[^>]*\bid="' + re.escape(section_id) + r'"[^>]*>[\s\S]*?</section>'
+    current_section = re.search(pattern, current_handbook)
+    archived_section = re.search(pattern, versioned_handbook)
+    assert current_section and archived_section and current_section.group() == archived_section.group(), ('Staged handbook section differs', section_id)
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.13.pdf').stat().st_size > 200000
 assert all(marker in current_handbook for marker in ('From Silicon to Intelligence', 'Make the machine learn', 'Train a miniature language model', 'Express intelligence through action'))
 assert 'v2.12' in (root / 'atlas/handbook/v2.12.html').read_text(encoding='utf-8')
