@@ -9,6 +9,10 @@ The research capstone is organized into six conceptual stages: origination, orga
 
 The public site is built from the [atlas-web-preview publishing branch](https://github.com/RandoSY/project-atlas/tree/atlas-web-preview). This main branch preserves the intellectual estate and its historical checkpoints.
 
+## Predictive BioMathematics Laboratory — 12 December 2026
+
+[Public companion laboratory](https://randosy.github.io/project-atlas/atlas/biomathematics/) · [CPU/CUDA source and tests](https://github.com/RandoSY/project-atlas/tree/atlas-web-preview/web/atlas/biomathematics). Extension from descriptive sequence evidence to forward-time population-genetic simulation and conditional predictions. Builds on the existing Biological Time Machine bottleneck model and CUDA genomics null models rather than claiming a new scientific method. Five modules, seven local CPU tests passed; physical GPU validation and independent biological prediction tests pending. GULO model uses hypothetical parameters; no inference of actual historical selection.
+
 ## Original intellectual checkpoint (24 November 2026)
 
 ## Central question
