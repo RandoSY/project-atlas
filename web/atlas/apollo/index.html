@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apollo · From Three Inputs to the Moon | Project ATLAS</title>
+<meta name="description" content="Test a three-input NOR gate, build arithmetic and memory, use a teaching DSKY, investigate backup guidance and train an Arduino neuron.">
+<link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script></head>
+<body><main>
+<header class="hero"><div><a href="../exhibits/#computing">← Computing gallery</a> &nbsp; / &nbsp; HISTORICAL COMPUTING
+<h1>Apollo <span>From Three Inputs to the Moon</span></h1>
+<p>Can a single artificial neuron learn the logic of a gate that helped guide Apollo? First find the rule. Then teach it to a machine.</p>
+<a href="teachers-guide.pdf">Illustrated teacher’s guide ↗</a> · <a href="#kit">Uno kit</a> · <a href="../handbook/#apollo">Handbook</a></div>
+<a href="Agc_view.jpg"><img src="Agc_view.jpg" alt="Gold Apollo Guidance Computer case beside its gray display and keyboard"></a></header>
+<nav id="stations" aria-label="Investigation"><a href="#gate">01 · NOR</a><a href="#build">02 · Add &amp; store</a><a href="#dsky">03 · DSKY</a><a href="#backup">04 · Backup</a><a href="#learn">05 · Train</a><a href="#kit">Field kit</a></nav>
+<section id="gate"><div class="split"><div>
+<small>01 / FIND THE RULE</small><h2>When does the lamp light?</h2>
+<p>Predict first. Close A. Then close B. Open A while B stays closed. What would you have to do to turn the lamp on again?</p>
+<div class="bench"><div class="switches"></div>
+<svg viewBox="0 0 360 140" role="img" aria-label="Three wires enter an OR gate with a small inversion circle. One wire leaves for the lamp.">
+<g fill="none" stroke="#93b4c2" stroke-width="3"><path id="wire0" d="M55 21H145"/><path id="wire1" d="M55 70H163"/><path id="wire2" d="M55 119H145"/><path d="M124 13 Q176 70 124 127 Q219 127 253 70 Q219 13 124 13Z" fill="#1e4357"/><circle cx="262" cy="70" r="8"/><path id="outwire" d="M270 70H311"/><circle id="lamp" cx="328" cy="70" r="16"/></g>
+<g fill="white" font-size="18" text-anchor="middle"><text x="32" y="27">A</text><text x="32" y="76">B</text><text x="32" y="125">C</text><text x="187" y="76">OR</text></g></svg>
+<output id="lamptext"></output></div>
+<p>The little circle reverses OR. A single active input is enough to extinguish the lamp. Engineers call this <b>NOR</b>.</p></div>
+<div><small>TEST RECORD / ABC → OUTPUT</small><div id="gateTable"></div><p id="coverage"></p><button id="clearGate">Start over</button>
+<p>In the Block II Apollo Guidance Computer (AGC), two three-input NOR gates shared a chip. The gate on this page models one logic function. The flight computer combined thousands of gates with memory, timing and interfaces.</p></div></div></section>
+<section id="build"><small>02 / COMBINE IDENTICAL PARTS</small><h2>Can NOR add and remember?</h2>
+<div class="split"><div><h3>Add two bits</h3><p>Set both to 1. Read the answer as <b>carry, sum</b>. Binary 10 means one pair and zero singles. Try the other three cases.</p>
+<div class="bench"><div class="switches"></div><output id="result"></output></div>
+<div id="adder"></div><p>Every row is a NOR gate. Spare inputs are held at 0. Inverting A and B before NOR produces AND. Inverting NOR produces OR. With NOT, AND and OR you can build any Boolean function.</p></div>
+<div><h3>Keep one bit</h3><p>Pulse Set, then release it. Take your hand away. Repeat with Reset. Why does the same pair of released buttons now give a different answer?</p>
+<div class="bench" id="latch"><div><button id="setbit">Pulse Set</button> <button id="resetbit">Pulse Reset</button> <button id="hold">Release</button></div><output id="memory"></output></div>
+<p>Two gates feed each other. A pulse forces one output low. When both inputs return to 0 the feedback sustains the new state. This model shows settled states and prevents simultaneous Set and Reset.</p>
+<p><b>Where the analogy ends.</b> This half-adder and latch illustrate building principles. Apollo used magnetic core for writable data and core rope for fixed programs. A latch here demonstrates one bit of state.</p></div></div></section>
+<section id="dsky"><div class="split"><div><small>03 / TALK TO THE COMPUTER</small><h2>Ask for the time</h2>
+<p>Find the keypad in the photograph. Astronauts used the display and keyboard, or <b>DSKY</b> (“dis-key”), to specify an action and often a quantity.</p>
+<ol><li>Test the panel. Press <b>VERB 3 5 ENTR</b>. Look for all eights.</li>
+<li>Press <b>VERB 0 6 NOUN 3 6 ENTR</b>. Wait five seconds. Did the reading move?</li>
+<li>Change just the verb. Enter <b>VERB 1 6 NOUN 3 6 ENTR</b>. Compare the bottom register with the previous one.</li></ol>
+<p>Read hours, minutes and hundredths of a second within the minute. For example, +01234 means 12.34 seconds. <b>CLR</b> clears an entry. <b>RSET</b> clears the panel and any input error. The clock keeps counting.</p>
+<p class="note">Teaching subset · The clock starts when this page loads. Key layout, timing, clearing and annunciators are simplified. No flight code runs here. <a href="https://www.ibiblio.org/apollo/">Explore Virtual AGC</a>.</p></div>
+<div id="console"><div class="face"><div class="lights"><span>COMP ACTY</span><span>UPLINK</span><span>TEMP</span><span>RESTART</span><span>GIMBAL LOCK</span><span>OPR ERR</span></div>
+<div class="glass"><div>PROG <b id="prog">00</b></div><div>VERB <b id="verb">--</b> NOUN <b id="noun">--</b></div><div id="regs"></div></div></div>
+<div id="keys"></div><div id="message" role="status"></div></div></div></section>
+<section id="backup"><small>04 / FOLLOW THE SIGNAL</small><h2>Which computer is this?</h2>
+<div class="split"><div><a href="system.webp"><img src="system.webp" alt="Command module system. Optics, IMU, pilot and DSKY send information to the computer. Outputs include displays and engine commands."></a><p class="note">Enlarge the diagram. Find CSM, the Command and Service Module, and two DSKYs. These are clues to the spacecraft shown.</p></div>
+<div><p><b>Trace a loop.</b> Start at the inertial measurement unit (IMU). Follow attitude and acceleration to the computer, then reaction control commands to the jets. What would the IMU measure after a turn?</p>
+<p>The command module and lunar module each had an AGC. In the <b>lunar module</b>, the primary guidance system also had an independent backup called the Abort Guidance System (AGS). Its computer was the Abort Electronics Assembly (AEA). The crew used a different panel called the Data Entry and Display Assembly (DEDA).</p>
+<fieldset><legend>During lunar descent the primary guidance system becomes unavailable. Which equipment offers an independent path for an abort?</legend>
+<button data-answer="0">A second DSKY</button> <button data-answer="1">AGS with DEDA</button> <button data-answer="2">The radio alone</button><p id="reason" role="status">Choose a system and explain your reasoning.</p></fieldset>
+<p>Sketch two keyboards connected to one computer. Now draw two computers with separate sensors. Circle the failures each arrangement could tolerate.</p></div></div></section>
+<section id="learn"><small>05 / A SECOND WAY TO MAKE NOR</small><h2>Teach the switch pattern</h2>
+<div class="split"><div><p>Set the requested row, predict the lamp, then select <b>Teach once</b>. Each press supplies one example. Try shortcut buttons only after you have explained the first mistake.</p>
+<div class="bench"><strong id="request"></strong><div class="switches"></div><output id="model"></output>
+<button id="teach">Teach once</button> <button id="auto">Set requested row</button></div>
+<p id="explain" role="status"></p>
+<button id="next">Run to next change</button> <button id="restart">Reset training</button>
+<p><b>How the lamp decides.</b> Start with the bias. Add the weight of each closed switch. Light the LED if the score is zero or more. After a mistake, add target minus prediction to the bias and each active weight.</p>
+<p><a href="#kit">Run the same lesson on an Uno →</a></p></div>
+<div><div id="learnTable"></div><p id="accuracy"></p><details><summary>Training log · newest first</summary><pre id="log"></pre></details>
+<details><summary>What is special about steps 9 and 25?</summary><p>At 9, fixing 000 also turns on 010, 100 and 110. Accuracy falls from 7/8 to 5/8. At 25 all three weights are −1 and the bias is 0. Every closed switch now subtracts one. Only 000 reaches the threshold. This matches all eight cases. It says nothing about learning an unseen task.</p></details></div></div></section>
+<section id="kit"><small>FIELD KIT / FREE IN THE BROWSER</small><h2>Take the experiment to the bench</h2>
+<div class="split"><div><p><a class="go" href="https://wokwi.com/projects/483264795422781441" target="_blank" rel="noopener">Launch Wokwi ↗</a> <a href="ApolloNOR.zip">Download Uno kit</a></p>
+<ol><li>Press the green play button. Leave A, B and C left for 000. The LED begins on because an initial score of zero counts as on.</li><li>Click the Serial Monitor input. Type <b>n</b> and press Enter. Set C right for 001. Send <b>n</b> again. Compare prediction, target and error.</li><li>Follow each prompt until 8/8. Try every switch combination without teaching. Send <b>r</b> to erase training.</li></ol>
+<p>For a physical Uno R3, unplug power before wiring. Connect three SPST switches from D2, D3 and D4 respectively to GND. Internal pull-ups make a closed switch read LOW, converted to 1. Use the built-in LED or D8 → 330 Ω → LED anode, cathode → GND. Upload ApolloNOR.ino and open Serial Monitor at 9600 baud.</p>
+<p><a href="teachers-guide.pdf">Illustrated guide and printable student sheet</a> · <a href="trace.txt">Simulated AVR transcript</a> · <a href="../smallest-learning-machine/">Two-switch OR and XOR lesson</a></p></div>
+<div><a href="bench.png"><img src="bench.png" alt="Wokwi simulation of the Uno with three switches and a green LED above the Serial Monitor"></a><p class="note">Virtual Uno R3 · Compare the LED with the score. This educational reconstruction trains a modern microcontroller. Apollo’s gates had fixed logic.</p></div></div></section>
+<footer><div><a id="forward" href="#build">Next investigation →</a> · <a href="../exhibits/#apollo-feature">Return to exhibits</a></div>
+<details><summary>Historical sources, images and model limits</summary>
+<p><a href="https://archive.computerhistory.org/resources/access/text/2019/01/102649288-05-01-acc.pdf#page=77">MIT Instrumentation Laboratory, Apollo final report, vol. III</a> · <a href="https://www.ibiblio.org/apollo/Documents/agcis_30_block_ii_agc.pdf">Block II AGC subsystem</a> · <a href="https://www.si.edu/object/display-keyboard-apollo-guidance-computer:nasm_A19760811000">Smithsonian DSKY</a> · <a href="https://www.nasa.gov/wp-content/uploads/2023/06/eppler-slides-apollo-lunar-landing-experience-report-20070-r4.pdf#page=30">NASA lunar landing report, backup guidance</a> · <a href="https://www.ibiblio.org/apollo/ForDummies.html">Virtual AGC operator resources</a>.</p>
+<p>NASA hardware photograph via <a href="https://commons.wikimedia.org/wiki/File:Agc_view.jpg">Wikimedia Commons</a>. NASA system illustration via <a href="https://newatlas.com/apollo-11-guidance-computer/59766/">New Atlas</a>. Supplied by Randall S. Young. ATLAS simulations and teaching materials developed with AI assistance. The bench compares Boolean behavior only.</p></details></footer>
+</main></body></html>

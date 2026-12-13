@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "author": "Project ATLAS - Randall S. Young",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "b",
+      "top": -101,
+      "left": 256,
+      "attrs": {
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "a",
+      "top": -101,
+      "left": 168,
+      "attrs": {
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "la",
+      "top": -133,
+      "left": 250,
+      "attrs": {
+        "text": "B \u2022 D3"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lb",
+      "top": -133,
+      "left": 161,
+      "attrs": {
+        "text": "A \u2022 D2"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": -127,
+      "left": 55,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -44,
+      "left": 80,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "c",
+      "top": -101,
+      "left": 344,
+      "attrs": {
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lc",
+      "top": -133,
+      "left": 338,
+      "attrs": {
+        "text": "C \u2022 D4"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "a:2",
+      "uno:2",
+      "blue",
+      [
+        "v39",
+        "*",
+        "v-12"
+      ]
+    ],
+    [
+      "b:2",
+      "uno:3",
+      "orange",
+      [
+        "v24",
+        "*",
+        "v-28"
+      ]
+    ],
+    [
+      "a:3",
+      "uno:GND.1",
+      "black",
+      [
+        "v9",
+        "h-37",
+        "v50",
+        "*",
+        "v-15"
+      ]
+    ],
+    [
+      "b:3",
+      "a:3",
+      "black",
+      [
+        "v9",
+        "h88"
+      ]
+    ],
+    [
+      "uno:8",
+      "r1:2",
+      "green",
+      [
+        "v-20",
+        "*",
+        "v0"
+      ]
+    ],
+    [
+      "r1:1",
+      "led:A",
+      "green",
+      [
+        "h-7",
+        "v0"
+      ]
+    ],
+    [
+      "led:C",
+      "uno:GND.1",
+      "black",
+      [
+        "v64",
+        "*",
+        "v-12"
+      ]
+    ],
+    [
+      "c:2",
+      "uno:4",
+      "purple",
+      [
+        "v53",
+        "*",
+        "v-8"
+      ]
+    ],
+    [
+      "c:3",
+      "b:3",
+      "black",
+      [
+        "v9",
+        "h88"
+      ]
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
