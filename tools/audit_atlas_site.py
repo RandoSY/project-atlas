@@ -332,10 +332,10 @@ assert computing_panel, 'Missing computing gallery'
 panel_text = computing_panel.group()
 computing_links = re.findall(r'<h3><a href="([^"]+)"', panel_text)
 assert [urlsplit(link).path for link in computing_links] == [
-    '../one-bit/', '../apollo/', '../von-neumann-1945/', '../pdp/',
+    '../one-bit/', '../von-neumann-1945/', '../apollo/', '../pdp/',
     '../cosmac-elf/', '../smallest-learning-machine/', '../tiny-to-titan/',
     '../silicon-to-intelligence/',
-], 'Keep Computing in teaching order from one bit through Apollo to AI'
+], 'Keep Computing in teaching order from one bit through EDVAC and Apollo to AI'
 assert panel_text.index('href="../tiny-to-titan/"') < panel_text.index('href="../silicon-to-intelligence/#start"'), 'Capstone must follow Tiny to Titan'
 assert directory.count('class="exhibit-first-move"') == 11, 'Missing or unexpected beginner first-move prompts'
 assert [urlsplit(t).path for t in targets].count('../rescuing-the-root/') == 1, 'Missing or duplicate Rescuing the ROOT exhibit'
