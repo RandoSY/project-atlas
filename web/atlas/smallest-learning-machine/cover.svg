@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" fill="none" font-family="sans-serif">
+<title>Two switches feed an Uno with a glowing LED and learned weights</title>
+<rect width="680" height="400" fill="#10353c"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+<path d="M98 108H159V167H255M98 245H181V209H255" stroke="#f7c164"/>
+<path d="M450 173H474M526 173H550" stroke="#91dcca"/>
+<path d="M474 173l6 -10 10 20 10 -20 10 20 10 -20 6 10" stroke="#f7c164"/>
+<rect x="211" y="91" width="239" height="198" rx="20" fill="#128580" stroke="#60b4ac"/>
+<path d="M239 112H418M239 268H418" stroke="#0a3035" stroke-width="21"/>
+<path d="M239 112H418M239 268H418" stroke="#b6e7dc" stroke-dasharray="1 13"/>
+<rect x="192" y="139" width="58" height="53" fill="#dce6dd" stroke="#a4b7b6"/>
+<path d="M284 204H404M284 236H404" stroke="#f5dba6" stroke-dasharray="2 9" stroke-width="12"/>
+<rect x="274" y="206" width="141" height="29" rx="4" fill="#142930"/>
+<g fill="#f3edda" stroke="#9eb2ab"><rect x="42" y="69" width="85" height="79" rx="12"/><rect x="42" y="206" width="85" height="79" rx="12"/></g>
+<path d="M68 108H101M68 245H101" stroke="#183b40" stroke-width="31"/>
+<path d="M68 108h1M100 245h1" stroke="white" stroke-width="22"/>
+</g>
+<circle cx="585" cy="173" r="72" fill="#6affb6" opacity=".08"/><circle cx="585" cy="173" r="53" fill="#6affb6" opacity=".16"/><circle cx="585" cy="173" r="35" fill="#73f5b3" stroke="#d8ffef" stroke-width="5"/><circle cx="574" cy="162" r="8" fill="white"/>
+<g text-anchor="middle" fill="#ffedc7" font-weight="bold" font-size="21"><text x="84" y="53">A · 0</text><text x="84" y="190">B · 1</text><text x="340" y="178" font-size="30">UNO R3</text><text x="585" y="268">LED · 1</text></g>
+<text x="340" y="355" text-anchor="middle" font-family="monospace" fill="#a9ebda" font-size="25">[ 1, 1, −1 ]   ·   4/4 correct</text></svg>

@@ -1,0 +1,132 @@
+
+ATLAS NEURON | 0=open 1=closed | LED on at score >= 0
+n=teach next row   p=inspect   v=verify all rows
+o=restart OR   x=restart XOR   3=fixed XOR   h=help
+Train OR from zero
+AB=00  [wA, wB, bias]=[0, 0, 0]  score=0  LED=1  target=0
+Outputs 00 01 10 11 = 1111   3/4 correct
+Next: set AB=00 and send n
+
+STEP 1   AB=00   Before [0, 0, 0]
+Score = 0*0 + 0*0 + (0) = 0
+Error = target 0 - LED 1 = -1
+Change [0, 0, -1]
+After  [0, 0, -1]   score=-1   LED=0
+Outputs 00 01 10 11 = 0000   1/4 correct
+Next: set AB=01 and send n
+No update. Set AB=01 then send n.
+AB=01  [wA, wB, bias]=[0, 0, -1]  score=-1  LED=0  target=1
+
+STEP 2   AB=01   Before [0, 0, -1]
+Score = 0*0 + 1*0 + (-1) = -1
+Error = target 1 - LED 0 = 1
+Change [0, 1, 1]
+After  [0, 1, 0]   score=1   LED=1
+Outputs 00 01 10 11 = 1111   3/4 correct
+Next: set AB=10 and send n
+AB=10  [wA, wB, bias]=[0, 1, 0]  score=0  LED=1  target=1
+
+STEP 3   AB=10   Before [0, 1, 0]
+Score = 1*0 + 0*1 + (0) = 0
+Error = target 1 - LED 1 = 0
+Change [0, 0, 0]
+After  [0, 1, 0]   score=0   LED=1
+Outputs 00 01 10 11 = 1111   3/4 correct
+Next: set AB=11 and send n
+AB=11  [wA, wB, bias]=[0, 1, 0]  score=1  LED=1  target=1
+
+STEP 4   AB=11   Before [0, 1, 0]
+Score = 1*0 + 1*1 + (0) = 1
+Error = target 1 - LED 1 = 0
+Change [0, 0, 0]
+After  [0, 1, 0]   score=1   LED=1
+Outputs 00 01 10 11 = 1111   3/4 correct
+Next: set AB=00 and send n
+AB=00  [wA, wB, bias]=[0, 1, 0]  score=0  LED=1  target=0
+
+STEP 5   AB=00   Before [0, 1, 0]
+Score = 0*0 + 0*1 + (0) = 0
+Error = target 0 - LED 1 = -1
+Change [0, 0, -1]
+After  [0, 1, -1]   score=-1   LED=0
+Outputs 00 01 10 11 = 0101   3/4 correct
+Next: set AB=01 and send n
+AB=01  [wA, wB, bias]=[0, 1, -1]  score=0  LED=1  target=1
+
+STEP 6   AB=01   Before [0, 1, -1]
+Score = 0*0 + 1*1 + (-1) = 0
+Error = target 1 - LED 1 = 0
+Change [0, 0, 0]
+After  [0, 1, -1]   score=0   LED=1
+Outputs 00 01 10 11 = 0101   3/4 correct
+Next: set AB=10 and send n
+AB=10  [wA, wB, bias]=[0, 1, -1]  score=-1  LED=0  target=1
+
+STEP 7   AB=10   Before [0, 1, -1]
+Score = 1*0 + 0*1 + (-1) = -1
+Error = target 1 - LED 0 = 1
+Change [1, 0, 1]
+After  [1, 1, 0]   score=1   LED=1
+Outputs 00 01 10 11 = 1111   3/4 correct
+Next: set AB=11 and send n
+AB=11  [wA, wB, bias]=[1, 1, 0]  score=2  LED=1  target=1
+
+STEP 8   AB=11   Before [1, 1, 0]
+Score = 1*1 + 1*1 + (0) = 2
+Error = target 1 - LED 1 = 0
+Change [0, 0, 0]
+After  [1, 1, 0]   score=2   LED=1
+Outputs 00 01 10 11 = 1111   3/4 correct
+Next: set AB=00 and send n
+AB=00  [wA, wB, bias]=[1, 1, 0]  score=0  LED=1  target=0
+
+STEP 9   AB=00   Before [1, 1, 0]
+Score = 0*1 + 0*1 + (0) = 0
+Error = target 0 - LED 1 = -1
+Change [0, 0, -1]
+After  [1, 1, -1]   score=-1   LED=0
+Outputs 00 01 10 11 = 0111   4/4 correct
+Learned! Flip switches to test. No training needed.
+Next: set AB=01 and send n
+AB=01  [wA, wB, bias]=[1, 1, -1]  score=0  LED=1  target=1
+
+STEP 10   AB=01   Before [1, 1, -1]
+Score = 0*1 + 1*1 + (-1) = 0
+Error = target 1 - LED 1 = 0
+Change [0, 0, 0]
+After  [1, 1, -1]   score=0   LED=1
+Outputs 00 01 10 11 = 0111   4/4 correct
+Learned! Flip switches to test. No training needed.
+Next: set AB=10 and send n
+AB=10  [wA, wB, bias]=[1, 1, -1]  score=0  LED=1  target=1
+
+STEP 11   AB=10   Before [1, 1, -1]
+Score = 1*1 + 0*1 + (-1) = 0
+Error = target 1 - LED 1 = 0
+Change [0, 0, 0]
+After  [1, 1, -1]   score=0   LED=1
+Outputs 00 01 10 11 = 0111   4/4 correct
+Learned! Flip switches to test. No training needed.
+Next: set AB=11 and send n
+AB=11  [wA, wB, bias]=[1, 1, -1]  score=1  LED=1  target=1
+
+STEP 12   AB=11   Before [1, 1, -1]
+Score = 1*1 + 1*1 + (-1) = 1
+Error = target 1 - LED 1 = 0
+Change [0, 0, 0]
+After  [1, 1, -1]   score=1   LED=1
+Outputs 00 01 10 11 = 0111   4/4 correct
+Learned! Flip switches to test. No training needed.
+Next: set AB=00 and send n
+AB  target  output
+00     0       0
+01     1       1
+10     1       1
+11     1       1
+Outputs 00 01 10 11 = 0111   4/4 correct
+Learned! Flip switches to test. No training needed.
+Next: set AB=00 and send n
+AB=00  [wA, wB, bias]=[1, 1, -1]  score=-1  LED=0  target=0
+AB=01  [wA, wB, bias]=[1, 1, -1]  score=0  LED=1  target=1
+AB=10  [wA, wB, bias]=[1, 1, -1]  score=0  LED=1  target=1
+AB=11  [wA, wB, bias]=[1, 1, -1]  score=1  LED=1  target=1

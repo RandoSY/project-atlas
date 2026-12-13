@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Smallest Learning Machine | From Switches to Artificial Intelligence | ATLAS</title>
+<meta name="description" content="Train a single artificial neuron on an Arduino Uno R3. Watch the LED, follow twelve serial steps, then find the limit of one threshold.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#16383b;font:16px/1.53 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(14px,3vw,32px)}
+main a{color:#08615b;text-underline-offset:3px}main h1,main h2{font-family:Georgia,serif;line-height:1.06;margin:.3em 0}main h1{font-size:clamp(2.15rem,4.4vw,3.4rem)}main h2{font-size:1.8rem}
+.hero,.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}.hero img{width:100%;border-radius:15px}.grid{align-items:start;grid-template-columns:1fr 1fr}
+.tag{color:#8b501e;font-size:.8rem;font-weight:bold;letter-spacing:.09em}.subtitle{font:1.26rem Georgia;color:#12635e}
+main section{padding:1.4rem 0;border-top:1px solid #c8d7d2;margin-top:1.4rem}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.buttons a,main button{border:0;padding:10px 14px;border-radius:7px;font-weight:bold;text-decoration:none;background:#12615c;color:white;box-shadow:0 3px #073539;cursor:pointer;font-size:15px}
+.buttons a+a,button.secondary{background:#ffe2a5;color:#173d41;box-shadow:0 3px #b58a45}main button:disabled{opacity:.5;cursor:default}
+#terminal{background:#10353c;color:#f4fcf7;border-radius:13px;padding:17px;min-width:0}
+pre{white-space:pre-wrap;font:clamp(12px,1.4vw,15px)/1.6 monospace;margin:.7em 0;color:#b6f3db}
+#indicator{display:inline-block;border-radius:50%;width:18px;height:18px;vertical-align:middle;border:2px solid #9dbeb9;margin-right:8px}
+#indicator.on{background:#72ffc2;box-shadow:0 0 14px #50ffa3}
+#explanation{border-left:4px solid #db9a3b;padding:8px 13px;background:#fff2d9}
+main li{margin-bottom:.6em}main code{font-size:1em;font-weight:bold}main table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #ceddd7;padding:.5em}
+@media(max-width:750px){.hero,.grid{grid-template-columns:1fr;gap:15px}.hero img{max-width:330px;margin:auto}}
+</style></head><body><main>
+<div class="hero"><div><div class="tag">ATLAS &nbsp; / &nbsp; COMPUTING &nbsp; / &nbsp; UNO R3</div>
+<h1>The Smallest Learning Machine</h1><div class="subtitle">From Switches to Artificial Intelligence</div>
+<p>Start with both switches open. The LED is glowing. Can you teach the Uno when to turn it off? Watch three numbers change as a single neuron learns the OR rule.</p>
+<div class="buttons"><a href="ATLAS_Uno_Neuron_v1.0.zip" download>Download sketch kit · ZIP</a><a href="ATLAS_Uno_Bench.pdf" target="_blank" rel="noopener">Wiring guide · PDF</a></div>
+</div><img src="cover.svg" alt="Illustration of an Uno after training, with switch B closed and the LED on. Use the wiring guide to build it."></div>
+<section><div class="tag">01 &nbsp; / &nbsp; EXPERIENCE BEFORE EQUATION</div><h2>Watch the first correction</h2>
+<p>Try the replay before wiring the bench. Each step shows one example from a simulation of the compiled Uno sketch. The indicator follows the recorded LED output after the update. The replay runs independently of your USB port.</p>
+<div class="grid"><div id="terminal"><strong id="which"></strong> &nbsp; <span id="indicator"></span><span id="led"></span><pre id="trace">Enable JavaScript to step through the serial log.</pre></div>
+<div><div class="buttons"><button class="secondary" id="prev">Back</button><button id="next">Next example →</button><button class="secondary" id="reset">Restart</button></div>
+<p id="explanation" aria-live="polite"></p>
+<a href="OR-serial-example.txt">Read the complete simulator transcript</a></div></div>
+<p>Read the bracketed numbers as <b>weight A, weight B, bias</b>. Each closed switch contributes its weight. Add the bias. A total of zero or more lights the LED. When the answer is wrong, the Uno adjusts the bias and the weight of each closed switch by the error. The target comes from the teacher’s rule.</p></section>
+<section id="build"><div class="tag">02 &nbsp; / &nbsp; BUILD THE CIRCUIT</div><h2>Let the switches supply the examples</h2>
+<div class="grid"><div><p>Disconnect USB while wiring. Use two SPST switches. The sketch enables the internal pull-ups, so a closed switch reads LOW and the software counts it as 1.</p>
+<table><tr><th>Uno R3 pin</th><th>Connection</th></tr><tr><td>D2</td><td>Switch A to GND</td></tr><tr><td>D3</td><td>Switch B to GND</td></tr><tr><td>D8</td><td>330 Ω resistor to LED anode (+)</td></tr><tr><td>GND</td><td>LED cathode (−)</td></tr></table>
+<p>The built-in L LED mirrors D8. You can leave out the external LED and its resistor together.</p></div>
+<ol><li>Extract the ZIP. Open <code>ATLAS_Neuron.ino</code> inside its matching folder. Choose Arduino Uno and the USB port, then upload.</li>
+<li>Open Serial Monitor at <b>115200 baud</b>. Open both switches and send <code>o</code> to start OR.</li>
+<li>Read A first, B second. Follow the Next prompt in order <b>00, 01, 10, 11</b>. Wait for each switch change to register, then send <code>n</code> once per example. A mismatched pair leaves the weights unchanged.</li>
+<li>Repeat until step 9. Stop sending commands and flip the switches. Can you reproduce all four answers? Send <code>v</code> to verify.</li></ol></div>
+<p><b>Useful controls</b> &nbsp; Send <code>p</code> to inspect the current state or <code>h</code> for help. Resetting the Uno or starting another lesson clears the learned weights. Save the serial output before changing modes.</p></section>
+<section><div class="tag">03 &nbsp; / &nbsp; CHALLENGE THE MODEL</div><h2>What if both closed must mean off?</h2>
+<p>Send <code>x</code> to start XOR from zero. Give it ten passes in the same order. After 40 examples this training sequence gets two rows right. A single threshold cannot satisfy all four. If each switch alone can overcome a negative starting bias, both together must also turn the light on.</p>
+<p>Send <code>3</code> to try a network with three fixed neurons. Two ask “Any closed?” and “Both closed?” The third lights the lamp when only the first answer is yes. The designer supplied those weights. Which decisions did the machine learn in the first experiment?</p>
+<p><a href="../neurons-to-silicon/#network">Trace the three signals in the capstone</a> · <a href="../neurons-to-silicon/teachers-guide.pdf">Teacher’s guide, pages 3–9</a> · <a href="../neurons-to-silicon/student-sheets.pdf">Student sheets</a></p></section>
+<footer><b>ATLAS Neuron v1.0</b> · Arduino Uno R3 · 4,942 bytes of flash · 206 bytes of static RAM. Compiled and tested in ATmega328P simulation. Physical bench verification remains open.
+<p><a href="https://github.com/RandoSY/project-atlas/blob/atlas-web-preview/web/atlas/smallest-learning-machine/ATLAS_Neuron/ATLAS_Neuron.ino">View the Arduino source</a> · <a href="../exhibits/#computing">Computing gallery</a> · <a href="../neurons-to-silicon/">Return to the full capstone</a></p></footer>
+</main>
+<script>
+const frames=["Train OR from zero\nAB=00  [wA, wB, bias]=[0, 0, 0]  score=0  LED=1  target=0\nOutputs 00 01 10 11 = 1111   3/4 correct", "STEP 1   AB=00   Before [0, 0, 0]\nScore = 0*0 + 0*0 + (0) = 0\nError = target 0 - LED 1 = -1\nChange [0, 0, -1]\nAfter  [0, 0, -1]   score=-1   LED=0\nOutputs 00 01 10 11 = 0000   1/4 correct", "STEP 2   AB=01   Before [0, 0, -1]\nScore = 0*0 + 1*0 + (-1) = -1\nError = target 1 - LED 0 = 1\nChange [0, 1, 1]\nAfter  [0, 1, 0]   score=1   LED=1\nOutputs 00 01 10 11 = 1111   3/4 correct", "STEP 3   AB=10   Before [0, 1, 0]\nScore = 1*0 + 0*1 + (0) = 0\nError = target 1 - LED 1 = 0\nChange [0, 0, 0]\nAfter  [0, 1, 0]   score=0   LED=1\nOutputs 00 01 10 11 = 1111   3/4 correct", "STEP 4   AB=11   Before [0, 1, 0]\nScore = 1*0 + 1*1 + (0) = 1\nError = target 1 - LED 1 = 0\nChange [0, 0, 0]\nAfter  [0, 1, 0]   score=1   LED=1\nOutputs 00 01 10 11 = 1111   3/4 correct", "STEP 5   AB=00   Before [0, 1, 0]\nScore = 0*0 + 0*1 + (0) = 0\nError = target 0 - LED 1 = -1\nChange [0, 0, -1]\nAfter  [0, 1, -1]   score=-1   LED=0\nOutputs 00 01 10 11 = 0101   3/4 correct", "STEP 6   AB=01   Before [0, 1, -1]\nScore = 0*0 + 1*1 + (-1) = 0\nError = target 1 - LED 1 = 0\nChange [0, 0, 0]\nAfter  [0, 1, -1]   score=0   LED=1\nOutputs 00 01 10 11 = 0101   3/4 correct", "STEP 7   AB=10   Before [0, 1, -1]\nScore = 1*0 + 0*1 + (-1) = -1\nError = target 1 - LED 0 = 1\nChange [1, 0, 1]\nAfter  [1, 1, 0]   score=1   LED=1\nOutputs 00 01 10 11 = 1111   3/4 correct", "STEP 8   AB=11   Before [1, 1, 0]\nScore = 1*1 + 1*1 + (0) = 2\nError = target 1 - LED 1 = 0\nChange [0, 0, 0]\nAfter  [1, 1, 0]   score=2   LED=1\nOutputs 00 01 10 11 = 1111   3/4 correct", "STEP 9   AB=00   Before [1, 1, 0]\nScore = 0*1 + 0*1 + (0) = 0\nError = target 0 - LED 1 = -1\nChange [0, 0, -1]\nAfter  [1, 1, -1]   score=-1   LED=0\nOutputs 00 01 10 11 = 0111   4/4 correct", "STEP 10   AB=01   Before [1, 1, -1]\nScore = 0*1 + 1*1 + (-1) = 0\nError = target 1 - LED 1 = 0\nChange [0, 0, 0]\nAfter  [1, 1, -1]   score=0   LED=1\nOutputs 00 01 10 11 = 0111   4/4 correct", "STEP 11   AB=10   Before [1, 1, -1]\nScore = 1*1 + 0*1 + (-1) = 0\nError = target 1 - LED 1 = 0\nChange [0, 0, 0]\nAfter  [1, 1, -1]   score=0   LED=1\nOutputs 00 01 10 11 = 0111   4/4 correct", "STEP 12   AB=11   Before [1, 1, -1]\nScore = 1*1 + 1*1 + (-1) = 1\nError = target 1 - LED 1 = 0\nChange [0, 0, 0]\nAfter  [1, 1, -1]   score=1   LED=1\nOutputs 00 01 10 11 = 0111   4/4 correct"];
+const byId=id=>document.getElementById(id);
+let i=0;
+function show(n){
+ i=n;
+ const frame=frames[i],on=/LED=1/.test(frame);
+ byId('which').textContent=i?'Example '+i+' of 12':'Before training';
+ byId('indicator').classList.toggle('on',on);
+ byId('led').textContent=on?'LED on':'LED off';
+ byId('trace').textContent=frame;
+ byId('prev').disabled=i===0;
+ byId('next').disabled=i===12;
+ byId('explanation').textContent=[
+ 'All three numbers start at zero. Ties light the LED, even at 00. Predict what has to change when neither switch is closed.',
+ 'Only the bias changes. The LED goes dark at 00, but now all other rows are wrong. Why did the score drop from three correct to one?',
+ 'B is closed, so its weight rises along with the bias. A stays unchanged. The light is back on at 01.',
+ 'The lamp is already correct at 10. Even with zero weight on A, the bias alone reaches the threshold.',
+ 'One pass complete. The lamp still lights for every pair. Which row will force the next correction?',
+ 'The bias falls again. B keeps its point, so 01 is still correct. Test 10 in your head.',
+ 'B contributes one point, exactly enough to offset the negative bias. A tie lights the lamp.',
+ 'A alone needs a point. The correction raises both its weight and the bias.',
+ 'Both switches are closed. The answer is right here, but 00 is still wrong.',
+ 'All four agree for the first time. Each switch contributes one point and the bias subtracts one. Predict what another pass will change.',
+ 'B alone reaches zero. No adjustment is needed.',
+ 'A alone reaches zero too. The weights stay fixed.',
+ 'The third pass is complete. Test 00, 01, 10 and 11 on the real switches without sending n.'
+ ][i];
+}
+byId('prev').onclick=()=>show(i-1);
+byId('next').onclick=()=>show(i+1);
+byId('reset').onclick=()=>show(0);
+show(0);
+</script></body></html>
