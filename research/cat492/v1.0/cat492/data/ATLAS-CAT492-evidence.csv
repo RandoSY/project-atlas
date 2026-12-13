@@ -1,0 +1,10 @@
+Individual,Transcript,Residue,Codon,Amino_acid,CDS_position,GRCh37_chr11_1based,Reference,Genotype,Depth,A_reads,C_reads,G_reads,T_reads,GQ,Source_VCF
+Altai,NM_001752.4,492,CAC,Histidine,1474,34492544,C,0/0,37,0,37,0,0,146,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Altai/chr11_mq25_mapab100.vcf.gz
+Altai,NM_001752.4,492,CAC,Histidine,1475,34492545,A,0/0,39,39,0,0,0,158,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Altai/chr11_mq25_mapab100.vcf.gz
+Altai,NM_001752.4,492,CAC,Histidine,1476,34492546,C,0/0,39,0,39,0,0,152,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Altai/chr11_mq25_mapab100.vcf.gz
+Vindija33.19,NM_001752.4,492,CAC,Histidine,1474,34492544,C,0/0,27,0,27,0,0,116,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr11_mq25_mapab100.vcf.gz
+Vindija33.19,NM_001752.4,492,CAC,Histidine,1475,34492545,A,0/0,30,30,0,0,0,126,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr11_mq25_mapab100.vcf.gz
+Vindija33.19,NM_001752.4,492,CAC,Histidine,1476,34492546,C,0/0,28,0,28,0,0,119,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr11_mq25_mapab100.vcf.gz
+Denisova,NM_001752.4,492,CAC,Histidine,1474,34492544,C,0/0,31,0,31,0,0,128,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr11_mq25_mapab100.vcf.gz
+Denisova,NM_001752.4,492,CAC,Histidine,1475,34492545,A,0/0,32,32,0,0,0,137,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr11_mq25_mapab100.vcf.gz
+Denisova,NM_001752.4,492,CAC,Histidine,1476,34492546,C,0/0,31,0,31,0,0,127,https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr11_mq25_mapab100.vcf.gz
