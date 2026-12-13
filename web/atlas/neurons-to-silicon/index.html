@@ -9,7 +9,7 @@
 <h1>From Neurons to Silicon and Back Again</h1>
 <noscript>Enable JavaScript to operate the bench. The essay and sources follow the experiment.</noscript>
 <div id="tabs" aria-label="Investigation steps">
-<button data-page="0">1 · Switches</button><button data-page="1">2 · Teach OR</button><button data-page="2">3 · Try XOR</button><button data-page="3">4 · Network</button><button data-page="4">5 · Biology</button><button data-page="5">6 · Record</button>
+<button data-page="0">1 · Switches</button><button data-page="1">2 · Teach OR</button><button id="xor" data-page="2">3 · Try XOR</button><button data-page="3">4 · Network</button><button id="evidence" data-page="4">5 · Biology</button><button data-page="5">6 · Record</button>
 </div>
 <section id="switches">
 <h2 id="question"></h2><p id="instruction"></p>
@@ -36,7 +36,7 @@
 <p><a href="#ruler" id="toRuler">Skip to the ruler experiment ↓</a></p><div class="lead">What did the machine learn, and what did we give it?</div>
 <img src="arc.svg" alt="A branching nerve cell, a circuit and DNA show the journey back to biology.">
 <p>We supplied the switches, the answers, and a way to correct errors. During training the single neuron adjusts two weights and a bias. For the network, we chose the intermediate questions and set the numbers ourselves. That distinction matters when we ask a computer to explain an observation.</p>
-<details><summary>What came from biology? Follow the ATLAS journey</summary><p>In 1943 <a href="https://doi.org/10.1007/BF02478259">McCulloch and Pitts</a> used simplified nerve cells to study logic. Our trainable unit belongs to the later <a href="https://doi.org/10.1037/h0042519">perceptron tradition</a>. It retains signal combination and a threshold. It leaves out spike timing, chemistry and the branching structure of a cell.</p>
+<details><summary>What came from biology? Follow the ATLAS journey</summary> <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="../concordance/#emergence">Compare a gate and a network →</a><p>In 1943 <a href="https://doi.org/10.1007/BF02478259">McCulloch and Pitts</a> used simplified nerve cells to study logic. Our trainable unit belongs to the later <a href="https://doi.org/10.1037/h0042519">perceptron tradition</a>. It retains signal combination and a threshold. It leaves out spike timing, chemistry and the branching structure of a cell.</p>
 <p>The <a href="../von-neumann-1945/">stored program</a> lets us change a rule. The <a href="../pdp/">PDP family</a> makes instructions visible. <a href="../tiny-to-titan/">Tiny to Titan</a> changes the scale of computation. None of those changes alone resolves the contradiction you just found. For a network that learns in layers, continue to <a href="../silicon-to-intelligence/">From Silicon to Intelligence</a>.</p>
 
 <p>Start at the <a href="../one-bit/">one-bit bench</a>. A switch tells you whether a circuit is closed. It tells you nothing about the force of a finger or the intention of the person who pressed it. Choosing what to leave out is the first act of building a model.</p>
