@@ -12,7 +12,7 @@
 **Next action:** run Lab 01 CPU first, compile sm_52 CUDA source, compare identical seeded matrices, capture actual timings and numerical agreement; only then advance.
 **Recovery:** [public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) and [pinned publishing source](https://github.com/RandoSY/project-atlas/tree/bb6ed86acaa06a7274f972caf7d338544db03648/web/atlas/silicon-to-intelligence). The pinned source preserves the full 16-stage guide, two executable-source files, and cover.
 
-**Handbook:** [Successor’s Curriculum Handbook v2.15, technical capstone chapter (pp. 28–31)](https://randosy.github.io/project-atlas/atlas/handbook/v2.15.html#silicon-capstone); [current handbook](https://randosy.github.io/project-atlas/atlas/handbook/). The chapter and exhibit retain distinct planned versus verified status.
+**Handbook:** [Successor’s Curriculum Handbook v2.16, technical capstone chapter (pp. 28–31)](https://randosy.github.io/project-atlas/atlas/handbook/v2.16.html#silicon-capstone); [current handbook](https://randosy.github.io/project-atlas/atlas/handbook/). The chapter and exhibit retain distinct planned versus verified status.
 
 ## Biological behavior extension (v0.2)
 

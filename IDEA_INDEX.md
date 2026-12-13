@@ -271,7 +271,7 @@ Project Atlas, manuals, source, validation records, comics, and this Idea Index 
 
 ## Technical synthesis — From Silicon to Intelligence (6 December 2026)
 
-[Technical capstone idea record](ideas/silicon-to-intelligence.md) · [Public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) · [Handbook v2.15, technical chapter](https://randosy.github.io/project-atlas/atlas/handbook/#silicon-capstone).
+[Technical capstone idea record](ideas/silicon-to-intelligence.md) · [Public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) · [Handbook v2.16, technical chapter](https://randosy.github.io/project-atlas/atlas/handbook/#silicon-capstone).
 
 A 16-laboratory synthesis of Progressive Computational Transparency, Computing Observatories, Bargain Bin Robotics, Robot Passport and Low Cost. CPU reference → CUDA numerical primitives → neural learning → miniature language model → validated wireless robot commands and telemetry. Lab 01 source supplied; physical CUDA execution, later model training and robot integration remain unverified/planned. This synthesis cross-references established ideas rather than creating a new numbered idea.
 
@@ -285,6 +285,6 @@ When a newly recovered artifact reveals a genuinely new idea or a major change i
 
 ## Curriculum conclusion · From Neurons to Silicon and Back Again
 
-[The closing investigation](https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/) · [Handbook v2.15, page 35](https://randosy.github.io/project-atlas/atlas/handbook/v2.15.html#neurons) · [Purpose, evidence and successor’s test](research/augmented-investigator/ATLAS_CONCLUSION.md)
+[The closing investigation](https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/) · [Handbook v2.16, page 36](https://randosy.github.io/project-atlas/atlas/handbook/v2.16.html#neurons) · [Purpose, evidence and successor’s test](research/augmented-investigator/ATLAS_CONCLUSION.md)
 
 The final investigation brings the technical and experimental capstones back to the instrument bench. A learner uses a machine to make a prediction and a physical measurement to judge it.

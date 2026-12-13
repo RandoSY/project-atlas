@@ -2,7 +2,7 @@
 
 **The conclusion of Project ATLAS · Randall S. Young, Ed.S. · 12 December 2026**
 
-[Interactive investigation](https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/) · [Handbook v2.15, page 35](https://randosy.github.io/project-atlas/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.15.pdf#page=35) · [Preserved exhibit source](https://github.com/RandoSY/project-atlas/tree/c53929630ac33d3de2e9d08fc973e7a615591ef6/web/atlas/neurons-to-silicon)
+[Interactive investigation](https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/) · [Handbook v2.16, page 36](https://randosy.github.io/project-atlas/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.16.pdf#page=36) · [Preserved exhibit source](https://github.com/RandoSY/project-atlas/tree/c53929630ac33d3de2e9d08fc973e7a615591ef6/web/atlas/neurons-to-silicon)
 
 ## The idea that holds the curriculum together
 
@@ -19,6 +19,12 @@ An ordinary investigator can begin before mastering every technique. The right t
 - [From Silicon to Intelligence](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) is the technical capstone. Build and inspect the machinery of learning.
 - [Predictive BioMathematics](https://randosy.github.io/project-atlas/atlas/biomathematics/) is the experimental capstone. Make assumptions explicit and compare predictions.
 - **From Neurons to Silicon and Back Again** asks what the investigator can defend after using those tools. It is the curriculum application of [The Augmented Investigator](https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/papers/03/). It preserves the distinction between an educational exercise and a controlled study of AI assistance.
+
+## A browser-based Uno bench
+
+[The Smallest Learning Machine](https://randosy.github.io/project-atlas/atlas/smallest-learning-machine/) · [Open Wokwi](https://wokwi.com/projects/483250596233551873) · [Handbook v2.16, page 35](https://randosy.github.io/project-atlas/atlas/handbook/#uno-wokwi) · [Project files](https://github.com/RandoSY/project-atlas/tree/8b24076c7030a7d0faf299fc844763c98c5fa357/web/atlas/smallest-learning-machine/wokwi)
+
+The public simulator runs the Uno sketch with virtual switches on D2 and D3. Set 00, 01, 10, 11 twice, then 00 once more. Send `n` after setting each pair. Compare the two 00 captures at steps 1 and 9. The same dark lamp accompanies two different parameter sets and two different truth tables. The virtual run reached 4/4 on step nine. Physical bench testing remains open.
 
 ## A successor’s test
 
