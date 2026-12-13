@@ -1,6 +1,6 @@
 # Apollo — From Three Inputs to the Moon
 
-[Five investigations](https://randosy.github.io/project-atlas/atlas/apollo/) · [Wokwi simulation](https://wokwi.com/projects/483264795422781441) · [Handbook 2.17, page 36](https://randosy.github.io/project-atlas/atlas/handbook/#apollo)
+[Five investigations](https://randosy.github.io/project-atlas/atlas/apollo/) · [Wokwi simulation](https://wokwi.com/projects/483264795422781441) · [Handbook 2.18, page 30](https://randosy.github.io/project-atlas/atlas/handbook/#apollo)
 
 Open ApolloNOR/ApolloNOR.ino with the Arduino IDE for Uno R3, or use sketch.ino and diagram.json together in a Wokwi Uno project. The hosted simulation needs no hardware.
 
