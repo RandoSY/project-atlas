@@ -2,6 +2,19 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore free STEM experiments, low-cost scientific instruments, educational robotics, historical computer emulators and AI-assisted independent research by Randall S. Young.">
 <title>Project Atlas | Open Inquiry &amp; Research · Portal v4</title>
+<script>
+// Set the history policy before the browser restores a saved scroll offset.
+(()=>{
+  function homePosition(){
+    const home = ['', '#overview', '#panel-overview'].includes(location.hash);
+    if ('scrollRestoration' in history) history.scrollRestoration = home ? 'manual' : 'auto';
+    if (home) window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  homePosition();
+  window.addEventListener('pageshow', homePosition);
+  window.addEventListener('hashchange', homePosition);
+})();
+</script>
 <link rel="stylesheet" href="assets/calculus-theme.css"><link rel="stylesheet" href="assets/atlas.css"><link rel="stylesheet" href="assets/navigation.css"><link rel="stylesheet" href="assets/atlas-home-v4.css"><style>@media(min-width:1050px){.portal-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.portal-grid .domain-content{padding:11px}.portal-grid .domain-content h2{font-size:1.18rem}.portal-grid .domain-description{font-size:.82rem}.portal-grid .portal-highlight{font-size:.83rem}}</style><meta name="robots" content="noindex"><link rel="canonical" href="https://randosy.github.io/project-atlas/atlas/"><style>
 #first-example{padding:clamp(16px,2.4vw,30px);border:1px solid #c7d8ce;border-radius:14px;background:#edf4ef}#first-example h2{font:normal clamp(1.4rem,2.5vw,2rem)/1.2 Georgia,serif;color:#143e45;margin:.35rem 0 .9rem}#first-example small{font-weight:700;color:#77501d}#first-example p{max-width:75ch;line-height:1.5}#first-example .sample{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}#first-example .sample span{background:white;border-radius:7px;box-shadow:0 1px 3px #183d4522;padding:.72rem 1rem;font-variant-numeric:tabular-nums}#first-example button,#first-example .next{display:inline-block;background:#115e58;color:white;border:1px solid #115e58;border-radius:7px;font:600 .97rem/1.4 system-ui;padding:.72rem 1.15rem;margin:.15rem .15rem .15rem 0;text-decoration:none;cursor:pointer}#first-example button[data-go="0"],#first-example section:last-child button{background:white;color:#115e58}#first-example button:hover,#first-example .next:hover{box-shadow:0 0 0 3px #d6aa63}#first-example [hidden]{display:none!important}#first-example section+section{margin-top:0}
 .inquiry-entry{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px}
@@ -197,6 +210,7 @@ const starter=document.getElementById('first-inquiry');
 document.querySelectorAll('a[href="#first-inquiry"]').forEach(link=>link.addEventListener('click',()=>{starter.open=true}));
 function reveal(){
 const key=location.hash.slice(1);
+if(!key || key==='overview' || key==='panel-overview')return;
 const el=document.getElementById(key)||document.getElementById('panel-'+key);
 if(!el)return;
 const fold=el.closest('details.browse');

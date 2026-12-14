@@ -2,6 +2,19 @@
 <html lang="en" class="atlas-home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore free STEM experiments, low-cost scientific instruments, educational robotics, historical computer emulators and AI-assisted independent research by Randall S. Young.">
 <title>Project Atlas | Open Inquiry &amp; Research · Portal v4</title>
+<script>
+// Set the history policy before the browser restores a saved scroll offset.
+(()=>{
+  function homePosition(){
+    const home = ['', '#overview', '#panel-overview'].includes(location.hash);
+    if ('scrollRestoration' in history) history.scrollRestoration = home ? 'manual' : 'auto';
+    if (home) window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  homePosition();
+  window.addEventListener('pageshow', homePosition);
+  window.addEventListener('hashchange', homePosition);
+})();
+</script>
 <link rel="stylesheet" href="assets/calculus-theme.css"><link rel="stylesheet" href="assets/atlas.css"><link rel="stylesheet" href="assets/navigation.css"><link rel="canonical" href="https://randosy.github.io/project-atlas/atlas/"><link rel="stylesheet" href="assets/atlas-home-v4.css"><link rel="stylesheet" href="assets/atlas-brand.css"><style>@media(min-width:1050px){.portal-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.portal-grid .domain-content{padding:11px}.portal-grid .domain-content h2{font-size:1.18rem}.portal-grid .domain-description{font-size:.82rem}.portal-grid .portal-highlight{font-size:.83rem}}</style><style>.domain-image{display:block}.domain-image img{display:block;width:100%;height:100%;object-fit:cover}.atlas-home-v3 .portal-grid .domain-card .domain-image img{object-fit:cover}.atlas-home-v3 .portal-grid .domain-image.diagram{padding:0;background:#eef2ee}.atlas-home-v3 .portal-grid .domain-image.diagram img{object-fit:cover}.edition-archive{font-size:.86rem}.edition-archive summary{cursor:pointer;color:#17685f}.edition-archive p{margin:.35rem 0}.domain-card .domain-more{margin-top:auto}.portal-grid .domain-content h2{margin-bottom:.4rem}</style><style>
 #panel-about .atlas-identity{grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:1.25rem;align-items:start}
 #panel-about .atlas-identity-figure{width:100%;max-width:220px;margin:0 auto}
@@ -146,6 +159,7 @@ const starter=document.getElementById('first-inquiry');
 document.querySelectorAll('a[href="#first-inquiry"]').forEach(link=>link.addEventListener('click',()=>{starter.open=true}));
 function reveal(){
 const key=location.hash.slice(1);
+if(!key || key==='overview' || key==='panel-overview')return;
 const el=document.getElementById(key)||document.getElementById('panel-'+key);
 if(!el)return;
 const fold=el.closest('details.browse');
