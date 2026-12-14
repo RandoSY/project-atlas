@@ -60,6 +60,7 @@ class NavigationMarkup(HTMLParser):
         self.nav_stack = []
         self.navs = []
         self.global_links = []
+        self.images = []
         self.global_count = 0
         self.feed(source)
 
@@ -70,6 +71,8 @@ class NavigationMarkup(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         start = self.source_position()
+        if tag == 'img' and a.get('src') and 'srcset' not in a:
+            self.images.append((start + len('<img'), a['src']))
         if tag == 'body':
             self.body_end = start + len(self.get_starttag_text())
         if tag == 'h1' and self.first_heading is None:
@@ -363,3 +366,64 @@ assert (root / 'atlas/silicon-to-intelligence/benchmark.py').is_file()
 assert (root / 'atlas/silicon-to-intelligence/matmul.cu').is_file()
 assert 'v2.0.10' in (root / 'atlas/handbook/v2.0.10.html').read_text(encoding='utf-8')
 print(f'Atlas navigation audit: {len(targets)} unique exhibits, five galleries and {len(tabs)} homepage tabs')
+
+# Pages has served HTTP 200 with empty bodies for individual graphics. Give
+# browsers a self-contained source while retaining src for print, links and CSS.
+import base64
+from functools import lru_cache
+import io
+import json
+from PIL import Image, ImageOps
+
+@lru_cache(maxsize=128)
+def image_uri(path, thumbnail=False):
+    data = path.read_bytes()
+    if not data:
+        raise ValueError(f'Empty graphic: {path}')
+    kind = {'.jpg':'jpeg', '.jpeg':'jpeg', '.svg':'svg+xml', '.png':'png',
+            '.webp':'webp', '.gif':'gif'}[path.suffix.lower()]
+    if thumbnail and len(data) > 200_000 and kind != 'svg+xml':
+        with Image.open(io.BytesIO(data)) as original:
+            preview = ImageOps.exif_transpose(original)
+            preview.thumbnail((840, 630))
+            buf = io.BytesIO()
+            preview.save(buf, format='WEBP', quality=88)
+            data, kind = buf.getvalue(), 'webp'
+    return 'data:image/' + kind + ';base64,' + base64.b64encode(data).decode('ascii')
+
+def package_graphics(root):
+    atlas = root / 'atlas'
+    count = 0
+    for page in atlas.rglob('*.html'):
+        rel = page.relative_to(atlas).as_posix()
+        if rel.startswith('handbook/') and rel != 'handbook/index.html':
+            continue  # Preserve archived editions.
+        source = page.read_text(encoding='utf-8')
+        parsed = NavigationMarkup(source)
+        edits = []
+        page_url = public + page.relative_to(root).as_posix()
+        for start, src in parsed.images:
+            url = urljoin(page_url, src)
+            if not url.startswith(public):
+                continue
+            asset = root / unquote(urlsplit(url).path.removeprefix('/project-atlas/'))
+            card = asset == atlas / 'assets/logo.png' or rel in ('index.html', 'portal-v4.html', 'exhibits/index.html')
+            # Keep high-resolution plates separate outside the thumbnail grids.
+            if not card and asset.stat().st_size > 350_000:
+                continue
+            uri = image_uri(asset, thumbnail=card)
+            edits.append((start, f' srcset="{uri}"'))
+            count += 1
+        if rel == 'cat492/index.html':
+            # These panels are created on demand, after the visitor selects pH.
+            figs = page.parent / 'figures'
+            names = ['iron.png'] + [f'{k}{ph}.webp' for k in 'HAD' for ph in (50,60,74,85)]
+            data = {name:image_uri(figs / name) for name in names}
+            edits.append((parsed.head_close, '<script>window.atlasFigures=' + json.dumps(data) + '</script>'))
+        if edits:
+            for pos, markup in sorted(edits, reverse=True):
+                source = source[:pos] + markup + source[pos:]
+            page.write_text(source, encoding='utf-8')
+    print(f'Packaged {count} static graphics and 13 interactive CAT492 figures')
+
+package_graphics(root)
