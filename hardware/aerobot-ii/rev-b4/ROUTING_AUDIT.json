@@ -1,0 +1,12 @@
+{
+  "pads": 209,
+  "tracks": 1491,
+  "vias": 156,
+  "nets": 46,
+  "open_nets": {},
+  "missing_connections": 0,
+  "clearance_conflicts": [],
+  "keepout_edge_conflicts": [],
+  "hole_conflicts": [],
+  "pad_net_mismatches": []
+}
