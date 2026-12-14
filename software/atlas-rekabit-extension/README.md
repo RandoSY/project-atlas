@@ -1,5 +1,9 @@
 # ATLAS REKA:BIT Extension SDK
 
+<p align="center">
+  <img src="logo.webp" width="440" alt="ATLAS REKA:BIT Gateway project logo, illustrating the micro:bit, BLE and robotics bridge">
+</p>
+
 **Arduino C++ · PlatformIO · NimBLE · ROOT RT0**
 
 An open-source extension SDK for the Cytron REKA:BIT and BBC micro:bit V2, bringing Arduino C++, PlatformIO, NimBLE communications, native hardware access and experimental ROOT RT0 robotics compatibility to an affordable dual-processor educational platform.
