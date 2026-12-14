@@ -275,33 +275,33 @@ assert all(marker in home for marker in ('Atlas Recursive Inquiry Cycle', 'Meter
 assert 'id="quick-start"' in home and 'href="handbook/"' in home and 'handbook/v2.0.10.html' in home
 assert 'from-idea-to-publication/' in home
 current_handbook = (root / 'atlas/handbook/index.html').read_text(encoding='utf-8')
-assert 'Release v2.18' in current_handbook and 'Coordinated research capstone' in current_handbook
+assert 'Release v2.19' in current_handbook and 'Coordinated research capstone' in current_handbook
 assert all(marker in current_handbook for marker in ('Predictive BioMathematics', 'GULO', 'id="predictive-biomath"')), 'Missing predictive biological computation capstone'
 assert about_start < home.index('id="biological-computation"') < future_start, 'Biological computation section not on About'
-versioned_handbook = (root / 'atlas/handbook/v2.18.html').read_text(encoding='utf-8')
+versioned_handbook = (root / 'atlas/handbook/v2.19.html').read_text(encoding='utf-8')
 # Check the original release files, before staging adds page-specific SEO and active navigation.
 source_handbook = Path(__file__).resolve().parents[1] / 'web/atlas/handbook'
-assert (source_handbook / 'index.html').read_bytes() == (source_handbook / 'v2.18.html').read_bytes(), 'Current handbook source differs from v2.18'
+assert (source_handbook / 'index.html').read_bytes() == (source_handbook / 'v2.19.html').read_bytes(), 'Current handbook source differs from v2.19'
 # Both public pages must retain identical curriculum content; their site menus may differ.
 for edition in (current_handbook, versioned_handbook):
     sequence = re.findall(r'<section\b[^>]*\bid="([^"]+)"', edition)
-    assert sequence[-10:] == ['predictive-biomath', 'uno-wokwi', 'apollo', 'silicon-capstone', 'silicon-learning', 'silicon-language', 'silicon-robots', 'neurons', 's15', 's16'], 'Keep the technical labs together and succession last'
-for section_id in ('s14', 'capstone', 'silicon-capstone', 'predictive-biomath', 's15', 's16', 'uno-wokwi', 'apollo', 'neurons'):
+    assert sequence == ['map', 'level-discover', 's1', 's2', 's3', 'level-measure', 's4', 's5', 's6', 's7', 'lunar-field', 's12', 'level-build', 's9', 'stored-program', 'apollo', 's10', 'elf-field', 'uno-wokwi', 'tiny-titan', 'silicon-capstone', 'silicon-learning', 'silicon-language', 'silicon-robots', 's8', 's11', 'level-apply', 'psychomotor-field', 's13', 'level-investigate', 'capstone', 'capstone-evidence', 'capstone-inquiry', 's14', 'neurons', 'predictive-biomath', 'cat492', 's15', 's16'], 'Check handbook activity order and keep succession last'
+for section_id in ('stored-program', 'tiny-titan', 'cat492', 's14', 'capstone', 'silicon-capstone', 'predictive-biomath', 's15', 's16', 'uno-wokwi', 'apollo', 'neurons'):
     pattern = r'<section\b[^>]*\bid="' + re.escape(section_id) + r'"[^>]*>[\s\S]*?</section>'
     current_section = re.search(pattern, current_handbook)
     archived_section = re.search(pattern, versioned_handbook)
     assert current_section and archived_section and current_section.group() == archived_section.group(), ('Staged handbook section differs', section_id)
-assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.18.pdf').stat().st_size > 200000
+assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.19.pdf').stat().st_size > 200000
 assert all(marker in current_handbook for marker in ('From Silicon to Intelligence', 'Make the machine learn', 'Train a miniature language model', 'Express intelligence through action'))
 assert 'v2.12' in (root / 'atlas/handbook/v2.12.html').read_text(encoding='utf-8')
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.12.pdf').stat().st_size > 200000
 assert 'v2.11' in (root / 'atlas/handbook/v2.11.html').read_text(encoding='utf-8')
 assert 'v2.10' in (root / 'atlas/handbook/v2.10.html').read_text(encoding='utf-8')
 assert (root / 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.11.pdf').stat().st_size > 200000
-expected_pdf = 'https://randosy.github.io/project-atlas/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.18.pdf'
+expected_pdf = 'https://randosy.github.io/project-atlas/atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.19.pdf'
 for markup in (current_handbook, versioned_handbook):
-    assert re.search(r'<a\b[^>]*\bid="handbook-pdf-v218"[^>]*\bhref="' + re.escape(expected_pdf) + r'"[^>]*>Download illustrated PDF · v2\.18</a>', markup), 'Wrong handbook download button'
-assert re.search(r'<a\b[^>]*\bid="home-handbook-pdf-v218"[^>]*\bhref="' + re.escape(expected_pdf) + r'"[^>]*>Download PDF · v2\.18</a>', home), 'Wrong homepage handbook download'
+    assert re.search(r'<a\b[^>]*\bid="handbook-pdf-v219"[^>]*\bhref="' + re.escape(expected_pdf) + r'"[^>]*>Download illustrated PDF · v2\.19</a>', markup), 'Wrong handbook download button'
+assert re.search(r'<a\b[^>]*\bid="home-handbook-pdf-v219"[^>]*\bhref="' + re.escape(expected_pdf) + r'"[^>]*>Download PDF · v2\.19</a>', home), 'Wrong homepage handbook download'
 # A valid older PDF can pass a broken-link scan. Verify release identity as well.
 class HandbookLinks(HTMLParser):
     def handle_starttag(self, tag, attrs):
@@ -314,7 +314,7 @@ class HandbookLinks(HTMLParser):
         name = u.path.split('/handbook/')[-1]
         if rel == 'index.html' and name in archive_names:
             return
-        assert name in ('', 'index.html', 'v2.18.html', expected_pdf.split('/')[-1]), ('Stale handbook link', rel, href)
+        assert name in ('', 'index.html', 'v2.19.html', expected_pdf.split('/')[-1]), ('Stale handbook link', rel, href)
         if u.fragment and not name.endswith('.pdf'):
             assert f'id="{u.fragment}"' in current_handbook, ('Missing handbook section', rel, href)
         checked_handbook_links.append((rel, href))
@@ -323,10 +323,10 @@ archive_names = set(re.findall(r'href="handbook/(v[0-9.]+\.html)"', re.search(r'
 checked_handbook_links = []
 for page in (root / 'atlas').rglob('*.html'):
     rel = page.relative_to(root / 'atlas').as_posix()
-    if rel.startswith('handbook/') and rel not in ('handbook/index.html','handbook/v2.18.html'):
+    if rel.startswith('handbook/') and rel not in ('handbook/index.html','handbook/v2.19.html'):
         continue
     markup = page.read_text(encoding='utf-8')
-    assert not re.search(r'Handbook v(?!2\.18\b)\d+\.\d+', markup, re.I), ('Stale handbook label', rel)
+    assert not re.search(r'Handbook v(?!2\.19\b)\d+\.\d+', markup, re.I), ('Stale handbook label', rel)
     HandbookLinks().feed(markup)
 print('Current handbook references checked:',len(checked_handbook_links))
 # The computing sequence is now checked in its canonical gallery, not a second catalog.
@@ -355,13 +355,13 @@ for key in ('science','computing','engineering','human','research'):
     assert label and int(label.group(1)) == count, ('Stale gallery count', key, count)
 assert f'{len(targets)} public exhibits · one subject home each.' in directory
 assert 'n+\' of 27 public exhibits\'' not in directory, 'Stale search count'
-assert 'Current illustrated handbook v2.18' in directory
+assert 'Current illustrated handbook v2.19' in directory
 assert 'handbook/v2.11.html">Current' not in directory
 for page in ('start-here/index.html','explore/index.html','ideas/index.html','inventory/index.html','tiny-to-titan/index.html','one-bit/index.html','von-neumann-1945/index.html','cuda-genomics/index.html','circuits-to-genomes/index.html','cutebot-scientific-lab/index.html','cutebot-motion-evidence/index.html','continuity/index.html','estate-explorer/index.html'):
     assert 'silicon-to-intelligence/' in (root / 'atlas' / page).read_text(encoding='utf-8'), ('Missing capstone cross-reference', page)
 assert 'handbook/#silicon-capstone' in (root / 'atlas/silicon-to-intelligence/index.html').read_text(encoding='utf-8')
 assert '../silicon-to-intelligence/' in current_handbook
-assert 'v2.18' in (root / 'atlas/portal-v4.html').read_text(encoding='utf-8')
+assert 'v2.19' in (root / 'atlas/portal-v4.html').read_text(encoding='utf-8')
 assert (root / 'atlas/silicon-to-intelligence/benchmark.py').is_file()
 assert (root / 'atlas/silicon-to-intelligence/matmul.cu').is_file()
 assert 'v2.0.10' in (root / 'atlas/handbook/v2.0.10.html').read_text(encoding='utf-8')
@@ -396,7 +396,7 @@ def package_graphics(root):
     count = 0
     for page in atlas.rglob('*.html'):
         rel = page.relative_to(atlas).as_posix()
-        if rel.startswith('handbook/') and rel != 'handbook/index.html':
+        if rel.startswith('handbook/') and rel not in ('handbook/index.html', 'handbook/v2.19.html'):
             continue  # Preserve archived editions.
         source = page.read_text(encoding='utf-8')
         parsed = NavigationMarkup(source)
