@@ -344,7 +344,7 @@ assert [urlsplit(link).path for link in computing_links] == [
     '../silicon-to-intelligence/',
 ], 'Keep Computing in teaching order from one bit through EDVAC and Apollo to AI'
 assert panel_text.index('href="../tiny-to-titan/"') < panel_text.index('href="../silicon-to-intelligence/#start"'), 'Capstone must follow Tiny to Titan'
-assert directory.count('class="exhibit-first-move"') == 11, 'Missing or unexpected beginner first-move prompts'
+assert directory.count('class="exhibit-first-move"') == 12, 'Missing or unexpected beginner first-move prompts'
 assert [urlsplit(t).path for t in targets].count('../rescuing-the-root/') == 1, 'Missing or duplicate Rescuing the ROOT exhibit'
 assert [urlsplit(t).path for t in targets].count('../silicon-to-intelligence/') == 1, 'Missing or duplicate technical capstone exhibit'
 assert [urlsplit(t).path for t in targets[-3:]] == ['../deep-time/', '../neurons-to-silicon/', '../cat492/'], 'The closing ATLAS investigation must be the final exhibit'
