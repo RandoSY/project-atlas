@@ -1,0 +1,3 @@
+# Arduino integration
+
+Copy `OpenMotion.h` into the existing ATLAS Gateway PlatformIO project. The helper expects an already initialized external I2C bus (use the board core's external `Wire` instance). It does not replace the existing Gateway library. `begin()` verifies both preview identification bytes before allowing any extension write. Start with `stop()`, `enableEncoders()`, and `snapshot()` while turning the wheels by hand. Never run `target()` against an actual actuator until power/bridge/encoder hardware is validated. The reference PIC target has no physical actuator outputs. On any I2C failure, cease motion commands and use independent hardware power removal; the software watchdog is not a safety-rated stop.

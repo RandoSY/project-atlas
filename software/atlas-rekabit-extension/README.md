@@ -43,3 +43,9 @@ v0.1.0 is an engineering preview. Host protocol tests passed; embedded build, ph
 The original release was archived in [commit 557bbe8](https://github.com/RandoSY/project-atlas/commit/557bbe8be14463846e28270e13785d68545f6741). The Extension SDK name is the forward-looking project identity; the existing Gateway package and source identifiers are preserved for reproducibility.
 
 [MIT license](../atlas-rekabit-gateway/v0.1.0/LICENSE) · [Upstream sources](../atlas-rekabit-gateway/v0.1.0/docs/SOURCES.md)
+
+## Open Motion Firmware — PIC16F1827
+
+[Independent firmware engineering preview v0.1.0](open-motion/v0.1.0/) · [Download ZIP](open-motion/v0.1.0/ATLAS-Open-Motion-Firmware-v0.1.0.zip?raw=true) · [Programmer's User Guide (PDF)](open-motion/v0.1.0/docs/Programmers_Guide.pdf)
+
+Portable C99 register and motion-control core, dual quadrature encoders, PI velocity control, watchdog and fault handling, XC8 bench reference source and Arduino host helper. Desktop tests pass. **Not a drop-in REKA:BIT firmware image**: XC8 build, physical outputs, board pin mapping and power protection remain unverified or unimplemented. Do not flash the factory PIC. See the included validation plan.

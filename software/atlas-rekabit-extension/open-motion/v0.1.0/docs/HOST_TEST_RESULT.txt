@@ -1,0 +1,1 @@
+PASS: legacy register transactions, servo encoding, reversal interlock, watchdog, fault reset, quadrature, signed rollover, atomic snapshot, PI, power and stall protection; core state 88 bytes on host
