@@ -112,7 +112,7 @@ jobs:
               if rel == 'index.html' or rel.startswith('handbook/'):
                   continue
               markup = p.read_text(encoding='utf-8')
-              updated = markup.replace('v2.19', 'v2.20').replace('v219', 'v220')
+              updated = markup.replace('v2.19', 'v2.21').replace('v219', 'v221').replace('v2.20', 'v2.21').replace('v220', 'v221')
               if updated != markup:
                   p.write_text(updated, encoding='utf-8')
           # Discovery metadata is generated on the staged site, never in source exhibits.
@@ -655,6 +655,44 @@ jobs:
               f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.20:', len(pdf.pages), 'pages', target.stat().st_size, 'bytes')
           PY
+      - name: Build and verify illustrated handbook v2.21
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import re, html, hashlib
+          root = Path('_site/atlas/handbook')
+          source = root / 'v2.21.html'
+          target = root / 'Project_Atlas_Successors_Curriculum_Handbook_v2.21.pdf'
+          markup = source.read_text(encoding='utf-8')
+          public = 'https://randosy.github.io/project-atlas/atlas/handbook/v2.21.html'
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public, html.unescape(m[2])),quote=True)+m[3], markup, flags=re.I)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          texts = [' '.join((p.extract_text() or '').split()) for p in pdf.pages]
+          print('v2.21 page headings:', [(i+1,t[:120]) for i,t in enumerate(texts)])
+          assert len(pdf.pages)==43, f'Unexpected v2.21 pagination: {len(pdf.pages)}'
+          for number, phrase in [(2, 'Five levels. One method.'), (13, 'Mathematics becomes necessary'), (16, 'The stored program'), (17, 'From Three Inputs to the Moon'), (18, 'Computing observatories'), (19, 'From eight switches'), (20, 'The Smallest Learning Machine'), (21, 'From Tiny to Titan'), (22, 'From Silicon to Intelligence'), (25, 'Express intelligence through action'), (27, 'Bargain Bin Robotics'), (28, 'Engineering an Artificial Star'), (30, 'Psychomotor Performance Laboratory'), (33, 'DNA: The Biological Time Machine'), (36, 'From Circuits to Genomes'), (37, 'From Rocks to Genomes'), (38, 'Dating the tree of life'), (39, 'From Neurons to Silicon and Back Again'), (40, 'Predictive BioMathematics'), (41, 'Seven Million Years and One Amino Acid'), (42, 'The 24-week learning itinerary'), (43, 'Keep the ideas alive')]:
+              assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          for phrase in ['GULO','Completion gate','CPU only','negative results']:
+              assert phrase.casefold() in texts[39].casefold(), phrase
+          assert any('cat492/ATLAS-Catalase-Executive-Summary.pdf' in str(a.get_object().get('/A')) for a in pdf.pages[40]['/Annots']), 'Missing CAT492 help link'
+          assert 'SUCCESSION / 16 OF 16' in texts[-1] and 'Succession' in texts[1]
+          # Each contents entry must resolve to a real PDF internal destination.
+          toc_links = [a.get_object() for a in pdf.pages[1].get('/Annots', [])]
+          internal = [a for a in toc_links if a.get('/Dest') is not None or (a.get('/A') and a['/A'].get('/S') == '/GoTo')]
+          assert len(internal) >= 36, f'Expected navigable PDF contents, got {len(internal)} links'
+          assert 'From Rocks to Genomes' in texts[1] and 'Dating the tree of life' in texts[1]
+          assert 'Engineering an Artificial Star' in texts[1] and 'Plant Intelligence Laboratory' in texts[27]
+          for link in ('/fusion/', '/fusion/plant/', '/fusion/cuda/'):
+              assert any(link in str(a.get_object().get('/A')) for a in pdf.pages[27].get('/Annots', [])), ('Missing Fusion lab link', link)
+          assert target.stat().st_size > 200000
+          with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f:
+              f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          print('Validated v2.21:', len(pdf.pages), 'pages', target.stat().st_size, 'bytes')
+          PY
       - name: Verify Atlas CPU learning starter and detailed laboratory resources
         run: |
           python3 _site/atlas/silicon-to-intelligence/atlas_learning_starter.py --self-test
@@ -916,8 +954,12 @@ jobs:
               'atlas/exhibits/': ('silicon-to-intelligence-feature', 'From Silicon to Intelligence', 'silicon-to-intelligence/teacher-guide.html', 'exhibit-first-move'),
               'atlas/start-here/': ('Explore AI and robotics without new hardware', 'silicon-to-intelligence/teacher-guide.html'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
-              'atlas/handbook/': ('v2.20', 'Predictive BioMathematics', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action'),
-              'atlas/handbook/v2.20.html': ('v2.20', 'Predictive BioMathematics', 'GULO', 'From Rocks to Genomes', 'Dating the tree of life'),
+              'atlas/handbook/': ('v2.21', 'Predictive BioMathematics', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action', 'Engineering an Artificial Star'),
+              'atlas/handbook/v2.21.html': ('v2.21', 'Predictive BioMathematics', 'GULO', 'From Rocks to Genomes', 'Dating the tree of life'),
+              'atlas/handbook/v2.20.html': ('v2.20', 'From Rocks to Genomes'),
+              'atlas/fusion/': ('Engineering an Artificial Star', 'Plant Intelligence Laboratory'),
+              'atlas/fusion/plant/': ('Plant Intelligence', 'Predictive supervision'),
+              'atlas/fusion/cuda/': ('One reactor. Thousands of possibilities.', 'CUDA'),
               'atlas/handbook/v2.19.html': ('v2.19', 'Predictive BioMathematics', 'GULO'),
               'atlas/deep-time/': ('From Rocks to Genomes', 'Bayesian dating', 'Research-grade workflow'),
               'atlas/neurons-to-silicon/': ('From Neurons to Silicon and Back Again', 'GULO'),
@@ -983,18 +1025,18 @@ jobs:
                   self.links = []
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
-                  if tag == 'a' and a.get('id') in ('handbook-pdf-v220', 'home-handbook-pdf-v220'):
+                  if tag == 'a' and a.get('id') in ('handbook-pdf-v221', 'home-handbook-pdf-v221'):
                       self.links.append(a.get('href'))
-          expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.20.pdf')
-          for path in ('atlas/', 'atlas/handbook/', 'atlas/handbook/v2.20.html'):
+          expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.21.pdf')
+          for path in ('atlas/', 'atlas/handbook/', 'atlas/handbook/v2.21.html'):
               req = Request(urljoin(base, path)+'?verify='+os.environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache','User-Agent':'Project-Atlas-release-verifier/1.0'})
               with urlopen(req, timeout=20) as response:
                   body = response.read().decode('utf-8')
               parser = HandbookDownload()
               parser.feed(body)
               assert parser.links == [expected_pdf], ('Incorrect public handbook download button', path, parser.links)
-              print('Verified v2.20 PDF button:', path, parser.links[0])
-          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.20.pdf', 'atlas/apollo/teachers-guide.pdf']
+              print('Verified v2.21 PDF button:', path, parser.links[0])
+          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.21.pdf', 'atlas/apollo/teachers-guide.pdf']
           pdf_bytes = []
           for path in pdf_paths:
               url = urljoin(base, path)
