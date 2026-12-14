@@ -1,0 +1,2 @@
+PASS: initialization, motors, break-before-make, servos, RGB encoding, revision, voltage, status, invalid arguments, bus failures
+PASS: ROOT CRC-8, frame size, request ID, big-endian signed values, calibrated PWM bounds

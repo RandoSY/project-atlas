@@ -1,0 +1,2 @@
+{"name":"AtlasRekaBit","version":"0.1.0","description":"Arduino host interface for Cytron REKA:BIT and BBC micro:bit V2","frameworks":"arduino","platforms":"*","dependencies":{"adafruit/Adafruit NeoPixel":"1.12.5"}}
+
