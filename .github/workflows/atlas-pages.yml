@@ -726,7 +726,8 @@ jobs:
           assert 'Engineering an Artificial Star' in texts[1] and 'Plant Intelligence Laboratory' in texts[27]
           for link in ('/fusion/', '/fusion/plant/', '/fusion/cuda/'):
               assert any(link in str(a.get_object().get('/A')) for a in pdf.pages[27].get('/Annots', [])), ('Missing Fusion lab link', link)
-          assert 'Control and CUDA evidence' in texts[1] and 'Quadro M4000' in texts[28]
+          assert re.search(r'Control\s*and\s*CUDA\s*evidence', texts[1], re.I), ('Missing Fusion CUDA contents entry', texts[1])
+          assert re.search(r'Quadro\s*M4000', texts[28], re.I), ('Missing Quadro M4000 discussion', texts[28])
           assert any('/fusion/cuda/' in str(a.get_object().get('/A')) for a in pdf.pages[28].get('/Annots', [])), 'Missing CUDA experiment link'
           assert target.stat().st_size > 200000
           with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f:
