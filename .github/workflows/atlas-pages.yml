@@ -112,7 +112,9 @@ jobs:
               if rel == 'index.html' or rel.startswith('handbook/'):
                   continue
               markup = p.read_text(encoding='utf-8')
-              updated = markup.replace('v2.19', 'v2.22').replace('v219', 'v222').replace('v2.20', 'v2.22').replace('v220', 'v222').replace('v2.21', 'v2.22').replace('v221', 'v222')
+              updated = markup
+              for old_version, old_id in [('v2.19','v219'),('v2.20','v220'),('v2.21','v221'),('v2.22','v222')]:
+                  updated = updated.replace(old_version, 'v2.23').replace(old_id, 'v223')
               if updated != markup:
                   p.write_text(updated, encoding='utf-8')
           # Discovery metadata is generated on the staged site, never in source exhibits.
@@ -734,6 +736,47 @@ jobs:
               f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.22:', len(pdf.pages), 'pages', target.stat().st_size, 'bytes')
           PY
+      - name: Build and verify illustrated handbook v2.23
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import re, html, hashlib
+          root = Path('_site/atlas/handbook')
+          source = root / 'v2.23.html'
+          target = root / 'Project_Atlas_Successors_Curriculum_Handbook_v2.23.pdf'
+          markup = source.read_text(encoding='utf-8')
+          public = 'https://randosy.github.io/project-atlas/atlas/handbook/v2.23.html'
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public, html.unescape(m[2])),quote=True)+m[3], markup, flags=re.I)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          texts = [' '.join((p.extract_text() or '').split()) for p in pdf.pages]
+          print('v2.23 page headings:', [(i+1,t[:120]) for i,t in enumerate(texts)])
+          assert len(pdf.pages)==44, f'Unexpected v2.23 pagination: {len(pdf.pages)}'
+          for number, phrase in [(2, 'Five levels. One method.'), (13, 'Mathematics becomes necessary'), (16, 'The stored program'), (17, 'From Three Inputs to the Moon'), (18, 'Computing observatories'), (19, 'From eight switches'), (20, 'The Smallest Learning Machine'), (21, 'From Tiny to Titan'), (22, 'From Silicon to Intelligence'), (25, 'Express intelligence through action'), (27, 'Bargain Bin Robotics'), (28, 'Engineering an Artificial Star'), (29, 'Compute, investigate, refine'), (31, 'Psychomotor Performance Laboratory'), (34, 'DNA: The Biological Time Machine'), (37, 'From Circuits to Genomes'), (38, 'From Rocks to Genomes'), (39, 'Dating the tree of life'), (40, 'From Neurons to Silicon and Back Again'), (41, 'Predictive BioMathematics'), (42, 'Seven Million Years and One Amino Acid'), (43, 'The 24-week learning itinerary'), (44, 'Keep the ideas alive')]:
+              assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          for phrase in ['GULO','Completion gate','CPU only','negative results']:
+              assert phrase.casefold() in texts[40].casefold(), phrase
+          assert any('cat492/ATLAS-Catalase-Executive-Summary.pdf' in str(a.get_object().get('/A')) for a in pdf.pages[41]['/Annots']), 'Missing CAT492 help link'
+          assert 'SUCCESSION / 16 OF 16' in texts[-1] and 'Succession' in texts[1]
+          # Each contents entry must resolve to a real PDF internal destination.
+          toc_links = [a.get_object() for a in pdf.pages[1].get('/Annots', [])]
+          internal = [a for a in toc_links if a.get('/Dest') is not None or (a.get('/A') and a['/A'].get('/S') == '/GoTo')]
+          assert len(internal) >= 37, f'Expected navigable PDF contents, got {len(internal)} links'
+          assert 'From Rocks to Genomes' in texts[1] and 'Dating the tree of life' in texts[1]
+          assert 'Engineering an Artificial Star' in texts[1] and 'CIR workbench' in texts[27]
+          for link in ('/fusion/', '/fusion/guide/'):
+              assert any(link in str(a.get_object().get('/A')) for a in pdf.pages[27].get('/Annots', [])), ('Missing Fusion lab link', link)
+          assert re.search(r'CIR\s*and\s*CUDA\s*evidence', texts[1], re.I), ('Missing Fusion CUDA contents entry', texts[1])
+          assert re.search(r'Quadro\s*M4000', texts[28], re.I), ('Missing Quadro M4000 discussion', texts[28])
+          assert any('/fusion/cir.cu' in str(a.get_object().get('/A')) for a in pdf.pages[28].get('/Annots', [])), 'Missing CUDA experiment link'
+          assert target.stat().st_size > 200000
+          with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f:
+              f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          print('Validated v2.23:', len(pdf.pages), 'pages', target.stat().st_size, 'bytes')
+          PY
       - name: Verify Atlas CPU learning starter and detailed laboratory resources
         run: |
           python3 _site/atlas/silicon-to-intelligence/atlas_learning_starter.py --self-test
@@ -1004,6 +1047,46 @@ jobs:
                   x0,y0,x1,y1,*_=block
                   assert 0<=x0<=x1<=p.rect.width+1 and 0<=y0<=y1<=p.rect.height+1, (i+1,block)
           PY
+      - name: Release graphical and archival checks
+        run: |
+          python3 - <<'PY'
+          import fitz, hashlib, os
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          root=Path('_site/atlas')
+          out=Path('release-assets');out.mkdir(exist_ok=True)
+          qa=Path('handbook-qa/v2.23');qa.mkdir(parents=True,exist_ok=True)
+          hand=root/'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.23.pdf'
+          book=root/'fusion/guide/ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf'
+          for source, count in [(hand,44),(book,9)]:
+              pdf=fitz.open(source);assert len(pdf)==count
+              for i,p in enumerate(pdf):
+                  assert len(p.get_text().strip())>100, (source.name,i+1)
+                  for b in p.get_text('blocks'):
+                      x0,y0,x1,y1,*_=b
+                      assert x0>=-2 and y0>=-2 and x1<=p.rect.width+2 and y1<=p.rect.height+2, (source.name,i+1,b)
+                  if source==hand and i in (1,27,28,43) or source==book:
+                      p.get_pixmap(matrix=fitz.Matrix(1.25,1.25),alpha=False).save(qa/f'{source.stem}-page-{i+1:02}.png')
+              (out/source.name).write_bytes(source.read_bytes())
+          class GalleryImages(HTMLParser):
+              def __init__(self): super().__init__();self.images=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='img':self.images.append(a)
+          parser=GalleryImages();parser.feed((root/'exhibits/index.html').read_text())
+          covers=[a for a in parser.images if a.get('src','').startswith('../')]
+          assert covers and all(a.get('alt','').strip() and a.get('width') and a.get('height') for a in covers), 'Missing gallery image metadata'
+          print('Gallery image metadata checked:',len(covers),'local images')
+          (out/'SOURCE_COMMIT.txt').write_text(os.environ['GITHUB_SHA']+'\n')
+          (out/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in sorted(out.iterdir()) if p.is_file()))
+          print('Release PDF bounds checked, QA images rendered, archive hashes recorded')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v1-release-assets
+          path: release-assets/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: successor-handbook-v2.0.10-qa
@@ -1037,12 +1120,14 @@ jobs:
               'atlas/exhibits/': ('silicon-to-intelligence-feature', 'From Silicon to Intelligence', 'silicon-to-intelligence/teacher-guide.html', 'exhibit-first-move'),
               'atlas/start-here/': ('Explore AI and robotics without new hardware', 'silicon-to-intelligence/teacher-guide.html'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
-              'atlas/handbook/': ('v2.22', 'Predictive BioMathematics', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action', 'Engineering an Artificial Star', 'Compare control, predict consequences'),
+              'atlas/handbook/': ('v2.23', 'Predictive BioMathematics', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action', 'Engineering an Artificial Star', 'Compute, investigate, refine'),
+              'atlas/handbook/v2.23.html': ('v2.23', 'Predictive BioMathematics', 'Compute, investigate, refine'),
               'atlas/handbook/v2.22.html': ('v2.22', 'Predictive BioMathematics', 'GULO', 'From Rocks to Genomes', 'Dating the tree of life'),
               'atlas/handbook/v2.21.html': ('v2.21', 'Engineering an Artificial Star'),
               'atlas/handbook/v2.20.html': ('v2.20', 'From Rocks to Genomes'),
               'atlas/fusion/': ('Engineering an Artificial Star', 'Does the predictor improve?', 'Get Started'),
               'atlas/fusion/guide/': ('Engineering an', 'Your first five minutes', 'ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf'),
+              'atlas/release-v1/': ('Project ATLAS v1.0', 'Feature complete is not validation complete'),
               'atlas/fusion/plant/': ('Retired laboratory', 'CIR workbench'),
               'atlas/fusion/cuda/': ('Retired laboratory', 'CIR workbench'),
               'atlas/handbook/v2.19.html': ('v2.19', 'Predictive BioMathematics', 'GULO'),
@@ -1110,18 +1195,18 @@ jobs:
                   self.links = []
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
-                  if tag == 'a' and a.get('id') in ('handbook-pdf-v222', 'home-handbook-pdf-v222'):
+                  if tag == 'a' and a.get('id') in ('handbook-pdf-v223', 'home-handbook-pdf-v223'):
                       self.links.append(a.get('href'))
-          expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.22.pdf')
-          for path in ('atlas/', 'atlas/handbook/', 'atlas/handbook/v2.22.html'):
+          expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.23.pdf')
+          for path in ('atlas/', 'atlas/handbook/', 'atlas/handbook/v2.23.html'):
               req = Request(urljoin(base, path)+'?verify='+os.environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache','User-Agent':'Project-Atlas-release-verifier/1.0'})
               with urlopen(req, timeout=20) as response:
                   body = response.read().decode('utf-8')
               parser = HandbookDownload()
               parser.feed(body)
               assert parser.links == [expected_pdf], ('Incorrect public handbook download button', path, parser.links)
-              print('Verified v2.22 PDF button:', path, parser.links[0])
-          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.22.pdf', 'atlas/apollo/teachers-guide.pdf']
+              print('Verified v2.23 PDF button:', path, parser.links[0])
+          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.23.pdf', 'atlas/fusion/guide/ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf', 'atlas/apollo/teachers-guide.pdf']
           pdf_bytes = []
           for path in pdf_paths:
               url = urljoin(base, path)
@@ -1133,3 +1218,28 @@ jobs:
           assert pdf_bytes[0] == pdf_bytes[1], 'Corrected PDF and canonical PDF differ'
           print('Verified both public teacher-guide PDF downloads match')
           PY
+
+  archive-v1:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: atlas-v1-release-assets
+          path: release-assets
+      - name: Create immutable-in-practice v1.0 archive after successful publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view atlas-v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'ATLAS v1.0 already exists; preserve original release.'
+          else
+            gh release create atlas-v1.0 release-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Project ATLAS v1.0 — Feature freeze" --notes-file web/atlas/release-v1/RELEASE.md
+          fi
