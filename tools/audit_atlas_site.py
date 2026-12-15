@@ -276,7 +276,9 @@ assert 'id="quick-start"' in home and 'href="handbook/"' in home and 'handbook/v
 assert 'from-idea-to-publication/' in home
 current_handbook = (root / 'atlas/handbook/index.html').read_text(encoding='utf-8')
 assert 'Release v2.22' in current_handbook and 'Coordinated research capstone' in current_handbook
-assert all(marker in current_handbook for marker in ('Engineering an Artificial Star','../fusion/plant/','../fusion/cuda/','actual GPU execution is not yet verified'))
+fusion_markers = ('Engineering an Artificial Star', '../fusion/plant/', '../fusion/cuda/', 'Actual GPU execution is not yet verified')
+missing_fusion_markers = [marker for marker in fusion_markers if marker.casefold() not in current_handbook.casefold()]
+assert not missing_fusion_markers, ('Missing Fusion handbook content', missing_fusion_markers)
 assert all(marker in current_handbook for marker in ('Predictive BioMathematics', 'GULO', 'id="predictive-biomath"')), 'Missing predictive biological computation capstone'
 assert about_start < home.index('id="biological-computation"') < future_start, 'Biological computation section not on About'
 versioned_handbook = (root / 'atlas/handbook/v2.22.html').read_text(encoding='utf-8')
