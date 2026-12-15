@@ -1137,6 +1137,7 @@ jobs:
               'atlas/handbook/v2.20.html': ('v2.20', 'From Rocks to Genomes'),
               'atlas/fusion/': ('Engineering an Artificial Star', 'Does the predictor improve?', 'Get Started'),
               'atlas/fusion/guide/': ('Engineering an', 'Your first five minutes', 'ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf'),
+              'atlas/fusion/guide/gravity/': ('Nature’s Fusion Reactor', 'hydrostatic equilibrium', 'gravity.svg'),
               'atlas/release-v1/': ('Project ATLAS v1.0', 'Feature complete is not validation complete'),
               'atlas/fusion/plant/': ('Retired laboratory', 'CIR workbench'),
               'atlas/fusion/cuda/': ('Retired laboratory', 'CIR workbench'),
