@@ -113,8 +113,8 @@ jobs:
                   continue
               markup = p.read_text(encoding='utf-8')
               updated = markup
-              for old_version, old_id in [('v2.19','v219'),('v2.20','v220'),('v2.21','v221'),('v2.22','v222')]:
-                  updated = updated.replace(old_version, 'v2.23').replace(old_id, 'v223')
+              for old_version, old_id in [('v2.19','v219'),('v2.20','v220'),('v2.21','v221'),('v2.22','v222'),('v2.23','v223')]:
+                  updated = updated.replace(old_version, 'v2.24').replace(old_id, 'v224')
               if updated != markup:
                   p.write_text(updated, encoding='utf-8')
           # Discovery metadata is generated on the staged site, never in source exhibits.
@@ -227,7 +227,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-croscore fonts-noto-core
-          python3 -m pip install --disable-pip-version-check weasyprint==68.0 pypdf
+          python3 -m pip install --disable-pip-version-check weasyprint==68.0 pypdf pymupdf
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
@@ -777,6 +777,54 @@ jobs:
               f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
           print('Validated v2.23:', len(pdf.pages), 'pages', target.stat().st_size, 'bytes')
           PY
+      - name: Build and verify illustrated handbook v2.24
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import re, html, hashlib
+          root = Path('_site/atlas/handbook')
+          source = root / 'v2.24.html'
+          target = root / 'Project_Atlas_Successors_Curriculum_Handbook_v2.24.pdf'
+          markup = source.read_text(encoding='utf-8')
+          public = 'https://randosy.github.io/project-atlas/atlas/handbook/v2.24.html'
+          markup = re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public, html.unescape(m[2])),quote=True)+m[3], markup, flags=re.I)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          texts = [' '.join((p.extract_text() or '').split()) for p in pdf.pages]
+          print('v2.24 page headings:', [(i+1,t[:120]) for i,t in enumerate(texts)])
+          assert len(pdf.pages)==49, f'Unexpected v2.24 pagination: {len(pdf.pages)}'
+          for number, phrase in [(2, 'Five levels. One method.'), (13, 'Mathematics becomes necessary'), (16, 'The stored program'), (17, 'From Three Inputs to the Moon'), (18, 'Computing observatories'), (19, 'From eight switches'), (20, 'The Smallest Learning Machine'), (21, 'From Tiny to Titan'), (22, 'From Silicon to Intelligence'), (25, 'Express intelligence through action'), (27, 'Bargain Bin Robotics'), (28, 'Gravity and magnetic confinement'), (29, 'Engineering an Artificial Star'), (30, 'Compute, investigate, refine'), (31, 'How much confinement is enough?'), (32, 'Timing a million cases'), (33, 'Gkeyll and the two-stream test'), (35, 'Psychomotor Performance Laboratory'), (38, 'DNA: The Biological Time Machine'), (41, 'From Circuits to Genomes'), (42, 'From Rocks to Genomes'), (43, 'Dating the tree of life'), (44, 'From Neurons to Silicon and Back Again'), (45, 'Predictive BioMathematics'), (46, 'Seven Million Years and One Amino Acid'), (47, 'The democratization of scientific inquiry'), (48, 'The 24-week learning itinerary'), (49, 'Keep the ideas alive')]:
+              assert phrase.casefold() in texts[number-1].casefold(), (number,phrase)
+          for phrase in ['GULO','Completion gate','CPU only','negative results']:
+              assert phrase.casefold() in texts[44].casefold(), phrase
+          assert any('cat492/ATLAS-Catalase-Executive-Summary.pdf' in str(a.get_object().get('/A')) for a in pdf.pages[45]['/Annots']), 'Missing CAT492 help link'
+          assert 'SUCCESSION / 16 OF 16' in texts[-1] and 'Succession' in texts[1]
+          # Each contents entry must resolve to a real PDF internal destination.
+          toc_links = [a.get_object() for a in pdf.pages[1].get('/Annots', [])]
+          internal = [a for a in toc_links if a.get('/Dest') is not None or (a.get('/A') and a['/A'].get('/S') == '/GoTo')]
+          assert len(internal) >= 37, f'Expected navigable PDF contents, got {len(internal)} links'
+          assert 'From Rocks to Genomes' in texts[1] and 'Dating the tree of life' in texts[1]
+          assert 'Engineering an Artificial Star' in texts[1] and 'CIR workbench' in texts[28]
+          for link in ('/fusion/', '/fusion/guide/'):
+              assert any(link in str(a.get_object().get('/A')) for a in pdf.pages[28].get('/Annots', [])), ('Missing Fusion lab link', link)
+          assert re.search(r'CIR\s*and\s*CUDA\s*evidence', texts[1], re.I), ('Missing Fusion CUDA contents entry', texts[1])
+          assert re.search(r'Quadro\s*M4000', texts[29], re.I), ('Missing Quadro M4000 discussion', texts[29])
+          assert any('/fusion/cir.cu' in str(a.get_object().get('/A')) for a in pdf.pages[29].get('/Annots', [])), 'Missing CUDA experiment link'
+          for page, link in [(31, '/fusion/#capstone'), (32, '/fusion/benchmarks/'), (33, '/fusion/gkeyll/')]:
+              assert any(link in str(a.get_object().get('/A')) for a in pdf.pages[page-1].get('/Annots', [])), (page,link)
+          import fitz
+          with fitz.open(target) as doc:
+              destinations = [link['page']+1 for link in doc[1].get_links() if link.get('page', -1)>=0]
+              assert sorted(set(destinations)) == list(range(3,50))
+              assert list(dict.fromkeys(destinations[destinations.index(4):])) == list(range(4,50))
+          assert target.stat().st_size > 200000
+          with (root/'SHA256SUMS.txt').open('a',encoding='utf-8') as f:
+              f.write(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          print('Validated v2.24:', len(pdf.pages), 'pages', target.stat().st_size, 'bytes')
+          PY
       - name: Verify Atlas CPU learning starter and detailed laboratory resources
         run: |
           python3 _site/atlas/silicon-to-intelligence/atlas_learning_starter.py --self-test
@@ -1086,17 +1134,17 @@ jobs:
           from urllib.parse import urlsplit, unquote
           root=Path('_site/atlas')
           out=Path('release-assets');out.mkdir(exist_ok=True)
-          qa=Path('handbook-qa/v2.23');qa.mkdir(parents=True,exist_ok=True)
-          hand=root/'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.23.pdf'
+          qa=Path('handbook-qa/v2.24');qa.mkdir(parents=True,exist_ok=True)
+          hand=root/'handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.24.pdf'
           book=root/'fusion/guide/ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf'
-          for source, count in [(hand,44),(book,9)]:
+          for source, count in [(hand,49),(book,9)]:
               pdf=fitz.open(source);assert len(pdf)==count
               for i,p in enumerate(pdf):
                   assert len(p.get_text().strip())>100, (source.name,i+1)
                   for b in p.get_text('blocks'):
                       x0,y0,x1,y1,*_=b
                       assert x0>=-2 and y0>=-2 and x1<=p.rect.width+2 and y1<=p.rect.height+2, (source.name,i+1,b)
-                  if source==hand and i in (1,27,28,43) or source==book:
+                  if source==hand and i in (1,27,28,29,30,31,32,45,46,47,48) or source==book:
                       p.get_pixmap(matrix=fitz.Matrix(1.25,1.25),alpha=False).save(qa/f'{source.stem}-page-{i+1:02}.png')
               (out/source.name).write_bytes(source.read_bytes())
           class GalleryImages(HTMLParser):
@@ -1160,8 +1208,9 @@ jobs:
               'atlas/exhibits/': ('silicon-to-intelligence-feature', 'From Silicon to Intelligence', 'silicon-to-intelligence/teacher-guide.html', 'exhibit-first-move'),
               'atlas/start-here/': ('Explore AI and robotics without new hardware', 'silicon-to-intelligence/teacher-guide.html'),
               'atlas/portal-v4.html': ('Atlas portal v4', 'Choose something to investigate'),
-              'atlas/handbook/': ('v2.23', 'Predictive BioMathematics', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action', 'Engineering an Artificial Star', 'Compute, investigate, refine'),
-              'atlas/handbook/v2.23.html': ('v2.23', 'Predictive BioMathematics', 'Compute, investigate, refine'),
+              'atlas/handbook/': ('v2.24', 'Predictive BioMathematics', 'Coordinated research capstone', 'DNA: The Biological Time Machine', 'From Silicon to Intelligence', 'Express intelligence through action', 'Engineering an Artificial Star', 'Compute, investigate, refine'),
+              'atlas/handbook/v2.24.html': ('v2.24', 'Predictive BioMathematics', 'Compute, investigate, refine'),
+              'atlas/handbook/v2.23.html': ('v2.23', 'Compute, investigate, refine'),
               'atlas/handbook/v2.22.html': ('v2.22', 'Predictive BioMathematics', 'GULO', 'From Rocks to Genomes', 'Dating the tree of life'),
               'atlas/handbook/v2.21.html': ('v2.21', 'Engineering an Artificial Star'),
               'atlas/handbook/v2.20.html': ('v2.20', 'From Rocks to Genomes'),
@@ -1237,18 +1286,18 @@ jobs:
                   self.links = []
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
-                  if tag == 'a' and a.get('id') in ('handbook-pdf-v223', 'home-handbook-pdf-v223'):
+                  if tag == 'a' and a.get('id') in ('handbook-pdf-v224', 'home-handbook-pdf-v224'):
                       self.links.append(a.get('href'))
-          expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.23.pdf')
-          for path in ('atlas/', 'atlas/handbook/', 'atlas/handbook/v2.23.html'):
+          expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.24.pdf')
+          for path in ('atlas/', 'atlas/handbook/', 'atlas/handbook/v2.24.html'):
               req = Request(urljoin(base, path)+'?verify='+os.environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache','User-Agent':'Project-Atlas-release-verifier/1.0'})
               with urlopen(req, timeout=20) as response:
                   body = response.read().decode('utf-8')
               parser = HandbookDownload()
               parser.feed(body)
               assert parser.links == [expected_pdf], ('Incorrect public handbook download button', path, parser.links)
-              print('Verified v2.23 PDF button:', path, parser.links[0])
-          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.23.pdf', 'atlas/fusion/guide/ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf', 'atlas/apollo/teachers-guide.pdf']
+              print('Verified v2.24 PDF button:', path, parser.links[0])
+          pdf_paths = ['atlas/silicon-to-intelligence/teacher-guide.pdf', 'atlas/silicon-to-intelligence/teacher-guide-v1.0-corrected.pdf', 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v2.24.pdf', 'atlas/fusion/guide/ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf', 'atlas/apollo/teachers-guide.pdf']
           pdf_bytes = []
           for path in pdf_paths:
               url = urljoin(base, path)
