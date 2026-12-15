@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How fast can we test a million fusion cases? | ATLAS Fusion</title>
+<meta name="description" content="Explore measured Tesla T4 and A100 times for the ATLAS fusion model. See how copying the answers changes a speedup, and check the accuracy of the results.">
+<style>
+:root{--ink:#19394a;--muted:#476271;--line:#ccdbe1;--blue:#255f83;--green:#147161;--gold:#ce8435}
+*{box-sizing:border-box}
+body{margin:0;background:#eff4f6;color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1030px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,.row,.controls,.legend,fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav,.row,.controls{justify-content:space-between}
+nav{min-height:62px;padding:10px 0;font-size:14px}
+a{color:#205d80;text-underline-offset:3px}
+nav a{text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+nav a:first-child{display:flex;gap:9px;align-items:center;letter-spacing:.08em}
+main{padding:32px 0 44px}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(29px,4.6vw,46px);letter-spacing:-.044em;line-height:1.13}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+h3{font-size:17px}
+p{max-width:84ch}
+.kicker{color:var(--blue);letter-spacing:.115em;font-size:12px;font-weight:750}
+.lead{font-size:17px;color:var(--muted);max-width:86ch}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);margin:22px 0}
+.controls{border-bottom:1px solid var(--line);padding-bottom:18px;gap:15px}
+fieldset{border:0;margin:0;min-width:0;padding:0;gap:4px}
+legend{font-size:13px;color:var(--muted);padding:0;margin-bottom:6px;font-weight:650}
+label{cursor:pointer;position:relative}
+label input{position:absolute;opacity:0}
+label span{display:block;border-radius:6px;border:1px solid var(--line);padding:8px 15px;font-size:14px;font-weight:650}
+label input:checked+span{color:white;background:var(--blue);border-color:var(--blue)}
+label input:focus-visible+span,a:focus-visible,summary:focus-visible{outline:3px solid #bf691c;outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0 18px}
+.readout div{padding:15px 18px;border-radius:7px;background:#e6f4ef;color:#12594d}
+.readout div+div{background:#faf0df;color:#754513}
+.readout strong{display:block;font-size:clamp(31px,5vw,48px);letter-spacing:-.045em;line-height:1.15;margin:3px 0}
+.readout b{font-size:15px}
+.readout span{font-size:14px}
+#baseline{margin:17px 0 10px;font-weight:600}
+.bar{display:flex;height:25px;border-radius:4px;overflow:hidden;background:var(--gold)}
+#compute{background:var(--green)}
+.legend{justify-content:space-between;margin:8px 0 12px;font-size:14px;gap:6px}
+.legend span:before{display:inline-block;content:"";background:var(--green);width:11px;height:11px;margin-right:7px;border-radius:2px}
+.legend span+span:before{background:var(--gold)}
+.note,small{font-size:14px;color:var(--muted)}
+.prompt{margin:18px 0 0;border-left:3px solid var(--blue);padding-left:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:26px 0}
+details{padding:16px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--blue)}
+details[open] summary{margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+caption{text-align:left;font-weight:650;padding:12px 0}
+th,td{padding:8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto;margin:10px 0 16px}
+pre{background:#e5eef2;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:18px;font-weight:600}
+@media(max-width:670px){main{padding-top:22px}.two{grid-template-columns:1fr;gap:10px}.readout{gap:8px}.readout div{padding:12px}.readout b,.readout span{font-size:13px}label span{padding:9px 11px}nav{font-size:13px}.lead{font-size:16px}.legend{display:grid}.panel{margin:16px 0}th,td{padding:6px}}
+@media(max-width:390px){.readout{grid-template-columns:1fr}.readout strong{font-size:30px}label span{padding:8px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fusion">
+<a href="../"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(-36 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(36 20 20)"/><circle cx="20" cy="20" r="4" fill="#147161" stroke="none"/></svg>ATLAS FUSION</a>
+<a href="../#capstone">Try the model →</a>
+</nav></header>
+<main>
+<p class="kicker">COMPUTING EXPERIMENT &nbsp; / &nbsp; GOOGLE COLAB</p>
+<h1>How fast can we test a million fusion cases?</h1>
+<p class="lead">Pick a temperature and a fuel density for a hot gas of charged particles called plasma. How long must the plasma hold its energy to balance the heat it loses? A thousand temperatures paired with a thousand densities give a million independent questions. A graphics processor (GPU) can work on many at once.</p>
+<section class="panel" aria-labelledby="timers">
+<h2 id="timers">When should we stop the clock?</h2>
+<p>One thread of the computer’s main processor (CPU) works through the cases in sequence. How much faster is the GPU if we also count the time it takes to copy the answers back to main memory?</p>
+<div class="controls">
+<fieldset><legend>Graphics processor</legend>
+<label><input type="radio" name="gpu" value="A100" checked><span>NVIDIA A100</span></label>
+<label><input type="radio" name="gpu" value="T4"><span>Tesla T4</span></label>
+</fieldset>
+<fieldset><legend>Number of cases</legend>
+<label><input type="radio" name="size" value="10000"><span>10,000</span></label>
+<label><input type="radio" name="size" value="1000000" checked><span>1 million</span></label>
+<label><input type="radio" name="size" value="4000000"><span>4 million</span></label>
+</fieldset>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<p id="baseline"></p>
+<div class="readout">
+<div><b>Calculation alone</b><strong id="fast"></strong><span id="mathTime"></span></div>
+<div><b>Calculation + copy back</b><strong id="returned"></strong><span id="totalTime"></span></div>
+</div>
+<h3>Where did the GPU time go?</h3>
+<div class="bar" aria-hidden="true"><div id="compute"></div></div>
+<div class="legend"><span id="mathLabel"></span><span id="copyLabel"></span></div>
+<p id="insight"></p>
+</div>
+<p class="note">Each multiplier shows how many times faster the GPU was than one CPU thread. Both sides use double precision (64-bit numbers). The bar estimates the split from two separate timings. Neither includes writing a file. One millisecond (ms) is one thousandth of a second.</p>
+<p class="prompt"><strong>Try it.</strong> Switch from one million cases to 10,000. Does the calculation speedup change as much as the speedup including the copy?</p>
+<noscript><p>At one million cases, one CPU thread took 88.157 ms. The A100 took 0.153 ms for the calculation and 12.121 ms including the return copy. Enable JavaScript to change the comparison.</p></noscript>
+</section>
+<div class="two">
+<section>
+<h2>What did we actually calculate?</h2>
+<p>At each point we found two confinement times. One assumes 50 megawatts of outside heating. The other relies on heat from the helium nuclei produced by fusion.</p>
+<p>At 10 keV and a fuel density of 0.85 × 10²⁰ ions/m³, the model needs <strong>2.33 seconds</strong> with outside heat and <strong>3.55 seconds</strong> without it. Would 2.5 seconds be enough in both cases?</p>
+<a href="../#capstone">Reset the model and switch off the heater →</a>
+</section>
+<section>
+<h2>Did we get the same answers?</h2>
+<p>In a separate Tesla T4 check, all seven values in each of 121 cases agreed with the CPU and reference table within tolerance. The largest CPU–GPU difference in either confinement time was about <strong>1.15 × 10⁻¹⁴ seconds</strong>.</p>
+<p>That checks the arithmetic. The model describes a single instant. It cannot establish stable ignition or how much electricity a plant would produce.</p>
+<a href="../guide/capstone/">Follow the validation exercise →</a>
+</section>
+</div>
+<details>
+<summary>What if we use fewer digits?</summary>
+<p>At one million cases the A100 took 0.078 ms using single precision (FP32) and 0.153 ms using double precision (FP64). That’s about twice as fast on the same GPU. The much larger 1,133× speedup uses one CPU thread running FP64 as its baseline and changes both hardware and precision.</p>
+<p>The single-precision code also rearranges the arithmetic to avoid overflow. At one million cases, each GPU’s largest difference from the double-precision CPU for the assisted threshold was 2.59 microseconds. This comparison covered only that threshold. The benchmark did not time a single-precision return copy.</p>
+</details>
+<details>
+<summary>See the six measurements and download the data</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable measurement table">
+<table><caption>Median times in milliseconds. CPU and both double-precision GPU columns use FP64.</caption>
+<thead><tr><th>GPU</th><th>Cases</th><th>CPU<br>1 thread</th><th>GPU<br>math</th><th>GPU<br>math + copy</th><th>FP32<br>math</th><th>Max FP32 error<br>assisted (µs)</th></tr></thead>
+<tbody id="table"></tbody></table>
+</div>
+<p><a id="csv" download="atlas-fusion-benchmarks.csv">Download all measurements and speedups (CSV)</a></p>
+<p>We used a different cloud host for each GPU. The T4 host reported a 2.00 GHz Intel Xeon and the A100 host a 2.20 GHz Intel Xeon. Compare GPU times directly across hosts. Each speedup uses its own host’s single CPU thread. The original program computed ratios before rounding times to three decimals.</p>
+</details>
+<details>
+<summary>How to reproduce the experiment</summary>
+<p>These are recorded Google Colab results from a Tesla T4 and an A100-SXM4-40GB. Your browser only displays the measurements. We have no measured Quadro M4000 result for this test.</p>
+<p><a href="bench_dt_balance.cu" download>Download the CUDA benchmark source</a>. In a Linux environment with an NVIDIA GPU and a compatible CUDA compiler, run the following commands from the download directory. Use <code>sm_75</code> for the T4 or <code>sm_80</code> for the A100.</p>
+<pre>nvcc -O3 -Xcompiler -O3 -std=c++14 -arch=sm_80 bench_dt_balance.cu -o bench_dt_balance
+./bench_dt_balance</pre>
+<p>After one warm-up per test, the program takes the median of three CPU runs and five runs for each GPU timing. CUDA events time the GPU calculation (the kernel) and, separately, the kernel plus the copy of all seven doubles per case. The difference between medians estimates the extra time for returning results. Allocation, validation and CSV output fall outside those timings.</p>
+<p>The benchmark checks the assisted confinement time at every point against the CPU and rejects double-precision differences above 10⁻¹⁰ seconds. Use the <a href="../guide/capstone/">separate capstone kit</a> to compare all seven fields. Its T4 run with CUDA 13.0.88 took 6.200 seconds for one million cases including host checks and CSV output. That timing covers a different job.</p>
+</details>
+<footer class="row"><a href="../">← Fusion workbench</a><a href="../../">Project ATLAS</a></footer>
+</main>
+<script type="text/csv" id="measurements">gpu,points,cpu_1t_fp64_ms,gpu_fp64_kernel_ms,gpu_fp64_kernel_plus_copy_ms,gpu_fp32_kernel_ms,speedup_fp64_kernel,speedup_fp64_kernel_plus_copy,speedup_fp32_kernel_vs_cpu_fp64,max_assisted_fp32_error_s
+T4,10000,0.964,0.056,0.259,0.012,17.34,3.72,82.07,1.757e-06
+T4,1000000,82.864,4.293,17.315,0.408,19.30,4.79,203.34,2.590e-06
+T4,4000000,331.312,21.891,64.770,0.991,15.13,5.12,334.40,2.332e-06
+A100,10000,0.885,0.010,0.193,0.008,86.38,4.58,107.98,1.757e-06
+A100,1000000,88.157,0.153,12.121,0.078,577.79,7.27,1132.77,2.590e-06
+A100,4000000,352.447,0.666,47.651,0.315,529.52,7.40,1117.49,2.332e-06</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const csv = el('measurements').textContent.trim();
+const rows = csv.split(/\r?\n/).slice(1).map(line => line.split(','));
+el('csv').href = URL.createObjectURL(new Blob([csv+'\n'],{type:'text/csv'}));
+const count = n => Number(n).toLocaleString('en-US');
+for (const [device,points,cpu,kernel,total,single,,,,error] of rows) {
+  const tr=el('table').insertRow();
+  for(const value of [device,count(points),cpu,kernel,total,single,(error*1e6).toFixed(3)])
+    tr.insertCell().textContent=value;
+}
+function update() {
+  const choice = name => document.querySelector('input[name="'+name+'"]:checked').value;
+  const [gpu,n,cpu,math,total,,speed,withCopy] = rows.find(r=>r[0]===choice('gpu') && r[1]===choice('size'));
+  const share=100*math/total;
+  el('baseline').textContent='On the '+gpu+' computer, one CPU thread took '+cpu+' ms for '+count(n)+' cases.';
+  el('fast').textContent=speed+'×';
+  el('returned').textContent=withCopy+'×';
+  el('mathTime').textContent=math+' ms on the '+gpu;
+  el('totalTime').textContent=total+' ms including copy on the '+gpu;
+  el('compute').style.width=share+'%';
+  el('mathLabel').textContent='Calculation · '+math+' ms';
+  el('copyLabel').textContent='Extra time to return results · about '+(total-math).toFixed(3)+' ms';
+  el('insight').textContent='Returning '+count(n*7)+' numbers accounts for about '+(100-share).toFixed(0)+'% of the combined time. Each case returns seven values, including both confinement times.';
+}
+document.querySelectorAll('input').forEach(input=>input.addEventListener('change',update));
+update();
+</script>
+</body>
+</html>
