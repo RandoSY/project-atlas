@@ -816,6 +816,22 @@ jobs:
           assert corrected.read_bytes() == target.read_bytes()
           print('Teacher guide validated:', len(pdf.pages), 'pages;', target.stat().st_size, 'bytes')
           PY
+      - name: Check CIR native CPU reference
+        run: |
+          g++ -O2 -std=c++14 -x c++ web/atlas/fusion/cir.cu -o /tmp/cir-cpu
+          /tmp/cir-cpu --cpu --side 10 > /tmp/cir.csv
+          python3 - <<'PY'
+          import csv, math
+          with open('/tmp/cir.csv') as f: rows=list(csv.DictReader(f))
+          assert len(rows)==1000
+          for r in rows:
+              T,n,tau=map(float,(r['T_keV'],r['n_1e20_m3'],r['tau_s']))
+              W=3*n*1e20*830*T*1.602176634e-16/1e6
+              F=n*n*1e40/4*1.1e-22*(T/10)**(math.log(4.2/1.1)/math.log(2))*830*17.6*1.602176634e-13/1e6
+              expected=50+F*3.5/17.6-W/tau
+              assert abs(float(r['net_heating_MW'])-expected)<1e-8
+          print('CIR: 1000 native CPU cases independently checked')
+          PY
       - name: Render reconstructed Quick Start and enforce final local link audit
         run: |
           python3 - <<'PY'
@@ -999,9 +1015,9 @@ jobs:
               'atlas/handbook/v2.22.html': ('v2.22', 'Predictive BioMathematics', 'GULO', 'From Rocks to Genomes', 'Dating the tree of life'),
               'atlas/handbook/v2.21.html': ('v2.21', 'Engineering an Artificial Star'),
               'atlas/handbook/v2.20.html': ('v2.20', 'From Rocks to Genomes'),
-              'atlas/fusion/': ('Engineering an Artificial Star', 'Plant Intelligence Laboratory'),
-              'atlas/fusion/plant/': ('Plant Intelligence', 'Predictive supervision'),
-              'atlas/fusion/cuda/': ('One reactor. Thousands of possibilities.', 'CUDA'),
+              'atlas/fusion/': ('Engineering an Artificial Star', 'Does the predictor improve?'),
+              'atlas/fusion/plant/': ('Retired laboratory', 'CIR workbench'),
+              'atlas/fusion/cuda/': ('Retired laboratory', 'CIR workbench'),
               'atlas/handbook/v2.19.html': ('v2.19', 'Predictive BioMathematics', 'GULO'),
               'atlas/deep-time/': ('From Rocks to Genomes', 'Bayesian dating', 'Research-grade workflow'),
               'atlas/neurons-to-silicon/': ('From Neurons to Silicon and Back Again', 'GULO'),
