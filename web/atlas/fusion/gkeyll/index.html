@@ -51,6 +51,14 @@
 <section class="panel">
 <h2>A practical first research extension</h2>
 <p>Start with a documented, small plasma problem rather than a full tokamak calculation. Gkeyll's <a href="https://gkeyll.readthedocs.io/en/latest/quickstart.html">Quick Start guide</a> includes a Vlasov two-stream example: two populations moving through one another can develop an electric-field instability.</p>
+<div class="note"><strong>Follow the experiment, from input to evidence</strong><p style="margin:6px 0 0">The upstream repository includes a <a href="https://github.com/gkeyllorg/gkeyll/blob/572d2f7f92c55c2ccc8ba285b31a2687af7d974d/vlasov/luareg/rt_vlasov_twostream_1x1v_ser_p2.lua">version-pinned 1D position / 1D velocity Lua regression input</a>. Its settings and documented expectations are an especially approachable starting point:</p></div>
+<div class="figure-grid">
+<div class="track"><h3>1. Define the experiment</h3><div class="stage"><b>Two counter-streaming electron populations</b>Each drifts at four thermal velocities in opposite directions. Introduce a tiny density perturbation (0.00001), with a neutralizing ion background.</div></div>
+<div class="track fusion"><h3>2. Compute the evolution</h3><div class="stage"><b>64 position cells × 32 velocity cells</b>Gkeyll evolves the particle distributions and electromagnetic field. This is a coupled, time-dependent calculation.</div></div>
+<div class="track"><h3>3. Visualize the evidence</h3><div class="stage"><b>Plot particle distribution and field</b>Use Postgkyl to inspect the calculated distributions and electric-field diagnostics. The plots above illustrate what such outputs look like.</div></div>
+<div class="track fusion"><h3>4. Check a prediction</h3><div class="stage"><b>Growth rate: theory 0.2770 vs reported 0.2778</b>Both values are normalized to the electron plasma frequency. This is a difference of about 0.29% in the upstream input's documented benchmark, not an ATLAS test.</div></div>
+</div>
+<p class="fine">Version matters: the Quick Start figures above are from the documentation's example; the current regression file uses a revised filename and settings. Its reported comparison is a separate benchmark. Reproduce the selected version before claiming agreement with those figures.</p>
 <ol class="steps">
 <li><strong>Compute:</strong> follow the installation instructions and reproduce an existing small example on a CPU. Save the version, input file and output.</li>
 <li><strong>Investigate:</strong> plot the change in a documented diagnostic, such as electric-field energy, through time. State what it measures and compare with the documented example.</li>
