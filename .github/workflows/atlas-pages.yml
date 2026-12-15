@@ -1070,15 +1070,24 @@ jobs:
                       p.get_pixmap(matrix=fitz.Matrix(1.25,1.25),alpha=False).save(qa/f'{source.stem}-page-{i+1:02}.png')
               (out/source.name).write_bytes(source.read_bytes())
           class GalleryImages(HTMLParser):
-              def __init__(self): super().__init__();self.images=[]
+              def __init__(self):
+                  super().__init__();self.cards=[];self.active=None
               def handle_starttag(self,tag,attrs):
                   a=dict(attrs)
-                  if tag=='img':self.images.append(a)
+                  if tag=='article' and 'atlas-exhibit' in a.get('class','').split():
+                      self.active={'id':a.get('id',''), 'images':[]};self.cards.append(self.active)
+                  if tag=='img' and self.active is not None:self.active['images'].append(a)
+              def handle_endtag(self,tag):
+                  if tag=='article':self.active=None
           parser=GalleryImages();parser.feed((root/'exhibits/index.html').read_text())
-          covers=[a for a in parser.images if a.get('src','').startswith('../')]
+          # Only exhibit covers belong to this audit, not the shared navigation logo.
           # Empty alt is valid for decorative covers accompanied by the exhibit title.
-          assert len(covers)==36 and all('alt' in a and a.get('width') and a.get('height') for a in covers), 'Missing gallery image metadata'
-          print('Gallery image metadata checked:',len(covers),'local images')
+          assert len(parser.cards)==36, ('Expected 36 exhibit cards',len(parser.cards))
+          for card in parser.cards:
+              assert len(card['images'])==1, ('Expected one cover per exhibit',card)
+              image=card['images'][0]
+              assert image.get('src') and 'alt' in image and image.get('width') and image.get('height'), ('Missing gallery image metadata',card)
+          print('Gallery image metadata checked:',len(parser.cards),'exhibit covers')
           (out/'SOURCE_COMMIT.txt').write_text(os.environ['GITHUB_SHA']+'\n')
           (out/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in sorted(out.iterdir()) if p.is_file()))
           print('Release PDF bounds checked, QA images rendered, archive hashes recorded')
