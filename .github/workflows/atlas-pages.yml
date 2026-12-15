@@ -832,6 +832,32 @@ jobs:
               assert abs(float(r['net_heating_MW'])-expected)<1e-8
           print('CIR: 1000 native CPU cases independently checked')
           PY
+      - name: Render and verify Fusion CIR illustrated lab book
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from weasyprint import HTML
+          from pypdf import PdfReader
+          from urllib.parse import urljoin
+          import re, html
+          source = Path('web/atlas/fusion/guide/index.html')
+          target = Path('_site/atlas/fusion/guide/ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf')
+          target.parent.mkdir(parents=True, exist_ok=True)
+          public = 'https://randosy.github.io/project-atlas/atlas/fusion/guide/'
+          markup = source.read_text(encoding='utf-8')
+          markup = re.sub(r'(<a\\b[^>]*?\\bhref=")([^"]+)(")', lambda m: m[0] if m[2].startswith('#') else m[1]+html.escape(urljoin(public,html.unescape(m[2])),quote=True)+m[3], markup)
+          HTML(string=markup, base_url=source.resolve().as_uri()).write_pdf(str(target))
+          pdf = PdfReader(target)
+          texts = [p.extract_text() or '' for p in pdf.pages]
+          print('Fusion lab book pages:', len(texts), 'bytes:', target.stat().st_size)
+          for i, t in enumerate(texts): print(i+1, ' '.join(t.split())[:140])
+          assert len(texts) == 9, 'Unexpected pagination in Fusion lab book'
+          for i, marker in enumerate(('Artificial Star','What are we trying','Where does the energy','Your first five minutes','one variable at a time','from a number to a pattern','can a predictor get better','Compute with CUDA','Reference results')):
+              assert marker.casefold() in ' '.join(texts[i].split()).casefold(), (i+1, marker)
+          assert target.stat().st_size > 10000
+          assert any('/fusion/' in str(a.get_object().get('/A')) for p in pdf.pages for a in p.get('/Annots', [])), 'Missing live workbench links'
+          print('Validated Fusion CIR lab book: 9 pages, all chapter titles and links')
+          PY
       - name: Render reconstructed Quick Start and enforce final local link audit
         run: |
           python3 - <<'PY'
@@ -1015,7 +1041,8 @@ jobs:
               'atlas/handbook/v2.22.html': ('v2.22', 'Predictive BioMathematics', 'GULO', 'From Rocks to Genomes', 'Dating the tree of life'),
               'atlas/handbook/v2.21.html': ('v2.21', 'Engineering an Artificial Star'),
               'atlas/handbook/v2.20.html': ('v2.20', 'From Rocks to Genomes'),
-              'atlas/fusion/': ('Engineering an Artificial Star', 'Does the predictor improve?'),
+              'atlas/fusion/': ('Engineering an Artificial Star', 'Does the predictor improve?', 'Get Started'),
+              'atlas/fusion/guide/': ('Engineering an', 'Your first five minutes', 'ATLAS_Fusion_CIR_Lab_Book_v1.0.pdf'),
               'atlas/fusion/plant/': ('Retired laboratory', 'CIR workbench'),
               'atlas/fusion/cuda/': ('Retired laboratory', 'CIR workbench'),
               'atlas/handbook/v2.19.html': ('v2.19', 'Predictive BioMathematics', 'GULO'),
