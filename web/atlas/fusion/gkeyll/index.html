@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gkeyll — From Fusion Lessons to Scientific Research | Project ATLAS</title>
+<meta name="description" content="Explore Gkeyll, the PPPL plasma physics framework, and the analogy between open scientific resources in fusion and computational genomics.">
+<style>
+:root{color-scheme:light;--ink:#243c4a;--muted:#536b78;--line:#ccd6dc;--blue:#356c8c;--green:#477963;--bg:#edf1f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:20px clamp(16px,4vw,32px) 36px}h1,h2,h3{line-height:1.2;margin:0 0 10px}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.03em}h2{font-size:24px}h3{font-size:18px}p{margin:0 0 12px}a{color:#245e83}a:focus-visible{outline:3px solid #a46b32;outline-offset:3px}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.k,.small{font-size:13px;color:var(--muted)}.k{font-weight:700;letter-spacing:.08em}.panel{background:white;border:1px solid var(--line);border-radius:7px;padding:clamp(14px,3vw,22px);margin-bottom:12px}.lead{font-size:19px}.note{background:#f1f5f7;border-left:4px solid var(--blue);padding:12px 15px;margin:14px 0}.bridge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.track{border:1px solid var(--line);border-radius:6px;overflow:hidden}.track h3{padding:12px;background:#e4edf2;margin:0}.track.fusion h3{background:#e1ece5}.stage{padding:12px;border-bottom:1px solid var(--line)}.stage:last-child{border:0}.stage b{display:block}.stage small{color:var(--muted)}.shared{background:#e1ece5;border-left:4px solid var(--green);padding:12px 15px}.steps{padding-left:24px}li{margin:9px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{display:inline-block;border:1px solid #9cabb3;border-radius:4px;padding:9px 13px;text-decoration:none;font-weight:650}.primary{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{background:#245571}.fine{font-size:14px;color:var(--muted)}@media(max-width:560px){.bridge{grid-template-columns:1fr}.btn{width:100%;text-align:center}}
+</style>
+</head>
+<body><main>
+<nav class="top" aria-label="Project navigation"><span class="k">ATLAS / FUSION / RESEARCH EXTENSION</span><span><a href="../">Fusion workbench</a> · <a href="../../">ATLAS home</a></span></nav>
+<section class="panel">
+<h1>Gkeyll — from fusion lessons to scientific research</h1>
+<p class="lead">What makes energy confinement possible, and what makes it difficult? The ATLAS workbench lets us calculate how much confinement is needed. Gkeyll lets investigators explore the physics that can influence actual confinement.</p>
+<p>Pronounced “Jekyll,” <strong>Gkeyll</strong> is a computational plasma physics framework maintained by the Princeton Plasma Physics Laboratory (PPPL). It provides numerical models for charged particles, electromagnetic fields, plasma turbulence, and magnetic geometries. Its C-based core supports Lua experiment inputs, CPU parallelism, NVIDIA CUDA acceleration, and Python-based analysis and visualization.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/gkeyllorg/gkeyll">Explore Gkeyll on GitHub</a><a class="btn" href="https://gkeyll.readthedocs.io/en/latest/">Scientific documentation</a></div>
+</section>
+<section class="panel">
+<h2>The connection to computational genomics</h2>
+<p>ATLAS can move from a classroom exercise to independent inquiry because the scientific community makes sophisticated research infrastructure accessible. We need not recreate every database, algorithm or numerical solver ourselves.</p>
+<div class="bridge">
+<div class="track"><h3>Computational genomics</h3><div class="stage"><small>Accessible investigation</small><b>Compare DNA or protein sequences</b>Explore similarity and evolutionary conservation.</div><div class="stage"><small>Open scientific infrastructure</small><b>NCBI and sequence-analysis tools</b>Retrieve reference sequences and apply documented algorithms.</div><div class="stage"><small>Research question</small><b>What changed, and why?</b>Test a hypothesis against data, controls and alternative explanations.</div></div>
+<div class="track fusion"><h3>Computational plasma physics</h3><div class="stage"><small>Accessible investigation</small><b>Calculate plasma energy balance</b>Explore temperature, density and confinement.</div><div class="stage"><small>Open scientific infrastructure</small><b>Gkeyll and its numerical solvers</b>Run documented physical models to generate simulation data.</div><div class="stage"><small>Research question</small><b>How does plasma behavior change?</b>Test a hypothesis against benchmarks, convergence and physical evidence.</div></div>
+</div>
+<div class="shared"><strong>The shared idea:</strong> an independent investigator can ask a well-formed scientific question, make use of established scientific infrastructure, compute evidence, and evaluate the result. AI can help with understanding, coding and analysis; the evidence and verification remain essential.</div>
+<p class="fine" style="margin-top:12px">The analogy is about access to scientific infrastructure, not identical types of evidence. NCBI provides reference sequence records; Gkeyll solves numerical models and produces simulated data. A simulation is not a direct observation of a fusion reactor.</p>
+<div class="actions"><a class="btn" href="../../cuda-genomics/">ATLAS CUDA genomics exhibit</a><a class="btn" href="../../circuits-to-genomes/">Circuits to Genomes</a><a class="btn" href="https://www.ncbi.nlm.nih.gov/">NCBI</a></div>
+</section>
+<section class="panel">
+<h2>What changes when we use Gkeyll?</h2>
+<p>Our simplified ATLAS energy balance treats energy confinement time as an input and compares heating with losses. Gkeyll can model selected physical processes in space, velocity and time, including kinetic effects, plasma instabilities and turbulence. It is not an entire power plant simulator and does not automatically provide a validated confinement time for our workbench.</p>
+<p>For example, the Vlasov–Poisson and Vlasov–Maxwell solvers study the evolution of particle distributions and fields. Gyrokinetic solvers simplify aspects of rapidly rotating charged-particle motion in magnetized plasmas, allowing investigation of phenomena such as turbulence in fusion devices.</p>
+<div class="note"><strong>A useful distinction:</strong> our CUDA capstone evaluates many independent energy-balance cases. Gkeyll solves coupled equations whose values evolve throughout a spatial and velocity grid. Both use parallel computing, but the numerical workload and scientific interpretation are different.</div>
+</section>
+<section class="panel">
+<h2>A practical first research extension</h2>
+<p>Start with a documented, small plasma problem rather than a full tokamak calculation. Gkeyll's repository README includes a Vlasov two-stream example: two populations moving through one another can develop an electric-field instability.</p>
+<ol class="steps">
+<li><strong>Compute:</strong> follow the installation instructions and reproduce an existing small example on a CPU. Save the version, input file and output.</li>
+<li><strong>Investigate:</strong> plot the change in a documented diagnostic, such as electric-field energy, through time. State what it measures and compare with the documented example.</li>
+<li><strong>Refine:</strong> repeat with a finer grid and check whether the results converge; test the CPU/GPU agreement within an appropriate numerical tolerance if a compatible CUDA build is available.</li>
+<li><strong>Publish:</strong> record the question, inputs, code revision, hardware, results, limitations and interpretation. Distinguish numerical verification from experimental validation.</li>
+</ol>
+<div class="note"><strong>For the ATLAS Quadro M4000:</strong> NVIDIA identifies this Maxwell GPU as compute capability 5.2 (<code>sm_52</code>). Use a compatible CUDA 12.x toolkit rather than CUDA 13, which removed support for compiling for Maxwell. A Gkeyll build and its dependencies must still be tested on that specific hardware. Start with a CPU build; no Gkeyll benchmark has yet been run by ATLAS.</div>
+<p class="fine"><a href="https://developer.nvidia.com/cuda/gpus/legacy">NVIDIA legacy GPU capabilities</a> · <a href="https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html">CUDA 13 release notes</a></p>
+</section>
+<section class="panel">
+<h2>Primary sources</h2>
+<ul><li><a href="https://github.com/gkeyllorg/gkeyll/blob/main/README.md">Gkeyll repository README</a> — project scope, solvers, installation and example input files.</li><li><a href="https://gkeyll.readthedocs.io/en/latest/">Gkeyll documentation</a> — mathematical models and computational workflow.</li><li><a href="https://researchcomputing.princeton.edu/services/research-software-engineering/rse-projects">Princeton Research Computing</a> — Gkeyll research software engineering project.</li></ul>
+<p class="fine">This optional research extension is a reference and proposed investigation, not an integrated Gkeyll installation, validated fusion model or published result. Gkeyll is an external project; no institutional affiliation or endorsement is implied.</p>
+<div class="actions"><a class="btn primary" href="../#capstone">Return to the CUDA capstone</a><a class="btn" href="../benchmarks/">Compare ATLAS GPU benchmarks</a></div>
+</section>
+</main></body></html>
