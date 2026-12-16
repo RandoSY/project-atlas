@@ -1,5 +1,44 @@
 # Project Atlas
 
+[**Open the ATLAS exhibits**](https://randosy.github.io/project-atlas/atlas/) · [Browse the handbook](https://randosy.github.io/project-atlas/atlas/handbook/)
+
+Hands-on STEM investigations for teachers, families and independent learners. Start with a prediction, collect evidence, then decide whether the result is good enough for the job.
+
+## Can a robot be consistent and still be wrong?
+
+**A ten-minute classroom activity • No robot required**
+
+A delivery robot has to stop within 2 cm of a line 100 cm from its starting point. Which robot would you send? These are sample stopping distances in centimeters.
+
+| Robot | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 94 | 95 | 96 | 95 | 95 |
+| B | 96 | 102 | 100 | 104 | 98 |
+
+1. Vote before calculating. What matters most for a successful delivery?
+2. Count the stops from 98 through 102 cm, including both endpoints. Then compare the averages.
+3. You can adjust one robot to travel 5 cm farther on every run. Which one would you change? Predict the next five stops.
+
+<details>
+<summary><strong>Teacher notes and a follow-up experiment</strong></summary>
+
+A averages 95 cm and misses every time. B averages 100 cm and succeeds three times out of five. For the next delivery with no adjustments, B has the better record.
+
+A is more consistent. If the adjustment adds exactly 5 cm, its recorded distances would become 99, 100, 101, 100 and 100 cm. All five would qualify. That prediction depends on the robot behaving the same way after adjustment.
+
+With a real robot, mark the start and target with tape. Measure from the same point on the chassis each time. Run five fresh trials after calibration. Does the fix still work on a different floor?
+
+</details>
+
+[Try the Robot Mathematics and Motion Lab](https://randosy.github.io/project-atlas/atlas/cutebot-scientific-lab/) · [Share this activity](https://github.com/RandoSY/project-atlas#can-a-robot-be-consistent-and-still-be-wrong)
+
+## More questions to investigate
+
+- [How much can you trust a measurement?](https://randosy.github.io/project-atlas/atlas/instruments/) Explore low-cost instruments and experiments.
+- [What can we learn by comparing proteins?](https://randosy.github.io/project-atlas/atlas/catalase-fem/open-lab/) Explore the Catalase Open Lab.
+
+## About Project Atlas
+
 **Front door to the Rando Young Intellectual Estate**
 
 Project Atlas is the authoritative public map for this body of work in physical computing, science and engineering education, measurement, robotics, human performance, embedded tools, and AI-assisted laboratories.
