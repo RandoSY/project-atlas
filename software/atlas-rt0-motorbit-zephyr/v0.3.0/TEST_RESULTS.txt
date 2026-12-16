@@ -1,0 +1,22 @@
+current
+ID 4 cmd 8 x 0 y 100 heading 900
+ID 5 cmd 12 x 0 y 100 heading 0
+ID 6 cmd 8 x 100 y 100 heading 0
+ID 7 cmd 12 x 100 y 100 heading 2700
+ID 8 cmd 8 x 100 y 0 heading 2700
+ID 9 cmd 12 x 100 y 0 heading 1800
+ID 10 cmd 8 x 0 y 0 heading 1800
+ID 11 cmd 12 x 0 y 0 heading 900
+PASS portable engine, square, interlocks, compass math
+
+reference
+ID 4 cmd 8 x 0 y 100 heading 900
+ID 5 cmd 12 x 0 y 100 heading 0
+ID 6 cmd 8 x 100 y 100 heading 0
+ID 7 cmd 12 x 100 y 100 heading 2700
+ID 8 cmd 8 x 100 y 0 heading 2700
+ID 9 cmd 12 x 100 y 0 heading 1800
+ID 10 cmd 8 x 0 y 0 heading 1800
+ID 11 cmd 12 x 0 y 0 heading 900
+
+PASS 8/8 replies match reference for command, ID, X, Y and heading.

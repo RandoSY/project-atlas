@@ -1,0 +1,13 @@
+&led_matrix { status = "disabled"; };
+&pinctrl {
+ atlas_drive: atlas_drive { group1 { psels = <NRF_PSEL(PWM_OUT0,0,3)>, <NRF_PSEL(PWM_OUT1,0,4)>; }; };
+ atlas_audio: atlas_audio { group1 { psels = <NRF_PSEL(PWM_OUT0,0,2)>; }; };
+ atlas_pen: atlas_pen { group1 { psels = <NRF_PSEL(PWM_OUT0,0,9)>; }; };
+ atlas_bus: atlas_bus { group1 { psels = <NRF_PSEL(TWIM_SCL,0,26)>, <NRF_PSEL(TWIM_SDA,1,0)>; bias-pull-up; }; };
+};
+&pwm1 { status="okay"; pinctrl-0=<&atlas_drive>; pinctrl-names="default"; };
+&pwm2 { status="okay"; pinctrl-0=<&atlas_audio>; pinctrl-names="default"; };
+&pwm3 { status="okay"; pinctrl-0=<&atlas_pen>; pinctrl-names="default"; };
+&i2c1 { compatible="nordic,nrf-twim"; status="okay"; clock-frequency=<100000>; pinctrl-0=<&atlas_bus>; pinctrl-names="default"; };
+// Edge P8 and P9 share the NFC pads. Select GPIO mode for the Motor:bit.
+&uicr { nfct-pins-as-gpios; };
