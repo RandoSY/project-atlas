@@ -120,6 +120,15 @@ def install_navigation(site):
         rel = page.relative_to(atlas).as_posix()
         prefix = '../' * (len(page.relative_to(atlas).parts)-1) or './'
         source = page.read_text(encoding='utf-8')
+        # Repair published links while preserving the historical source editions.
+        if rel.startswith('handbook/index_v') and rel.endswith('_archive.html'):
+            repo = 'https://github.com/RandoSY/nugget-physical-computing/'
+            for kind, path in [('blob','docs/TEACHERS_GUIDE.md'), ('tree','evolution/four-mode-led-patterns')]:
+                branch = repo + kind + '/main/'
+                source = source.replace(branch + path, branch + 'msp430g2553-learning-labs/' + path)
+        if rel in ('circuits-to-genomes/monograph/index.html','circuits-to-genomes/papers/01/index.html'):
+            source = source.replace('https://github.com/RandoSY/architectural-economy)',
+                                    'https://github.com/RandoSY/circuits-to-genomes/tree/main/papers/01-architectural-economy')
         parsed = NavigationMarkup(source)
         assert parsed.body_end is not None and parsed.head_close is not None, f'Incomplete HTML: {rel}'
         expected = [prefix+d for _,d in MENU+GALLERIES]
