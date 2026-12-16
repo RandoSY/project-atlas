@@ -101,6 +101,16 @@ jobs:
               new = re.sub(r'(?<![\w/.-])/atlas(?=/|["\x27])', lambda m: base + m[0], old)
               # Existing fully qualified Atlas links are migrated as well.
               new = new.replace(origin + '/atlas/', base + '/atlas/')
+              rel = p.relative_to(out / 'atlas').as_posix()
+              if p.suffix == '.html':
+                  new = new.replace('https://docs.nvidia.com/cuda/cuda-c-programming-guide/',
+                                    'https://docs.nvidia.com/cuda/cuda-programming-guide/')
+              # Repair published links while preserving the historical source editions.
+              if rel.startswith('handbook/index_v') and rel.endswith('_archive.html'):
+                  repo = 'https://github.com/RandoSY/nugget-physical-computing/'
+                  for kind, path in [('blob','docs/TEACHERS_GUIDE.md'), ('tree','evolution/four-mode-led-patterns')]:
+                      branch = repo + kind + '/main/'
+                      new = new.replace(branch + path, branch + 'msp430g2553-learning-labs/' + path)
               # Calculus is a separate website; do not deploy or overwrite it.
               new = re.sub(r'(?<![\w/.-])/calculus(?=/|["\x27])', lambda m: origin + m[0], new)
               if new != old:
