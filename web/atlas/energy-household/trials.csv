@@ -1,0 +1,7 @@
+pair,order,trial_id,mode,time_s,distance_m,payload_g,surface,completed,energy_Wh,control_Wh,meter_resolution_Wh,light_lux,indoor_C,room_C,notes
+1,,1A,A,,,,,,,,,,,,
+1,,1B,B,,,,,,,,,,,,
+2,,2A,A,,,,,,,,,,,,
+2,,2B,B,,,,,,,,,,,,
+3,,3A,A,,,,,,,,,,,,
+3,,3B,B,,,,,,,,,,,,

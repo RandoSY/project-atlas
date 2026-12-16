@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Energy Household · Project ATLAS</title>
+<meta name="description" content="Balance heating, lighting, solar generation and travel in one day. Test a solar tracker and AA robots with real meter data.">
+<link rel="stylesheet" href="lab.css"><script defer src="lab.js"></script><script defer src="guide.js"></script></head>
+<body><main>
+<header class="hero"><div><a href="../exhibits/#human">← Applied Science</a> &nbsp; / &nbsp; Level IV · Apply
+<h1>The Energy Household</h1>
+<p>Which saves more energy, an hour of lighting or two miles of driving? Predict first. Try both.</p></div>
+<img src="cover.svg" width="900" height="480" alt="A solar tracker beside a house with rooftop panels and a car"></header>
+<nav aria-label="Household laboratory"><a href="#day">Household</a><a href="#bench">Meter bench</a><a href="#lessons">12 investigations</a><a href="#method">Model &amp; sources</a></nav>
+<section id="day">
+<div class="bar"><h2>One day at home</h2><div><button id="save">Set baseline</button> <button id="reset">Reset</button> <button id="csv">Export day ↓</button></div></div>
+<div class="columns">
+<form id="settings"><fieldset><legend>01 &nbsp; Transportation</legend>
+<label>Car<select id="car"><option>Gasoline</option><option>Hybrid</option><option>Electric</option></select></label>
+<div id="travel"></div>
+<label id="when" hidden>Plug in<select id="plug"><option value="18">6 pm · home</option><option value="10">10 am · home</option></select></label></fieldset>
+<fieldset><legend>02 &nbsp; Heat &amp; lighting</legend><div id="climate"></div></fieldset>
+<fieldset><legend>03 &nbsp; Solar &amp; prices</legend><div id="power"></div></fieldset></form>
+<div><div id="values" aria-live="polite"></div>
+<article><h3>Where the energy goes <small>kWh / day</small></h3><div id="bars"></div>
+<p class="note" id="compare"></p></article>
+<article><h3>When the house draws power</h3>
+<div class="key">● Total electrical demand <b>● Solar output</b></div>
+<svg id="plot" viewBox="0 0 560 160" role="img" aria-label="Hourly demand and solar production in kilowatt-hours. Use the hour slider for exact readings."></svg>
+<label class="hour">Hour <input type="range" id="hour" min="0" max="23" value="12"><output id="clock"></output></label><p id="reading"></p>
+<small id="balance"></small></article></div></div>
+<p class="hint">Start with 30 miles and 5 hours of light. Try 28 miles, then reset and try 4 hours. The baseline stays fixed until you replace it. All figures here are modeled. <a href="#method">Read the assumptions</a>.</p></section>
+<section id="bench" hidden><h2>Bring the machines to the table</h2>
+<p>Use a solar house, an optional Keyestudio tracking panel and any small AA robot. Each experiment has its own energy boundary. Keep the circuits independent. Compare their numbers on this page.</p>
+<div class="pair"><article><h3>01 &nbsp; Does tracking pay?</h3><p>Enter equal-duration readings in Wh. A fixed panel and tracking panel must face the same light sequence. Meter controller power separately from gross output.</p>
+<div id="solar"></div><p class="note" id="gain"></p><small>Example values to start. If the output meter already includes control losses, enter zero control energy to avoid double counting.</small></article>
+<article><h3>02 &nbsp; Race the errands</h3><p>Mark home, school and store with tape. The distances below are an example. Use the same payload for both runs.</p>
+<svg viewBox="0 0 380 136" role="img" aria-label="Home to school is 3 metres. School to store is 5. Store to home is 4.">
+<path d="M60 102L60 23L300 102Z" fill="#eff6eb" stroke="#277168" stroke-width="5" stroke-dasharray="7 4"/>
+<g fill="#15444b" font-size="14" font-family="sans-serif"><text x="75" y="20">School</text><text x="20" y="68">3 m</text><text x="201" y="57">5 m</text><text x="167" y="123">4 m</text><text x="35" y="126">Home</text><text x="310" y="107">Store</text></g>
+<g fill="#d26339"><circle cx="60" cy="102" r="8"/><circle cx="60" cy="23" r="8"/><circle cx="300" cy="102" r="8"/></g></svg>
+<div id="route"></div><p class="note" id="result"></p><small>Separate errands return home twice. The loop visits both stops before returning. Count completed runs only and report failures.</small></article></div>
+<article><h3>03 &nbsp; Convert readings into watt-hours</h3>
+<p>Paste a trace or open a CSV with elapsed seconds, volts and amperes in that order. The example represents a ten-second motor run. Use positive current for consumption or generation measured separately. Convert mA to A by dividing by 1,000.</p>
+<input type="file" id="file" accept=".csv,text/csv"><textarea rows="6" aria-label="Meter data in seconds volts amps" id="trace">seconds,volts,amps
+0,5.9,0.2
+5,5.8,0.4
+10,5.8,0.2</textarea>
+<button id="integrate">Calculate Wh</button> <button id="record">Save trial ↓</button> <strong id="energy" role="status"></strong>
+<p>Copy the Wh result into the matching field above. Record the run ID, surface, payload and conditions on the <a href="trials.csv" download>trial sheet</a>. All processing stays in this browser. Save data before leaving.</p></article>
+<details open><summary>Physical setup and measurement limits</summary>
+<ol><li>Use the supplied low-voltage power arrangements. With power off, insert a compatible, rated inline DC energy meter between supply and load following its polarity markings. The meter must accommodate starting current. Never bridge a battery with a current input. No household wiring, direct solar-to-cell connections or charging disposable AAs.</li>
+<li>Measure the whole robot at its battery output, including idle time. Secure the meter and keep its mass constant. Check zero, compare a steady load against a second meter, and note resolution. A USB meter downstream of a converter measures only that branch.</li>
+<li>For the house, switch one load at a time and subtract idle energy over the same interval. Use a sealed bottle of warm water as the heat source, away from electronics. Use a second thermometer for room temperature.</li>
+<li>On the tracker, measure electricity delivered to a compatible load and the separate controller supply. Do not join the house and tracker power rails. Use the manufacturer's instructions for your exact board revision.</li>
+<li>For changing loads, prefer a meter that integrates energy. For sampled data, double the sampling rate and repeat until the answer is stable. Sparse readings can miss motor starts. Repeat each comparison at least three times.</li></ol></details></section>
+<section id="lessons" hidden><div class="bar"><h2>Twelve investigations</h2><button id="print">Print field guide</button></div>
+<p>Begin with a prediction. Change one thing, record the evidence and state what would change your mind. Use the browser for the budget, then compare real machines on the bench. Allow one class period for each physical investigation.</p>
+<div id="labs"></div>
+<article><h3>Capstone · A family asks for help</h3><p>Cut the operating cost of one day by 30% without dropping a destination, reducing the occupied temperature below 20 °C or providing less than four hours of evening light. Assume a 28-mile minimum itinerary. Keep weather, prices and other appliances fixed. The family can spend $500 now.</p>
+<p>For this exercise, combining errands is free, efficient lamps cost $40 and draft sealing costs $350 and reduces heat loss by 20%. These are classroom assumptions. Price any additional change with evidence or list it as a future option. Do not assume a free new car or solar installation.</p>
+<p>Submit both hourly files, a map, at least three paired measurements and a brief recommendation. Test a second day with half as much sunshine. If the goal is infeasible, show the shortfall and propose one defensible change to the constraints.</p>
+<p><strong>Assessment · 12 points.</strong> Award 0 for missing, 1 for partial or 2 for reproducible evidence in each area: baseline, energy balance, fair comparison, uncertainty, service constraints and transferable recommendation. Ask another team to reproduce the decision.</p></article></section>
+<section id="method" hidden><h2>What the model counts</h2>
+<article><h3>Energy at the household boundary</h3>
+<p>Each bar is a day of energy supplied to a use. Purchased energy counts grid imports plus the energy content of gasoline. The electric car appears once, at the wall. On-site solar offsets simultaneous demand. Surplus leaves without payment. There is no battery in the base model.</p>
+<p><b>Gasoline or hybrid</b> · miles ÷ mpg × 33.7 kWh per gallon. The electric option uses miles × wall kWh per mile, including charging loss. A 7.2 kW charger starts at the selected hour and continues until replenished, wrapping past midnight in a repeating day. Assume the car is available then. The chart excludes gasoline.</p>
+<p><b>Heating</b> · heat loss in W/°C × positive indoor–outdoor difference × 24 ÷ 1,000 ÷ heating coefficient of performance (COP). COP 1 represents electric resistance. COP 3 delivers three units of heat per unit of electricity. Constant temperatures and COP approximate a heating day. Cooling, internal gains, thermal lag and equipment limits are omitted.</p>
+<p><b>Lighting</b> · total watts × hours ÷ 1,000 from 18:00. Other use is spread evenly. Solar yield equals array kW × equivalent full-sun hours, distributed over twelve daylight hours using a normalized sine curve. Hourly matching can overstate direct solar use within an hour.</p>
+<p><b>Cost</b> · grid kWh × electricity rate + gallons × fuel price. Rates are examples. Fixed charges, construction, upstream energy and emissions are outside this comparison. A dollar saving and a kWh saving answer different questions.</p></article>
+<article><h3>What to trust</h3><p>The bench integrates adjacent powers using (P₁ + P₂) ÷ 2 × elapsed seconds ÷ 3,600. Check with 5 V × 0.2 A for 3,600 s = 1 Wh. Robot Wh/m and panel Wh describe the apparatus. Never scale them directly into automobile mileage or household production.</p>
+<p><a href="https://www.energy.gov/cmei/vehicles/articles/fotw-1373-december-16-2024-efficiency-evs-model-year-2024-ranges-53-140-mpge">US Department of Energy · gasoline equivalence</a> · <a href="https://docs.keyestudio.com/projects/KS4027-KS4028/en/latest/">Keyestudio · solar house</a> · <a href="https://docs.keyestudio.com/projects/KS0530/en/latest/">Keyestudio · Arduino solar tracker</a></p></article></section>
+<footer><a href="../handbook/#energy-household">Handbook · p. 36</a> · <a href="../handbook/#s6">Nothing Is Free</a> · <a href="../feedback-lab/">Feedback</a> · <a href="../cutebot-scientific-lab/">Robot motion</a> · <a href="../fusion/">Fusion</a> · <a href="../minimal-computation-lab/">Next · Reaction time →</a></footer></main></body></html>

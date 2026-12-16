@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="Sunlight reaches a tracking array and rooftop panels. A small car returns to a lit house.">
+<defs><pattern id="cells" width="34" height="25" patternUnits="userSpaceOnUse"><rect width="34" height="25" fill="#17475f" stroke="#8ad3d2" stroke-width="2"/><path d="M17 1V24" stroke="#558ca9"/></pattern><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#82c9c9"/><stop offset="1" stop-color="#ffedbb"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H900V480H0z"/>
+<circle cx="177" cy="105" r="72" fill="#fff3b9"/><circle cx="177" cy="105" r="56" fill="#ffbc49"/>
+<path d="M245 132L430 179M206 180L242 256M147 187L124 264" stroke="#fff8d9" stroke-width="6" stroke-dasharray="12 9"/>
+<path d="M0 274Q142 174 378 287T900 208V480H0" fill="#6fa597"/><path d="M0 308Q253 232 510 315T900 278V480H0" fill="#34776b"/>
+<g stroke="#183e47" stroke-width="6" stroke-linejoin="round"><path d="M366 335V196L464 93H694L804 204V335Z" fill="#fffcdf"/><path d="M366 335V197H605V335" fill="#edb678"/><path d="M338 205L447 81H700L805 201H781L690 104L607 205Z" fill="#a75541"/><path d="M378 190L456 99H652L579 190Z" fill="url(#cells)"/>
+<path d="M398 242H492V298H398ZM645 222H756V290H645Z" fill="#ffcf55"/><path d="M445 242V298M398 270H492M701 222V290M645 256H756"/><path d="M522 335V235H579V335" fill="#317e81"/><circle cx="565" cy="286" r="5" fill="#fff"/>
+<path d="M183 348V281M136 348H235" stroke-width="13"/><path d="M67 218L272 264L295 318L91 272Z" fill="url(#cells)"/>
+</g><path d="M0 381H900V480H0" fill="#234653"/><path d="M0 449H900" stroke="#fff4bb" stroke-width="6" stroke-dasharray="44 32"/>
+<g stroke="#163940" stroke-width="6"><path fill="#ef774e" d="M338 408V375L388 360L427 316H517L566 362L607 374V408Z"/><path d="M404 360L436 328H509L545 360ZM475 328V360" fill="#d8f0e9"/><circle cx="394" cy="406" r="25" fill="#b3ccc9" stroke-width="15"/><circle cx="555" cy="406" r="25" fill="#b3ccc9" stroke-width="15"/></g></svg>
