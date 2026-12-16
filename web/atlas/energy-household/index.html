@@ -6,7 +6,7 @@
 <header class="hero"><div><a href="../exhibits/#human">← Applied Science</a> &nbsp; / &nbsp; Level IV · Apply
 <h1>The Energy Household</h1>
 <p>Which saves more energy, an hour of lighting or two miles of driving? Predict first. Try both.</p></div>
-<img src="cover.svg" width="900" height="480" alt="A solar tracker beside a house with rooftop panels and a car"></header>
+<img src="house.webp" width="1672" height="941" alt="Illustration of a tracking panel, micro:bit house and small robot car"></header>
 <nav aria-label="Household laboratory"><a href="#day">Household</a><a href="#robot">Robot routes</a><a href="#bench">Meter bench</a><a href="#lessons">12 investigations</a><a href="#method">Model &amp; sources</a></nav>
 <section id="day">
 <div class="bar"><h2>One day at home</h2><div><button id="save">Set baseline</button> <button id="reset">Reset</button> <button id="csv">Export day ↓</button></div></div>
@@ -25,7 +25,7 @@
 <svg id="plot" viewBox="0 0 560 160" role="img" aria-label="Hourly demand and solar production in kilowatt-hours. Use the hour slider for exact readings."></svg>
 <label class="hour">Hour <input type="range" id="hour" min="0" max="23" value="12"><output id="clock"></output></label><p id="reading"></p>
 <small id="balance"></small></article></div></div>
-<p class="hint">Start with 30 miles and 5 hours of light. Try 28 miles, then reset and try 4 hours. The baseline stays fixed until you replace it. All figures here are modeled. <a href="#method">Read the assumptions</a>.</p></section>
+<p class="hint">Start with 30 miles and 5 hours of light. Try 28 miles, then reset and try 4 hours. The baseline stays fixed until you replace it. All figures here are modeled. <a href="#method">See the kits and assumptions</a>.</p></section>
 <section id="robot" hidden>
 <div class="bar"><h2>Robot route rehearsal</h2><button id="commands">Export both programs ↓</button></div>
 <div class="columns">
@@ -45,16 +45,16 @@
 <p id="progress" class="note"></p>
 <button id="run">Run at 5×</button> <button id="step">Next command</button> <button id="rewind">Restart</button>
 <p id="program"></p></article></div>
-<details open><summary>From the screen to the floor</summary><ol>
+<div class="pair"><figure><a href="robot.webp"><img src="robot.webp" width="1672" height="941" alt="Twin drive motors on an AA robot with a caster wheel"></a><figcaption>Two independent wheels let the robot pivot. Test the turn on your own floor.</figcaption></figure><details open><summary>From the screen to the floor</summary><ol>
 <li>Choose a clear, level floor. Mark a right angle at home. Measure the two short legs and check the diagonal. Leave room beyond the marks. Use the robot’s axle midpoint as its position.</li>
 <li>Measure the time for a straight metre and for one complete pivot at the chosen drive setting. Use distance ÷ seconds and 360 ÷ seconds. Enter average battery power from separate driving, pivot and waiting trials. Initial values are examples.</li>
 <li>At home face school. Translate the exported rows into your controller’s drive, turn and wait blocks. Use distance or time for each movement, never both. Left and right refer to the robot. The CSV is a plan for translation, not executable firmware. A steering car needs a measured turning arc instead of pivot turns.</li>
-<li>Check one leg at a time, then run both programs. Stop the meter on arrival home. A miss of more than one robot length counts as a failed visit. Record the miss and retry. Compare the predictions with <a href="#bench">meter readings</a> using actual distances. The animation does not command a device.</li></ol></details></section>
+<li>Check one leg at a time, then run both programs. Stop the meter on arrival home. A miss of more than one robot length counts as a failed visit. Record the miss and retry. Compare the predictions with <a href="#bench">meter readings</a> using actual distances. The animation does not command a device.</li></ol></details></div></section>
 <section id="bench" hidden><h2>Bring the machines to the table</h2>
 <p>Use a solar house, an optional Keyestudio tracking panel and any small AA robot. Each experiment has its own energy boundary. Keep the circuits independent. Compare their numbers on this page.</p>
-<div class="pair"><article><h3>01 &nbsp; Does tracking pay?</h3><p>Enter equal-duration readings in Wh. A fixed panel and tracking panel must face the same light sequence. Meter controller power separately from gross output.</p>
+<div class="pair"><article><h3>01 &nbsp; Does tracking pay?</h3><figure><a href="tracker.webp"><img src="tracker.webp" width="1672" height="941" alt="Motorized and stationary panel mounts, controller and meter"></a><figcaption>Compare these two mounting methods in the same spot, one at a time. Keep the lamp distance fixed.</figcaption></figure><p>Enter equal-duration readings in Wh. A fixed panel and tracking panel must face the same light sequence. Meter controller power separately from gross output.</p>
 <div id="solar"></div><p class="note" id="gain"></p><small>Example values to start. If the output meter already includes control losses, enter zero control energy to avoid double counting.</small></article>
-<article><h3>02 &nbsp; Race the errands</h3><p><a href="#robot">Rehearse the routes</a>, then mark home, school and store with tape. The distances below are an example. Use the same payload for both runs.</p>
+<article><h3>02 &nbsp; Race the errands</h3><figure><a href="robot.webp"><img src="robot.webp" width="1672" height="941" alt="A battery robot facing a school and a shop on a triangular track"></a><figcaption>Mark both stops. Choose one point on the chassis to judge arrival every time.</figcaption></figure><p><a href="#robot">Rehearse the routes</a>, then mark home, school and store with tape. The distances below are an example. Use the same payload for both runs.</p>
 <svg viewBox="0 0 380 136" role="img" aria-label="Home to school is 3 metres. School to store is 5. Store to home is 4.">
 <path d="M60 102L60 23L300 102Z" fill="#eff6eb" stroke="#277168" stroke-width="5" stroke-dasharray="7 4"/>
 <g fill="#15444b" font-size="14" font-family="sans-serif"><text x="75" y="20">School</text><text x="20" y="68">3 m</text><text x="201" y="57">5 m</text><text x="167" y="123">4 m</text><text x="35" y="126">Home</text><text x="310" y="107">Store</text></g>
@@ -76,12 +76,15 @@
 <li>For changing loads, prefer a meter that integrates energy. For sampled data, double the sampling rate and repeat until the answer is stable. Sparse readings can miss motor starts. Repeat each comparison at least three times.</li></ol></details></section>
 <section id="lessons" hidden><div class="bar"><h2>Twelve investigations</h2><button id="print">Print field guide</button></div>
 <p>Begin with a prediction. Change one thing, record the evidence and state what would change your mind. Use the browser for the budget, then compare real machines on the bench. Allow one class period for each physical investigation.</p>
-<div id="labs"></div>
+<div class="plates"><figure><img src="house.webp" width="1672" height="941" alt="Tabletop house with solar supply and robot"><figcaption>01–05 · Heat, light and feedback</figcaption></figure><figure><img src="tracker.webp" width="1672" height="941" alt="Two panel mounts"><figcaption>06 · Solar collection</figcaption></figure><figure><img src="robot.webp" width="1672" height="941" alt="Small robot on a taped route"><figcaption>07–12 · Travel and decisions</figcaption></figure></div><div id="labs"></div>
 <article><h3>Capstone · A family asks for help</h3><p>Cut the operating cost of one day by 30% without dropping a destination, reducing the occupied temperature below 20 °C or providing less than four hours of evening light. Assume a 28-mile minimum itinerary. Keep weather, prices and other appliances fixed. The family can spend $500 now.</p>
 <p>For this exercise, combining errands is free, efficient lamps cost $40 and draft sealing costs $350 and reduces heat loss by 20%. These are classroom assumptions. Price any additional change with evidence or list it as a future option. Do not assume a free new car or solar installation.</p>
 <p>Submit both hourly files, a map, at least three paired measurements and a brief recommendation. Test a second day with half as much sunshine. If the goal is infeasible, show the shortfall and propose one defensible change to the constraints.</p>
 <p><strong>Assessment · 12 points.</strong> Award 0 for missing, 1 for partial or 2 for reproducible evidence in each area: baseline, energy balance, fair comparison, uncertainty, service constraints and transferable recommendation. Ask another team to reproduce the decision.</p></article></section>
-<section id="method" hidden><h2>What the model counts</h2>
+<section id="method" hidden><h2>Choose equipment by the question</h2>
+<article class="pair"><figure><a href="house.webp"><img src="house.webp" width="1672" height="941" alt="Three independent stations for measuring electricity"></a><figcaption>Left to right · tracker, house and AA robot. These AI-assisted illustrations show possible arrangements. Follow your kit manual for wiring and battery orientation.</figcaption></figure>
+<div><h3>Use what you have</h3><p><b>House.</b> A small enclosure, thermometer and controllable light cover the first trials. Look for a fan or movable window for feedback. See the <a href="https://www.keyestudio.com/products/keyestudio-smart-home-kit-for-microbit-without-micro-bit-board-759">Keyestudio solar house</a> or the <a href="https://www.ebay.com/itm/366859611794">Holasmart micro:bit V1/V2 listing</a>. Check for the board, batteries and solar equipment separately.</p><p><b>Tracker.</b> A fixed panel is enough for tilt trials. The <a href="https://docs.keyestudio.com/projects/KS0530/en/latest/">KS0530 Arduino guide</a> illustrates automated tracking.</p><p><b>Robot.</b> Use a battery car that can drive and pivot. Timed motion works if you first measure its speed and turning rate.</p><small>Also see the <a href="https://szkeyes.en.alibaba.com/">Shenzhen Keyes supplier catalog</a>. Listings change. Match the model number and manual before choosing hardware.</small></div></article>
+<h2>What the model counts</h2>
 <article><h3>Energy at the household boundary</h3>
 <p>Each bar is a day of energy supplied to a use. Purchased energy counts grid imports plus the energy content of gasoline. The electric car appears once, at the wall. On-site solar offsets simultaneous demand. Surplus leaves without payment. There is no battery in the base model.</p>
 <p><b>Gasoline or hybrid</b> · miles ÷ mpg × 33.7 kWh per gallon. The electric option uses miles × wall kWh per mile, including charging loss. A 7.2 kW charger starts at the selected hour and continues until replenished, wrapping past midnight in a repeating day. Assume the car is available then. The chart excludes gasoline.</p>
