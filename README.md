@@ -15,6 +15,8 @@ A delivery robot has to stop within 2 cm of a line 100 cm from its starting poin
 | A | 94 | 95 | 96 | 95 | 95 |
 | B | 96 | 102 | 100 | 104 | 98 |
 
+[View the illustrated dot plot and printable classroom challenge](outreach/)
+
 1. Vote before calculating. What matters most for a successful delivery?
 2. Count the stops from 98 through 102 cm, including both endpoints. Then compare the averages.
 3. You can adjust one robot to travel 5 cm farther on every run. Which one would you change? Predict the next five stops.
