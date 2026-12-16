@@ -1271,7 +1271,7 @@ jobs:
           parser=GalleryImages();parser.feed((root/'exhibits/index.html').read_text())
           # Only exhibit covers belong to this audit, not the shared navigation logo.
           # Empty alt is valid for decorative covers accompanied by the exhibit title.
-          assert len(parser.cards)==37, ('Expected 37 exhibit cards',len(parser.cards))
+          assert len(parser.cards)==38, ('Expected 38 exhibit cards',len(parser.cards))
           for card in parser.cards:
               assert len(card['images'])==1, ('Expected one cover per exhibit',card)
               image=card['images'][0]
