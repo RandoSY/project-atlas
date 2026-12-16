@@ -5,6 +5,37 @@
 # ATLAS RT0 • DIY Motor:bit edition • 0.3.0 experimental
 Open **START_HERE.html** locally for the illustrated guide. See **EXECUTIVE_SUMMARY.md** for engineering scope and **AGENTS.md** for workstation continuation.
 
+## The hardware behind the square
+
+The **ELECFREAKS Motor:bit EF03406** connects the micro:bit V2 to two geared DC motors. The micro:bit runs the Root BLE interface and decides how each wheel should move. The Motor:bit’s TB6612 driver supplies the current to turn the motors. No second programmable motor controller is needed.
+
+<p align="center">
+  <a href="https://shop.elecfreaks.com/products/elecfreaks-micro-bit-motor-bit">
+    <img src="https://shop.elecfreaks.com/cdn/shop/files/pc_f4496611-09d8-480c-804c-b66ffe5df084_1400x.png?v=1748601682" width="460" alt="ELECFREAKS Motor:bit EF03406 expansion board for the BBC micro:bit">
+  </a>
+  <br>
+  <em>Motor:bit expansion board. Product photograph courtesy of <a href="https://shop.elecfreaks.com/products/elecfreaks-micro-bit-motor-bit">ELECFREAKS</a>. Check your board revision against the V1.6 reference before wiring.</em>
+</p>
+
+### Electrical interface
+
+With power off, seat the micro:bit in the edge connector. Connect the left motor to **M1** and the right motor to **M2**. The board already routes the speed, direction and buzzer signals internally.
+
+| Motor:bit connection | micro:bit edge pins | What the signal does |
+| --- | --- | --- |
+| M1 · left wheel | P1 speed, P8 direction | Pulse-width modulation (PWM) sets the drive duty cycle. P8 selects the direction. |
+| M2 · right wheel | P2 speed, P12 direction | Independent control lets the wheels turn in opposite directions for a pivot. |
+| Onboard buzzer | P0 | A pulse train produces a tone. |
+| External I²C header | P19 clock, P20 data | Optional sensors share these two lines. The onboard accelerometer and compass use a separate internal bus. |
+
+**Before applying motor power**, check the motor voltage and stall current. ELECFREAKS specifies a 6–12 V board input and a maximum of 1.2 A per motor channel. The motors must also be rated for the chosen supply. Set the switchable sensor headers to **3.3 V** for this project. A 5 V ultrasonic echo needs level conversion before reaching P7.
+
+For the first square, leave the encoders and external sensors disconnected. Start with `BENCH 1` and motor power off. Once the BLE test passes, follow the [illustrated wiring and calibration guide](START_HERE.html) locally to check wheel direction with the chassis raised.
+
+[Board guide](https://wiki.elecfreaks.com/en/microbit/expansion-board/motor-bit-v16/) · [ELECFREAKS motor pin assignments](https://github.com/elecfreaks/EF_Produce_MicroPython/blob/master/motorbit.py) · [Project settings](src/settings.h)
+
+## Build and first connection
+
 The default build is a motors-off BLE bench emulator. This source release has passed portable tests. No target firmware image is included. Use a Nordic nRF Connect SDK terminal in the extracted project directory. The recorded workstation installation is v3.4.0. Confirm it is still installed.
 
     west --version
