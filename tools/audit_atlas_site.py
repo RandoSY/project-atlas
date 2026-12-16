@@ -210,24 +210,55 @@ def install_navigation(site):
 
 install_navigation(root)
 
+# Published from the project root. Absolute paths also work for nested stale bookmarks.
+(root / '404.html').write_text("""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Page not found · Project ATLAS</title>
+<style>body{font:1.1rem/1.55 system-ui;background:#f4f6ef;color:#173d45;margin:10vh auto;padding:1rem;max-width:36rem}a{display:block;color:#165c59;padding:.65rem 0}h1{line-height:1.15}</style></head>
+<body><main><strong>PROJECT ATLAS · 404</strong><h1>We couldn't find that page.</h1>
+<p>The address may have changed. Choose a starting point to continue your investigation.</p>
+<a href="/project-atlas/atlas/">ATLAS home</a>
+<a href="/project-atlas/atlas/exhibits/">Browse exhibits by subject</a>
+<a href="/project-atlas/atlas/handbook/">Open the current handbook</a>
+</main></body></html>""", encoding='utf-8')
+
+# Some labs route fragments to application states instead of HTML elements.
+routes = {
+    'atlas/index.html': {'about','future','overview'},
+    'atlas/portal-v4.html': {'about','future','overview','experiments','computing','instruments','movement','research'},
+    'atlas/neurons-to-silicon/index.html': {'network','or'},
+    'atlas/water-clock/model.html': {'water','ramp','bridge','referent'},
+    'atlas/minimal-computation-lab/index.html': {'reaction-project'},
+    'atlas/cat492/index.html': {'question','compare','infer','ancient','model','living','conclude'},
+}
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.refs = []
+        self.ids = set()
     def handle_starttag(self, tag, attrs):
-        self.refs.extend(v for k,v in attrs if k in ('href','src','poster') and v)
+        for k,v in attrs:
+            if k in ('href','src','poster') and v:
+                self.refs.append(v)
+            if v and (k == 'id' or (tag == 'a' and k == 'name')):
+                self.ids.add(v)
+
 missing = set()
-checked = 0
-for page in sorted((root/'atlas').rglob('*.html')):
+checked = fragments = 0
+documents = {}
+for page in [root/'404.html', *sorted((root/'atlas').rglob('*.html'))]:
     parser = Links()
     parser.feed(page.read_text(encoding='utf-8'))
+    documents[page] = parser
+for page, parser in documents.items():
     page_url = public + page.relative_to(root).as_posix()
     for ref in parser.refs:
         raw = urlsplit(ref)
         if raw.scheme or raw.netloc:
             if not ref.startswith(public):
                 continue
-        if not raw.path:
+        if not raw.path and not raw.fragment:
             continue
         url = urlsplit(urljoin(page_url, ref))
         if url.netloc != 'randosy.github.io' or not url.path.startswith('/project-atlas/'):
@@ -236,12 +267,18 @@ for page in sorted((root/'atlas').rglob('*.html')):
         target = root / unquote(url.path.removeprefix('/project-atlas/'))
         if target.is_dir():
             target = target / 'index.html'
+        if target in documents and url.fragment:
+            fragments += 1
+            name = unquote(url.fragment)
+            route = target.relative_to(root).as_posix()
+            if name.lower() != 'top' and name not in documents[target].ids and name not in routes.get(route, ()):
+                missing.add((str(page.relative_to(root)), ref))
         checked += 1
         if not target.is_file() or target.stat().st_size == 0:
             missing.add((str(page.relative_to(root)), ref))
 for page, ref in sorted(missing):
     print(f'::error::{page}: unresolved local reference {ref}')
-print(f'Final local link audit: {checked} references, {len(missing)} unresolved')
+print(f'Final local link audit: {checked} references including {fragments} HTML fragments, {len(missing)} unresolved')
 if missing:
     sys.exit(1)
 

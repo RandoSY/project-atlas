@@ -7,16 +7,16 @@
  function refresh(){output.textContent=rawHistory||'Waiting for serial data…';raw.textContent=history.map(m=>m.raw).join('');output.scrollTop=output.scrollHeight;}
  function show(){
   if(!cpu)return;
-  const pin=AtlasLiveProgram.serialPin($('source').value,builtBasic,boardProfile);$('serialTitle').textContent='COM-SIM · 9600 / 8N1 · inverted GP'+pin;
+  const pin=AtlasLiveProgram.serialPin($('source').value,builtBasic,boardProfile);term.querySelector('#serialTitle').textContent='COM-SIM · 9600 / 8N1 · inverted GP'+pin;
   if(lastCPU!==cpu||rx.pin!==pin){rx=new AtlasSerialReceiver(pin);index=0;lastCPU=cpu;prevRaw='';rawHistory='';history=[];refresh();}
-  if(boardProfile||$('serialEnable').checked||$('source').value.includes('__ATLAS_TX:')){rx.scan(cpu.trace,cpu.cycles);if(rx.messages.length>index){history.push(...rx.messages.slice(index));index=rx.messages.length;refresh();}if(rx.raw!==prevRaw){rawHistory=rx.raw;prevRaw=rx.raw;refresh();}}
+  if(boardProfile||term.querySelector('#serialEnable').checked||$('source').value.includes('__ATLAS_TX:')){rx.scan(cpu.trace,cpu.cycles);if(rx.messages.length>index){history.push(...rx.messages.slice(index));index=rx.messages.length;refresh();}if(rx.raw!==prevRaw){rawHistory=rx.raw;prevRaw=rx.raw;refresh();}}
   const animation=$('animation')&&!$('animation').hidden&&$('avSerialHost'),game=!$('game').hidden,program=!$('program').hidden,bench=!$('bench').hidden,workbench=!$('workbench').hidden&&$('pwRunStage')&&!$('pwRunStage').hidden;
   if(!game&&!program&&!bench&&!workbench&&!animation){term.hidden=true;return;}term.hidden=false;
   const host=animation?$('avSerialHost'):workbench?$('pwSerialHost'):game?$('virtualComHost'):program?$('program').querySelectorAll('.panel')[2]:$('bench').querySelectorAll('.panel')[1];
   if(term.parentNode!==host)host.append(term);
  }
- $('serialClear').onclick=()=>{history=[];rawHistory='';rx.raw='';rx.pending='';prevRaw='';refresh();};
- $('serialSave').onclick=()=>download('atlas-serial-log.txt',rawHistory,'text/plain');
+ term.querySelector('#serialClear').onclick=()=>{history=[];rawHistory='';rx.raw='';rx.pending='';prevRaw='';refresh();};
+ term.querySelector('#serialSave').onclick=()=>download('atlas-serial-log.txt',rawHistory,'text/plain');
  const oldRender=render;render=function(){oldRender();show();};
  const oldGame=gameView;gameView=function(){oldGame();show();};
  window.atlasSerialRefresh=show;show();
