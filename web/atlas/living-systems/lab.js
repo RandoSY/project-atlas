@@ -7,14 +7,14 @@ const challenge=l=>'<p><b>Optional instrument</b> · '+l.sensor+'</p><p><b>Chall
 const art=(l,i)=>'<img src="'+i+'.svg" alt="'+['Matched covered pots on scales, one with a leafy plant','Ruler against a straight-sided container with starting height marked','Four cups with zero to three grams of salt per 100 grams of solution','Tree taking in carbon dioxide at leaves and water at roots'][i]+'">'
 labs.forEach((l,i)=>{
  let b=document.createElement('button')
- b.textContent='0'+(i+1)+'  '+names[i];b.onclick=()=>location.hash='lab'+(i+1);$('nav').append(b)
+ b.textContent='0'+(i+1)+'  '+names[i];b.onclick=()=>location.hash='lab'+(i+1);$('#choices').append(b)
  let title='<small>PROJECT ATLAS &nbsp; / &nbsp; LIVING SYSTEMS &nbsp; / &nbsp; 0'+(i+1)+' &nbsp; · &nbsp; '+l.title+'</small>'
  $('#paper').innerHTML+='<section>'+title+intro(l)+art(l,i)+'<b>'+l.time+'</b>'+method(l)+'<p>Prediction and reason _________________________________________________</p></section><section>'+title+' &nbsp; / &nbsp; Record<h2>What changed?</h2><p>Name ____________________ &nbsp; Date __________ &nbsp; Trial ID ______ &nbsp; Scale division ______</p>'+table(l.columns,Array.from({length:6},()=>['','','','']))+'<p>Copy for each repeat. Record any spills, surprises or changes in conditions.</p>'+analysisBlock(l)+challenge(l)+'<h3>My claim, supporting numbers and one doubt</h3><p>___________________________________________________________________________</p><p>___________________________________________________________________________</p><small>Randall S. Young, Ed.S. · ATLAS 1.0 · AI-assisted · Physical validation pending · '+(2*i+2)+' / 8</small></section>'
 })
 function show(){
  let i=['#lab1','#lab2','#lab3','#lab4'].indexOf(location.hash);if(i<0)i=0
  let l=labs[i], [min,max,step,start]=l.range
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('#work').innerHTML='<article class="grid"><div><small>'+l.title+' · '+l.time+'</small>'+intro(l)+'</div>'+art(l,i)+'</article><details><summary>1 · Run the physical investigation</summary>'+method(l)+table(l.columns,[["","","",""]])+'<p>Use the printable guide below to record observations.</p></details><article><small>2 · SIMULATION ONLY &nbsp; / &nbsp; NO MEASURED DATA</small><div class="grid"><div><h2>'+l.y+'</h2><label for="slider">'+l.knob+'</label> &nbsp; <output for="slider"></output><input id="slider" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"><p>'+l.note+'</p><p id="result" aria-live="polite"></p><button id="save">Save model CSV</button> <button id="reset">Reset</button></div><div id="plot"></div></div><details><summary>Read the plotted numbers</summary><div id="values"></div></details></article><details><summary>3 · Calculate and question the result</summary>'+analysisBlock(l)+'</details><details><summary>4 · Extend the investigation</summary>'+challenge(l)+'</details>'
  let s=$('#slider'),rows
  function draw(){
