@@ -14,7 +14,7 @@ const lessons=[
 ];
 $('labs').innerHTML=lessons.map(([title,run,measure,decide],i)=>'<details '+(i?'':'open')+'><summary>'+String(i+1).padStart(2,'0')+' &nbsp; '+title+'</summary><p><b>Try it.</b> '+run+'</p><p><b>Evidence.</b> '+measure+'</p><p><b>Decide.</b> '+decide+'</p></details>').join('');
 function tab(){
- const key=['day','bench','lessons','method'].includes(location.hash.slice(1))?location.hash.slice(1):'day';
+ const key=['day','robot','bench','lessons','method'].includes(location.hash.slice(1))?location.hash.slice(1):'day';
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==key);
  document.querySelectorAll('main>nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
@@ -23,3 +23,65 @@ let closed=[];
 window.addEventListener('beforeprint',()=>{closed=[...document.querySelectorAll('#labs details:not([open])')];closed.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
 $('print').onclick=()=>window.print();
+// Coordinates in metres, north at the top. Commands finish on arrival home.
+fields('calibration',[['speed','Drive (m/s)',.25,3,.01],['spin','Pivot (°/s)',90,720,1],['driveW','Driving (W)',1.8,100],['turnW','Turning (W)',2,100],['idleW','Waiting (W)',.25,100]]);
+function route(loop){
+  let state={x:0,y:0,angle:0,t:0,wh:0,d:0};
+  const steps=[];
+  function add(cmd,value,secs,watts,dx=0,dy=0,turn=0){
+    const end={x:state.x+dx,y:state.y+dy,angle:state.angle+turn,t:state.t+secs,wh:state.wh+watts*secs/3600,d:state.d+Math.hypot(dx,dy)};
+    steps.push({cmd,value,secs,watts,start:state,end});state=end;
+  }
+  function move(x,y){
+    x*=n('scale');y*=n('scale');
+    const d=Math.hypot(x,y);
+    add('Drive cm',d*100,d/n('speed'),n('driveW'),x,y);
+  }
+  function turn(a){add(a>0?'Right deg':'Left deg',Math.abs(a),Math.abs(a)/n('spin'),n('turnW'),0,0,a)}
+  function wait(){add('Wait s',5,5,n('idleW'))}
+  move(0,3);wait();
+  if(loop){
+    const heading=90+Math.atan2(3,4)*180/Math.PI;
+    turn(heading);move(4,-3);wait();turn(270-heading);
+  }else{
+    turn(180);move(0,-3);turn(-90);move(4,0);wait();turn(180);
+  }
+  move(-4,0);
+  return {steps,...state};
+}
+let plans,elapsed=0,frame=0,previousTime;
+const point=s=>[65+90*s.x/n('scale'),300-90*s.y/n('scale')];
+const selected=()=>plans[n('trip')];
+function drawRoute(){
+  const r=selected(),done=elapsed>=r.t;
+  const active=r.steps.find(s=>s.end.t>elapsed)||r.steps.at(-1);
+  const fraction=Math.min(1,(elapsed-active.start.t)/active.secs);
+  const state={};
+  for(const k in active.start)state[k]=active.start[k]+fraction*(active.end[k]-active.start[k]);
+  $('bot').setAttribute('transform','translate('+point(state)+') rotate('+state.angle+')');
+  $('driven').setAttribute('d','M65 300 '+r.steps.filter(s=>s.end.t<=elapsed).map(s=>'L'+point(s.end)).join(' ')+' L'+point(state));
+  $('progress').textContent=(done?'Home · complete':active.cmd+' '+Number(active.value.toFixed(2)))+'  /  '+elapsed.toFixed(1)+' s  /  '+fmt(state.d)+' m  /  '+(1000*state.wh).toFixed(2)+' mWh';
+}
+function pause(){cancelAnimationFrame(frame);frame=0;$('run').textContent='Run at 5×'}
+function tick(time){
+  elapsed=Math.min(selected().t,elapsed+5*(time-previousTime)/1000);previousTime=time;drawRoute();
+  if(elapsed>=selected().t)pause();else frame=requestAnimationFrame(tick);
+}
+function rewind(){
+  pause();elapsed=0;
+  const invalid=!!$('calibration').querySelector(':invalid');
+  for(const id of ['run','step','commands'])$(id).disabled=invalid;
+  if(invalid){$('prediction').textContent='Correct the highlighted values.';return}
+  plans=[route(false),route(true)];
+  $('plan').setAttribute('d',n('trip')?'M65 300V30L425 300H65':'M65 30V300H425');
+  $('prediction').textContent=plans.map((r,i)=>(i?'Loop':'Separate')+' · '+r.d+' m · '+fmt(r.wh*1000)+' mWh').join('. ')+'.';
+  $('program').textContent=selected().steps.map(s=>s.cmd+' '+Number(s.value.toFixed(2))).join(' → ');
+  drawRoute();
+}
+$('run').onclick=()=>{if(frame)return pause();if(elapsed>=selected().t)elapsed=0;previousTime=performance.now();frame=requestAnimationFrame(tick);$('run').textContent='Pause'};
+$('step').onclick=()=>{pause();elapsed=selected().steps.find(s=>s.end.t>elapsed)?.end.t??0;drawRoute()};
+$('commands').onclick=()=>download('robot-routes.csv',['route,step,command,value,seconds,power_W,cumulative_mWh',...plans.flatMap((r,i)=>r.steps.map((s,j)=>[i?'loop':'separate',j+1,s.cmd,s.value.toFixed(4),s.secs.toFixed(4),s.watts,(1000*s.end.wh).toFixed(5)].join(',')))].join('\n'));
+$('rewind').onclick=rewind;
+$('robot').oninput=rewind;
+window.addEventListener('hashchange',pause);
+rewind();
