@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/atlas-rt0.svg" width="640" alt="ATLAS RT0 — DIY Motor:bit robot following a square path">
+</p>
+
 # ATLAS RT0 • DIY Motor:bit edition • 0.3.0 experimental
 Open **START_HERE.html** locally for the illustrated guide. See **EXECUTIVE_SUMMARY.md** for engineering scope and **AGENTS.md** for workstation continuation.
 

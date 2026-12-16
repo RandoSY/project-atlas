@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 252" width="800" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">ATLAS RT0 — DIY Motor:bit</title>
+  <desc id="desc">A two-wheel robot with a pixel smile follows a square path. The wordmark reads ATLAS RT0, DIY Motor:bit.</desc>
+  <rect width="800" height="252" rx="28" fill="#0b2036"/>
+  <!-- Three completed sides and the final turn of the first exercise. -->
+  <path d="M199 155V47H49V199H146" fill="none" stroke="#4be1c4" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M140 183L164 199 140 215Z" fill="#4be1c4"/>
+  <circle cx="199" cy="199" r="10" fill="#ffad43"/>
+  <!-- The drive wheels flank a microcontroller board with an LED face. -->
+  <g fill="#ffad43"><rect x="60" y="104" width="24" height="52" rx="8"/><rect x="164" y="104" width="24" height="52" rx="8"/></g>
+  <rect x="79" y="80" width="90" height="94" rx="18" fill="#f3fafc" stroke="#0b2036" stroke-width="5"/>
+  <rect x="90" y="92" width="68" height="61" rx="9" fill="#0b2036"/>
+  <path fill="#4be1c4" d="M102 105h10v10h-10zm34 0h10v10h-10zm-34 20h9v9h-9zm35 0h9v9h-9zm-26 9h26v8h-26z"/>
+  <path stroke="#db791b" stroke-width="6" d="M104 158v8m10-8v8m10-8v8m10-8v8m10-8v8"/>
+  <!-- Outlined lettering for consistent rendering without external fonts. -->
+  <g fill="none" stroke="#f3fafc" stroke-width="14" stroke-linejoin="round">
+    <path d="M259 143L289 62H299L329 143M269 116H319M334 69H403M368 66V143M422 62V136H473M484 143L514 62H524L554 143M494 116H544M626 69H583Q570 69 570 82V90Q570 101 583 101H608Q622 101 622 114V122Q622 136 609 136H566"/>
+  </g>
+  <rect x="647" y="61" width="119" height="82" rx="13" fill="#4be1c4"/>
+  <g fill="none" stroke="#0b2036" stroke-width="7" stroke-linejoin="round">
+    <path d="M664 123V81H677Q688 81 688 92Q688 103 677 103H664M676 103L690 123M695 81H720M708 81V123"/>
+    <rect x="728" y="81" width="22" height="42" rx="10"/>
+    <path d="M729 114L749 90" stroke-width="4"/>
+  </g>
+  <text x="257" y="195" fill="#ffbb60" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="bold" letter-spacing="4">DIY Motor:bit</text>
+  <path d="M559 184H765" stroke="#38526b" stroke-width="3"/>
+</svg>
