@@ -34,10 +34,17 @@ function hist(a,l,h,title,bins=24){
  let b=Array(bins).fill(0);for(let x of a)b[Math.min(bins-1,Math.floor((x-l)*bins/(h-l)))]++;
  return plot(l,h,0,Math.ceil(Math.max(...b)/4)*4,title,(X,Y)=>b.map((n,i)=>'<rect fill="'+teal+'" x="'+X(l+i*(h-l)/bins)+'" y="'+Y(n)+'" width="'+(536/bins-1)+'" height="'+(Y(0)-Y(n))+'"/>').join(''))
 }
+
+function markWave(scope,phases,duty){
+ const g=scope.querySelector('.marks'),a=phases.slice(0,4);
+ g.innerHTML=a.map((p,i)=>'<circle cx="'+(60+72*(i+p))+'" cy="'+(p<duty?42:96)+'" r="5" fill="#a5421c"/>').join('');
+ scope.querySelector('.times').innerHTML='<b>FIRST FOUR LOOKS</b>'+a.map((p,i)=>Math.floor((i+p)*100)/10+' ms '+(p<duty?'ON':'OFF')).join(' · ')
+}
 function compute(i,j,r){
  if(i===0){
- let n=j?64:4,a=seq(2000,()=>j===2?1:toss(n,.25,r)/n),m=avg(a);
- return ['Mean '+pct(m)+' · spread '+fmt(100*Math.sqrt(avg(a.map(x=>(x-m)**2))))+' percentage points. True fraction 25%.',hist(a,0,1,'Fraction HIGH  /  batches per bin',20),['batch','fraction'],a.map((x,k)=>[k+1,x])]
+ let n=j?64:4,phases=seq(n,()=>j===2?.1:r()),a=[phases.filter(v=>v<.25).length/n,...seq(1999,()=>j===2?1:toss(n,.25,r)/n)],m=avg(a);
+ markWave($('setup'),phases,.25);
+ return ['First batch '+Math.round(a[0]*n)+' ON out of '+n+'. Average across 2,000 batches '+pct(m)+' · spread '+fmt(100*Math.sqrt(avg(a.map(x=>(x-m)**2))))+' percentage points. True fraction 25%.',hist(a,0,1,'Fraction HIGH  /  batches per bin',20),['batch','fraction'],a.map((x,k)=>[k+1,x])]
  }
  if(i===1){
  let a=$('values').value.trim().split(/[\s,;]+/).map(Number);
@@ -82,15 +89,15 @@ function show(i,j){
  try{
  if(!Number.isInteger(seed)||seed<1||seed>4294967295)throw Error('Enter a whole-number seed from 1 to 4294967295.');
  let [msg,chart,cols,rows]=compute(i,j,rng(seed));
- $('output').textContent=msg;$('plot').innerHTML=chart;$('why').hidden=false;$('why').open=false;
+ $('read').textContent=topics[i].read[j];$('output').textContent=msg;$('plot').innerHTML=chart;$('why').hidden=false;$('why').open=false;
  const settings=Array.from($('inputs').querySelectorAll('input,select')).map(e=>[e.id,e.value]);
  last={lab:i+1,action:j+1,seed,settings,msg,cols,rows};$('save').disabled=false
  }catch(e){clearRun();$('output').textContent=e.message}
 }
-function clearRun(){last=null;$('output').textContent='Make a prediction, then choose a trial.';$('plot').innerHTML='';$('why').hidden=true;$('save').disabled=true}
+function clearRun(){$('read').textContent='';last=null;$('output').textContent='Make a prediction, then choose a trial.';$('plot').innerHTML='';$('why').hidden=true;$('save').disabled=true}
 function selectLab(){
  let i=topics.findIndex(t=>t.id===location.hash.slice(1));if(i<0)i=0;
- let t=topics[i];$('title').textContent=t.title;$('question').textContent=t.q;$('inputs').innerHTML=t.inputs;
+ let t=topics[i];$('title').textContent=t.title;$('setup').innerHTML=t.setup;$('check').innerHTML=t.check;$('question').textContent=t.q;$('inputs').innerHTML=t.inputs;
  $('buttons').replaceChildren();t.buttons.split('|').forEach((label,j)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i,j);$('buttons').append(b)});
  $('explain').textContent=t.more;$('math').textContent=t.math;$('transfer').textContent=t.transfer;
  document.querySelectorAll('.tabs a').forEach((a,k)=>a.setAttribute('aria-current',k===i?'page':'false'));
@@ -100,7 +107,7 @@ function selectLab(){
 function save(){
  if(!last)return;
  let clean=x=>'"'+String(x).replace(/"/g,'""')+'"';
- let rows=[['ATLAS','Inquiry 2.0'],['lab',last.lab],['action',last.action],['seed',last.seed],...last.settings,['result',last.msg],['notes',"'"+$('note').value],[],last.cols,...last.rows];
+ let rows=[['ATLAS','Inquiry 2.1'],['lab',last.lab],['action',last.action],['seed',last.seed],...last.settings,['result',last.msg],['notes',"'"+$('note').value],[],last.cols,...last.rows];
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(row=>row.map(clean).join(',')).join('\r\n')],{type:'text/csv'}));a.download='atlas-'+last.lab+'-'+last.seed+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 window.onhashchange=selectLab;$('inputs').oninput=clearRun;$('seed').oninput=clearRun;
