@@ -20,12 +20,17 @@
 .fft-trial .fft-number{display:flex;flex-direction:column;justify-content:center;width:27cqw;height:27cqw;border:1.1cqw solid currentColor;border-radius:50%;box-sizing:border-box;font:700 4cqw/1 system-ui,sans-serif}
 .fft-trial .fft-number b{color:white;font:750 12cqw/1.05 system-ui,sans-serif}
 .fft-trial .fft-note{font-size:3.6cqw;color:#e1eef9}
-.fft-captures .fft-readout{max-width:26rem;margin:1.2rem auto;background:#061524}</style></head>
+.fft-captures .fft-readout{max-width:26rem;margin:1.2rem auto;background:#061524}
+.fft-heading{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);margin:1.3rem 0}
+.fft-heading h1{margin:0;text-wrap:balance}
+.fft-heading img{display:block;flex:none;width:clamp(74px,12vw,122px);height:auto;border-radius:21%;margin:0}
+@media(max-width:420px){.fft-heading h1{font-size:clamp(1.65rem,8.2vw,2.15rem)}}
+</style></head>
 <body><main>
 <nav class="atlas-nav" aria-label="Project Atlas"><a href="../">Home</a> <a href="../exhibits/" class="atlas-nav-section" aria-current="location">Exhibits</a> <a href="../ideas/">Ideas</a> <a href="../inventory/">Projects</a> <a href="../repositories/">Repositories</a></nav>
 <p>RANDALL YOUNG · MEASURED HUMAN PERFORMANCE · RELEASE PREVIEW</p>
-<h1>Fair Fitness Testing</h1>
-<p>Randall S. Young developed Fair Fitness Testing (FFT) with assistance from ChatGPT. He reports the Android app is ready for submission to Google Play. An iOS version is planned.</p>
+<div class="fft-heading"><img src="media/fft-logo.png" width="256" height="256" alt="FFT logo with turquoise footprints and a coral heart"><h1>Fair Fitness Testing</h1></div>
+<p>Randall S. Young developed Fair Fitness Testing (FFT) with assistance from ChatGPT. The preview includes an Android installer and an iPhone project for Xcode.</p>
 <p class="work-deck"><strong>Does asking two people to make the same movement mean asking them to do the same physical work?</strong> Take a step-up. At the same cadence and step height, raising more body mass takes more external work against gravity. Matching that estimate still does not make the effort feel the same for both people.</p>
 <nav class="work-jump" aria-label="Fair Fitness exhibit sections"><a href="#android-captures">See the Android app</a><a href="#protocol">The three parts</a><a href="#example">Compare two prescriptions</a><a href="#evidence">App walkthrough</a><a href="#carry-forward">Teach it or carry it forward</a></nav>
 <section class="work-section" aria-labelledby="fft-terms">
@@ -35,7 +40,7 @@
 <h3>What happens when you march faster?</h3>
 <p>Try <strong>Seated March → Demo</strong> with the phone on a table. Change the target cadence and watch how the simulated heart rate responds over time. Try Pause, Resume and Stop and recover. The example is silent and needs no monitor.</p>
 <p>In <strong>Seated March</strong> and <strong>Standing March</strong>, alternate feet in place. Each footfall counts as one step. Keep the lift and duration consistent when comparing attempts. Live records heart rate from a Bluetooth monitor and lets you enter counted steps and perceived effort. Neither marching mode estimates watts.</p>
-<p><a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.6.0/">FFT 0.6.0 preview · Android APK and both source projects</a> · <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/mobile/v0.6.0/downloads/FFT_User_and_Programmers_Guide_v0.6.0.pdf">User and Programmer’s Guide</a></p>
+<p><a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.6.1/">FFT 0.6.1 preview · Android APK and both source projects</a> · <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/mobile/v0.6.1/downloads/FFT_User_and_Programmers_Guide_v0.6.1.pdf">User and Programmer’s Guide</a></p>
 <p>Bench preview. Physical phone and Polar verification remain open. The Step-Up example below shows the earlier motion-based protocol.</p>
 </section>
 <section class="fft-captures" id="android-captures" aria-labelledby="fft-captures-title">
