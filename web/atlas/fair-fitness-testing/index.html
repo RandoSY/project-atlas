@@ -28,6 +28,12 @@
 <p>Randall S. Young developed Fair Fitness Testing (FFT) with assistance from ChatGPT. He reports the Android app is ready for submission to Google Play. An iOS version is planned.</p>
 <p class="work-deck"><strong>Does asking two people to make the same movement mean asking them to do the same physical work?</strong> Take a step-up. At the same cadence and step height, raising more body mass takes more external work against gravity. Matching that estimate still does not make the effort feel the same for both people.</p>
 <nav class="work-jump" aria-label="Fair Fitness exhibit sections"><a href="#android-captures">See the Android app</a><a href="#protocol">The three parts</a><a href="#example">Compare two prescriptions</a><a href="#evidence">App walkthrough</a><a href="#carry-forward">Teach it or carry it forward</a></nav>
+<section class="work-section" aria-labelledby="fft-terms">
+<h2 id="fft-terms">What do you hear, and what does the phone measure?</h2>
+<p>A <strong>cadence prompt</strong> is the sound FFT makes to tell you when to take one step. One cycle has four prompts and four intended steps — up, up, down, down. A prompt can sound even if no one moves.</p>
+<p><strong>Cadence</strong> is measured in steps per minute (SPM). Target cadence sets the timing of the prompts. Observed cadence comes from detected steps. <strong>Heart rate</strong> is measured in beats per minute (BPM) and comes from the heart-rate monitor.</p>
+<p><a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/guides/v0.5.0-r1/FFT_User_and_Programmers_Guide_v0.5.0_R1.pdf">Read the FFT User and Programmer’s Guide · v0.5.0, revision 1</a></p>
+</section>
 <section class="fft-captures" id="android-captures" aria-labelledby="fft-captures-title">
 <p class="atlas-kicker">From the archive · 23 August 2026</p>
 <h2 id="fft-captures-title">Two outcomes on the real Android app</h2>
@@ -38,16 +44,16 @@
 <span class="fft-rate fft-pulse">Avg heart rate<span class="fft-number"><b>94</b> BPM</span><span class="fft-note">Peak 119 BPM</span></span>
 <span class="fft-bottom">3:00 · 253 steps · 96% compliance</span>
 </span></div>
-<p><strong>Cadence (SPM)</strong> counts steps per minute. Each cue calls for one footfall. The original dial below says “BEATS / MIN” for the metronome. Its 87 means a target of 87 steps per minute. The phone detected 253 steps in 3 minutes, averaging 84.3 SPM.</p>
+<p><strong>Target and observed cadence.</strong> The target was 87 SPM. The phone detected 253 steps in three minutes, an average of 84.3 SPM.</p>
 <p><strong>Heart rate (BPM)</strong> counts heartbeats per minute. A Bluetooth simulator supplied the heart-rate readings in this trial. The average was 94 BPM and the peak was 119 BPM.</p>
-<div class="fft-screen-grid">
+<details><summary>Original August 2026 screenshots · historical labels</summary><p>These unedited screens predate the terminology correction. The large 87 is the target cadence in SPM. The heart icon identifies the separate BPM reading.</p><div class="fft-screen-grid">
   <figure class="fft-screen">
     <div class="fft-screen-head"><span class="fft-screen-label">01 · Run completed</span><h3>Test complete</h3></div>
     <a class="fft-screen-photo" href="media/android-test-complete.png" aria-label="Open the full-size Android Test Complete screenshot">
       <img src="media/android-test-complete.png" width="720" height="1612" decoding="async" alt="The native Android FFT Test Complete screen shows a 3-minute run, a target of 87 steps per minute, 253 detected steps, and 96 percent compliance.">
       <span>Open full-size capture</span>
     </a>
-    <figcaption><p><strong>3:00 · Target cadence 87 SPM.</strong> The phone detected 253 steps against 263 expected cues. The app reported 96% compliance.</p><p class="fft-hr-label"><strong>Real phone motion · simulated Bluetooth heart rate.</strong> The displayed heart-rate values are not a participant’s physiological readings.</p></figcaption>
+    <figcaption><p><strong>3:00 · Target cadence 87 SPM.</strong> The phone detected 253 steps against 263 cadence prompts. The app reported 96% compliance.</p><p class="fft-hr-label"><strong>Real phone motion · simulated Bluetooth heart rate.</strong> The displayed heart-rate values are not a participant’s physiological readings.</p></figcaption>
   </figure>
   <figure class="fft-screen fft-screen-stopped">
     <div class="fft-screen-head"><span class="fft-screen-label">02 · Foreground exit</span><h3>Test stopped</h3></div>
@@ -58,14 +64,14 @@
     <figcaption><p><strong>A separate interrupted trial.</strong> The app recorded a stop and displayed why: it had left the foreground.</p><p class="fft-hr-label"><strong>State-change evidence.</strong> This screen documents what the software did, not a heart-rate-triggered stop or a safety outcome.</p></figcaption>
   </figure>
 </div>
-<p class="fft-capture-source">Captures preserved in the <cite>August 23, 2026 Dual Instrument Codebase Review</cite>, page 2. The simulated heart-rate channel is documented alongside the completion screen in the August 2026 <cite>Report to Dr. Richard Lesh</cite>, page 7.</p>
+</details><p class="fft-capture-source">Captures preserved in the <cite>August 23, 2026 Dual Instrument Codebase Review</cite>, page 2. The simulated heart-rate channel is documented alongside the completion screen in the August 2026 <cite>Report to Dr. Richard Lesh</cite>, page 7.</p>
 </section>
 
 <section id="protocol" class="work-section" aria-labelledby="fft-protocol">
 <p class="atlas-kicker">01 · The step-test example</p><h2 id="fft-protocol">Prescribe, check, observe</h2>
 <ol class="work-steps">
-<li><strong>Prescribe a target.</strong> Define step rise, duration, the ascent event, and the beat pattern. The documented Android step protocol uses four footfalls per cycle — up, up, down, down. Body mass, step rise, and target watts determine the requested cadence.</li>
-<li><strong>Check the motion.</strong> A phone can receive detected footfall events when the Android step detector is available and use acceleration as a separate motion check. Detected events are evidence, not proof of technique or the height of each ascent. The documented compliance calculation compares detected footfalls and cadence with the requested cue.</li>
+<li><strong>Prescribe a target.</strong> Define step rise, duration, the ascent event, and the sequence of steps. The documented Android step protocol uses four footfalls per cycle — up, up, down, down. Body mass, step rise, and target watts determine the requested cadence.</li>
+<li><strong>Check the motion.</strong> A phone can receive detected footfall events when the Android step detector is available and use acceleration as a separate motion check. Detected events are evidence, not proof of technique or the height of each ascent. The documented compliance calculation compares detected footfalls and cadence with the cadence prompts and the target pace.</li>
 <li><strong>Observe heart-rate response.</strong> A connected sensor supplies heart-rate readings during the effort. Heart rate is a separate observation, not a measurement of external watts or a guarantee that the effort is safe.</li>
 </ol>
 <figure class="work-figure"><img src="media/three-checks.svg" width="1200" height="630" alt="Three distinct jobs: prescribe target external output, check motion evidence, and observe the heart-rate response"><figcaption>Concept graphic, not a test record or a preview of an app screen.</figcaption></figure>
@@ -77,17 +83,17 @@
 <details class="work-reveal"><summary>Reveal the illustrative comparison</summary>
 <p><strong>Illustrative model output only. No sensors, participant data, or exercise prescription.</strong> Both examples use a model step rise of 0.15 m and a target of 30 W. With one ascent per cycle, modeled power <em>P</em> = <em>mghf</em>, with <em>f</em> in ascents per second.</p>
 <table class="work-table"><caption>Model estimates before any app limits or rounding</caption><thead><tr><th scope="col">Illustrative mass</th><th scope="col">Ascents/min</th><th scope="col">Target cadence (SPM)</th></tr></thead><tbody><tr><th scope="row">60 kg</th><td>20.4</td><td>81.5</td></tr><tr><th scope="row">90 kg</th><td>13.6</td><td>54.4</td></tr></tbody></table>
-<p>This simple model counts positive gravitational work during ascent. It does not account for descent work, internal limb motion, or metabolic cost. Ask what evidence you would need to tell whether either person actually followed the cue.</p>
+<p>This simple model counts positive gravitational work during ascent. It does not account for descent work, internal limb motion, or metabolic cost. Ask what evidence you would need to tell whether either person actually matched the cadence prompts.</p>
 </details>
 </section>
 
 <section id="evidence" class="work-section" aria-labelledby="fft-evidence">
 <p class="atlas-kicker">03 · Documented prototype walkthrough</p><h2 id="fft-evidence">Follow one test through the Android prototype</h2>
-<p>This walkthrough is adapted from the <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/android-prototype/README_20260823.md">23 August 2026 Android/Kotlin prototype notes</a>. It describes the operating sequence and software logic for the dated prototype. The <a href="#android-captures">archived captures above</a> document two observed outcomes, not a new validation or the behavior of a later build.</p>
+<p>This walkthrough is adapted from the <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/android-prototype/README_20260823.md">23 August 2026 Android/Kotlin prototype notes</a>. It describes the operating sequence and software logic for the dated prototype. The <a href="#android-captures">original screenshots above</a> document two observed outcomes, not a new validation or the behavior of a later build.</p>
 <ol class="work-steps">
-<li><strong>Setup.</strong> The operator enters body mass, step height, target external power, duration, and a heart-rate ceiling specified by the protocol. The app calculates the target cadence and corresponding four-beat cue.</li>
+<li><strong>Setup.</strong> The operator enters body mass, step height, target external power, duration, and a heart-rate ceiling specified by the protocol. The app calculates a target in SPM and schedules one cadence prompt per intended step.</li>
 <li><strong>Sensors and run.</strong> The operator selects a Bluetooth heart-rate sensor, checks for a live reading, and secures the phone before starting. During the test the app shows received heart rate and, on supported hardware, detected footfalls and observed cadence.</li>
-<li><strong>Stop and interpret.</strong> In this documented version, a heart-rate reading at or above the entered ceiling, a sensor disconnect, or eight seconds without an update stops the software cues, timing, and recording and shows the reason. Manual stop is also available. It cannot physically stop a person. The notes do not establish a completion decision for missing motion in the current release candidate.</li>
+<li><strong>Stop and interpret.</strong> In this documented version, a heart-rate reading at or above the entered ceiling, a sensor disconnect, or eight seconds without an update stops the cadence prompts, timing, and recording and shows the reason. Manual stop is also available. It cannot physically stop a person. The notes do not establish a completion decision for missing motion in the current release candidate.</li>
 </ol>
 <dl class="work-directory">
 <div><dt>Measured signals</dt><dd>Phone acceleration and heart-rate sensor readings received by the app.</dd></div>
