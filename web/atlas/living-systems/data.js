@@ -4,7 +4,7 @@ title:"The Thirsty Plant",q:"How can a plant get lighter without spilling a drop
 story:"Imagine carrying a pot from the windowsill to a scale. The saucer is dry, but by lunchtime the whole pot weighs less. Leaves have tiny openings called stomata. Water can escape through them as invisible vapor. This loss is called transpiration. How much could the soil alone explain?",
 predict:"If the same amount disappears from a pot without a plant, what evidence remains for water loss through leaves?",
 kit:"Leafy houseplant, similar pot with equally damp soil only, two saucers, foil, scale reading to 0.1 g and a clock.",
-steps:["Cover both soil surfaces with foil, leaving equal small openings. Keep leaves free. Put both pots together in bright indirect light away from drafts.","Weigh each complete assembly including its saucer. Lift and replace it three times. Record the spread of readings and the start time.","Weigh both hourly for four hours. Keep every part with its pot. Do not water or move to a new location between readings. Record any spills.","Repeat on another day. Subtract the bare pot’s loss from the planted pot’s loss at each time. Plot corrected loss against hours."],
+steps:["Cover both soil surfaces with foil, leaving equal small openings. Keep leaves free. Put both pots together in bright indirect light away from drafts.","Weigh each complete assembly including its saucer. Lift and replace it three times. Record the spread of readings and the start time.","Weigh both hourly for four hours. Keep every part with its pot. Do not water or move to a new location between readings. Record any spills.","If the scale switches off, confirm zero before each reading. Check that no leaf touches a nearby object. Repeat on another day. Subtract the bare pot’s loss from the planted pot’s loss at each time. Plot corrected loss against hours."],
 math:"Corrected loss = (plant start − plant now) − (control start − control now). Divide by elapsed hours for the mean rate.",
 example:"If the planted pot loses 9 g and the control loses 1 g over 4 hours, the estimate is (9 − 1) ÷ 4 = 2 g/h.",
 limit:"A difference as small as the scale’s variation is inconclusive. Unequal soil exposure can bias the estimate. A negative result is worth recording.",
@@ -12,14 +12,14 @@ sensor:"Log both masses with calibrated load cells. Check a fixed weight before 
 ai:"Give AI your two mass series. Ask for two explanations besides transpiration and a check for each. Which check could you actually run?",
 transfer:"A cut flower stands in a vase. Design a control that isolates water escaping from the vase itself.",
 source:"USGS · Water leaving leaves",url:"https://water.usgs.gov/edu/gallery/watercyclekids/transpiration-bag.html",
-columns:["Time (h)","Plant (g)","Control (g)","Net loss (g)"],x:"Time (h)",y:"Net loss (g)",knob:"Planted pot loss (g/h)",range:[0,5,.25,2.25],note:"The bare pot loses 0.25 g/h. Both rates stay constant. Can you make the line flat?"
+columns:["Time (h)","Plant (g)","Control (g)","Net loss (g)"],x:"Time (h)",y:"Net loss (g)",knob:"Planted pot loss (g/h)",range:[0,5,.25,2.25],note:"The bare pot loses 0.25 g/h. Both rates stay constant here. Match the bare pot’s rate, then go below it. What would a negative slope mean? Compare this straight line with the changing hourly losses in the replay."
 },
 {
 title:"The Living Factory",q:"Can a ruler tell us how fast bread dough is rising?",time:"10 min setup · observe a normal bread rise",
 story:"Slice a loaf. Each hole was once a pocket of gas. During fermentation, yeast releases carbon dioxide as it uses sugars. Stretchy dough traps some gas. A ruler can follow the expanding dough, but a leaky dough could hide much of the activity.",
 predict:"Will the dough gain the same height every ten minutes? Sketch your prediction before taking a reading.",
 kit:"A household bread recipe already being made with an adult, clear straight-sided food container, tape, ruler and timer.",
-steps:["Observe the normal rise during bread making. Follow the recipe and food handling directions. Never taste raw dough or seal a rigid container airtight.","Tape a ruler vertically outside the container. Mark the initial height at the wall. Choose a fixed spot to read at eye level.","Record height at that spot every ten minutes until the recipe calls for the next step. Leave the dough undisturbed. Note room temperature.","Compare gains over equal intervals. Repeat with another ordinary bake if possible. Keep the container shape and initial depth comparable."],
+steps:["Observe the normal rise during bread making. Follow the recipe and food handling directions. Never taste raw dough or seal a rigid container airtight.","Tape a ruler vertically outside the container. Mark the initial height at the wall. Align zero with the inside bottom. Mark one spot on the wall and read at eye level. Record the smallest ruler division.","Record height at that spot every ten minutes until the recipe calls for the next step. Leave the dough undisturbed. Note room temperature.","Subtract the previous height from each new height. Divide by the minutes since that reading. Leave the first rate blank. Compare gains over equal intervals. Repeat with another ordinary bake if possible. Keep the container shape and initial depth comparable."],
 math:"Rise rate = change in height ÷ change in time. For a flat top in a straight-sided container, relative height approximates relative volume.",
 example:"From 30 to 36 mm in 10 minutes gives 0.6 mm/min. From 36 to 40 mm in the next 10 gives 0.4 mm/min. It is still rising, more slowly.",
 limit:"A dome makes the reading depend on where you look. Height measures retained expansion. It cannot give an exact CO₂ production rate or count living cells.",
@@ -27,7 +27,7 @@ sensor:"Use fixed-position time-lapse photos with a ruler in the same plane. Com
 ai:"Ask AI to argue that a flat height trace proves fermentation stopped. Find a counterexample involving gas escaping.",
 transfer:"Two loaves have equal mass but different heights. What else would you measure before comparing their air spaces?",
 source:"Exploratorium · Fermentation and food",url:"https://annex.exploratorium.edu/cooking/pickles/fermentation.html",
-columns:["Time (min)","Height (mm)","Change (mm)","Rate (mm/min)"],x:"Time (min)",y:"Height (mm)",knob:"Expansion retained (%)",range:[0,100,5,75],note:"A made-up rise curve starts at 30 mm and adds up to 40 mm × retained fraction × (1 − exp(−minutes/30)). Compare equal time intervals."
+columns:["Time (min)","Height (mm)","Interval gain (mm)","Rate (mm/min)"],x:"Time (min)",y:"Height (mm)",knob:"Expansion retained (%)",range:[0,100,5,75],note:"Imagine a possible 40 mm gain above 30 mm. Keep half and the curve approaches 50 mm. Set retention to zero. Could gas still be forming? This model assumes growth slows from the start. Real dough may behave differently."
 },
 {
 title:"The Invisible Boundary",q:"Can the same potato gain water in one cup and lose it in another?",time:"20 min setup · 45 min soak",
@@ -59,3 +59,4 @@ transfer:"A fresh log weighs 100 kg. What measurements and assumptions would you
 source:"Penn State Extension · Forest carbon accounting",url:"https://extension.psu.edu/carbon-accounting-in-forest-management",
 columns:["Day","Tray (g)","Total (g)","Leaf mass (g)"],x:"Dry wood gain (kg)",y:"CO₂ equivalent (kg)",knob:"Assumed carbon in dry wood (%)",range:[40,55,1,50],note:"Wood model only. Multiply dry mass by the selected fraction and then by 44/12. The leaf experiment measures a different quantity."
 }]
+

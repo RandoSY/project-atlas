@@ -1,21 +1,140 @@
+// Illustrative readings are kept separate from the learner's measurements.
+const cases = [
+  {
+    heading:'Where does the water cross the boundary?',
+    context:'Draw an imaginary box around the pot, saucer and entire plant. A root takes up a drop. The drop travels up tiny tubes in the stem called xylem. Would the scale notice? The drop is still inside the box. Now imagine it evaporating inside a leaf and drifting out through a pore. This time it leaves the box.',
+    look:'The foil slows evaporation from the soil. The second pot estimates how much water could still escape without any leaves. The two pots can start at different masses. Follow how much each one loses.',
+    rows:[[0,842,715],[1,840.4,714.8],[2,838,714.5],[3,835.1,714.2],[4,833,714]],
+    prompt:'At hour 4 the plant assembly has lost 9 g. How much loss remains after allowing for the other pot?',
+    choices:['9 g','8 g','1 g'],
+    hints:['That includes loss the uncovered gaps might explain. Check the second scale.','Yes. The bare pot lost 1 g. That leaves an estimated 8 g over 4 h, or 2 g/h on average. Compare hours 1 and 3. Was the rate constant?','That is the loss from the bare pot. Subtract it from the planted pot’s loss.'],
+    check:'Suppose the planted pot loses 0.3 g and the bare pot loses 0.2 g. Replacing the same pot on the scale gives a spread of 0.2 g. Would you claim a difference?',
+    answer:'The 0.1 g difference is smaller than the spread on a single pot. Record it as inconclusive. Check for contact with a wall or a leaf resting on the bench. Repeat over a longer interval under comparable conditions.',
+    next:'Swap the positions of the pots on a second day. If the larger loss follows the sunny position, what else could explain your first result?',
+    claim:'Over ___ h the planted pot lost ___ g and the control lost ___ g. The difference of ___ g suggests ___. I would check ___ before attributing it all to leaves.'
+  },{
+    heading:'Read the bubbles through the wall',
+    context:'Think of a bubble as a tiny balloon. Gas can stretch the dough around it, or it can slip out. A ruler sees only the change in the outside shape. Imagine two doughs making the same amount of gas. Which would rise farther if one let more gas escape?',
+    look:'Trace the dashed starting line in the drawing above. Read where the dough meets the wall. A dome can grow taller in the middle without moving much at the edge. A bowl that widens toward the rim also needs more dough for each extra millimeter of height.',
+    rows:[[0,30],[10,36],[20,40],[30,43],[40,45],[50,46],[60,46]],
+    prompt:'When did the dough rise fastest in this example?',
+    choices:['50–60 min','0–10 min','40–50 min'],
+    hints:['It was tallest here, but both readings were 46 mm. Look for the biggest jump.','Yes. It gained 6 mm in 10 min, then 4 mm in the next 10. A line can climb while its slope gets smaller.','That interval added just 1 mm. Compare the first two marks.'],
+    check:'Two observers call the same final height 45 and 47 mm. Can a 1 mm increase settle whether the dough was still expanding?',
+    answer:'The observers disagree by 2 mm. Re-read the same images independently at a shared mark. Compare a longer interval. A flat reading could mean gas escaped as fast as it was trapped.',
+    next:'Cover the time labels on three photographs. Have a partner put them in order and defend the order with ruler readings. Which two photographs are hardest to distinguish?',
+    claim:'From ___ to ___ min the dough gained ___ mm. Its average rise rate was ___ mm/min. The ruler cannot tell me ___ because ___.'
+  },{
+    prompt:'A 10 g strip gains 1 g. A 20 g strip also gains 1 g. Which changed more relative to its starting mass?',
+    choices:['The 20 g strip','The 10 g strip','Both changed equally'],
+    hints:['Divide 1 by 20 and compare it with 1 divided by 10.','Exactly. A gain of 10% is twice a gain of 5%. Compare percentages across strips.','The grams match. The starting masses differ.'],
+    check:'What if one strip still had a bead of water on it?',
+    answer:'The scale would count that drop as part of the strip. A small loss could even look like a gain. Repeat with consistent blotting and compare all three replicates.'
+  },{
+    prompt:'A tray weighs 5 g. With fresh leaves it weighs 25 g, and after drying it weighs 13 g. What fraction of the original leaf mass disappeared?',
+    choices:['48%','60%','40%'],
+    hints:['That includes the tray in your starting mass.','Correct. The leaves went from 20 g to 8 g. The 12 g loss was 60% of the starting leaf mass.','That fraction remained. How much disappeared?'],
+    check:'Is the remaining 8 g all carbon?',
+    answer:'The leaves still contain oxygen, hydrogen, minerals and some moisture. Drying alone cannot tell us their carbon fraction. The wood model needs a separate assumption.'
+  }
+]
+function evidence(i){
+  const c=cases[i], box=document.createElement('article')
+  box.innerHTML=(i<2? `<small>LOOK CLOSER</small><h2>${c.heading}</h2><div class="grid"><p>${c.context}</p><aside>${c.look}</aside></div>
+    <h3>Replay an invented trial</h3><p>Move the time marker. Watch what changes between readings.</p>
+    <div class="grid"><div id="frame"></div><div><label for="clock" id="stamp"></label><input id="clock" type="range" min="0" max="${c.rows.length-1}" value="1"><p id="change" aria-live="polite"></p></div></div>
+    ${table(labs[i].columns.slice(0,i?2:3),c.rows)}`:'<small>TRY AN INVENTED EXAMPLE</small>')+
+    `<h3>${c.prompt}</h3><div class="row">${c.choices.map(x=>'<button>'+x+'</button>').join('')}</div><p role="status"></p>
+    <details><summary>${c.check}</summary><p>${c.answer}</p></details>`
+  box.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{
+    box.querySelectorAll('button').forEach(a=>a.setAttribute('aria-pressed',a===b))
+    box.querySelector('[role=status]').textContent=c.hints[k]
+  })
+  $('#work article').after(box)
+  if(i>1)return
+  const clock=$('#clock')
+  clock.oninput=()=>{
+    const k=+clock.value,[t,a,b]=c.rows[k], prev=c.rows[Math.max(0,k-1)]
+    $('#stamp').textContent='Elapsed time · '+t+(i?' min':' h')
+    box.querySelectorAll('tr').forEach((r,j)=>r.style.background=j===k+1?'#ffedbe':'')
+    let picture=''
+    if(i===0){
+      picture=[842-a,715-b].map((loss,j)=>{
+        const y=160-loss*13,x=42+190*j
+        return `<rect x="${x}" y="30" width="124" height="130" rx="5" fill="#e4eeea"/><rect x="${x}" y="${y}" width="124" height="${loss*13}" fill="${j?'#a05b18':'#12766d'}"/><text x="${x+62}" y="${y-7}">${loss.toFixed(1)} g</text><text x="${x+62}" y="184">${j?'Bare':'Planted'} pot loss</text>`
+      }).join('')
+      $('#change').textContent='Corrected loss so far · '+((842-a)-(715-b)).toFixed(1)+' g.'+(k?' This hour added '+((prev[1]-a)-(prev[2]-b)).toFixed(1)+' g.':'')
+    }else{
+      const y=175-3*a
+      picture=`<path d="M78 18V175H264V18" fill="#edf4ef" stroke="#185256" stroke-width="3"/><path d="M80 174V${y}q91 -24 182 0V174Z" fill="#efba67"/>
+        <path d="M80 85H264" stroke="#784414" stroke-width="2" stroke-dasharray="6 4"/><text x="165" y="112">Start · 30 mm</text>
+        ${Array.from({length:11},(_,n)=>'<path d="M270 '+(175-15*n)+'h12" stroke="#183c40"/><text x="300" y="'+(180-15*n)+'">'+5*n+'</text>').join('')}
+        <path d="M251 ${y}H285" stroke="#a33129" stroke-width="4"/><text x="357" y="${y+5}" fill="#922f20">${a} mm</text>`
+      $('#change').textContent='Total gain · '+(a-30)+' mm.'+(k?' Last 10 min · '+(a-prev[1])+' mm, or '+((a-prev[1])/10).toFixed(1)+' mm/min.':'')
+    }
+    $('#frame').innerHTML='<svg viewBox="0 0 410 200" aria-hidden="true" text-anchor="middle" fill="#163e40" font-size="16" font-weight="600">'+picture+'</svg>'
+  }
+  clock.oninput()
+}
+const records=[[],[]]
+function notebook(i){
+  if(i>1)return
+  const l=labs[i], c=cases[i], raw=l.columns.slice(0,i?2:3), data=records[i]
+  const panel=document.createElement('details')
+  panel.innerHTML=`<summary>Record your own measurements</summary><p>Enter elapsed ${i?'minutes and height at the wall':'hours and the two complete masses'}. Begin at time zero. Use actual times if you miss a reading. Save your CSV before leaving or reloading this page.</p>
+    <form>${raw.map((name,j)=>'<label>'+name+'<input type="number" name="v'+j+'" min="0" step="any" required></label>').join('')}<button>Add reading</button></form>
+    <p role="alert"></p><div class="entries"></div><p class="summary" aria-live="polite"></p>
+    <div class="row"><button id="undo">Undo last</button><button id="export">Save observations CSV</button></div>
+    <h3>Write your conclusion</h3><aside>${c.claim}</aside><p>${c.next}</p>`
+  $('#work details').after(panel)
+  const form=panel.querySelector('form'),inputs=Array.from(form.querySelectorAll('input')),msg=panel.querySelector('[role=alert]')
+  const refresh=()=>{
+    msg.textContent=''
+    panel.querySelector('.entries').innerHTML=table(l.columns,data)
+    $('#undo').disabled=$('#export').disabled=!data.length
+    panel.querySelector('.summary').textContent=data.length<2?'Add at least two readings to compare.':i?
+      'Mean rise over the full trial · '+((data.at(-1)[1]-data[0][1])/data.at(-1)[0]).toFixed(3)+' mm/min. The table shows each interval separately.':
+      'Mean corrected loss · '+(data.at(-1)[3]/data.at(-1)[0]).toFixed(3)+' g/h. Keep a negative result and check the control.'
+    inputs[0].value=data.length?'':0
+  }
+  form.onsubmit=e=>{
+    e.preventDefault()
+    const row=inputs.map(el=>el.valueAsNumber),[t,a,b]=row,prev=data.at(-1)
+    if(prev?t<=prev[0]:t!==0){msg.textContent=prev?'Time must increase. Undo the last row to correct it.':'Start at time zero.';return}
+    if(row.slice(1).some(x=>x<=0)){msg.textContent='Use positive readings for the masses or height.';return}
+    if(i)row.push(prev?+(a-prev[1]).toFixed(3):'—',prev?+((a-prev[1])/(t-prev[0])).toFixed(3):'—')
+    else row.push(prev?+((data[0][1]-a)-(data[0][2]-b)).toFixed(3):0)
+    data.push(row);form.reset();refresh();inputs[0].focus()
+  }
+  $('#undo').onclick=()=>{data.pop();refresh()}
+  $('#export').onclick=()=>{
+    const a=document.createElement('a')
+    a.download=i?'dough-observations.csv':'plant-observations.csv'
+    a.href='data:text/csv;charset=utf-8,'+encodeURIComponent([l.columns,...data].map(r=>r.join(',')).join('\n').replaceAll('—',''))
+    a.click()
+  }
+  refresh()
+}
+
 const $=s=>document.querySelector(s),names=['Thirsty Plant','Living Factory','Invisible Boundary','Acorn to Oak']
 const table=(cols,rows)=>'<table><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'
 const intro=l=>'<h2>'+l.q+'</h2><p>'+l.story+'</p><aside><b>Predict first</b> · '+l.predict+'</aside>'
 const method=l=>'<h3>Gather</h3>'+l.kit+'<ol>'+l.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'
 const analysisBlock=l=>'<h3>Make sense of the numbers</h3><p>'+l.math+'</p><aside><b>Worked example · invented numbers</b><br>'+l.example+'</aside><h3>How much evidence is enough?</h3><p>'+l.limit+'</p>'
 const challenge=l=>'<p><b>Optional instrument</b> · '+l.sensor+'</p><p><b>Challenge AI</b> · '+l.ai+'</p><p><b>Try a new setting</b> · '+l.transfer+'</p><a href="'+l.url+'">'+l.source+'</a>'
-const art=(l,i)=>'<img src="'+i+'.svg" alt="'+['Matched covered pots on scales, one with a leafy plant','Ruler against a straight-sided container with starting height marked','Four cups with zero to three grams of salt per 100 grams of solution','Tree taking in carbon dioxide at leaves and water at roots'][i]+'">'
+const art=(l,i)=>'<img src="'+i+'.svg" alt="'+['Matched covered pots on scales, one with a leafy plant','Dough rises above the dashed starting line. Read at the right wall beside the ruler.','Four cups with zero to three grams of salt per 100 grams of solution','Tree taking in carbon dioxide at leaves and water at roots'][i]+'">'
 labs.forEach((l,i)=>{
  let b=document.createElement('button')
  b.textContent='0'+(i+1)+'  '+names[i];b.onclick=()=>location.hash='lab'+(i+1);$('#choices').append(b)
  let title='<small>PROJECT ATLAS &nbsp; / &nbsp; LIVING SYSTEMS &nbsp; / &nbsp; 0'+(i+1)+' &nbsp; · &nbsp; '+l.title+'</small>'
- $('#paper').innerHTML+='<section>'+title+intro(l)+art(l,i)+'<b>'+l.time+'</b>'+method(l)+'<p>Prediction and reason _________________________________________________</p></section><section>'+title+' &nbsp; / &nbsp; Record<h2>What changed?</h2><p>Name ____________________ &nbsp; Date __________ &nbsp; Trial ID ______ &nbsp; Scale division ______</p>'+table(l.columns,Array.from({length:6},()=>['','','','']))+'<p>Copy for each repeat. Record any spills, surprises or changes in conditions.</p>'+analysisBlock(l)+challenge(l)+'<h3>My claim, supporting numbers and one doubt</h3><p>___________________________________________________________________________</p><p>___________________________________________________________________________</p><small>Randall S. Young, Ed.S. · ATLAS 1.0 · AI-assisted · Physical validation pending · '+(2*i+2)+' / 8</small></section>'
+ $('#paper').innerHTML+='<section>'+title+intro(l)+art(l,i)+'<b>'+l.time+'</b>'+method(l)+'<p>Prediction and reason _________________________________________________</p></section><section>'+title+' &nbsp; / &nbsp; Record<h2>What changed?</h2><p>Name ____________________ &nbsp; Date __________ &nbsp; Trial ID ______ &nbsp; Instrument division ______</p>'+table(l.columns,Array.from({length:i===1?7:6},()=>['','','','']))+'<p>Copy for each repeat. Record any spills, surprises or changes in conditions.</p>'+analysisBlock(l)+challenge(l)+'<h3>My claim, supporting numbers and one doubt</h3><p>___________________________________________________________________________</p><p>___________________________________________________________________________</p><small>Randall S. Young, Ed.S. · ATLAS 1.1 · AI-assisted · Physical validation pending · '+(2*i+2)+' / 8</small></section>'
 })
 function show(){
  let i=['#lab1','#lab2','#lab3','#lab4'].indexOf(location.hash);if(i<0)i=0
  let l=labs[i], [min,max,step,start]=l.range
  document.querySelectorAll('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('#work').innerHTML='<article class="grid"><div><small>'+l.title+' · '+l.time+'</small>'+intro(l)+'</div>'+art(l,i)+'</article><details><summary>1 · Run the physical investigation</summary>'+method(l)+table(l.columns,[["","","",""]])+'<p>Use the printable guide below to record observations.</p></details><article><small>2 · SIMULATION ONLY &nbsp; / &nbsp; NO MEASURED DATA</small><div class="grid"><div><h2>'+l.y+'</h2><label for="slider">'+l.knob+'</label> &nbsp; <output for="slider"></output><input id="slider" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"><p>'+l.note+'</p><p id="result" aria-live="polite"></p><button id="save">Save model CSV</button> <button id="reset">Reset</button></div><div id="plot"></div></div><details><summary>Read the plotted numbers</summary><div id="values"></div></details></article><details><summary>3 · Calculate and question the result</summary>'+analysisBlock(l)+'</details><details><summary>4 · Extend the investigation</summary>'+challenge(l)+'</details>'
+ evidence(i);notebook(i)
  let s=$('#slider'),rows
  function draw(){
  let v=+s.value;$('output').textContent=v
@@ -35,3 +154,4 @@ function show(){
  draw()
 }
 window.addEventListener('hashchange',show);show()
+
