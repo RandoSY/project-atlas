@@ -134,7 +134,7 @@ function show(){
  let l=labs[i], [min,max,step,start]=l.range
  document.querySelectorAll('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('#work').innerHTML='<article class="grid"><div><small>'+l.title+' · '+l.time+'</small>'+intro(l)+'</div>'+art(l,i)+'</article><details><summary>1 · Run the physical investigation</summary>'+method(l)+table(l.columns,[["","","",""]])+'<p>Use the printable guide below to record observations.</p></details><article><small>2 · SIMULATION ONLY &nbsp; / &nbsp; NO MEASURED DATA</small><div class="grid"><div><h2>'+l.y+'</h2><label for="slider">'+l.knob+'</label> &nbsp; <output for="slider"></output><input id="slider" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"><p>'+l.note+'</p><p id="result" aria-live="polite"></p><button id="save">Save model CSV</button> <button id="reset">Reset</button></div><div id="plot"></div></div><details><summary>Read the plotted numbers</summary><div id="values"></div></details></article><details><summary>3 · Calculate and question the result</summary>'+analysisBlock(l)+'</details><details><summary>4 · Extend the investigation</summary>'+challenge(l)+'</details>'
- evidence(i);notebook(i)
+ evidence(i);notebook(i);lens(i)
  let s=$('#slider'),rows
  function draw(){
  let v=+s.value;$('output').textContent=v
@@ -153,5 +153,85 @@ function show(){
  $('#save').onclick=()=>{let a=document.createElement('a');a.download='model-'+(i+1)+'.csv';a.href='data:text/csv;charset=utf-8,'+encodeURIComponent([[l.x,'Simulated '+l.y],...rows].map(r=>r.join(',')).join('\n'));a.click()}
  draw()
 }
+const lenses=[
+ ['Can a plant save water while the scale keeps falling?',
+ 'Imagine the air around the leaves gets drier. Water can escape faster. As water becomes scarce, pairs of guard cells can narrow the leaf pores. That slows the loss but also limits entry of CO₂ for making sugars.',
+ 'The scale tracks the whole pot. The plant’s water supply inside its tissues is the condition we care about. A pot can keep losing mass even while its leaves conserve water.',
+ 'If mass loss slows, did the pores narrow or did the air get more humid? What would you want to see?',
+ 'Compare records of humidity, pore width and leaf water status over the same period. Look for narrowing as water becomes scarce and reduced loss under otherwise similar conditions. A bare pot helps estimate evaporation but cannot show the pores moving.',
+ 'Which matters more for this claim, pot mass or water inside the leaf?'],
+ ['Is the dough holding itself at a chosen height?',
+ 'Picture a sink with the tap running and the drain open. The water level can hold steady when the two flows match. Now picture the dough keeping as much new gas as it loses from existing bubbles.',
+ 'The ruler tracks the whole dough. Living yeast cells are inside it. A level top gives no direct reading of conditions inside a cell.',
+ 'If the height stops changing, what two stories could still fit the readings?',
+ 'Gas production might have slowed, or gas might still be forming and escaping. A separate record of gas escaping could help distinguish them. To argue that height is regulated, explain what would detect a change in height and act to reverse it.',
+ 'What could keep dough height steady without anything sensing height?'],
+ ['Can water move when the scale shows zero change?',
+ 'Imagine ten people entering a room while ten leave. The head count stays the same. Water molecules can likewise cross a membrane both ways while the net transfer is zero.',
+ 'The strip’s mass tells you about the net result. A salt concentration where the strip neither gains nor loses mass is a balance point for this trial. Passive osmosis can account for a balance.',
+ 'A classmate calls the zero crossing the potato’s preferred salt level. What evidence is missing?',
+ 'The graph compares different strips in different cups. It never follows one cell correcting a disturbance. You would need evidence that the cell detects a change and adjusts its internal conditions in response. Even a return toward the starting value can have a passive explanation.',
+ 'Why is a zero crossing different from evidence of a corrective response?'],
+ ['How can a tree grow and still keep something steady?',
+ 'An oak can add wood for decades while its leaves face a new water problem each afternoon. Zoom from the trunk to a single leaf. Closing pores can conserve water today while limiting carbon uptake for growth.',
+ 'A wood carbon budget tracks accumulation over years. A leaf drying on a tray has lost its connection to the roots. Neither measurement follows water regulation in a living tree.',
+ 'Which record would link this oak back to the first investigation?',
+ 'Pair changes in leaf water status with pore opening and air humidity through a dry afternoon and recovery. Ask which change came first. Comparing those records with annual wood gain connects two timescales without confusing them.',
+ 'What can change over years while a leaf regulates water over hours?']
+]
+const costs=[
+ 'Sunlight supplies much of the energy for evaporation. Guard cells use energy to move ions, changing the water they hold and the pore opening. The scale cannot tell you how much ATP they used.',
+ 'Yeast obtains usable energy from sugar during fermentation. Some chemical energy remains in ethanol and some energy disperses as heat. The height of a loaf cannot tell you the energy available to its cells.',
+ 'Water can move by osmosis without a cell spending ATP on each crossing. Living cells can spend ATP moving ions to maintain concentration differences. A mass change alone cannot separate those processes.',
+ 'Light supplies energy for building sugars. Some chemical energy stays in wood. Cells use some in respiration to support maintenance and growth, releasing heat. A carbon budget counts atoms. What else would you need to measure to make an energy budget?'
+]
+function lens(i){
+ const [q,story,limit,test,reason]=lenses[i]
+ const el=document.createElement('details')
+ el.className='lens'
+ el.innerHTML='<summary>Homeostasis · '+q+'</summary><p>'+story+'</p><aside>'+limit+'</aside><h3>'+test+'</h3><details><summary>Compare your reasoning</summary><p>'+reason+'</p></details><button class="transfer">Try the same question in a classroom →</button>'
+ $('#work article').after(el)
+ el.querySelector('.transfer').onclick=goBridge
+ const energy=document.createElement('aside')
+ energy.innerHTML='<b>Follow the energy</b> · '+costs[i]
+ $('#work article').append(energy)
+ energy.style.gridColumn='1 / -1'
+ $('#focus').textContent=q
+ $('#focus').onclick=()=>{el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true})}
+}
+function rooms(){
+ const outside=Number($('#weather').value)
+ const enabled=$('#cool').checked
+ let temp=22,passive=22,on=false,cycles=0
+ const points=[],other=[]
+ for(let t=0;t<=24;t++){
+   points.push(temp);other.push(passive)
+   if(t===24)break
+   if(temp>=23)on=true
+   if(temp<=21)on=false
+   const running=enabled&&on
+   if(running)cycles++
+   temp+=.1*(outside-temp)-(running?1.2:0)
+   passive+=.1*(outside-passive)
+ }
+ const X=t=>42+15*t,Y=v=>181-(v-18)*7
+ const line=(a,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" points="'+a.map((v,k)=>X(k)+','+Y(v)).join(' ')+'"/>'
+ const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+v+'</text>'
+ $('#weatherValue').textContent=outside+' °C'
+ $('#trace').innerHTML='<svg viewBox="0 0 430 228" role="img" aria-label="Classroom temperature over 24 steps. Results below." font-size="14" fill="#173c40"><rect x="42" width="360" y="'+Y(23)+'" height="14" fill="#b6e1c4"/>'+
+ [20,25,30,35,40].map(v=>label(20,Y(v)+5,v)+'<path d="M42 '+Y(v)+'h360" stroke="#aac6bd"/>').join('')+
+ line(points,'#075d57','none')+line(other,'#a74a16','6 5')+
+ [0,6,12,18,24].map(t=>label(X(t),198,t)).join('')+label(220,220,'Model step')+'</svg>'
+ $('#reading').textContent='After 24 steps · Room A '+passive.toFixed(1)+' °C · Room B '+temp.toFixed(1)+' °C. Cooling ran for '+cycles+' steps. '+(!enabled?'The lines overlap. Both rooms now behave alike.':cycles===0?'Neither room needed cooling. Try hotter air.':temp>24?'Even with cooling, heat enters too quickly. Try a milder day.':'Compare the small swings with the green band. A switch can respond only after a threshold is reached.')
+ $('#bill').textContent='Room B · '+cycles+' kWh electricity used + '+3*cycles+' kWh heat removed from the room = '+4*cycles+' kWh released outdoors.'
+ $('#series').innerHTML=table(['Step','A (°C)','B (°C)'],points.map((v,t)=>[t,other[t].toFixed(1),v.toFixed(1)]))
+}
+function goBridge(){$('#bridge').focus({preventScroll:true});$('#bridge').scrollIntoView()}
+$('#jump').onclick=goBridge
+$('#backLab').onclick=()=>{$('#choices button[aria-pressed=true]').focus({preventScroll:true});$('#choices').scrollIntoView()}
+$('#weather').oninput=rooms
+$('#cool').onchange=rooms
+rooms()
+
 window.addEventListener('hashchange',show);show()
 
