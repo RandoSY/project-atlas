@@ -10,7 +10,17 @@
 <link rel="stylesheet" href="../assets/navigation.css">
 <link rel="stylesheet" href="../assets/work.css">
 <link rel="stylesheet" href="../assets/fft-captures.css">
-</head>
+<style>.fft-readout{container-type:inline-size;display:block;background:#061524;color:#f5faff;border-radius:12px;overflow:hidden;font-family:system-ui,sans-serif}
+.fft-readout .fft-trial{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;font:600 3.8cqw/1.2 system-ui,sans-serif;color:#e9f4ff;padding:3cqw 2cqw;gap:3cqw 0}
+.fft-trial .fft-top,.fft-trial .fft-bottom{grid-column:1/-1;font-size:3.5cqw;letter-spacing:.04em}
+.fft-trial .fft-top{color:#bdd3e8;text-transform:uppercase}
+.fft-trial .fft-bottom{color:#e1eef9}
+.fft-trial .fft-rate{display:grid;justify-items:center;gap:1.7cqw;color:#38dfeb}
+.fft-trial .fft-pulse{color:#ff888b;border-left:1px solid #33485b}
+.fft-trial .fft-number{display:flex;flex-direction:column;justify-content:center;width:27cqw;height:27cqw;border:1.1cqw solid currentColor;border-radius:50%;box-sizing:border-box;font:700 4cqw/1 system-ui,sans-serif}
+.fft-trial .fft-number b{color:white;font:750 12cqw/1.05 system-ui,sans-serif}
+.fft-trial .fft-note{font-size:3.6cqw;color:#e1eef9}
+.fft-captures .fft-readout{max-width:26rem;margin:1.2rem auto;background:#061524}</style></head>
 <body><main>
 <nav class="atlas-nav" aria-label="Project Atlas"><a href="../">Home</a> <a href="../exhibits/" class="atlas-nav-section" aria-current="location">Exhibits</a> <a href="../ideas/">Ideas</a> <a href="../inventory/">Projects</a> <a href="../repositories/">Repositories</a></nav>
 <p>RANDALL YOUNG · MEASURED HUMAN PERFORMANCE · RELEASE PREVIEW</p>
@@ -22,14 +32,22 @@
 <p class="atlas-kicker">From the archive · 23 August 2026</p>
 <h2 id="fft-captures-title">Two outcomes on the real Android app</h2>
 <p>One trial reached the finish. In a separate trial, leaving the app’s foreground ended the run. These original screenshots show the August 2026 prototype. The submission version may look different.</p>
+<div class="fft-readout"><span class="fft-trial">
+<span class="fft-top">FFT · Android · Simulated heart rate</span>
+<span class="fft-rate">Target cadence<span class="fft-number"><b>87</b> SPM</span><span class="fft-note">Avg 84.3 SPM</span></span>
+<span class="fft-rate fft-pulse">Avg heart rate<span class="fft-number"><b>94</b> BPM</span><span class="fft-note">Peak 119 BPM</span></span>
+<span class="fft-bottom">3:00 · 253 steps · 96% compliance</span>
+</span></div>
+<p><strong>Cadence (SPM)</strong> counts steps per minute. Each cue calls for one footfall. The original dial below says “BEATS / MIN” for the metronome. Its 87 means a target of 87 steps per minute. The phone detected 253 steps in 3 minutes, averaging 84.3 SPM.</p>
+<p><strong>Heart rate (BPM)</strong> counts heartbeats per minute. A Bluetooth simulator supplied the heart-rate readings in this trial. The average was 94 BPM and the peak was 119 BPM.</p>
 <div class="fft-screen-grid">
   <figure class="fft-screen">
     <div class="fft-screen-head"><span class="fft-screen-label">01 · Run completed</span><h3>Test complete</h3></div>
     <a class="fft-screen-photo" href="media/android-test-complete.png" aria-label="Open the full-size Android Test Complete screenshot">
-      <img src="media/android-test-complete.png" width="720" height="1612" decoding="async" alt="The native Android FFT Test Complete screen shows a 3-minute run, 87 beats per minute, 253 detected steps, and 96 percent compliance.">
+      <img src="media/android-test-complete.png" width="720" height="1612" decoding="async" alt="The native Android FFT Test Complete screen shows a 3-minute run, a target of 87 steps per minute, 253 detected steps, and 96 percent compliance.">
       <span>Open full-size capture</span>
     </a>
-    <figcaption><p><strong>3:00 at 87 beats/min.</strong> The phone detected 253 steps against 263 expected cues. The app reported 96% compliance.</p><p class="fft-hr-label"><strong>Real phone motion · simulated Bluetooth heart rate.</strong> The displayed heart-rate values are not a participant’s physiological readings.</p></figcaption>
+    <figcaption><p><strong>3:00 · Target cadence 87 SPM.</strong> The phone detected 253 steps against 263 expected cues. The app reported 96% compliance.</p><p class="fft-hr-label"><strong>Real phone motion · simulated Bluetooth heart rate.</strong> The displayed heart-rate values are not a participant’s physiological readings.</p></figcaption>
   </figure>
   <figure class="fft-screen fft-screen-stopped">
     <div class="fft-screen-head"><span class="fft-screen-label">02 · Foreground exit</span><h3>Test stopped</h3></div>
@@ -46,7 +64,7 @@
 <section id="protocol" class="work-section" aria-labelledby="fft-protocol">
 <p class="atlas-kicker">01 · The step-test example</p><h2 id="fft-protocol">Prescribe, check, observe</h2>
 <ol class="work-steps">
-<li><strong>Prescribe a target.</strong> Define step rise, duration, the ascent event, and the beat pattern. The documented Android step protocol uses four beats per cycle: up, up, down, down. Body mass, step rise, and target watts determine the requested cadence.</li>
+<li><strong>Prescribe a target.</strong> Define step rise, duration, the ascent event, and the beat pattern. The documented Android step protocol uses four footfalls per cycle — up, up, down, down. Body mass, step rise, and target watts determine the requested cadence.</li>
 <li><strong>Check the motion.</strong> A phone can receive detected footfall events when the Android step detector is available and use acceleration as a separate motion check. Detected events are evidence, not proof of technique or the height of each ascent. The documented compliance calculation compares detected footfalls and cadence with the requested cue.</li>
 <li><strong>Observe heart-rate response.</strong> A connected sensor supplies heart-rate readings during the effort. Heart rate is a separate observation, not a measurement of external watts or a guarantee that the effort is safe.</li>
 </ol>
@@ -58,7 +76,7 @@
 <p>Before looking, predict who needs more ascents per minute to reach the same target if the step rise stays fixed.</p>
 <details class="work-reveal"><summary>Reveal the illustrative comparison</summary>
 <p><strong>Illustrative model output only. No sensors, participant data, or exercise prescription.</strong> Both examples use a model step rise of 0.15 m and a target of 30 W. With one ascent per cycle, modeled power <em>P</em> = <em>mghf</em>, with <em>f</em> in ascents per second.</p>
-<table class="work-table"><caption>Model estimates before any app limits or rounding</caption><thead><tr><th scope="col">Illustrative mass</th><th scope="col">Ascents/min</th><th scope="col">Four-beat cue, beats/min</th></tr></thead><tbody><tr><th scope="row">60 kg</th><td>20.4</td><td>81.5</td></tr><tr><th scope="row">90 kg</th><td>13.6</td><td>54.4</td></tr></tbody></table>
+<table class="work-table"><caption>Model estimates before any app limits or rounding</caption><thead><tr><th scope="col">Illustrative mass</th><th scope="col">Ascents/min</th><th scope="col">Target cadence (SPM)</th></tr></thead><tbody><tr><th scope="row">60 kg</th><td>20.4</td><td>81.5</td></tr><tr><th scope="row">90 kg</th><td>13.6</td><td>54.4</td></tr></tbody></table>
 <p>This simple model counts positive gravitational work during ascent. It does not account for descent work, internal limb motion, or metabolic cost. Ask what evidence you would need to tell whether either person actually followed the cue.</p>
 </details>
 </section>
