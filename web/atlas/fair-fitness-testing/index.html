@@ -30,9 +30,13 @@
 <nav class="work-jump" aria-label="Fair Fitness exhibit sections"><a href="#android-captures">See the Android app</a><a href="#protocol">The three parts</a><a href="#example">Compare two prescriptions</a><a href="#evidence">App walkthrough</a><a href="#carry-forward">Teach it or carry it forward</a></nav>
 <section class="work-section" aria-labelledby="fft-terms">
 <h2 id="fft-terms">What do you hear, and what does the phone measure?</h2>
-<p>A <strong>cadence prompt</strong> is the sound FFT makes to tell you when to take one step. One cycle has four prompts and four intended steps — up, up, down, down. A prompt can sound even if no one moves.</p>
-<p><strong>Cadence</strong> is measured in steps per minute (SPM). Target cadence sets the timing of the prompts. Observed cadence comes from detected steps. <strong>Heart rate</strong> is measured in beats per minute (BPM) and comes from the heart-rate monitor.</p>
-<p><a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/guides/v0.5.0-r1/FFT_User_and_Programmers_Guide_v0.5.0_R1.pdf">Read the FFT User and Programmer’s Guide · v0.5.0, revision 1</a></p>
+<p>A <strong>cadence prompt</strong> is the sound FFT makes to tell you when to take one step. In Step-Up, one cycle has four prompts and four intended steps — up, up, down, down. A prompt can sound even if no one moves.</p>
+<p><strong>Cadence</strong> is measured in steps per minute (SPM). Target cadence sets the timing of the prompts. Step-Up estimates observed cadence from detected steps. The marching modes use an optional manual count. <strong>Heart rate</strong> is measured in beats per minute (BPM) and comes from the heart-rate monitor.</p>
+<h3>What happens when you march faster?</h3>
+<p>Try <strong>Seated March → Demo</strong> with the phone on a table. Change the target cadence and watch how the simulated heart rate responds over time. Try Pause, Resume and Stop and recover. The example is silent and needs no monitor.</p>
+<p>In <strong>Seated March</strong> and <strong>Standing March</strong>, alternate feet in place. Each footfall counts as one step. Keep the lift and duration consistent when comparing attempts. Live records heart rate from a Bluetooth monitor and lets you enter counted steps and perceived effort. Neither marching mode estimates watts.</p>
+<p><a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.6.0/">FFT 0.6.0 preview · Android APK and both source projects</a> · <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/mobile/v0.6.0/downloads/FFT_User_and_Programmers_Guide_v0.6.0.pdf">User and Programmer’s Guide</a></p>
+<p>Bench preview. Physical phone and Polar verification remain open. The Step-Up example below shows the earlier motion-based protocol.</p>
 </section>
 <section class="fft-captures" id="android-captures" aria-labelledby="fft-captures-title">
 <p class="atlas-kicker">From the archive · 23 August 2026</p>
