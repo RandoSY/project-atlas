@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="600" viewBox="0 0 1020 600" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" fill="#e1eef9">
+<title>FFT Android trial with simulated heart rate</title>
+<rect width="1020" height="600" fill="#061524"/>
+<text x="510" y="64" font-size="35" letter-spacing="1.6" fill="#bdd3e8">FFT · ANDROID · SIMULATED HEART RATE</text>
+<path d="M510 100V495" stroke="#38516a" stroke-width="2"/>
+<g transform="translate(260 0)" fill="#38dfeb">
+<text y="135" font-size="40">Target cadence</text>
+<circle cy="300" r="132" fill="none" stroke="#38dfeb" stroke-width="11"/>
+<text y="319" font-size="123" fill="#fff">87</text>
+<text y="377" font-size="42">SPM</text>
+<text y="496" font-size="38" fill="#e1eef9">Avg 84.3 SPM</text></g>
+<g transform="translate(760 0)" fill="#ff888b">
+<text y="135" font-size="40">Avg heart rate</text>
+<circle cy="300" r="132" fill="none" stroke="#ff888b" stroke-width="11"/>
+<text y="319" font-size="123" fill="#fff">94</text>
+<text y="377" font-size="42">BPM</text>
+<text y="496" font-size="38" fill="#e1eef9">Peak 119 BPM</text></g>
+<text x="510" y="569" font-size="36" letter-spacing="1">3:00 · 253 steps · 96% compliance</text></svg>
