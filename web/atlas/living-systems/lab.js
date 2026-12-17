@@ -50,6 +50,17 @@ function evidence(i){
     box.querySelectorAll('button').forEach(a=>a.setAttribute('aria-pressed',a===b))
     box.querySelector('[role=status]').textContent=c.hints[k]
   })
+  if(i>=2){
+    const sample=document.createElement('div')
+    sample.innerHTML=i===2?
+      '<small>BROWSER INVESTIGATION · INVENTED READINGS</small><h2>Find the change of direction</h2><p>Each strip began at 10.0 g. These are final masses after the same soak. Predict which row contains the first average loss.</p>'+
+      table(['Salt','Strip A (g)','Strip B (g)','Strip C (g)'],[['0%',10.9,11,11.1],['1%',10.1,10.2,10.3],['2%',9.3,9.4,9.5],['3%',8.6,8.7,8.8]])+
+      '<p>Subtract 10 g from each value, divide by 10 g and multiply by 100. Average the three percentages in each row. Between which two salt levels did the sign change?</p><details><summary>Check your four means</summary><p>+10%, +2%, −6% and −13%. From +2 to −6 is a drop of 8 points. Zero is 2/8 of the way from 1% to 2% salt, about 1.25%. Try that setting in the model. At 3% it predicts −14%. Does a one-point mismatch surprise you?</p></details>':
+      '<small>BROWSER INVESTIGATION · INVENTED READINGS</small><h2>What left the tray?</h2><p>Imagine three trays of fallen leaves. Each empty tray weighs 5 g. The readings include the tray. Find the leaf mass on the first and last day.</p>'+
+      table(['Day','Tray A (g)','Tray B (g)','Tray C (g)'],[[0,25,25,25],[1,18,19,17],[2,13,14,12],[3,13,14,12],[4,13,14,12]])+
+      '<p>Which tray lost the greatest percentage? What happened over the last two intervals? Can you use those results to choose a carbon fraction for wood?</p><details><summary>Compare the three trays</summary><p>All began with 20 g of leaves. They finished with 8, 9 and 7 g. Losses were 60%, 55% and 65%. Tray C lost the largest fraction. The last readings match at the displayed precision. Remaining material can still contain water. Now try 40% and 50% carbon in the separate wood model. These are assumptions, independent of the tray readings.</p></details>'
+    box.prepend(sample)
+  }
   $('#work article').after(box)
   if(i>1)return
   const clock=$('#clock')
@@ -133,7 +144,7 @@ function show(){
  let i=['#lab1','#lab2','#lab3','#lab4'].indexOf(location.hash);if(i<0)i=0
  let l=labs[i], [min,max,step,start]=l.range
  document.querySelectorAll('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- $('#work').innerHTML='<article class="grid"><div><small>'+l.title+' · '+l.time+'</small>'+intro(l)+'</div>'+art(l,i)+'</article><details><summary>1 · Run the physical investigation</summary>'+method(l)+table(l.columns,[["","","",""]])+'<p>Use the printable guide below to record observations.</p></details><article><small>2 · SIMULATION ONLY &nbsp; / &nbsp; NO MEASURED DATA</small><div class="grid"><div><h2>'+l.y+'</h2><label for="slider">'+l.knob+'</label> &nbsp; <output for="slider"></output><input id="slider" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"><p>'+l.note+'</p><p id="result" aria-live="polite"></p><button id="save">Save model CSV</button> <button id="reset">Reset</button></div><div id="plot"></div></div><details><summary>Read the plotted numbers</summary><div id="values"></div></details></article><details><summary>3 · Calculate and question the result</summary>'+analysisBlock(l)+'</details><details><summary>4 · Extend the investigation</summary>'+challenge(l)+'</details>'
+ $('#work').innerHTML='<article class="grid"><div><small>'+l.title+' · Browser first · Optional hands-on time · '+l.time+'</small>'+intro(l)+'</div>'+art(l,i)+'</article><details><summary>1 · Optional hands-on investigation</summary>'+method(l)+table(l.columns,[["","","",""]])+'<p>Use the printable guide below to record observations.</p></details><article><small>2 · SIMULATION ONLY &nbsp; / &nbsp; NO MEASURED DATA</small><div class="grid"><div><h2>'+l.y+'</h2><label for="slider">'+l.knob+'</label> &nbsp; <output for="slider"></output><input id="slider" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"><p>'+l.note+'</p><p id="result" aria-live="polite"></p><button id="save">Save model CSV</button> <button id="reset">Reset</button></div><div id="plot"></div></div><details><summary>Read the plotted numbers</summary><div id="values"></div></details></article><details><summary>3 · Calculate and question the result</summary>'+analysisBlock(l)+'</details><details><summary>4 · Extend the investigation</summary>'+challenge(l)+'</details>'
  evidence(i);notebook(i);lens(i)
  let s=$('#slider'),rows
  function draw(){
@@ -153,6 +164,25 @@ function show(){
  $('#save').onclick=()=>{let a=document.createElement('a');a.download='model-'+(i+1)+'.csv';a.href='data:text/csv;charset=utf-8,'+encodeURIComponent([[l.x,'Simulated '+l.y],...rows].map(r=>r.join(',')).join('\n'));a.click()}
  draw()
 }
+const accounts=[
+ 'Draw the boundary around the whole pot. Water entering a root is an internal transfer. Water vapor escaping a leaf crosses the boundary. Which other gases could change the reading?',
+ 'Draw the boundary around the dough. A gas bubble expanding inside changes volume. Gas escaping into the room carries mass away. Can a ruler close the mass balance?',
+ 'Draw the boundary around a strip, then around the strip and solution together. Water entering the strip leaves the solution. What should the entire cup weigh if nothing evaporates or spills?',
+ 'Draw the boundary around the oak. Carbon enters in CO₂. Some leaves in CO₂ during respiration or in fallen leaves. If litter is included inside the boundary, which transfer becomes internal?'
+]
+function boundaryView(){
+ const n=Number(document.querySelector('input[name=edge]:checked').value)
+ const rows=[
+  ['Open · Pot and plant','500 g','0 g','1 g','499 g','The vapor leaves the pot and plant. The scale under just the pot reads one gram less.'],
+  ['Closed · Whole chamber','2,000 g','0 g','0 g','2,000 g','The pot and plant lose 1 g while the air gains 1 g. The outer scale sees no change. Light and heat can still cross the wall.'],
+  ['Open · Vented chamber','2,000 g','4 g','5 g','1,999 g','Now imagine 4 g of air entering and 5 g of moist air leaving, including that gram of vapor. Count only what crosses the outer wall. Subtracting the leaf’s loss again would count it twice.']
+ ]
+ const [name,start,enter,leave,end,why]=rows[n]
+ $('#boundaryView').innerHTML='<h3>'+name+'</h3><small>Illustrative masses over one interval · all other transfers of matter ignored</small><div class="balance">'+['At start','Entered','Left','At end'].map((label,i)=>'<div>'+label+'<br><strong>'+[start,enter,leave,end][i]+'</strong></div>').join('')+'</div><p>'+start+' + '+enter+' − '+leave+' = '+end+'</p><p>'+why+'</p>'
+}
+document.querySelectorAll('input[name=edge]').forEach(el=>el.onchange=boundaryView)
+boundaryView()
+
 const lenses=[
  ['Can a plant save water while the scale keeps falling?',
  'Imagine the air around the leaves gets drier. Water can escape faster. As water becomes scarce, pairs of guard cells can narrow the leaf pores. That slows the loss but also limits entry of CO₂ for making sugars.',
@@ -193,7 +223,7 @@ function lens(i){
  $('#work article').after(el)
  el.querySelector('.transfer').onclick=goBridge
  const energy=document.createElement('aside')
- energy.innerHTML='<b>Follow the energy</b> · '+costs[i]
+ energy.innerHTML='<b>Follow the energy</b> · '+costs[i]+'<details><summary>Move the boundary</summary>'+accounts[i]+'</details>'
  $('#work article').append(energy)
  energy.style.gridColumn='1 / -1'
  $('#focus').textContent=q
