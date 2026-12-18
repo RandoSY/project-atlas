@@ -1,0 +1,220 @@
+<!doctype html>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>FFT · Physiological Response Simulator 2.0</title>
+<style>
+*{box-sizing:border-box}body{margin:18px auto;padding:0 14px;max-width:620px;color:#112f46;background:#eef4f7;font:16px system-ui}
+header{background:#0e3049;color:white;border-radius:18px;padding:18px}b{color:#80ecdc;letter-spacing:2px;font-size:13px}
+strong{font-size:46px}section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+label{font-weight:600;font-size:14px}input,select,button{width:100%;font:inherit;border:1px solid #afc4cd;border-radius:9px;background:white;padding:10px;margin-top:4px;color:inherit}
+input{font-size:18px}button{background:#1358b3;color:white;font-weight:700;border:0;box-shadow:0 3px #0e3871;cursor:pointer}
+button+button{background:#006f66;box-shadow:0 3px #004941}p{font-size:14px;margin:10px 0}#note{color:#98320e}select{font-weight:600}
+
+.trio,.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-weight:600;font-size:14px}
+.trio div{padding:6px 0;border-radius:7px}.tools{grid-template-columns:1fr 1fr;margin:6px 0 12px}
+.tools button,#csv{background:#dfeaf7;color:#164377;box-shadow:none;font-size:14px;padding:7px}
+summary{cursor:pointer;font-size:15px;font-weight:600;color:#105499}
+#graph{background:white;border-radius:12px;padding:8px;margin-top:8px}#graph svg{width:100%;display:block}
+#graph p{margin:1px 4px}#fields:empty,section:has(label):not(:has(label:not([hidden]))){display:none}
+header{padding:12px 16px}strong{font-size:36px}body{margin-top:8px}button{cursor:pointer}
+@media(max-width:460px){.trio,.trio label{font-size:12px}body{padding:0 8px}}
+h1{font-size:clamp(21px,4vw,27px);margin:8px 0;line-height:1.08}
+#intro{margin-bottom:12px}#intro button{padding:9px 2px;font-size:13px}#answer:not(:empty){background:white;padding:11px;margin-top:10px;border-left:4px solid teal}
+#answer div{margin:5px 0;padding:4px;background:#c9eae5;white-space:nowrap;font-size:14px}
+a{color:#125798}#fx{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fx input{width:auto}select{max-width:100%}
+#results{padding:8px;background:#fff}details{padding:6px 0}#wire{font-weight:bold;color:#943918}
+</style>
+<div id="intro"><a href="../" id="back" hidden>‹ Fair Fitness Testing</a>
+<h1>Does twice the pace mean twice the heart rate?</h1>
+<p>Predict what happens when cadence doubles from 40 to 80 steps per minute. Compare two trials from the same resting heart rate, 30 seconds after stepping begins.</p>
+<div class="trio" id="predict"><button type=button>Less than twice</button><button type=button>Exactly twice</button><button type=button>More than twice</button></div>
+<div id="answer" role=status></div></div>
+<header><b>FFT &nbsp; / &nbsp; SIMULATED HR ONLY</b><div><strong id=val>—</strong> BPM</div><div id=live>Connecting…</div></header>
+<p id=wire>Simulated data only. Do not exercise with this signal.</p>
+<form id=f>
+<select aria-label="Profile" name=mode id=pick>
+<option value=0>Steady baseline</option><option value=1>Ramp & recovery</option><option value=2>Repeated intervals</option><option value=3>Limit test</option><option value=4>Spike</option><option value=5>Signal gap</option><option value=6>Recovery only</option><option value=7>Steady peak</option><option selected value=8>Intelligent · cadence response</option></select>
+<p id=help></p><div id="smart">
+<section><label>Illustrative subject<select id=subject><option>Average adult</option><option>Conditioned athlete</option><option>Deconditioned adult</option><option>Sedentary senior</option><option>Blunted response*</option><option>Custom</option></select></label>
+<label>Movement<select id=motion><option>Seated march</option><option>Standing march</option><option>Step-up · 4 footfalls</option></select></label></section>
+<section id=mechanics style="display:none"><label>Mass (kg)<input type=number min=20 max=250 value=80 id=kg></label><label>Step height (cm)<input type=number min=1 max=50 value=15 id=cm></label></section>
+<div class="trio" id="speeds"></div>
+<div class="tools"><button type=button id=stairs>40 / 80 / 120</button><button type=button id=constant>Repeat first pace</button></div>
+<details><summary>Signal effects · repeatable</summary><div id=fx></div>
+<p>All effects start off. A gap skips notifications. The spike adds 25 BPM. *Blunted response is a test of reduced gain, not a medication prediction.</p></details>
+<details><summary>Model, timing &amp; test ranges</summary><section id=params></section>
+<p>Response is the steady BPM increase per 100 SPM. Slow response controls how gradually most of the change occurs. Range starts are inclusive. These are synthetic test bands.</p></details>
+</div>
+<section id=fields></section><div id=graph></div>
+<section><button>Run / restart</button><button type=button id=reset>Hold baseline</button></section>
+</form><button id=csv>Download planned signal · CSV</button><p hidden id=results><a href="/log.csv">Transmission log</a> · <a href="/report.pdf">Validation PDF</a> · Save before restarting.</p><div id=note role=status></div>
+<script>
+const $=id=>document.getElementById(id),pick=$('pick'),form=$('f');
+const defs=[['low','Baseline BPM',30,240,72],['high','Peak BPM',30,240,112],['rise','Rise (s)',1,600,15],['hold','Hold / gap (s)',1,600,5],['fall','Recovery (s)',1,600,60],['count','Cycles',1,20,3],['limit','FFT limit BPM',31,240,120]];
+for(let [k,title,min,max,v] of defs)$('fields').insertAdjacentHTML('beforeend','<label>'+title+'<input required type=number name="'+k+'" min='+min+' max='+max+' value='+v+'></label>');
+const profiles=[[76,48,40,50],[58,37,30,34],[82,63,45,72],[78,56,52,78],[72,26,48,60]];
+for(const [k,label] of Object.entries({wave:'Small fluctuations',drift:'Gradual drift',lag:'5 s input delay',spike:'One spike at 45 s',gap:'10 s gap at 60 s',longer:'Slow recovery'}))
+ $('fx').insertAdjacentHTML('beforeend','<label><input type=checkbox id="'+k+'"> '+label+'</label>');
+function effects(){return Object.fromEntries([...$('fx').querySelectorAll('input')].map(e=>[e.id,e.checked]))}
+function watts(v){return +$('kg').value*9.80665*(+$('cm').value/100)*v/240}
+function factor(){return [1,1.12,watts(100)/40][$('motion').selectedIndex]}
+function compare(choice){
+ const rest=+$('rest').value,g=+$('gain').value,tau=+$('tau').value;
+ const ratio=.25*(1-Math.exp(-30/8))+.75*(1-Math.exp(-30/tau));
+ const a=[40,80].map(v=>Math.round(rest+g*factor()*v/100*ratio));
+ if(!form.checkValidity()||a[1]>240||+pick.value!==8){$('answer').textContent='Select Intelligent and check the inputs.';return}
+ $('answer').innerHTML='<b style="color:#006f67">'+(choice===0?'Correct. ':'Compare the bars. ')+'</b>Both start at '+rest+' BPM.'+
+ a.map((v,i)=>'<div style="width:'+Math.max(52,v/a[1]*96)+'%">'+(40+40*i)+' SPM · '+v+' BPM</div>').join('')+
+ 'The increase above rest roughly doubles. Resting heart rate is already part of the total. Try changing the subject and predicting again. This comparison isolates cadence without signal effects.';
+}
+[...$('predict').children].forEach((b,i)=>b.onclick=()=>compare(i));
+if(location.pathname.includes('/fair-fitness-testing/'))$('back').hidden=false;
+const spec=[
+ ['s1','Stage 1 · SPM',0,160,40],['s2','Stage 2 · SPM',0,160,80],['s3','Stage 3 · SPM',0,160,120],
+ ['rest','Rest BPM',30,239,76],['gain','Response / 100 SPM',1,100,48],['warm','Initial rest (s)',0,120,15],['dur','Each stage (s)',10,150,90],['tau','Slow response (s)',10,120,40],['cool','Slow recovery (s)',10,120,50],
+ ['z1','Range 1 starts',31,237,80],['z2','Range 2 starts',32,238,100],['z3','Range 3 starts',33,239,120],['top','Range 3 ends',34,240,139],['cap','FFT stop line BPM',31,240,140]];
+for(const [i,[k,title,min,max,v]] of spec.entries())$(i<3?'speeds':'params').insertAdjacentHTML('beforeend','<label>'+title+'<input required type=number id="'+k+'" min='+min+' max='+max+' value='+v+'></label>');
+function smartPlan(){
+ const p=Object.fromEntries(spec.map(([k])=>[k,+$(k).value]));
+ Object.assign(p,effects(),{factor:factor(),movement:$('motion').selectedIndex});
+ const {rest,gain,warm,dur,tau,cool,z1,z2,z3,top,cap}=p;
+ if(!(z1<z2&&z2<z3&&z3<=top))throw Error('Enter ascending range boundaries.');
+ const pace=[p.s1,p.s2,p.s3],end=warm+3*dur,d=end+120;
+ if(rest+Math.max(...pace)*gain*p.factor/100>240)throw Error('Lower response or cadence to keep the modeled target within 240 BPM.');
+ const band=v=>v<z1?'Below 1':v<z2?'Range 1':v<z3?'Range 2':v<=top?'Range 3':'Above 3';
+ const rows=[];let fast=0,slow=0;
+ for(let t=0;t<=d;t++){
+  const j=Math.floor((t-warm)/dur),spm=j<0||j>=3?0:pace[j],lagtime=t-(p.lag?5:0),i=Math.floor((lagtime-warm)/dur),effort=pace[i]||0;
+  const load=effort*gain*p.factor/100+(p.drift&&effort?Math.min(10,(lagtime-warm)/60):0);
+  const raw=rest+.25*fast+.75*slow+(p.wave?1.5*Math.sin(.52*t)+.6*Math.sin(.17*t):0)+(p.spike&&t===45?25:0);
+  const bpm=p.gap&&t>=60&&t<70?0:Math.max(30,Math.min(240,Math.round(raw)));
+  rows.push({t,stage:j<0?'Rest':j>=3?'Recovery':j+1,spm,target:+(rest+load).toFixed(2),bpm,power:p.movement===2?+watts(spm).toFixed(2):"",band:bpm?band(bpm):"Gap",stop:+(bpm>=cap)});
+  fast+=(load-fast)*(1-Math.exp(-1/(load<fast?12:8)));
+  slow+=(load-slow)*(1-Math.exp(-1/(load<slow?(p.longer?cool*2:cool):tau)));
+ }
+ return {m:8,d,l:cap,p,end,rows,sample:t=>rows[Math.min(t,d)].bpm};
+}
+function plot(q){
+ const {rows,p,d,end}=q,{warm,dur,z1,z2,z3,top,cap}=p;
+ const hi=Math.max(top,cap,...rows.map(r=>r.bpm))+6,lo=Math.min(p.rest,z1,cap,...rows.filter(r=>r.bpm).map(r=>r.bpm))-6;
+ const x=t=>42+486*t/d,y=v=>180-154*(v-lo)/(hi-lo);
+ const bands=[[z1,z2,'#c8f1e7'],[z2,z3,'#ffedbb'],[z3,top+1,'#ffdbcb']];
+ let a='<svg viewBox="0 0 540 253" role="img" aria-label="Simulated BPM with three shaded ranges above a synchronized cadence trace in steps per minute">';
+ const text=(u,v,s,c='#324e64')=>'<text x="'+u+'" y="'+v+'" font-size="12" fill="'+c+'">'+s+'</text>';
+ for(const [i,[b,e,c]] of bands.entries()){
+  a+='<rect x="42" width="486" y="'+y(e)+'" height="'+(y(b)-y(e))+'" fill="'+c+'"/>';
+  if(y(b)-y(e)>15)a+=text(500,y((b+e)/2)+4,'R'+(i+1));
+ }
+ a+=text(5,16,'BPM')+text(4,215,'SPM')+text(412,16,'Stop '+cap+' BPM','#a53421');
+ let last=-100;
+ for(const v of [top,z3,z2,z1,p.rest].sort((a,b)=>b-a))if(y(v)-last>13){a+=text(7,y(v)+4,v);last=y(v)}
+ for(const t of [...new Set([0,warm,warm+dur,warm+2*dur,end,d])]){
+  a+='<path stroke="#a4b4bc" stroke-dasharray="2 4" d="M'+x(t)+' 21V225"/>';
+  if(t!==warm||warm===0||x(warm)-42>28)a+=text(x(t)-12,243,t+'s');
+ }
+ a+='<path d="M42 '+y(cap)+'H528" stroke="#bc3e2f" stroke-dasharray="6 4" stroke-width="2"/>';
+ for(let j=0;j<3;j++){
+  let s=p['s'+(j+1)],u=x(warm+j*dur),w=x(dur)-42;
+  a+='<rect x="'+u+'" y="'+(225-s*.24)+'" width="'+(w-1)+'" height="'+s*.24+'" fill="#c9defb"/>'+text(u+w/2-9,219,s);
+ }
+ a+='<path fill="none" stroke="#114c78" stroke-width="3" stroke-linejoin="round" d="'+rows.map((r,i)=>!r.bpm?'':(rows[i-1]?.bpm?'L':'M')+x(r.t)+','+y(r.bpm)).join(' ')+'"/><line id=cursor x1="42" x2="42" y1="20" y2="225" stroke="#10283b" stroke-width="1.5" visibility="hidden"/></svg>';
+ const hit=rows.find(r=>r.stop);
+ $('graph').innerHTML='<div class="trio">'+bands.map(([v,e,c],i)=>'<div style="background:'+c+'">Range '+(i+1)+'<br>'+v+'–'+(e-1)+' BPM</div>').join('')+'</div>'+a+'<p>Peak <strong style="font-size:inherit">'+Math.max(...rows.map(r=>r.bpm))+' BPM</strong> · 60 s drop '+(rows[end].bpm&&rows[end+60].bpm?(rows[end].bpm-rows[end+60].bpm)+' BPM':'unavailable')+' · '+(hit?'Limit at '+hit.t+' s':'Below stop line')+'</p>'+(p.movement===2?'<p>Modeled upward power by stage · '+[p.s1,p.s2,p.s3].map(v=>watts(v).toFixed(1)+' W').join(' / ')+'</p>':'');
+}
+function saveCSV(q){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['second,stage,command_spm,target_bpm,planned_bpm,test_range,at_or_above_limit,limit_bpm,upward_watts\n'+q.rows.map(r=>[r.t,r.stage,r.spm,r.target,r.bpm,r.band,r.stop,q.l,r.power].join(',')).join('\n')],{type:'text/csv'}));
+ link.download='FFT_planned.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+}
+
+let shown=null,active,started,runID;
+function update(){
+ let i=+pick.value;
+ $('smart').hidden=$('csv').hidden=i!==8;
+ spec.forEach(([k])=>$(k).disabled=i!==8);
+ $('help').textContent=['Sustain the baseline until changed.','Rise, hold at peak, then return to baseline.','Each cycle includes equal holds at peak and baseline.','Match the FFT setting. Hold one below, then at the limit, then stay one above (capped at 240).','Jump to peak immediately, then return to baseline.','Skip notifications while staying connected, then resume at baseline.','Start at peak and decline to baseline. Run as FFT enters recovery.','Sustain the peak until changed.','Set steps per minute for three stages. The blue trace follows cadence with a delay. Shaded bands are bench examples only.'][i];
+ defs.forEach(([k],j)=>form.elements[k].disabled=form.elements[k].parentElement.hidden=!['06','012346','0123456','36','0136','036','0146','16',''][i].includes(j));
+}
+pick.onchange=update;update();
+const preview=location.hostname!=='127.0.0.1'||location.port!=='8765';
+
+function plan(){
+ if(+pick.value===8)return smartPlan();
+ const [a,b,r,h,f,n,l]=defs.map(([k])=>+form.elements[k].value);
+ const m=+pick.value,cycle=r+2*h+f,d=[60,r+h+f+5,n*cycle,3*h,h+10,h+10,f+5,60][m];
+ function sample(t){
+  if(m===0)return a;
+  if(m===7)return b;
+  if(m===3)return t<h?l-1:t<2*h?l:Math.min(l+1,240);
+  if(m===4)return t<h?b:a;
+  if(m===5)return t<h?0:a;
+  if(m===6)return b-Math.round((b-a)*Math.min(t/f,1));
+  if(m===2){if(t>=d)return a;t%=cycle}
+  if(t<r)return a+Math.round((b-a)*t/r);
+  return b-Math.round((b-a)*Math.min(1,Math.max(0,(t-r-h)/f)));
+ }
+ return {m,d,l,sample};
+}
+function draw(){
+ shown=null;
+ if(+pick.value===8){
+  try{if(!form.checkValidity())throw Error('Check cadence, timing and model inputs.');shown=smartPlan();plot(shown)}
+  catch(e){$('graph').textContent=e.message}
+  return;
+ }
+ const {m,d,l,sample}=plan(),g=$('graph');
+ if(!form.checkValidity()||([1,2,4,6].includes(m)&&+form.elements.high.value<+form.elements.low.value)){g.textContent='Check the highlighted ranges and peak.';return}
+ let pts='',prev=0,peak=0;
+ const y=v=>128-(v-30)*.5;
+ for(let i=0;i<=Math.min(d,900);i++){
+  let t=Math.floor(i*d/Math.min(d,900)),v=sample(t),x=36+354*t/d;
+  if(v){pts+=prev?'H'+x+'V'+y(v):'M'+x+' '+y(v);peak=Math.max(peak,v)}
+  prev=v;
+ }
+ g.innerHTML='<svg viewBox="0 0 408 154" style="width:100%;display:block;background:white;border-radius:12px" role="img" aria-label="Planned heart rate against stop limit"><g fill="#34546a" font-size="13">'+[240,135,30].map(v=>'<text x="5" y="'+(y(v)+4)+'">'+v+'</text><path stroke="#dae5eb" d="M36 '+y(v)+'H390"/>').join('')+'<text x="36" y="147">0 s</text><text x="390" y="147" text-anchor="end">'+d+' s</text></g><path d="M36 '+y(l)+'H390" stroke="#c03829" stroke-width="2" stroke-dasharray="6 4"/><path fill="none" stroke="#007b76" stroke-width="3" d="'+pts+'"/></svg><p><span style="color:#006f66">Planned HR</span> · <span style="color:#a53421">Stop limit '+l+' BPM</span> · '+(peak>=l?'Reaches limit':'Below limit')+'</p>';
+}
+form.oninput=e=>{
+ $('answer').textContent='';
+ if(e.target.id==='subject'&&$('subject').selectedIndex<5)['rest','gain','tau','cool'].forEach((k,i)=>$(k).value=profiles[$('subject').selectedIndex][i]);
+ if(['rest','gain','tau','cool'].includes(e.target.id))$('subject').selectedIndex=5;
+ const step=$('motion').selectedIndex===2;
+ $('mechanics').style.display=step?'grid':'none';
+ $('kg').disabled=$('cm').disabled=!step||+pick.value!==8;
+ update();draw()
+};$('kg').disabled=$('cm').disabled=true;draw();
+$('stairs').onclick=()=>{[40,80,120].forEach((v,i)=>$('s'+(i+1)).value=v);draw()};
+$('constant').onclick=()=>{$('s2').value=$('s3').value=$('s1').value;draw()};
+$('csv').onclick=()=>{draw();if(shown)saveCSV(shown)};
+if(preview){document.querySelector('b').textContent='FFT 2.0 / SIMULATED DATA · NO BLE';active=plan();started=Date.now()}
+async function run(mode){
+ draw();
+ if(mode===8&&!shown){$('note').textContent='Fix the planned profile before running.';return}
+ if([1,2,4,6].includes(mode)&&+form.elements.high.value<+form.elements.low.value)return $('note').textContent='Peak must be at least baseline.';
+ const seq=plan();
+ if(preview){active=seq;started=Date.now();$('note').textContent='Preview running locally.';return}
+ try{
+ let r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([mode,Array.from({length:seq.d+1},(_,i)=>seq.sample(i)),seq.p||{}])});
+ if(!r.ok)throw Error();runID=await r.json();active=seq;$('note').textContent='Profile started.'
+ }catch{$('note').textContent='Check the v2.0 BLE helper.'}
+}
+form.onsubmit=e=>{e.preventDefault();run(+pick.value)};
+$('reset').onclick=()=>{if(+pick.value===8&&$('rest').checkValidity())form.elements.low.value=$('rest').value;pick.value=0;update();if(form.elements.low.reportValidity())run(0)};
+function display(m,t,v,state,matched){
+ $('val').textContent=v||'Gap';
+ const q=matched&&active&&m===8&&active.m===8?active:null;
+ let r=q&&q.rows[Math.min(t,q.d)],cursor=$('cursor');
+ if(cursor){
+ const same=q&&shown&&JSON.stringify(q.p)===JSON.stringify(shown.p);
+ cursor.setAttribute('visibility',same?'visible':'hidden');
+ if(same)cursor.setAttribute('transform','translate('+(486*r.t/q.d)+' 0)');
+ }
+ $('live').textContent=(r?r.spm+' SPM · '+r.band:pick.options[m].text)+' · '+t+' s · '+state;
+}
+async function poll(){
+ if(preview){let t=Math.floor((Date.now()-started)/1000);display(active.m,t,active.sample(t),'Preview',true);setTimeout(poll,250);return}
+ try{let [m,t,v,c,q,id,feedback,pace,acks]=await (await fetch('/status',{signal:AbortSignal.timeout(2500)})).json();
+ $('wire').textContent=feedback?'FFT BENCH · '+acks+' replies · '+pace+' SPM from phone. Intelligent follows the phone. Chart shows the independent plan.':'STANDARD BLE · Synthetic data. Never exercise with this signal.';
+ $('results').hidden=false;display(m,t,v,!c?'Waiting for FFT':!v?'BLE silent':q?'BLE active':'Check FFT',!feedback&&id===runID)}
+ catch{$('val').textContent='—';$('live').textContent='BLE helper offline'}
+ setTimeout(poll,750);
+}poll();
+</script>
