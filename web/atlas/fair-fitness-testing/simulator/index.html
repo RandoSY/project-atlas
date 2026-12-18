@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="en"><head>
 <meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>FFT · Physiological Response Simulator 2.0</title>
 <style>
@@ -22,7 +23,7 @@ h1{font-size:clamp(21px,4vw,27px);margin:8px 0;line-height:1.08}
 #answer div{margin:5px 0;padding:4px;background:#c9eae5;white-space:nowrap;font-size:14px}
 a{color:#125798}#fx{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fx input{width:auto}select{max-width:100%}
 #results{padding:8px;background:#fff}details{padding:6px 0}#wire{font-weight:bold;color:#943918}
-</style>
+</style></head><body><main>
 <div id="intro"><a href="../" id="back" hidden>‹ Fair Fitness Testing</a>
 <h1>Does twice the pace mean twice the heart rate?</h1>
 <p>Predict what happens when cadence doubles from 40 to 80 steps per minute. Compare two trials from the same resting heart rate, 30 seconds after stepping begins.</p>
@@ -46,7 +47,7 @@ a{color:#125798}#fx{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fx input
 </div>
 <section id=fields></section><div id=graph></div>
 <section><button>Run / restart</button><button type=button id=reset>Hold baseline</button></section>
-</form><button id=csv>Download planned signal · CSV</button><p hidden id=results><a href="/log.csv">Transmission log</a> · <a href="/report.pdf">Validation PDF</a> · Save before restarting.</p><div id=note role=status></div>
+</form><button id=csv>Download planned signal · CSV</button><p hidden id=results></p><div id=note role=status></div>
 <script>
 const $=id=>document.getElementById(id),pick=$('pick'),form=$('f');
 const defs=[['low','Baseline BPM',30,240,72],['high','Peak BPM',30,240,112],['rise','Rise (s)',1,600,15],['hold','Hold / gap (s)',1,600,5],['fall','Recovery (s)',1,600,60],['count','Cycles',1,20,3],['limit','FFT limit BPM',31,240,120]];
@@ -217,4 +218,4 @@ async function poll(){
  catch{$('val').textContent='—';$('live').textContent='BLE helper offline'}
  setTimeout(poll,750);
 }poll();
-</script>
+</script></main></body></html>
