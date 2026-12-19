@@ -1,5 +1,5 @@
 # Executive Summary — The Quantification of Fairness
-**Project ATLAS | Fair Fitness Testing (FFT) | December 18, 2026**
+**Project ATLAS | Fair Fitness Testing (FFT) | December 19, 2026**
 
 ## Executive overview
 Fair Fitness Testing has evolved from a technology-assisted fitness assessment into a multidisciplinary investigation of how fairness can be defined, quantified and experimentally evaluated. Pediatric waist-to-height ratio (WHtR) research motivates reconsideration of workload selection for people with different body compositions and functional abilities.
@@ -30,6 +30,9 @@ At a 15 cm rise:
 | Equal power | 30 | 30 |
 | Total-mass normalization, 0.8 W/kg | 32 | 48 |
 | Lean-mass normalization, 0.8 W/kg | 25.6 | 25.6 |
+| Optional BCC, baseline 30 W | 30 | 20 |
+
+Optional BCC defines C = min(1, (assumed lean mass / actual mass) / 0.8) and corrected P = C × baseline watts. The 0.8 reference lean fraction is arbitrary and the reduction-only cap is a conservative modeling constraint. WHtR is not used to estimate lean mass or trigger this correction. The corrected power is a different physical workload, not equal work with a different score.
 
 These coefficients and examples are illustrative, not pediatric exercise prescriptions. None of the models independently establishes equivalent physiological effort.
 
@@ -58,7 +61,7 @@ Conservation of energy (work and energy expenditure); systems and boundaries (ex
 These are research directions, not established findings. Research involving children requires appropriate consent, ethical review and clinical safeguards. Simulation verifies software behavior, not clinical validity.
 
 ## Implementation status
-The extended MEA, interactive workload comparison, pediatric WHtR discussion, schematic illustration and instructional guidance were committed in [7009faad](https://github.com/RandoSY/project-atlas/commit/7009faad59fcf7cc312ce4265279fb65fa8db0e8). Live deployment verification, handbook revision, Android/iOS implementation, independent reference verification and experimental validation remain outstanding.
+The extended MEA, interactive workload comparison, pediatric WHtR discussion, schematic illustration and instructional guidance were committed in [7009faad](https://github.com/RandoSY/project-atlas/commit/7009faad59fcf7cc312ce4265279fb65fa8db0e8). The fifth BCC model is now implemented in the exhibit and in [FFT 0.7.0 Android and iPhone source preview](https://github.com/RandoSY/measured-human-performance/commit/d3356409756860cd059640a3cc378fca25358974). The [six-page user guide](https://github.com/RandoSY/measured-human-performance/blob/main/fft/mobile/v0.7.0/downloads/FFT_User_and_Programmers_Guide_v0.7.0.pdf) describes the separate, synthetic-only calculator and CSV export. Kotlin and Swift numerical checks passed and the example CSVs matched. Full Android build was blocked by missing Gradle dependencies; native iOS build, device testing, handbook revision and physiological validation remain open. The standard Live protocol remains unchanged.
 
 ## Strategic importance
 FFT becomes not merely an instrument implementing a mathematical model, but an instrument through which mathematical models themselves can be investigated. This continues Richard Lesh's educational influence within Project ATLAS. The reasoning transfers to energy allocation, healthcare resources and educational accommodations, where equality and equity are not necessarily synonymous.
