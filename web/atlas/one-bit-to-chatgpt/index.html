@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ATLAS | From one bit to ChatGPT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ef;color:#142f42;font:17px/1.48 system-ui}main{max-width:950px;margin:auto;padding:18px}header,.bench{background:#102f42;color:white;padding:20px;border-radius:16px}header{background:linear-gradient(112deg,#102f42,#105862)}small,b{font-weight:700}small{color:#97ead8;letter-spacing:2px}h1,h2,p{margin:6px 0 14px}h1{font: bold clamp(28px,5vw,46px) Georgia}#nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}button,select{font:inherit;font-weight:650;cursor:pointer;background:#fff;border:1px solid #adc1c6;border-radius:9px;padding:8px 13px;color:#12354a;box-shadow:0 3px #b9c8cc}button.active,button.go{color:white;background:#135cca;box-shadow:0 3px #083874}section{background:white;padding:clamp(14px,3vw,28px);border-radius:15px}a{color:#1259a3}summary{color:#14588c;font-weight:bold;cursor:pointer}details,aside{margin:14px 0;padding:12px;background:#eff7f5;border-left:4px solid #148376}code,pre,.bits{font:16px/1.55 monospace}pre{white-space:pre-wrap}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:4px;border-bottom:1px solid #d6e1e3}th{background:#e4eeee}.bad{background:#ffe7ca;color:#863900}.lit{background:#ffcd52;box-shadow:0 0 14px #ffbc48;color:#152f40}.lamp{border:2px solid #859faf;border-radius:25px;padding:6px 14px}textarea{width:100%;height:205px;font:16px/1.45 system-ui;padding:12px}footer{padding:12px 0;font-size:14px}select,input{max-width:100%}progress{accent-color:#12a28b;width:48%}button:hover{filter:brightness(.94)}@media(max-width:520px){main{padding:8px}#nav button{flex:1 1 29%;padding:7px 3px;font-size:15px}table{font-size:15px}}
+
+#nav{display:grid;grid-template-columns:repeat(4,1fr)}#nav button{min-width:0;padding:9px 2px}section{overflow-wrap:anywhere}pre{overflow-wrap:anywhere}select{min-width:0}
+@media(max-width:600px){nav button{font-size:14px;overflow-wrap:anywhere}#nav{gap:6px}main{padding:6px}section{padding:12px}td,th{padding:3px}header{padding:15px}}
+.chart{height:152px;display:flex;align-items:end;gap:2px;border-bottom:2px solid #16384a;background:repeating-linear-gradient(to top,#e4eeef 0 1px,transparent 1px 25%)}
+.chart i{flex:1;background:#137d77}.chart i:first-child,.chart i:last-child{background:#145ccc}.axis{display:flex;justify-content:space-between;font-size:14px}
+
+#paths{display:flex;gap:6px;margin-top:14px}#paths button{flex:1;min-width:0;font-size:clamp(13px,2.6vw,18px);padding:10px 1px}
+#nav{grid-template-columns:repeat(auto-fit,minmax(82px,1fr))}#nav button{font-size:15px}
+#pathNote{font-size:15px;margin:12px 0}header svg{width:clamp(140px,25vw,198px);float:right;margin-left:12px}
+header{display:flow-root}header a{color:#b8ffed}
+@media(max-width:620px){header svg{float:none;width:155px;margin:auto;display:block}#nav{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:no-preference){.signal{stroke-dasharray:5 7;animation:pulse 1.8s linear infinite}@keyframes pulse{to{stroke-dashoffset:-48}}}
+button:focus-visible{outline:3px solid #ef9b22}summary{padding:4px}
+</style></head><body><main><header><svg viewBox="0 0 210 102" aria-hidden="true"><g fill="none" stroke="#8de6d8" stroke-width="2"><path d="M5 51H25V20H45V51H70M70 51L110 13M70 51L110 51M70 51L110 89M110 13L151 51M110 51H151M110 89L151 51" class="signal"/><rect x="153" y="28" width="53" height="46" rx="8"/></g><g fill="#ffcf65"><circle cx="70" cy="51" r="6"/><circle cx="110" cy="13" r="6"/><circle cx="110" cy="51" r="6"/><circle cx="110" cy="89" r="6"/></g><text x="179" y="58" text-anchor="middle" fill="white" font-size="18">ON</text></svg><small><a href="../">PROJECT ATLAS</a> / COMPUTING LAB</small><h1>From one bit to ChatGPT</h1>How can we tell when a machine has learned something?</header><div id=paths role=group aria-label="Learning level"><button onclick="openLab(0)">Explorer</button><button onclick="openLab(4)">Builder</button><button onclick="openLab(7)">Investigator</button></div><p id=pathNote></p><nav id=nav aria-label="Experiments"></nav>
+<section>
+<h2>Can a light remember?</h2>
+<p>Set the switch to 1. Tap the clock once. Then put the switch back at 0. Before touching the clock again, predict which lamp stays on.</p>
+<div class=bench><small>CATCH THE CLOCK  /  ONE BIT</small><div class=row><button id=sw onclick="d=1-d;lights()"></button><span id=input class=lamp></span><button class=go onclick="q=d;lights()">Pulse clock →</button><span id=out class=lamp></span></div></div>
+<p>A bit holds one of two values, 0 or 1. The input lamp follows your hand. The memory lamp copies the input only at the clock edge. You can change the present while keeping one bit of the past.</p>
+<details><summary>Try it on a micro:bit</summary>In MakeCode, start two variables D and Q at zero. On A, set D to 1 − D. On B, set Q to D. After each press, show D on the left LED and Q on the right, plotting for 1 and unplotting for 0. Try A, B, A. Only the right LED should remain lit. This software exercise imitates a register.</details>
+<p>Visit <a href="../one-bit/">What Could One Bit Do?</a> and try to find the part that holds a value after your hand moves away.</p><p><b>Keep three questions handy.</b> What changed? What stayed stored? What could we measure to tell the difference?</p>
+</section>
+<section hidden><h2>What can one more bit do?</h2>
+<p>In the stored-program design studied in <a href="../von-neumann-1945/">ATLAS’s von Neumann lesson</a>, memory can hold instructions as well as numbers. In the PDP-8 front-panel lesson, one additional bit called LINK helps decide when to stop.</p>
+<div class=bench><small>PDP-8  /  LAST TWO INCREMENTS</small><p class=bits id=acc></p><button onclick="n=Math.min(4096,n+1);counter()">Increment</button> <button onclick="n=4094;counter()">Reset</button></div>
+<p>Start at 4,094. Predict what happens after two presses. A 12-bit accumulator has 4,096 patterns, including zero. On overflow the LINK bit toggles. The program tests LINK to choose between another trip around the loop and a halt.</p>
+<details><summary>Read the original five words</summary><pre>7301   clear accumulator and LINK, add 1
+7001   increment
+7430   skip halt if LINK is zero
+7402   halt
+5001   jump back to increment</pre>This display models the end of the run. <a href="https://github.com/RandoSY/project-atlas/blob/main/historical-computing/atlas8-pdp8/docs/FRONT_PANEL_LESSON.md">Enter the full program on the ATLAS-8 front panel</a>.</details>
+<p>Follow a number from a <a href="../cosmac-elf/">COSMAC ELF switch</a> to a <a href="../linc-lab/">LINC laboratory measurement</a>. Which part comes from the instrument, and which part comes from a program?</p><p>Now imagine running a fixed program that changes the numbers it uses to make a decision. Can those changes teach it a rule?</p></section>
+<section hidden><h2>Why did a correct lesson make the learner worse?</h2>
+<p>First try <a href="../smallest-learning-machine/">two switches and an OR gate</a>. Now add a third switch and reverse the output. Apollo used fixed logic. In the <a href="https://randosy.github.io/project-atlas/atlas/apollo/">ATLAS Apollo experiment</a>, a modern learner tries to reproduce a three-input NOR gate. Only 000 should light the LED. Stop at step 8 and predict what correcting 000 will do.</p>
+<div class=row><button onclick="show(0)">Reset</button><button onclick="show(2)">2</button><button onclick="show(8)">8</button><button onclick="show(9)">9</button><button onclick="show(25)">25</button><button class=go onclick="show(Math.min(25,k+1))">Teach one</button></div>
+<div class=bench id=state aria-live=polite></div><div id=truth></div>
+<details><summary>Explain step 9 with pencil and paper</summary>Each switch contributes its weight when on. Add the bias, a starting amount shared by all rows. A score of zero or more lights the LED. Training adds target minus prediction to the bias and to each active weight. At 000 no switch is active. Only the bias rises, from −1 to 0. Now 000 is right, but 010, 100 and 110 also light. One gain and three losses take us from 7 to 5. At step 25 all three weights are −1, so raising the bias to zero works.</details>
+<a href="https://wokwi.com/projects/483264795422781441">Try the Uno simulation</a> · Set ABC as requested and send <code>n</code> at 9600 baud. Compare steps 2, 9 and 25 with the <a href="https://github.com/RandoSY/project-atlas/blob/main/historical-computing/apollo/trace.txt">AVR simulator record</a>. The table above is a fresh calculation.</section>
+<section hidden><h2>Which token comes next?</h2>
+<p>Turn the last experiment into 24 short reports, eight rows each at steps 2, 9 and 25. Each space separates tokens in our miniature language. Cover the final word and predict it.</p>
+<div class=bench><small>REPORT TO COMPLETE</small><p class=bits id=sentence></p><div class=row><select id=step aria-label="Training step" onchange="predict()"><option>9</option><option>2</option><option>25</option></select><select id=abc aria-label="Switches" onchange="predict()"></select><select id=ctx aria-label="Context length" onchange="predict()"><option value=1>Last token</option><option value=2>Last two</option><option value=3>All three</option></select></div><div id=prob></div></div>
+<p>Start with <b>9 010 LED</b>. The most frequent ending after LED alone is OFF. Give the predictor all three tokens. What changed about its evidence?</p>
+<details><summary>Inspect the reports and test a missing example</summary><label><input type=checkbox id=omit onchange="predict()"> Remove the selected report from training</label><pre id=reports></pre>With full context the exact match disappears. A count table can remember every example and still fail on a new one. Calculate the missing answer using the weights in Lab 3.</details>
+<p>This is a counting model. It estimates next-word probabilities from matching endings. A large language model learns how to combine clues across examples. How might it decide which earlier information matters?</p></section>
+<section hidden><h2>Can a predictor answer a question it never saw?</h2>
+<p>Keep only the reports from step 25. Hide <b>111 LED ___</b>. A counting table with exact matches has no answer. Can a learner use what the switches have in common?</p>
+<div class=bench><small>TRAIN ON SEVEN · TEST ON ONE</small><p id=learned aria-live=polite></p>
+<div class=row><button onclick="restart()">Reset</button><button class=go onclick="fit(1)">One pass</button><button onclick="fit(20)">20 passes</button><button onclick="fit(100)">100 passes</button></div></div>
+<p>Start at 50% for every row. Predict which way the probability of ON will move for 111. Try one pass, then 20. Look at 000 as well. Can the model be right about the hidden row while still missing the only ON case? Try another 100 passes. Shaded rows show errors when we predict ON at 50% or higher.</p>
+<div id=forecast></div>
+<details><summary>Why did the probability change?</summary><p>Each switch has a weight. Add the active weights and bias, as in the Apollo exercise. A smooth curve converts the score to a probability of ON. OFF receives the remainder.</p><p>Once per pass, each training row votes for a correction equal to its target (1 or 0) minus the predicted probability. Average the votes for the bias. For each weight, count votes only from rows where that switch is on, still dividing by seven. This is a gradient step for binary cross-entropy with learning rate 1.</p><p>The hidden row casts no vote. Its prediction changes because it shares weights with the training rows. One successful prediction provides limited evidence. For example, always guessing OFF also gets 111 right.</p></details>
+<p><b>What scales up?</b> This two-choice predictor receives switch values directly. A language model learns representations of text and can choose among many thousands of tokens. Both can learn by assigning more probability to observed continuations. A transformer also learns how to combine information from different positions.</p></section>
+<section hidden><h2>Build a machine that writes a lab report</h2>
+<p>The vocabulary here contains 13 possible tokens. Give the model two to start, such as <code>ROW 000</code>. Can it finish <code>LED ON .</code> one token at a time?</p>
+<div class=bench><small>LANGUAGE WORKBENCH · 21 TRAINING EXAMPLES</small>
+<div class=row><label>ROW <select id=seed onchange="renderLM()"></select></label><button onclick="resetLM()">Reset</button><button class=go onclick="trainLM(20)">Train 20 passes</button></div>
+<p id=sample aria-live=polite></p><div id=metrics></div></div>
+<p>Train three times. Switch to 111. This entire report was held out. When scores tie, the machine stops and shows “unknown.” Compare with the previous lab, where 111 shared individual switch weights with other examples. Which representation would you choose for a new circuit?</p>
+<details><summary>Inspect the training data and arithmetic</summary><pre id=sentences></pre>
+<p>Each report supplies three predictions. For example, ROW 000 predicts LED, 000 LED predicts ON, and LED ON predicts a period. Each pair has its own list of 13 scores, initially zero. Softmax converts them to probabilities. For every example, add one to the correct score and subtract the predicted probability from every score, combining corrections before each update.</p>
+<p>Loss is the average negative natural log of the probability given to the correct next token. Lower is better. Initially each word has probability 1/13 and loss is about 2.565. The test includes a familiar ending, so a lower test loss can coexist with failure on an unseen prefix.</p></details>
+<details><summary>Repeat on a computer with Python or CUDA</summary>
+<p>Download <a download href="train.py">train.py</a>. Use Python 3 for the CPU reference. The optional CUDA exercise requires a compatible PyTorch installation and NVIDIA device. Check your device first with the <a href="../silicon-to-intelligence/">ATLAS benchmark</a>. A Quadro M4000 requires a build supporting sm_52. No GPU result is assumed.</p>
+<pre>python3 train.py
+python3 train.py --device cuda</pre>
+<p>Compare the losses after 60 passes and the seven completions. Record the device and software versions. The CPU run writes a readable checkpoint. GPU acceleration becomes useful for much larger arrays of scores. See <a href="../tiny-to-titan/">Tiny to Titan</a> for the hardware comparison.</p></details>
+<p>This is a small trainable language model with two tokens of context. What if a useful clue appeared much earlier?</p></section>
+<section hidden><h2>How does a transformer use a clue?</h2>
+<p>Ask whether the LED is on. Imagine one attention head looking back at three tokens. Give the switch pattern a stronger match. Watch how its share of the mixture changes.</p>
+<div class=bench><label>Match score for 010 <input type=range min=-3 max=5 value=0 id=match oninput="mix()"></label><div id=shares></div></div>
+<p>These are illustrative scores. An attention head forms a <b>query</b> at the current position, compares it with a <b>key</b> at each available position and uses the resulting shares to mix <b>values</b> from those positions. Each value is a list of numbers. A large share alone cannot tell us whether the answer is correct.</p>
+<details><summary>Follow one prediction through a language model</summary><p>A tokenizer splits text into pieces, sometimes parts of words. Each piece gets a list of numbers called an embedding. Position information helps distinguish order. Repeated layers of attention and small neural networks transform those lists. A final calculation gives each possible next token a score. Softmax converts scores to probabilities. Pick a token, append it and repeat.</p>
+<p>Our slider uses softmax too. Exponentiate each score and divide by their sum. Here those shares mix earlier information. At the output, probabilities apply to vocabulary choices.</p></details>
+<p><b>Training</b> hides the next token and penalizes low probability assigned to the actual continuation. Backpropagation calculates how changes in weights affect that loss. Many small updates build a model. Additional training can shape how it follows instructions.</p>
+<p><b>Inference</b> uses the trained weights to respond. Adding the Apollo record to a prompt changes the available context without requiring a weight update. The Apollo learner used a simpler correction rule. Both reuse shared numbers across examples.</p>
+<a href="https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/">From Silicon to Intelligence</a> · Follow the ATLAS plan from CPU and GPU arithmetic to miniature transformers. <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">Transformer background</a></section>
+<section hidden><h2>Can you catch a plausible mistake?</h2>
+<p>Try this in ChatGPT or Claude. First ask only “Why did our Apollo learner get worse at step 9?” Record what it assumes. In a fresh chat, paste the evidence below. Use the same product and model for both trials.</p>
+<textarea readonly onclick="this.select()" aria-label="Evidence prompt">Audit this claim from a fictional lab partner. “At step 9 the learner changed the weight of switch A and lost two correct rows.”
+
+Our target is three-input NOR. The LED lights if bias plus the weights of active switches is at least zero. After step 8 the weights are 0, 0, −1 and bias is −1. At step 9 the input is 000, predicted 0, target 1. Add target minus prediction to the bias and each active weight.
+
+Calculate all eight outputs before and after. Which rows changed? Explain the net change. Separate deductions from anything requiring a physical test.</textarea>
+<details><summary>Score each reply out of four</summary>Give one point each for identifying bias alone, finding the gain at 000, naming all three new errors (010, 100, 110), and distinguishing the calculation from bench evidence. Record product, model if shown, date, prompt and score. A request for missing data is a reasonable first reply. Compare with Lab 3. One trial cannot rank products.</details>
+<p>ChatGPT and Claude are assistants built around models. A surrounding application can supply instructions, documents and tools. A fluent answer alone gives no evidence that a tool ran. Ask for the record and reproduce the calculation.</p></section>
+<section hidden><h2>Give ATLAS its next investigation</h2>
+<p><b>Is 25 a property of NOR or of our teaching order?</b> Keep the same eight examples and correction rule. Start each run at a different row, cycle in the same order and stop at the first perfect table. Predict the fastest starting row.</p>
+<button class=go onclick="sweep()">Run eight trials</button><div id=results aria-live=polite></div>
+<h3>Does the fastest start always win?</h3>
+<p>Eight rotations leave most possibilities unexplored. Shuffle all eight cards, repeat that same order and count presentations until the learner first gets all eight rows right. Begin with zero weights each time. The checker sees every row after each presentation.</p>
+<button class=go id=all onclick="explore()">Test every order</button><p id=statusText role=status></p><div id=distribution></div>
+<div id=proof hidden><p><button onclick="exportRun()">Save evidence JSON</button> · <a href="verify.py" download>Independent Python checker</a></p><pre>python3 verify.py atlas-orders.json</pre><p>Expect 24 matching counts. The browser tests every row. The checker uses a shortcut. If 000 is ON and all three single switches are OFF, every additional switch lowers the score. Can you explain why?</p></div>
+<details><summary>Give an agent a research question</summary><p>Select this assignment and paste it into a coding assistant that can run a local experiment. Compare its answer with the chart.</p>
+<textarea readonly onclick="this.select()" aria-label="Research assignment">Test whether starting with 111 guarantees learning three-input NOR in two presentations. Use three zero weights and zero bias. Predict 1 for score ≥ 0. Add target minus prediction to the bias and to each active weight. Cycle each fixed permutation until the full truth table is correct, checking after each presentation. Report failures at 256. Verify ascending order requires 25. Give a counterexample, raw counts, runnable code and a proposed student question. Work locally and stop before publishing.</textarea>
+<p><b>Check the agent.</b> Compare 111 → 000 with 111 → 001. After 111, all weights and the bias are −1. The input 001 produces a correct zero, so nothing changes. Only 000 can fix the bias on the second presentation. The remaining six cards can be arranged 6! = 720 ways.</p></details>
+<details><summary>What could an autonomous ATLAS assistant do?</summary><p><b>Capture.</b> Read a versioned lesson, simulator record and source. Record the revision, question, assumptions and test settings. If the baseline fails, stop and report the discrepancy.</p>
+<p><b>Analyze.</b> Reproduce the reference run, vary one factor and save all results, including failures. Propose a counterexample and a second test. A separate checker should recompute each claim.</p>
+<p><b>Publish.</b> Prepare a draft GitHub pull request with a revised lesson, raw results, a repeatable test and a student question. A reviewer checks scope, attribution and evidence before merging. Keep hardware operation and public releases under human control.</p></details>
+<p>Both experiment buttons run local, fixed calculations. An agent adds a model that chooses a next action, calls an allowed tool, inspects the result and decides whether to continue within a budget. No account is connected here.</p>
+<a href="https://randosy.github.io/project-atlas/atlas/neurons-to-silicon/">Continue to the Augmented Investigator</a> · <a href="https://randosy.github.io/project-atlas/atlas/circuits-to-genomes/">Circuits to Genomes</a></section>
+<footer><details><summary>Teacher notes and evidence record</summary>Pair students as operator and skeptic. Ask each for a prediction before running the lab. Switch roles after the first trial. Record the input, predicted output, observed output and one explanation that the evidence rules out. Give one point each for a testable prediction, a repeatable observation, a mechanism and a limitation. Close by asking why learning order in one circuit cannot establish the best way to teach people.</details><button id=next class=go></button><p>ATLAS · Edition 3 · <a href="../handbook/#silicon-language">Handbook</a> · <a href="../exhibits/">Exhibits</a> · Based on Randall S. Young’s investigations · AI-assisted adaptation. Calculations run locally. External resources require internet access.</p></footer></main>
+<script>
+const vocab=['ROW',...Array.from({length:8},(_,i)=>i.toString(2).padStart(3,'0')),'LED','ON','OFF','.']
+const $=id=>document.getElementById(id), names=['Memory','Program','Learning','Tokens','Train','Generate','Attention','Audit','Inquiry'], pages=[...document.querySelectorAll('main > section')]
+function openLab(i){let level=i<4?0:i<7?1:2
+Array.from($('paths').children).forEach((el,j)=>{el.className=j===level?'active':'';el.setAttribute('aria-pressed',String(j===level))})
+$('pathNote').textContent=['15 min · Follow a bit from a switch to a prediction. Explain the step 9 setback.','25 min · Train two models. Find a question one can answer and the other cannot.','20 min · Audit an explanation, reproduce an experiment and propose the next test.'][level]
+pages.forEach((s,j)=>{s.hidden=i!==j;let btn=$('nav').children[j];btn.hidden=level!==(j<4?0:j<7?1:2);btn.className=i===j?'active':'';btn.setAttribute('aria-pressed',String(i===j))});$('next').textContent=i===8?'Start again':'Next → '+names[i+1];$('next').onclick=()=>{openLab((i+1)%9);scrollTo(0,0)}}
+names.forEach((v,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' '+v;b.onclick=()=>openLab(i);$('nav').append(b)});openLab(location.hash==='#builder'?4:location.hash==='#investigator'?7:0)
+let d=0,q=0,n=4094,k=0
+function lights(){$('sw').textContent='Switch '+d;for(let [id,v] of [['input',d],['out',q]]){$(id).textContent=(id==='input'?'Input ':'Memory ')+v;$(id).className='lamp'+(v?' lit':'')}}lights()
+function counter(){$('acc').textContent='LINK '+(n>>12)+' | '+(n%4096).toString(2).padStart(12,'0')+' | '+n%4096+(n===4096?' HALT':'')}counter()
+const rows=Array.from({length:8},(_,i)=>i.toString(2).padStart(3,'0')), score=(w,x)=>[...x].reduce((s,v,i)=>s+v*w[i],w[3]),guess=(w,x)=>+(score(w,x)>=0),correct=w=>rows.filter((x,i)=>guess(w,x)===+(i===0)).length
+function run(start,order=rows){let w=[0,0,0,0],h=[w];for(let t=0;t<256&&correct(w)<8;t++){let x=order[(start+t)%8],e=+(x==='000')-guess(w,x);w=w.map((v,i)=>v+e*(x+'1')[i]);h.push(w)}return h}
+const hist=run(0)
+function table(head,data){return '<table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+data.join('')+'</table>'}
+function tr(a,b=false){return '<tr class="'+(b?'bad':'')+'"><td>'+a.join('</td><td>')+'</td></tr>'}
+function show(i){k=i;let w=hist[i];$('state').textContent='Step '+i+' · '+correct(w)+'/8 correct · Weights '+w.slice(0,3).join(', ')+' · Bias '+w[3];$('truth').innerHTML=table(['ABC','Score','LED','Target','Check'],rows.map((x,j)=>{let y=guess(w,x),z=+(j===0);return tr([x,score(w,x),y,z,y===z?'✓':'Error'],y!==z)}))}show(8)
+const corpus=[2,9,25].flatMap(i=>rows.map(x=>[String(i),x,'LED',guess(hist[i],x)?'ON':'OFF']))
+rows.forEach(x=>$('abc').add(new Option(x,x)));$('abc').value='010'
+function predict(){let a=[$('step').value,$('abc').value,'LED'],m=+$('ctx').value,train=corpus.filter(r=>!$('omit').checked||r[0]!=a[0]||r[1]!=a[1]),hits=train.filter(r=>r.slice(3-m,3).join()==a.slice(-m).join());$('sentence').textContent=a.join(' ')+' ___';$('prob').innerHTML=hits.length?['ON','OFF'].map(v=>{let c=hits.filter(r=>r[3]==v).length;return v+' <progress value="'+c+'" max="'+hits.length+'"></progress> '+c+'/'+hits.length+' · '+Math.round(100*c/hits.length)+'%'}).join('<br>'):'No match. No estimate.';$('reports').textContent=train.map(r=>r.join(' ')).join('\n')}predict()
+function mix(){let s=[0,+$('match').value,0],t=s.map(Math.exp),sum=t.reduce((a,b)=>a+b);$('shares').innerHTML=t.map((v,i)=>['9','010','LED'][i]+' ('+s[i]+') <progress value="'+v/sum+'"></progress> '+(100*v/sum).toFixed(1)+'%').join('<br>')}mix()
+function sweep(){let runs=rows.map((x,i)=>run(i)),steps=runs.map(r=>r.length-1);if(steps[0]!=25||correct(hist[2])!=7||correct(hist[9])!=5||runs.some(r=>correct(r.at(-1))!=8))return $('results').textContent='Check failed. Inspect the baseline.';$('results').innerHTML=table(['First row','Lessons to 8/8','Final weights, bias'],runs.map((r,i)=>tr([rows[i],steps[i],r.at(-1).join(', ')])))+'<aside>Range across eight starting points: '+Math.min(...steps)+' to '+Math.max(...steps)+' lessons. The baseline matches the simulator checkpoints. These eight rotations cover only a small part of the 40,320 possible orders. Why two? At 111 the first error pushes all three weights and the bias to −1. At 000 the next correction restores only the bias to zero. Try those numbers on all eight rows. The learner saw two examples, but our checker used the entire truth table to know when to stop. Would reversing the order change the range?</aside>'}
+let params,passes
+function chance(x){return 1/(1+Math.exp(-score(params,x)))}
+function restart(){params=[0,0,0,0];passes=0;fit(0)}
+function fit(count){
+ for(let t=0;t<count;t++){
+ let diff=[0,0,0,0]
+ for(let x of rows.slice(0,7)){
+ let e=guess(hist[25],x)-chance(x)
+ diff=diff.map((v,i)=>v+e*(x+'1')[i]/7)
+ }
+ params=params.map((v,i)=>v+diff[i]);passes++
+ }
+ $('learned').textContent=passes+' passes · Hidden 111 · P(ON) = '+(100*chance('111')).toFixed(2)+'% · Bias '+params[3].toFixed(2)+' · Weights '+params.slice(0,3).map(v=>v.toFixed(2)).join(', ')
+ $('forecast').innerHTML=table(['ABC','Used','P(ON)','Target'],rows.map((x,i)=>tr([x,i===8?'Hidden':'Train',(100*chance(x)).toFixed(2)+'%',i?'OFF':'ON'],(chance(x)>=.5)!==(i===0))))
+}
+restart()
+let evidence
+function exportRun(){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(evidence,null,2)],{type:'application/json'}))
+ a.href=url;a.download='atlas-orders.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function explore(){
+ $('proof').hidden=true;$('distribution').innerHTML='' 
+ $('all').disabled=true;$('statusText').textContent='Testing orders…'
+ let order=rows.slice(),freq={},tested=0,failed=0,total=0
+ function visit(i){
+ if(i===8){let h=run(0,order),n=h.length-1;tested++
+ if(correct(h[n])!==8){failed++;return}
+ freq[n]=(freq[n]||0)+1;total+=n;return}
+ for(let j=i;j<8;j++){
+ [order[i],order[j]]=[order[j],order[i]]
+ visit(i+1);
+ [order[i],order[j]]=[order[j],order[i]]
+ }}
+ let first=0
+ function batch(){
+ [order[0],order[first]]=[order[first],order[0]]
+ visit(1);
+ [order[0],order[first]]=[order[first],order[0]]
+ first++;$('statusText').textContent=tested.toLocaleString()+' orders tested · '+failed+' failures'
+ if(first<8){setTimeout(batch,0);return}
+ $('all').disabled=false
+ if(failed||tested!==40320){$('distribution').textContent='Incomplete experiment. Check the run before drawing conclusions.';return}
+ evidence={experiment:'ATLAS NOR v3',tested,failed,freq,mean:total/tested,settings:'Zero start, score >= 0, repeated fixed order, unit error correction, full table after each presentation, cap 256',date:new Date().toISOString()}
+ $('proof').hidden=false
+ let keys=Object.keys(freq).map(Number),peak=Math.max(...Object.values(freq))
+ $('distribution').innerHTML='<b>How many orders finished at each step?</b><div class=chart aria-hidden=true>'+keys.map(n=>'<i title="'+n+' steps, '+freq[n]+' orders" style="height:'+100*freq[n]/peak+'%"></i>').join('')+'</div><div class=axis><span>'+keys[0]+'</span><span>Presentations</span><span>'+keys.at(-1)+'</span></div><aside>Mean '+(total/tested).toFixed(2)+' presentations. The shortest runs took '+keys[0]+' ('+freq[keys[0]]+' orders). The longest took '+keys.at(-1)+' ('+freq[keys.at(-1)]+' orders). The original lesson tied for slowest. This result applies to the specified NOR learner and repeated orders.</aside><details><summary>Read the counts</summary>'+table(['Presentations','Orders'],keys.map(n=>tr([n,freq[n]])))+'</details>'
+ }
+ setTimeout(batch,0)
+}
+const lines=rows.map(x=>['ROW',x,'LED',x==='000'?'ON':'OFF','.'])
+const pairs=lines.flatMap(line=>[2,3,4].map(i=>[line.slice(i-2,i).join(' '),vocab.indexOf(line[i])]))
+rows.forEach(x=>$('seed').add(new Option(x,x)))
+$('sentences').textContent=lines.map((l,i)=>l.join(' ')+(i===7?'  (test)':'')).join('\n')
+let W,epoch
+function resetLM(){epoch=0;W=Object.fromEntries(pairs.map(([key])=>[key,vocab.map(()=>0)]));renderLM()}
+function probabilities(k){let a=W[k],m=Math.max(...a),v=a.map(x=>Math.exp(x-m)),sum=v.reduce((x,y)=>x+y);return v.map(x=>x/sum)}
+function trainLM(n){
+ for(let t=0;t<n;t++){
+ const next=Object.fromEntries(Object.keys(W).map(k=>[k,W[k].slice()]))
+ for(let [k,y] of pairs.slice(0,21))probabilities(k).forEach((p,j)=>next[k][j]+=Number(y===j)-p)
+ W=next;epoch++
+ }
+ renderLM()
+}
+function renderLM(){
+ let s=['ROW',$('seed').value],conf=[]
+ for(let i=0;i<3;i++){
+ let k=s.slice(-2).join(' ');if(!W[k])break
+ let p=probabilities(k),m=Math.max(...p)
+ if(p.filter(x=>x===m).length>1){s.push('[unknown]');break}
+ s.push(vocab[p.indexOf(m)]);conf.push((100*m).toFixed(1)+'%');if(s.at(-1)==='.')break
+ }
+ const loss=a=>(a.reduce((r,[k,y])=>r-Math.log(probabilities(k)[y]),0)/a.length).toFixed(4)
+ $('sample').textContent=s.join(' ')+'   '+conf.join(' · ')
+ $('metrics').textContent=epoch+' passes · Training loss '+loss(pairs.slice(0,21))+' · Test loss '+loss(pairs.slice(21))
+}
+resetLM()
+</script></body></html>
