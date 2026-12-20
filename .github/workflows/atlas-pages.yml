@@ -123,8 +123,8 @@ jobs:
                   continue
               markup = p.read_text(encoding='utf-8')
               updated = markup
-              for old_version, old_id in [('v2.19','v219'),('v2.20','v220'),('v2.21','v221'),('v2.22','v222'),('v2.23','v223'),('v2.24','v224'),('v2.25','v225')]:
-                  updated = updated.replace(old_version, 'v2.26').replace(old_id, 'v226')
+              for old_version, old_id in [('v2.19','v219'),('v2.20','v220'),('v2.21','v221'),('v2.22','v222'),('v2.23','v223'),('v2.24','v224'),('v2.25','v225'),('v2.26','v226')]:
+                  updated = updated.replace(old_version, 'v2.27').replace(old_id, 'v227')
               if updated != markup:
                   p.write_text(updated, encoding='utf-8')
           # Discovery metadata is generated on the staged site, never in source exhibits.
@@ -1464,7 +1464,7 @@ jobs:
                   a = dict(attrs)
                   if tag == 'a' and a.get('id') in ('handbook-pdf-v226', 'home-handbook-pdf-v226'):
                       self.links.append(a.get('href'))
-          handbook_versions = {'atlas/':'2.26', 'atlas/handbook/':'2.27', 'atlas/handbook/v2.26.html':'2.26', 'atlas/handbook/v2.27.html':'2.27'}
+          handbook_versions = {'atlas/':'2.27', 'atlas/handbook/':'2.27', 'atlas/handbook/v2.26.html':'2.26', 'atlas/handbook/v2.27.html':'2.27'}
           for path,version in handbook_versions.items():
               expected_pdf = urljoin(base, 'atlas/handbook/Project_Atlas_Successors_Curriculum_Handbook_v'+version+'.pdf')
               req = Request(urljoin(base, path)+'?verify='+os.environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache','User-Agent':'Project-Atlas-release-verifier/1.0'})
