@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathematical Toolbox · Project ATLAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#132f43;font:16px/1.5 system-ui,sans-serif}header{background:#102e43;color:white}main,header>div,footer{max-width:1140px;margin:auto;padding:16px 24px}a{color:#006969;text-underline-offset:3px}header a{color:#b8eee5}header>div,.row{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}h1,h2,h3,p{margin:0 0 .65em}h1{font:clamp(29px,4vw,43px) Georgia;margin:4px 0}h2{font-size:1.4rem;line-height:1.25}h3{font-size:1.05rem}small,.tag{font:bold 12px/1.4 system-ui;letter-spacing:1.2px;text-transform:uppercase}.tag{color:#086764}nav{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 16px}button,nav a,select{font:600 15px system-ui;border:1px solid #b6c9ce;border-radius:7px;background:white;box-shadow:0 2px #cedada;padding:10px 13px;cursor:pointer;color:#14384f;text-decoration:none;min-height:42px}nav a[aria-current],button.primary{color:white;background:#125497;border-color:#10457e}button:hover,nav a:hover{box-shadow:0 2px #147c75;border-color:#147c75}button:active{transform:translateY(2px)}:focus-visible{outline:3px solid #d8870b;outline-offset:2px}.panel,details{background:white;border:1px solid #d2dedd;border-radius:12px;padding:18px;margin-bottom:12px}summary{cursor:pointer;font-weight:700;color:#114f75}details[open]>summary{margin-bottom:12px}.bench{display:grid;grid-template-columns:1fr 1.12fr;gap:20px}.plot{background:#112f42;color:#ecfffa;border-radius:10px;padding:14px;min-width:0}.plot small{color:#9cded6}#answer{font-size:26px;font-weight:700;color:#ffe19d;overflow-wrap:anywhere}svg{width:100%;display:block}label{display:block;font-weight:600;margin:10px 0}input[type=range]{width:100%;accent-color:#126c72;margin:6px 0;min-height:24px}output{float:right;color:#075b66}textarea,input[type=text]{font:inherit;width:100%;border:1px solid #90acb0;border-radius:6px;padding:8px;background:#fbfcfc}textarea{min-height:84px}#math{font-size:1.12em;background:#e8f5f1;padding:12px;border-left:4px solid teal}#reason{font-size:.94em;margin:4px 0 0}.hint{color:#425d70;font-size:.93em}pre{overflow:auto;background:#eaf1f2;padding:14px}footer{font-size:.9rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}.entry{border-top:1px solid #ccd9da;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){main,header>div,footer{padding:12px}.bench,.pair{grid-template-columns:1fr}.panel,details{padding:13px}nav a{flex:auto;text-align:center;padding:10px 8px;font-size:14px}h2{font-size:1.22rem}}
+@media print{header,nav,button,footer,#controls,textarea,select,#predict,.noprint{display:none!important}body,.plot,#answer,.plot small{background:white;color:black}svg{background:#112f42;print-color-adjust:exact}details,.panel,.entry{break-inside:avoid}details:not([open]){display:none}.bench{display:block}.plot{max-width:420px}}
+#mobile{display:none}@media(min-width:1050px){nav{display:grid;grid-template-columns:repeat(6,1fr);text-align:center}}@media(max-width:760px){nav{display:none}#mobile{display:block;width:100%;margin:0 0 14px}}@media print{#mobile{display:none}}
+</style>
+<header><div><a href="../">PROJECT ATLAS</a><div><a href="../start-here/">Start here</a>　<a href="../big-ideas/">Big Ideas</a>　<a href="../handbook/">Handbook</a></div></div></header>
+<main><div class="row"><h1>Mathematical Toolbox</h1><a href="#challenges">Four challenges ↓</a></div>
+<p>How much? How sure? Enough? Choose a question, predict what will happen, then try it.</p>
+<nav aria-label="Choose a tool" id="tools"></nav><select id="mobile" aria-label="Choose a tool"></select>
+<noscript>Turn on JavaScript for the graphs. The systems guide and challenges below work on paper.</noscript>
+<section class="panel"><div class="bench"><div><p class="tag" id="topic"></p><h2 id="question"></h2><p id="story"></p>
+<label id="predict">My prediction <input type="text" id="guess" placeholder="What will change? Why?"></label>
+<div id="controls"></div><div class="row"><button id="reset">Reset example</button><button id="save" class="primary">Record trial</button></div></div>
+<div class="plot"><small id="kind"></small><div aria-live="polite" id="answer"></div><svg id="chart" role="img" viewBox="0 0 440 205"></svg><p id="reason"></p></div></div></section>
+<details id="formula"><summary>Show the equation and check the units</summary><p id="math"></p><p id="explain"></p><details><summary>Repeat this calculation in Python</summary><p>Run with Python 3. The optional graph uses Matplotlib. Change the inputs and compare the printed value with the display.</p><pre id="code"></pre><button id="py">Download Python example</button></details></details>
+<section class="panel"><h3>How sure? <span class="hint" id="limit"></span></h3><p id="back"></p><div class="row"><a id="first"></a><a id="second"></a><a href="#systems">Analyze the system ↓</a></div></section>
+<details id="book"><summary id="count">Trial notebook · 0</summary><p>Record two settings. Change just one input. What did you expect? Which result would make you change your mind?</p><div id="records"></div><p class="hint">Notes stay in this tab until reload or departure. Export before following an exhibit link. No data is sent.</p><div class="row"><button id="export">Save notebook (.txt)</button><button id="print">Print</button><button id="undo">Remove last trial</button></div></details>
+<details id="systems"><summary>Systems field guide · Draw a boundary before calculating</summary>
+<p>A pot loses 12 g of water to the air in a sealed chamber. Weigh the pot alone, then the entire chamber. Which reading changes? The same transfer crosses one boundary and stays inside the other.</p>
+<div class="pair"><div><h3>1 · Capture</h3>Sketch a box around the system. Label what crosses it, what stays inside and the time interval. Track one quantity at a time. For a conserved quantity, change in storage equals total in minus total out.</div>
+<div><h3>2 · Analyze</h3>What difference drives the change? What limits its rate? Disturb the system. Does a measured output change a later command? A steady temperature alone cannot establish feedback.</div>
+<div><h3>3 · Check the evidence</h3>Tag each claim. <b>Measured</b> uses an observation with units and method. <b>Simulated</b> uses a model with assumptions. <b>Published</b> needs a source. <b>Predicted</b> awaits a test. <b>Illustrative</b> uses invented examples. A published simulation carries both labels.</div>
+<div><h3>4 · Publish</h3>State the decision and tolerance before looking at results. Repeat the test. Name one possible systematic error. Give a result, its limits and an observation that could overturn your conclusion.</div></div>
+<label>Field notes · include the evidence label and your decision<textarea id="notes" placeholder="Boundary, inputs, outputs, change, feedback, evidence, uncertainty and next test"></textarea></label><button id="noteSave">Attach notes to a new trial</button></details>
+<details id="challenges"><summary>Four cross-disciplinary challenges · Take an idea back</summary>
+<p>Work in pairs. Give another team a rule they can use with new data. Ask them to find a case where it fails, then revise it.</p>
+<h3>01 · Keep a habitat within limits</h3><p>Use the <a href="../living-systems/#bridge">classroom thermostat</a> as a model habitat. Set a target band before changing outdoor temperature. Compare control on and off. In the <a href="../energy-household/">household</a>, budget the energy for a day. Return to the thermostat and decide when insulation would help more than a stronger cooler. Submit the band, energy budget and one failure case.</p>
+<h3>02 · Design a fair race</h3><p>Use the <a href="#power">step model</a> for two fictional people. Compare equal timing with equal watts. Read <a href="../fair-fitness-testing/">Fair Fitness Testing</a> and decide what your rule actually equalizes. Return with one case where a heart-rate response could differ and revise your fairness claim.</p>
+<h3>03 · Can we trust the machine?</h3><p>Use the five stops in the <a href="#spread">robot example</a>. Ask an AI to judge success from the mean alone. Reveal all five values, then try the audit in <a href="../one-bit-to-chatgpt/">One Bit to ChatGPT</a>. Mark each unsupported claim. Return with a test using five fresh measured stops or label the proposed test as pending.</p>
+<h3>04 · How little computing is enough?</h3><p>Use <a href="#bits">memory capacity</a> to size a counter for 60 events, including zero. Compare storing a total with storing each event time. Visit <a href="../tiny-to-titan/">Tiny to Titan</a>. Return with an input that overflows your design and a corrected memory budget. Distinguish data storage from program space.</p></details>
+<details id="transfer"><summary>Teacher check · Did the idea travel?</summary><p>Before instruction, ask why the water level in a tank stays constant. A week later, without naming the principle, ask why a greenhouse temperature held steady all afternoon. For each, request two explanations, a discriminating test and a prediction for each explanation.</p><p>Award one point each for a clear boundary, two plausible mechanisms, a measurement that separates them and a prediction that could be wrong. Compare anonymized work and report the number of responses. Different task difficulty and prior experience can affect scores. A gain alone cannot establish the cause. No responses are collected here.</p></details>
+</main><footer>Project ATLAS · Randall S. Young · AI-assisted web companion · <a href="../from-chance-to-knowledge/">Probability &amp; statistics</a> · <a href="../concordance/">Two Evolutions, One Inquiry</a></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Number(n.toPrecision(5)).toLocaleString('en-US',{maximumFractionDigits:8});
+const labs={};
+function lab(id,name,title,story,controls,result,why,limit,back,links,python){labs[id]={name,title,story,controls,result,why,limit,back,links,python}}
+lab('spread','Uncertainty','Which robot would you send?','Both robots aim for 100 cm. Its five stops are 94, 95, 96, 95 and 95 cm. B stops at 96, 102, 100, 104 and 98 cm. Predict which one you could fix by adding the same distance each time.',
+[['Add to A','cm',0,10,1,0],['Allowed error','cm',1,5,1,2]],
+(a,t)=>[95+a,'cm mean for A','Mean = sum of five stops ÷ 5. Range = largest − smallest. Count a hit when |stop − 100| ≤ '+t+' cm.'],
+'The mean locates the center. The range shows the spread in these five stops. B averages 100 cm with an 8 cm range. A has a 2 cm range even after a fixed offset.',
+'Five runs can miss rare failures. A misplaced zero can bias every run.',
+'Enough? Require five hits. Try +5 cm, then propose a fresh test on another surface. At position 492, what observation would test a prediction about function?',
+['cutebot-scientific-lab','Robot motion','cat492','Catalase 492'],
+'A = [94,95,96,95,95]\nB = [96,102,100,104,98]\nfor row in ([x+a for x in A], B):\n    print(sum(row)/5, max(row)-min(row), sum(abs(x-100)<=b for x in row))')
+lab('ratio','Ratio','Will twice the wheel turns take you twice as far?','Mark a wheel and roll it once. Measure the distance on paper. Use that distance as the circumference. Predict how far three turns will go.',
+[['Wheel turns','turns',0,12,1,3],['Circumference','cm/turn',5,40,1,20]],(a,b)=>[a*b,'cm','Distance = turns × circumference = '+a+' × '+b+' cm.'],
+'Turns cancel against turns in the denominator. Double either factor alone and distance doubles.','Wheel slip changes distance per turn. Compare three trials on carpet and tile.',
+'Enough? Can the robot travel 100 cm within 2 cm using only whole turns? Bring the measured distance per turn back to your route.',
+['cutebot-scientific-lab','Robot motion','energy-household','Household routes'],'a*b')
+lab('rate','Rate','Is the water clock running evenly?','A cup collects 60 mL in the first 10 seconds. Predict how much it collects in the next interval as the water level falls. Adjust the second reading.',
+[['Second volume','mL',0,120,5,40],['Second interval','s',5,30,1,10]],(a,b)=>[a/b,'mL/s','Average flow = volume ÷ elapsed time = '+a+' mL ÷ '+b+' s.'],
+'The first rate was 6 mL/s. Compare equal units even if the intervals differ.','A long interval can hide changing flow. Time shorter intervals and check the measuring cup divisions.',
+'Enough? Would equal marks on a container mark equal times? Return to the plant experiment and express water loss in grams per hour.',
+['water-clock','Water clock','living-systems','Living systems'],'a/b')
+lab('energy','Energy','Which uses more electricity?','A 100 W lamp runs for ten hours. Can a 1,000 W heater use the same energy in less time? Try each setting and record both.',
+[['Time','h',0,24,0.5,10],['Power','W',100,2000,100,100]],(a,b)=>[a*b/1000,'kWh','Energy = power × time = '+b+' W × '+a+' h ÷ 1,000 W per kW.'],
+'A watt describes a rate. One kilowatt-hour is 3,600,000 joules. The area under a constant power line over time gives energy.','A thermostat cycles. Use actual on-time or average power over the interval.',
+'Enough? Stay below 2 kWh. Move the boundary from a heater to a room. Which losses would you have to measure?',
+['energy-household','Energy household','pop-can-calorimeter','Calorimetry'],'a*b/1000')
+lab('balance','Balance','Can a system be steady while energy pours through it?','Start with 50 MW entering and 50 MW leaving a model plasma. Predict the change in stored energy after one second if losses rise.',
+[['Power entering','MW',0,100,5,50],['Power leaving','MW',0,100,5,50]],(a,b)=>[a-b,'MJ change in 1 s','ΔE = (power in − power out) × time = ('+a+' − '+b+') MW × 1 s.'],
+'One megawatt equals one megajoule per second. Negative change means stored energy decreases. Assume ample initial storage.','Balanced flows at one instant give no guarantee of stability. Disturb one flow and watch what follows.',
+'Enough? Keep the change within ±5 MJ. Return to the pot in a sealed chamber. Which boundary keeps the mass balance at zero?',
+['fusion','Fusion model','living-systems','Living systems'],'a-b')
+lab('cool','Cooling','Does tea lose the same number of degrees each minute?','Tea starts at 80 °C in a 20 °C room. Suppose the gap halves every ten minutes. Predict the temperature after two halvings.',
+[['Elapsed time','min',0,60,1,20],['Gap half-time','min',5,30,1,10]],(a,b)=>[20+60*2**(-a/b),'°C','Temperature = 20 °C + 60 °C × 2^(−'+a+' / '+b+').'],
+'Divide minutes by minutes to count half-times. It is the gap above room temperature that halves. At 10 and 20 minutes with the original setting the readings are 50 and 35 °C.',
+'The model assumes constant surroundings and cooling conditions. Compare successive measured gaps.',
+'Enough? When is the gap below 5 °C? Return to the household and explain how insulation changes the time to reach that gap.',
+['living-systems','Heat and regulation','energy-household','Household heat'],'20+60*2**(-a/b)')
+lab('power','Work & power','Does equal timing make a step test fair?','Two fictional people lift their bodies through the same height. Hold target power fixed. Predict who needs more upward trips per minute. This is a model for comparing rules.',
+[['Mass','kg',40,160,5,80],['Rise','cm',5,30,1,15],['Target power','W',10,80,5,30]],(a,b,c)=>[240*c/(a*9.81*b/100),'prompts/min','Work per ascent = '+a+' kg × 9.81 m/s² × '+b/100+' m = '+fmt(a*9.81*b/100)+' J. Prompts/min = 4 × 60 × watts ÷ joules per ascent.'],
+'One up-up-down-down cycle has one ascent and four prompts. Watts are joules per second. Prompt timing alone cannot establish observed motion or heart rate.',
+'This ideal estimate excludes descent cost and individual physiology. It applies only to step-ups and gives no exercise recommendation.',
+'Enough? Compare 60 and 120 kg. Decide what is fair under this rule and which response you still need to observe.',
+['fair-fitness-testing','Fair Fitness Testing','feedback-lab','Feedback machine'],'240*c/(a*9.81*b/100)')
+lab('wave','Waves','Can a flashing light look steady?','A light is on for 5 ms and off for 5 ms. A sampler first looks at 1 ms. Predict what it sees if it checks once every 10 ms. Then try 9 ms.',
+[['Sample interval','ms',1,20,1,10],['First look','ms',0,9,1,1]],(a,b)=>[Array.from({length:10},(_,i)=>(b+i*a)%10<5).filter(Boolean).length,'ON readings out of 10','Period = 10 ms = 0.010 s. Frequency = 1 ÷ 0.010 s = 100 Hz. A sample is ON when its time modulo 10 ms is below 5 ms.'],
+'Each gold dot is one observation. The line shows the modeled light state. Repeating the same phase can hide every transition.',
+'Ten readings can miss a pattern. Vary the first look and spacing independently.',
+'Enough? Find settings that report all OFF. Return to the vibrating ruler and explain why a slow camera can mislead you.',
+['signal-lab','Signal lab','singing-rule','Singing Rule'],'sum((b+i*a)%10 < 5 for i in range(10))')
+lab('chance','Probability','How surprising is a perfect run?','A machine has a known chance of success on each independent trial. Predict how often it passes every test in a series.',
+[['Trials','runs',1,20,1,5],['Success per run','%',10,100,5,80]],(a,b)=>[(b/100)**a*100,'% chance of all passing','P(all pass) = ('+b+' ÷ 100)^'+a+'. Multiply by 100 to report a percent.'],
+'For five independent trials at 80% each, multiply 0.8 by itself five times. The answer is 32.768%.',
+'Runs can share a fault. The independence assumption then needs checking. An observed streak cannot tell you the true success probability by itself.',
+'Enough? If a model gives the right answer five times on the same prompt, which new cases would challenge it?',
+['from-chance-to-knowledge','Chance to Knowledge','one-bit-to-chatgpt','One Bit to ChatGPT'],'100*(b/100)**a')
+lab('bits','Bits & scale','How many bits does a counter need?','A counter has to show zero through 60. Try five bits and then six. What happens at the next power of two?',
+[['Storage','bits',1,16,1,5]],a=>[2**a,'possible states','States = 2^'+a+'. The largest unsigned value is '+(2**a-1)+' because counting starts at zero.'],
+'Each new bit doubles the number of patterns. With 16 bits, 65,536 states can also be written as 6.5536 × 10⁴.','This counts distinct patterns. A real implementation may reserve values or allocate whole bytes.',
+'Enough? Find the minimum for 0 through 4,095. Return to the PDP-8 example and ask what happens on the next increment.',
+['one-bit-to-chatgpt','One Bit to ChatGPT','tiny-to-titan','Tiny to Titan'],'2**a')
+lab('scale','Units & scale','How long is a pulse in seconds?','A sensor sends a pulse lasting 250 microseconds. Predict whether it lasts more or less than one millisecond. Change the prefix while keeping the number fixed.',
+[['Number','',1,1000,1,250],['Power of ten','',-9,0,3,-6]],(a,b)=>[a*10**b,'s',a+' × 10^('+b+') seconds = '+(a*10**b).toExponential(4)+' s.'],
+'Nano, micro and milli mean 10⁻⁹, 10⁻⁶ and 10⁻³. Each step changes the size a thousandfold. Zero exponent gives seconds.',
+'Check the instrument clock resolution. Converting units adds no measurement precision.',
+'Enough? Can a 1 ms sampling interval guarantee seeing a 250 µs pulse? Try the Waves tool before returning to the signal lab.',
+['signal-lab','Signal lab','from-chance-to-knowledge','Sampling lab'],'a*10**b')
+lab('optimize','Optimization','How many deliveries fit in one charge?','A robot spends 2 Wh per trip plus 1 Wh per package. It must deliver 12 packages. Try carrying two at once. What happens when you can carry five?',
+[['Packages per trip','packages',1,6,1,2],['Usable battery','Wh',12,40,1,20]],
+(a,b)=>[12+2*Math.ceil(12/a),'Wh required','Trips = 12 ÷ '+a+' rounded up = '+Math.ceil(12/a)+'. Energy = 12 × 1 Wh + '+Math.ceil(12/a)+' × 2 Wh.'],
+'Even a partly filled trip pays the full travel cost. Compare four and five packages per trip. Both take three trips. A larger load only saves energy here if it removes a trip.',
+'The invented costs assume fixed routes and no load limit below six. Measure actual trip energy before trusting the budget.',
+'Enough? Find the smallest capacity that fits your battery. Now minimize energy instead. Can two different choices meet the same goal? Test the route in the household lab.',
+['energy-household','Household routes','cutebot-scientific-lab','Robot motion'],'12+2*math.ceil(12/a)')
+const records=[],ids=Object.keys(labs);
+let id,labNow,trial,program;
+$('tools').innerHTML=ids.map(k=>'<a href="#'+k+'">'+labs[k].name+'</a>').join('');
+$('mobile').innerHTML=ids.map(k=>'<option value="'+k+'">'+'Choose tool · '+labs[k].name+'</option>').join('');
+$('mobile').onchange=()=>location.hash=$('mobile').value;
+function openTool(){
+ let k=location.hash.slice(1);
+ if(['systems','challenges','book','transfer','formula'].includes(k)){
+  if(!id)choose('spread');$(k).open=true;$(k).scrollIntoView();return
+ }
+ choose(ids.includes(k)?k:'spread')
+}
+function choose(k){
+ id=k;$('mobile').value=k;labNow=labs[k];const {title,story,controls,why,limit,back,links}=labNow;
+ document.querySelectorAll('#tools a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('topic').textContent='Tool '+(ids.indexOf(k)+1)+' / '+ids.length+' · '+labNow.name;
+ $('question').textContent=title;$('story').textContent=story;$('guess').value='';$('formula').open=false;
+ $('kind').textContent=k==='spread'?'Illustrative · five stops each':'Simulated · illustrative inputs';
+ $('explain').textContent=why;$('limit').textContent=limit;$('back').textContent=back;
+ ['first','second'].forEach((e,i)=>{$(e).href='../'+links[i*2]+'/';$(e).textContent=links[i*2+1]+' →'});
+ $('controls').innerHTML=controls.map(([n,u,min,max,step,val],i)=>'<label>'+n+' <output id="v'+i+'"></output><input aria-label="'+n+' '+u+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>').join('');
+ update();window.scrollTo(0,0)
+}
+const gold='#ffce76',aqua='#6be3cd',pale='#eaf5fa';
+function graph(a,b,c){
+ let s='',desc='';
+ const line=(x,y,X,Y,color='#547683',w=1)=>s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+w+'"/>',
+ dot=(x,y,r=5,color=gold)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>',
+ label=(x,y,t,anchor='middle')=>s+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="15" fill="'+pale+'">'+t+'</text>';
+ if(id==='spread'){
+  let x=n=>48+(n-92)*21;
+  s+='<rect x="'+x(100-b)+'" y="22" width="'+42*b+'" height="130" fill="#205f60"/>';
+  line(x(100),20,x(100),156,aqua,2);
+  for(let n=92;n<=110;n+=2)label(x(n),174,n);
+  let counts=[];[[94,95,96,95,95].map(v=>v+a),[96,102,100,104,98]].forEach((row,i)=>{
+   let y=78+i*64,t={};label(20,y-5,i?'B':'A');line(45,y,427,y);
+   row.forEach(n=>{dot(x(n),y-9-14*(t[n]||0),6,i?aqua:gold);t[n]=(t[n]||0)+1});
+   counts.push(row.filter(n=>Math.abs(n-100)<=b).length)
+  });label(230,199,'Stop position (cm) · shaded band counts as a hit');
+  desc='A hits '+counts[0]+'/5. B hits '+counts[1]+'/5. Target 100 ± '+b+' cm. Stacked dots show repeated stops.'
+ }else if(id==='wave'){
+  let end=Math.max(10,b+9*a+1),x=t=>53+360*t/end,y=t=>t%10<5?48:136;
+  label(42,53,'ON','end');label(42,140,'OFF','end');
+  for(let t=0;t<end;t++){line(x(t),y(t),x(t+1),y(t),aqua,2);if(t)line(x(t),y(t-1),x(t),y(t),aqua,2)}
+  for(let i=0;i<10;i++){let t=b+i*a;dot(x(t),y(t),5)}
+  label(55,172,0);label(410,172,end);label(232,196,'Elapsed time (ms)');desc='Ten samples, starting at '+b+' ms and spaced '+a+' ms apart. The light is ON half the time.'
+ }else{
+  let [name,u,min,max,step]=labNow.controls[0],f=v=>labNow.result(v,b,c)[0],lo=Math.min(0,f(min),f(max)),hi=id==="optimize"?40:Math.max(0,f(min),f(max))||1;
+  let x=v=>88+318*(v-min)/(max-min),y=v=>150-124*(v-lo)/(hi-lo);
+  for(let v of new Set([lo,hi,0])){line(86,y(v),410,y(v));label(79,y(v)+5,Number(v.toPrecision(3)),'end')}
+  let prev;for(let i=0;i<=Math.round((max-min)/step);i++){
+   let v=min+i*step,h=y(f(v));if(prev&&id!=='optimize')line(...prev,x(v),h,aqua,2.6);if((max-min)/step<=25)dot(x(v),h,3,aqua);prev=[x(v),h]
+  }
+  dot(x(a),y(f(a)),6);label(88,172,min);label(405,172,max);label(242,197,name+(u?' ('+u+')':''));
+  desc='Gold marks your setting. Vertical axis in '+labNow.result(a,b,c)[1]+'. Change '+name.toLowerCase()+' to move along the graph.'
+ }
+ if(id==='optimize'){
+ let budgetY=150-124*b/40;
+ line(88,budgetY,410,budgetY,gold,1.5);
+ let left=b-labNow.result(a,b)[0];desc='Gold line = battery budget. '+(left>=0?left+' Wh left.':(-left)+' Wh short.')+' Dots show whole package loads.'
+ }
+ $('chart').innerHTML=s;$('chart').setAttribute('aria-label',$('answer').textContent+'. '+desc);$('reason').textContent=desc
+}
+function update(){
+ const inputs=[...$('controls').querySelectorAll('input')],values=inputs.map(e=>+e.value);
+ let labels=values.map((v,i)=>{let [n,u]=labNow.controls[i],t=v+' '+u;if(id==='scale'&&i===1)t=v+' ('+({'-9':'nano','-6':'micro','-3':'milli','0':'seconds'})[v]+')';$('v'+i).textContent=t;return n+' = '+t});
+ let [value,unit,eq]=labNow.result(...values);
+ $('answer').textContent=(value!==0&&Math.abs(value)<.0001?value.toExponential(3):fmt(value))+' '+unit;
+ $('math').textContent=eq;graph(...values);
+ trial=[labNow.name+' · '+$('kind').textContent,labels.join(' | '),$('answer').textContent,$('reason').textContent,eq].join('\n');
+ let [name,u,start,end,step]=labNow.controls[0];
+ program='# ATLAS | '+labNow.name+'\n'+values.map((v,i)=>'abc'[i]+' = '+v+'  # '+labels[i]).join('\n')+'\n';
+ if(id==='optimize')program+='import math\n';
+ if(id==='spread')program+=labNow.python+'\n';
+ else program+='def model(a):\n    return '+labNow.python+'\nprint(model(a), "'+unit+'")\n';
+ program+='\n# Optional plot\ntry:\n    import matplotlib.pyplot as plt\nexcept ImportError:\n    pass\nelse:\n'+(id==='spread'?'    plt.plot([x+a for x in A], "o-", label="A")\n    plt.plot(B, "s-", label="B")\n    plt.axhspan(100-b,100+b,alpha=.15)\n    plt.legend()\n    plt.ylabel("Stop (cm)")\n    plt.xlabel("Trial index (0 to 4)")':'    xs = ['+start+' + i*'+step+' for i in range('+Math.round(1+(end-start)/step)+')]\n    plt.plot(xs, [model(x) for x in xs])\n    plt.xlabel("'+name+' '+u+'")\n    plt.ylabel("'+unit+'")')+'\n    plt.show()\n';
+ if(id==='optimize')program=program.replace('plt.plot(xs, [model(x) for x in xs])','plt.scatter(xs, [model(x) for x in xs])\n    plt.axhline(b)\n    print(b - model(a), "Wh left")');
+ $('code').textContent=program
+}
+function download(name,msg){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([msg],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function renderBook(){
+ $('count').textContent='Trial notebook · '+records.length+' recorded';$('records').replaceChildren();
+ records.forEach((r,i)=>{let d=document.createElement('div');d.className='entry';d.textContent=(i+1)+'. '+r;$('records').append(d)});
+ $('export').disabled=$('undo').disabled=!records.length
+}
+$('save').onclick=$('noteSave').onclick=()=>{records.push(trial+'\nPrediction: '+$('guess').value+'\nNotes: '+$('notes').value);renderBook();$('book').open=true;$('book').scrollIntoView();$('notes').value='';$('guess').value=''};
+$('undo').onclick=()=>{records.pop();renderBook()};
+$('print').onclick=()=>print();$('export').onclick=()=>download('ATLAS-trials.txt','ATLAS Mathematical Toolbox\n\n'+records.join('\n\n'));
+$('py').onclick=()=>download('atlas_'+id+'.py',program);
+$('controls').oninput=update;$('reset').onclick=()=>choose(id);addEventListener('hashchange',openTool);renderBook();openTool();
+</script></html>
