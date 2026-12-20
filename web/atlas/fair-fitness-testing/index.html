@@ -32,7 +32,7 @@
 <div class="fft-heading"><img src="media/fft-logo.png" width="256" height="256" alt="FFT logo with turquoise footprints and a coral heart"><h1>Fair Fitness Testing</h1></div>
 <p>Randall S. Young developed Fair Fitness Testing (FFT) with assistance from ChatGPT. The preview includes an Android installer and an iPhone project for Xcode.</p>
 <p class="work-deck"><strong>Does asking two people to make the same movement mean asking them to do the same physical work?</strong> Take a step-up. At the same cadence and step height, raising more body mass takes more external work against gravity. Matching that estimate still does not make the effort feel the same for both people.</p>
-<nav class="work-jump" aria-label="Fair Fitness exhibit sections"><a href="simulator/">Try the simulator</a><a href="#android-captures">See the Android app</a><a href="#fft-evolution">Evolution &amp; fairness</a><a href="#protocol">The three parts</a><a href="#example">Compare two prescriptions</a><a href="#evidence">App walkthrough</a><a href="#quantifying-fairness">Quantifying Fairness · MEA</a><a href="#carry-forward">Teach it or carry it forward</a></nav>
+<nav class="work-jump" aria-label="Fair Fitness exhibit sections"><a href="simulator/">Try the simulator</a><a href="#bench-testing">Bench testing</a><a href="#android-captures">See the Android app</a><a href="#fft-evolution">Evolution &amp; fairness</a><a href="#protocol">The three parts</a><a href="#example">Compare two prescriptions</a><a href="#evidence">App walkthrough</a><a href="#quantifying-fairness">Quantifying Fairness · MEA</a><a href="#carry-forward">Teach it or carry it forward</a></nav>
 <section class="work-section" aria-labelledby="fft-terms">
 <h2 id="fft-terms">What do you hear, and what does the phone measure?</h2>
 <p>A <strong>cadence prompt</strong> is the sound FFT makes to tell you when to take one step. In Step-Up, one cycle has four prompts and four intended steps — up, up, down, down. A prompt can sound even if no one moves.</p>
@@ -40,7 +40,7 @@
 <h3>What happens when you march faster?</h3>
 <p>Try <strong>Seated March → Demo</strong> with the phone on a table. Change the target cadence and watch how the simulated heart rate responds over time. Try Pause, Resume and Stop and recover. The example is silent and needs no monitor.</p>
 <p>In <strong>Seated March</strong> and <strong>Standing March</strong>, alternate feet in place. Each footfall counts as one step. Keep the lift and duration consistent when comparing attempts. Live records heart rate from a Bluetooth monitor and lets you enter counted steps and perceived effort. Neither marching mode estimates watts.</p>
-<p><a class="button" href="https://github.com/RandoSY/measured-human-performance/releases/download/fft-v0.7.1-preview/FFT_0.7.1_preview.apk"><strong>Download FFT 0.7.1 Android APK</strong></a> · <a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.7.1/">Android and iPhone source projects</a> · <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/mobile/v0.7.1/downloads/FFT_User_and_Programmers_Guide_v0.7.1.pdf">User and Programmer’s Guide (PDF)</a></p>
+<p><a class="button" href="https://github.com/RandoSY/measured-human-performance/releases/download/fft-v0.7.1-preview/FFT_0.7.1_preview.apk"><strong>Download FFT 0.7.1 Android APK</strong></a> · <a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.7.1/">Android and iPhone source projects</a> · <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/mobile/v0.7.1/downloads/FFT_User_and_Programmers_Guide_v0.7.1.pdf">User and Programmer’s Guide (PDF)</a> · <a href="#bench-testing">Bench testing procedure</a></p>
 <p><strong>Release preview · <time datetime="2026-12-19">19 December 2026</time>.</strong> Android compilation and unit tests, APK signing checks, Swift model tests and the unsigned iOS Simulator build passed. <a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.7.1/evidence/">Verification evidence</a>. Real-phone BLE, pacing and participant validation remain open; these are not store releases. Earlier <a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.7.0/">0.7.0</a> and <a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/mobile/v0.6.1/">0.6.1</a> previews remain available.</p>
 </section>
 <section id="fft-evolution" class="work-section" aria-labelledby="fft-evolution-title">
@@ -86,6 +86,18 @@
 <p><a href="https://github.com/RandoSY/measured-human-performance/tree/main/fft/simulator/v2.0/">Desktop simulator, source and receiver tests</a> · <a href="https://github.com/RandoSY/measured-human-performance/blob/main/fft/simulator/v2.0/FFT_Simulator_Guide_v2.0.pdf">Illustrated guide and worksheet</a></p>
 </details>
 </section>
+<section id="bench-testing" class="work-section" aria-labelledby="bench-testing-title">
+<p class="atlas-kicker">Software-Defined Laboratory · Verification</p>
+<h2 id="bench-testing-title">Bench testing FFT 0.7.1 with the ESP32-C3 HRM emulator</h2>
+<p>Before introducing a human participant, challenge the Android application with controlled synthetic Bluetooth heart-rate signals. The detailed qualification procedure covers the automatic power-to-cadence calculation and its exact preflight boundaries, cadence prompts and motion evidence, heart-rate thresholds and signal loss, seated and standing march recovery, and the separate Body Composition Correction (BCC) research calculator.</p>
+<p><a class="button" href="https://github.com/RandoSY/FFT-HRM-Simulator-ESP32-C3/blob/main/FFT_0.7.1_Bench_Test_Procedure.md"><strong>Open the detailed FFT bench testing procedure</strong></a> · <a href="https://github.com/RandoSY/FFT-HRM-Simulator-ESP32-C3">ESP32-C3 emulator firmware and README</a></p>
+<p>The procedure includes Windows PlatformIO commands, an independent expected-results matrix, synthetic BCC examples, CSV-export checks and a printable pass/fail qualification record. If the ESP32-C3 is already programmed, connect via USB and identify its serial port:</p>
+<pre><code>pio device list
+pio device monitor --port COM7 --baud 115200 --echo --eol LF</code></pre>
+<p>Replace COM7 with the actual port. In the active serial monitor, enter <code>manual 76</code> to provide a constant simulated heart rate, or use the documented exercise, seated, cadence, mute and drop commands to challenge the software. The simulator does not provide evidence of actual movement or transmit its modeled cadence to FFT.</p>
+<p class="work-note"><strong>Evidence boundary:</strong> Expected values are based on the published firmware and app source. Physical-device bench results remain to be recorded; passing the software tests would not establish physiological validity, clinical safety or fairness of the experimental BCC correction. No exercise is required.</p>
+</section>
+
 <section class="fft-captures" id="android-captures" aria-labelledby="fft-captures-title">
 <p class="atlas-kicker">From the archive · 23 August 2026</p>
 <h2 id="fft-captures-title">Two outcomes on the real Android app</h2>
