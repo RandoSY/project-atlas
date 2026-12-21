@@ -1384,7 +1384,7 @@ jobs:
               'atlas/handbook/v2.25.html': ('v2.25', 'Predictive BioMathematics'),
               'atlas/handbook/v2.26.html': ('The Energy Household', 'v2.26', 'Predictive BioMathematics', 'Compute, investigate, refine'),
               'atlas/handbook/v2.27.html': ('The Energy Household', 'v2.27', 'Three foundational Big Ideas', 'Living Systems Laboratory', 'Biological energy accounting'),
-              'atlas/fair-fitness-testing/': ('id="fft-evolution"', 'id="bench-testing"', 'FFT_0.7.1_Bench_Test_Procedure.md', 'ESP32-C3 emulator firmware and README'),
+              'atlas/fair-fitness-testing/': ('id="fft-evolution"', 'id="bench-testing"', 'FFT_0.7.2_Bench_Test_Procedure.md', 'Download FFT 0.7.2 Android APK', '54 SPM → 0 SPM', 'ESP32-C3 emulator firmware and README'),
               'atlas/handbook/v2.24.html': ('v2.24', 'Compute, investigate, refine'),
               'atlas/handbook/v2.23.html': ('v2.23', 'Compute, investigate, refine'),
               'atlas/handbook/v2.22.html': ('v2.22', 'Predictive BioMathematics', 'GULO', 'From Rocks to Genomes', 'Dating the tree of life'),
