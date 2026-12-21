@@ -269,6 +269,14 @@ Project Atlas, manuals, source, validation records, comics, and this Idea Index 
 
 **Evidence and limits:** selected manuscript versions and author statements support feasibility, not causal speed gains. Complete trace audit and independent reproduction pending. [Idea record](ideas/augmented-investigator.md); [working manuscript](research/augmented-investigator/The_Augmented_Investigator_v0.1.md).
 
+## 36. Communication, Coordination and Regulation
+
+**Central idea:** information exchanged between components or agents can be an integral part of how a system coordinates, regulates and adapts. Feedback acts on observed state or response; feedforward acts on a known or anticipated input or disturbance before its effect on the controlled outcome is observed.
+
+**Where it appears:** living systems, the Feedback Machine, distributed laboratory instruments, robotics, human-machine systems and proposed AI-assisted inquiry. Compare mechanisms, trace information separately from matter and energy, and test the consequence of missing or delayed signals. Not all communication is feedback and neither feedback nor feedforward guarantees stability or progress.
+
+[Idea record and reconstruction activity](ideas/communication-coordination-regulation.md) · [Public Big Ideas lesson](https://randosy.github.io/project-atlas/atlas/big-ideas/#coordination).
+
 ## Technical synthesis — From Silicon to Intelligence (6 December 2026)
 
 [Technical capstone idea record](ideas/silicon-to-intelligence.md) · [Public exhibit](https://randosy.github.io/project-atlas/atlas/silicon-to-intelligence/) · [Handbook v2.18, technical chapter](https://randosy.github.io/project-atlas/atlas/handbook/#silicon-capstone).
