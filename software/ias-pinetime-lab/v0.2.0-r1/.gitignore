@@ -1,0 +1,12 @@
+.pio/
+.vscode/
+__pycache__/
+.venv/
+*.sqlite3
+*.sqlite3-*
+*.jsonl
+*.pcap
+*.log
+!docs/platformio-build.log
+build/
+00/

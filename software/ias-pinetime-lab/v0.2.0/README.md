@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **ARCHIVED DISTRIBUTION:** v0.2.0 is the original baseline ZIP. This directory also records the later review fixes, but new downloads and bench tests must use **[v0.2.0-r1 — current release](../v0.2.0-r1/README.md)**. [Latest release index](../README.md). Firmware protocol remains `0.2.0` in both. The original ZIP is preserved unchanged.
+
 <p align="center">
   <img src="docs/ias-pinetime-lab-logo.png" alt="IAS PineTime BLE Laboratory" width="760">
 </p>
