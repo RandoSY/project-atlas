@@ -4,6 +4,8 @@
 **Authorized scope:** IAS PineTime BLE laboratory, synthetic inputs only  
 **Trial window:** 2026-12-22 through 2027-01-21 (America/Indiana/Indianapolis; 30 elapsed days). Execution checkpoints Dec 23–Jan 21; weekly reports Dec 29, Jan 5, Jan 12, Jan 19; closing assessment Jan 21.
 
+**Public records:** [Weekly reports and final assessment](reports/README.md) · [Daily logs](logs/) · [IAS exhibit](https://randosy.github.io/project-atlas/atlas/ias/)
+
 ## Objective
 
 Test whether scheduled AI stewardship can improve, preserve, and document one Project ATLAS exhibit with minimal founder intervention, following Capture → Analyze → Publish, Need Before Technology, Experience Before Equation, reproducibility, truthful evidence and AI attribution. Respect continuity/SUCCESSOR_GUIDE.md. Evaluate against the baseline, not activity volume.
@@ -34,6 +36,10 @@ Test whether scheduled AI stewardship can improve, preserve, and document one Pr
 ## Measurement and reporting
 
 Maintain dated entries under stewardship-trial/logs/ for actual tasks, evidence links/commands, observed pass/fail/skip counts, changes/commit IDs, elapsed time or reported usage if available, blockers, human interventions and next priority. Report weekly deliverables and evidence, baseline comparison, regressions discovered/fixed, tests executed and their pass/fail/skip counts, correctness and limitations, resource use (unknown if not measurable), human intervention requests, and next week's plan. Publish final assessment on Jan 21 with cumulative evidence and recommendation to continue, revise, or stop. Do not count scheduled runs or mere plans as accomplishments. Report immediately only for critical blockers or safety issues.
+
+### Public report index
+
+The founder authorized a one-time link from the live IAS exhibit to this charter and [the report index](reports/README.md). The scheduled steward must archive every weekly report and final assessment in `reports/` using the exact dated filenames listed in the index, then update its corresponding row only after verifying the completed file. The exhibit link remains stable; no further changes to the live site, release pointers, or publication branches are authorized for the automated trial. All public records use synthetic evidence, omit private data, and distinguish experimental candidate work from canonical releases.
 
 ## Status
 
