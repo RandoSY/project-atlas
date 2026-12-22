@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAS | PineTime BLE Laboratory</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="protocol.js"></script><script defer src="app.js"></script><script defer src="bench.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="symbol" aria-hidden="true">IAS</div><div><h1>PineTime BLE Laboratory</h1><p>Independence Assurance System · test instrument v0.2.0</p></div></div>
+  <div class="header-status"><span class="tag" id="bleBadge">BLE offline</span><span class="tag" id="serialBadge">USB offline</span></div>
+</header>
+<main>
+  <div class="notice"><strong>LAB MODE</strong><span>All emulator measurements are synthetic. Do not connect this instrument to a production IAS database.</span></div>
+  <section class="connections" aria-label="Connection controls">
+    <div class="connection">
+      <div><div class="eyebrow">Bluetooth Low Energy</div><div id="bleIdentity" class="device">No device selected</div></div>
+      <div class="buttonrow"><button id="bleConnect" class="primary">Connect BLE</button><button id="bleDisconnect" disabled>Disconnect</button></div>
+      <label class="check"><input type="checkbox" id="allowReference"> Include reference-name devices (real watch or isolated emulator)</label>
+    </div>
+    <div class="connection">
+      <div><div class="eyebrow">USB serial · 115200</div><div id="serialIdentity" class="device">No port selected</div></div>
+      <div class="buttonrow"><button id="serialConnect" class="primary">Connect USB</button><button id="serialDisconnect" disabled>Disconnect</button></div>
+      <span class="small" id="serialHint">Connect USB to operate the emulator.</span>
+    </div>
+  </section>
+  <nav class="tabs" aria-label="Diagnostic sections">
+    <button class="tab active" data-tab="dashboard" aria-selected="true">Live telemetry</button>
+    <button class="tab" data-tab="bench" aria-selected="false">Bench test</button>
+    <button class="tab" data-tab="control" aria-selected="false">Emulator control</button>
+    <button class="tab" data-tab="gatt" aria-selected="false">GATT inspector</button>
+    <button class="tab" data-tab="trace" aria-selected="false">Packet &amp; serial log</button>
+  </nav>
+  <section id="dashboard" class="panel" aria-label="Live telemetry">
+    <div class="panel-head"><div><h2>Live measurements</h2><p>Last valid value • Only valid notifications refresh stream age.</p></div><button id="readAll" disabled>Read snapshots</button></div>
+    <div class="metrics">
+      <article class="metric hr"><div class="metric-label">HEART RATE</div><div><span id="hrValue" class="value">—</span><span class="unit"> BPM</span></div><div class="metric-meta" id="hrMeta">No packets</div><canvas id="hrChart" width="320" height="82" aria-label="Heart rate trend"></canvas></article>
+      <article class="metric battery"><div class="metric-label">BATTERY</div><div><span id="batteryValue" class="value">—</span><span class="unit"> %</span></div><div class="metric-meta" id="batteryMeta">No packets</div><div class="battery-track"><div id="batteryFill"></div></div></article>
+      <article class="metric steps"><div class="metric-label">STEPS</div><div><span id="stepsValue" class="value">—</span></div><div class="metric-meta" id="stepsMeta">No packets</div><div class="card-note">Cumulative counter</div></article>
+      <article class="metric motion"><div class="metric-label">ACCELERATION</div><div><span id="motionValue" class="value">—</span><span class="unit"> g</span></div><div class="metric-meta" id="motionMeta">No packets</div><div class="axes"><span>X <b id="xValue">—</b></span><span>Y <b id="yValue">—</b></span><span>Z <b id="zValue">—</b></span></div></article>
+    </div>
+    <div class="stats"><div><span>Valid packets</span><strong id="validCount">0</strong></div><div><span>Invalid packets</span><strong id="invalidCount">0</strong></div><div><span>Subscribed channels</span><strong id="subscribeCount">0 / 4</strong></div><div><span>Last packet</span><strong id="lastPacket">—</strong></div></div>
+  </section>
+  <section id="bench" class="panel" hidden>
+    <div class="panel-head"><div><h2>Automated bench test</h2><p id="planHint">Use both links to the same emulator. A run resets working values. Saved settings stay intact.</p></div>
+      <div class="buttonrow"><button id="demoBtn">Start demo</button><button id="runBtn" class="primary">Run Bench Test</button><button id="stopBtn" class="danger" disabled>Stop</button></div></div>
+    <div class="buttonrow"><label>Test plan <select id="plan"><option value="0">Functional · allow 30 seconds</option><option value="1800">30 minutes · endurance</option><option value="86400">24 hours · endurance</option><option value="259200">72 hours · endurance</option></select></label>
+      <button id="htmlReport" disabled>Download HTML report</button><button id="jsonReport" disabled>Download JSON</button></div>
+    <div id="runState" class="info-line" role="status">Ready for setup</div>
+    <progress id="progress" value="0" max="1"></progress>
+    <div class="scrollbox"><table><thead><tr><th>Check</th><th>Result</th><th>Evidence</th></tr></thead><tbody id="checkRows"></tbody></table></div>
+  </section>
+  <section id="control" class="panel" hidden aria-label="Emulator controls">
+    <div class="panel-head"><div><h2>Test stimulus &amp; faults</h2><p>Commands are sent over the USB serial connection, not Bluetooth.</p></div><button data-cmd="status" id="statusBtn" disabled>Refresh status</button></div>
+    <div class="control-grid">
+      <article class="control-card"><h3>Activity profile</h3><div class="buttonrow"><button data-cmd="profile manual">Manual</button><button data-cmd="profile idle">Idle</button><button data-cmd="profile walk">Walk</button><button data-cmd="profile exercise">Exercise</button></div><div class="field-row"><label>Heart rate <input id="hrInput" type="number" min="0" max="255" value="75"></label><button data-set="hr">Set</button></div><div class="field-row"><label>Battery % <input id="batteryInput" type="number" min="0" max="100" value="85"></label><button data-set="battery">Set</button></div><div class="field-row"><label>Step count <input id="stepsInput" type="number" min="0" max="4294967295" value="1000"></label><button data-set="steps">Set</button></div><div class="xyz"><label>X<input id="xInput" type="number" min="-32768" max="32767" value="0"></label><label>Y<input id="yInput" type="number" min="-32768" max="32767" value="0"></label><label>Z<input id="zInput" type="number" min="-32768" max="32767" value="1024"></label><button data-set="motion">Set XYZ</button></div></article>
+      <article class="control-card"><h3>Fault injection</h3><label>Channel<select id="faultMetric"><option value="hr">Heart rate</option><option value="battery">Battery</option><option value="steps">Steps</option><option value="motion">Motion</option><option value="all">All channels</option></select></label><div class="buttonrow"><button data-fault="pause">Pause</button><button data-fault="resume">Resume</button><button data-fault="invalid" class="danger">Malformed packet</button></div><div class="field-row"><label>Disconnect seconds<input id="dropInput" type="number" min="1" max="3600" value="10"></label><button id="dropBtn" class="danger">Drop link</button></div><div class="buttonrow"><button data-cmd="radio off" class="danger">Radio off</button><button data-cmd="radio on">Radio on</button><button data-cmd="publish">Publish now</button><button data-cmd="reset">Reset values</button></div><div class="field-row"><label>Notification period (ms)<input id="periodInput" type="number" min="100" max="60000" value="1000"></label><button id="periodBtn">Set period</button></div></article>
+      <article class="control-card"><h3>Instrument status</h3><div id="instrumentStatus" class="status-body">Connect USB and wait for the emulator handshake.</div><form id="commandForm"><label for="commandInput">Serial command</label><div class="field-row"><input id="commandInput" autocomplete="off" spellcheck="false" maxlength="127" placeholder="status"><button class="primary" type="submit" id="sendCmd">Send</button></div></form><button data-cmd="save">Save to flash</button> <button data-cmd="forget">Forget saved</button> <button data-cmd="help">List commands</button></article>
+    </div>
+  </section>
+  <section id="gatt" class="panel" hidden aria-label="GATT inspector">
+    <div class="panel-head"><div><h2>GATT profile inspection</h2><p>Compare browser-visible services with the released InfiniTime 1.16.1 manifest.</p></div><div class="buttonrow"><button id="inspectBtn" disabled>Reinspect</button><button id="exportGatt">Export JSON</button></div></div>
+    <div class="stats"><div><span>Reference application services</span><strong id="expectedServices">12</strong></div><div><span>Visible application services</span><strong id="foundServices">—</strong></div><div><span>Matches (in visible profile)</span><strong id="matchServices">—</strong></div></div>
+    <div class="scrollbox"><table><thead><tr><th>Service / characteristic</th><th>UUID</th><th>Properties / count</th><th>Comparison</th></tr></thead><tbody id="gattRows"><tr><td colspan="4">Connect BLE to inspect the application profile.</td></tr></tbody></table></div><p class="small">Web Bluetooth exposes only permitted services. GAP/GATT, attribute handles, security and RF behavior require BlueZ or Nordic tools for complete validation.</p>
+  </section>
+  <section id="trace" class="panel" hidden aria-label="Packet and serial log">
+    <div class="panel-head"><div><h2>Diagnostic log</h2><p>Bounded in-memory trace; Latest 150 shown, 1,000 retained. Export before closing the page.</p></div><div class="buttonrow"><button id="exportTrace">Export JSON</button><button id="clearTrace">Clear log</button></div></div>
+    <div class="scrollbox tracebox"><table><thead><tr><th>UTC time</th><th>Source</th><th>Channel</th><th>Result / raw payload</th></tr></thead><tbody id="traceRows"></tbody></table></div>
+  </section>
+    <div class="info-line" id="message" role="status">Connect BLE to begin. Chrome requires localhost (or HTTPS).</div>
+  <details id="health" open><summary>Stream diagnostics &amp; ESP32 heap</summary>
+  <div class="scrollbox"><table><thead><tr><th>Channel</th><th>State</th><th>Valid notifications</th><th>Invalid</th><th>Mean Hz</th><th>Gaps</th><th>Last valid</th></tr></thead><tbody id="healthRows"></tbody></table></div>
+  <p id="heap" class="small">Connect USB to monitor free heap.</p></details>
+  <footer>Reference: InfiniTime 1.16.1 · Chrome Web Bluetooth / Web Serial · No cloud storage or medical interpretation.</footer>
+</main>
+</body>
+</html>
