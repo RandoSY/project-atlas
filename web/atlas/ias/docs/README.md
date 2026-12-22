@@ -1,15 +1,23 @@
-# IAS PineTime BLE Laboratory — v0.2.0
+<p align="center">
+  <img src="docs/ias-pinetime-lab-logo.jpg" alt="IAS PineTime BLE Laboratory" width="760">
+</p>
+
+# IAS PineTime BLE Laboratory — v0.2.0-r1 (current release)
+
+**Distribution revision:** `0.2.0-r1` · **Firmware/BLE protocol:** `0.2.0` · **Reference GATT:** InfiniTime 1.16.1.
+
+This release packages the review-led Windows/C3 fixes from source commit `96657c1e9026e0ba6408e13d0b145dc99e7d482a` and adds explicit distribution identification and strict manifest hex validation. Existing `IAS-EMU-01|0.2.0|` firmware remains compatible. See [RELEASE_NOTES.md](RELEASE_NOTES.md). The original v0.2.0 ZIP is historical; use this r1 distribution for new bench tests.
 
 **A reproducible, phone-free, synthetic wearable test instrument for the Independence Assurance System (IAS).** Project ATLAS / IAS; December 22, 2026.
 
-Use an ESP32-C3 SuperMini as an InfiniTime-compatible BLE peripheral on the bench. Test the Raspberry Pi 5 IAS collector independently of availability of a physical watch, and inject repeatable input values and communication faults from a Windows PC. The same ZIP contains a local JavaScript Chrome console, PlatformIO firmware source, GATT manifest, independent CLI probe, and the bench procedure.
+Use an ESP32-C3 SuperMini as an InfiniTime-compatible BLE peripheral on the bench. Test the Raspberry Pi 5 IAS collector independently of availability of a physical watch, and inject repeatable input values and communication faults from a Windows PC. The same ZIP contains a local JavaScript Chrome console, PlatformIO firmware source, GATT manifest, independent CLI probe, bench procedure and illustrated r1 guide.
 
 **This is a lab emulator, not a watch, medical device, clinical simulator, security clone, or 100% behavioral replica.** Do not combine its synthetic data with real IAS records. The Pi 5 needs no smartphone for this test.
 
 ## First five minutes
 
 1. Extract the entire ZIP. With Python 3 installed, double-click **Start-IAS-Console.cmd**. Open **Bench test → Start demo → Run Bench Test**. No hardware or browser permissions are needed in demo mode.
-2. Expect **18 checks** and a DEMO result. Download the HTML for printing and the JSON for analysis. Examples from an automated demo run are under docs/. Exit demo to reload. Download before leaving or starting another run.
+2. Expect **18 checks** and a DEMO result. Download the HTML for printing and the JSON for analysis. Historical baseline examples from an automated DEMO run are under docs/; generate fresh r1 reports after launching this console. Report JSON includes distribution_version=0.2.0-r1, firmware_protocol_version=0.2.0. Exit demo to reload. Download before leaving or starting another run.
 3. For physical testing, build and flash the distinct-name target below. Choose **Connect USB**, then **Connect BLE** for the same instrument. Run the functional plan first. A unique step-count challenge verifies that a USB command reaches the BLE client. A run overwrites working values and restores factory defaults on completion. Saved flash settings remain intact.
 4. For Pi tests, disconnect Chrome BLE. Use the bundled isolated collector. Chrome USB control and heap monitoring can stay connected. The Pi and Chrome cannot both own the BLE connection.
 5. Read BENCH_TEST.md for the manual radio tests, Pi report commands, acceptance criteria and long-run operation.
@@ -25,7 +33,7 @@ ESP32-C3 has a RISC-V CPU. The firmware here uses PlatformIO Arduino C++ and Nim
 
 ## 2. Windows quick start
 
-1. Extract this ZIP to a short path, e.g. `C:\IAS\IAS-PineTime-Emulator-v0.2.0`. In VS Code, **File > Open Folder**, select the directory containing `platformio.ini`. Open the PlatformIO terminal. Let PlatformIO download the pinned dependencies on first build.
+1. Extract this ZIP to a short path, e.g. `C:\IAS\IAS-PineTime-Emulator-v0.2.0-r1`. In VS Code, **File > Open Folder**, select the directory containing `platformio.ini`. Open the PlatformIO terminal. Let PlatformIO download the pinned dependencies on first build.
 2. Connect the C3 board. In the PlatformIO terminal:
 
    ```powershell
@@ -131,7 +139,7 @@ USB status counters count successful calls to the BLE stack, not confirmed clien
 - `tools/ble_probe.py`, `tools/requirements.txt`: independent portable Windows/Pi BLE observer.
 - `tools/make_profile.py`: regenerate/check C++ manifest.
 - `test/native/`, `test/browser/`: model, decoder and mocked-browser tests.
-- `docs/example-DEMO.html` and matching JSON show simulated report output.
+- `docs/example-DEMO-baseline-v0.2.0.html` and matching JSON preserve historical simulated report output; new reports identify r1.
 - `pi/`: isolated synthetic collector, endurance launcher, dependencies and regression tests.
 - `docs/platformio-build.log`: final three-target cross-build log.
 - No prebuilt flashing images: run the pinned PlatformIO build/upload on your PC so the board bootloader, partition table and app are generated together.

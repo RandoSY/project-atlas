@@ -1,10 +1,12 @@
-# IAS PineTime Emulator — bench test and acceptance procedure
+# IAS PineTime Emulator v0.2.0-r1 — bench test and acceptance procedure
+
+**Distribution:** 0.2.0-r1. **Firmware/BLE protocol:** 0.2.0. Verify both identifiers in console and reports; use the revised source/ZIP, not the historical original archive. The Windows COM5/CH340 board documented in docs/bench-record-2026-12-22.md uses `esp32c3_uart`; choose the environment and COM port appropriate to your own board.
 
 **Purpose:** Stage B hardware-in-the-loop test of the IAS PineTime Python collector and eventual Rust collector. The earlier IAS Stage A test runs without BLE; this package does not replace Stage A. All tests below are isolated lab tests of synthetic data, not measurements of a person.
 
 ## Test record
 
-Record date/time, Windows/Chrome version, ESP32-C3 board variant, firmware environment and build SHA-256, Raspberry Pi OS version, Pi total RAM and baseline MemAvailable, genuine watch firmware version (if available), and whether each result is pass, fail, not tested, or blocked. Save reports and observed values, never just expected values.
+Record distribution revision and firmware protocol separately, date/time, Windows/Chrome version, ESP32-C3 board variant, firmware environment and build SHA-256, Raspberry Pi OS version, Pi total RAM and baseline MemAvailable, genuine watch firmware version (if available), and whether each result is pass, fail, not tested, or blocked. Save reports and observed values, never just expected values.
 
 ### B1 – Build and establish USB communication (Windows)
 
@@ -133,7 +135,7 @@ Replace the address with the scan result. The launcher prints unique paths for t
 .venv/bin/python ias_pinetime.py inspect --db data/YOUR-FILE.sqlite3
 ```
 
-For a normal run, reset the instrument before starting and leave its periods at defaults. For longer runs use 1800, 86400 or 259200 seconds in place of 180. Ensure adequate disk space. The Pi and Chrome tests run independently. Pi reports measure valid rates, invalid packets, gaps, offline events, RSS high-water mark, sampled minimum system available RAM and the instrument build when received. A completed stream run fails if a channel never reports, has an invalid packet, crosses the gap limit (3 seconds or 30 for battery), ends stale, or has an offline event. Exit 0 indicates stream PASS. Memory budget is assessed separately. A terminal interruption can leave an incomplete report. Abrupt power loss may leave only SQLite data.
+For a normal run, reset the instrument before starting and leave its periods at defaults. For longer runs use 1800, 86400 or 259200 seconds in place of 180. Ensure adequate disk space. The Pi and Chrome tests run independently. Pi reports measure valid rates, invalid packets, gaps, offline events, RSS high-water mark, sampled minimum system available RAM and the instrument build when received. A completed stream run fails if a channel never reports, has an invalid packet, crosses the gap limit (3 seconds or 30 for battery), ends stale, or has an offline event. Exit 0 indicates stream PASS. Memory budget is assessed separately. A terminal interruption can leave an incomplete report. Abrupt power loss may leave only SQLite data. r1 uses WAL synchronous=NORMAL and batched commits on telemetry (about two seconds when events continue), status/report/shutdown. Some recent observations may be lost in abrupt power loss; the inserts and occasional commits/checkpoints still run on the event loop. Measure storage latency and stream gaps on the real Pi rather than assuming endurance is solved.
 
 For a separate negative test, run another 180-second trial. After connection, inject B3.7–B3.10 and drop 10 over USB. Expect a failed clean-stream verdict, recorded invalid packets including short motion payloads, an offline event, then new valid notifications after reconnect. The Pi limits stored valid motion samples to one per second by default. Every invalid packet is logged separately. Clear faults before a clean run.
 

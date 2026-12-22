@@ -1,2 +1,4 @@
 887bf3fa015317dbe59dbe1df072dbd6fd0ecdd53dd23a557bfd74194ac65ac5  IAS-PineTime-Emulator-v0.2.0.zip
 504a57060c667c7dedd14c38766c735a612f709d092d9d1b2610d3852fa03f5a  IAS-PineTime-v0.2.0-Users-and-Programmers-Guide.pdf
+3909df88d0503e139ef942813d540aed5ae003a1b1d073c859061e5a1d777384  IAS-PineTime-Emulator-v0.2.0-r1.zip
+eb69fb8e5b1ea5fa89618b8f8f5703c24b577b8cc386fcc37ef00a603670c89f  IAS-PineTime-v0.2.0-r1-Users-and-Programmers-Guide.pdf

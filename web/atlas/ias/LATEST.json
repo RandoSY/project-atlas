@@ -1,0 +1,16 @@
+{
+  "project": "IAS PineTime BLE Laboratory",
+  "distribution_version": "0.2.0-r1",
+  "firmware_protocol_version": "0.2.0",
+  "released": "2026-12-22",
+  "status": "current",
+  "source_directory": "https://github.com/RandoSY/project-atlas/tree/main/software/ias-pinetime-lab/v0.2.0-r1",
+  "archive": "downloads/IAS-PineTime-Emulator-v0.2.0-r1.zip",
+  "archive_sha256": "3909df88d0503e139ef942813d540aed5ae003a1b1d073c859061e5a1d777384",
+  "guide": "downloads/IAS-PineTime-v0.2.0-r1-Users-and-Programmers-Guide.pdf",
+  "guide_sha256": "eb69fb8e5b1ea5fa89618b8f8f5703c24b577b8cc386fcc37ef00a603670c89f",
+  "reviewed_source_commit": "96657c1e9026e0ba6408e13d0b145dc99e7d482a",
+  "prior_distribution": "downloads/IAS-PineTime-Emulator-v0.2.0.zip",
+  "safety_boundary": "synthetic lab only",
+  "dashboard": "lab-v0.2.0-r1/web/"
+}
