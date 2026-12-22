@@ -85,7 +85,7 @@ struct Model {
     bool hasFault(Metric m) const{return (fault&(1u<<index(m)))!=0;}
 };
 
-enum class Action : uint8_t { None, Help, Status, Publish, RadioOn, RadioOff, Drop, Reboot };
+enum class Action : uint8_t { None, Help, Status, Publish, RadioOn, RadioOff, Drop, Reboot, Save, Forget };
 struct Result { bool ok; Action action; uint32_t arg; const char* message; };
 inline Result good(Action a=Action::None,uint32_t v=0,const char* msg="ok"){return {true,a,v,msg};}
 inline Result error(const char* msg){return {false,Action::None,0,msg};}
@@ -118,6 +118,8 @@ inline Result command(Model& m,const char* input) {
         if(eq(0,"publish"))return good(Action::Publish);
         if(eq(0,"reset")){m.reset();return good(Action::Publish);}
         if(eq(0,"reboot"))return good(Action::Reboot);
+        if(eq(0,"save"))return good(Action::Save);
+        if(eq(0,"forget"))return good(Action::Forget);
     }
     if(eq(0,"profile")&&n==2) {
         Profile p;

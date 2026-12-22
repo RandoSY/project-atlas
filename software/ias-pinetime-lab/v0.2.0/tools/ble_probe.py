@@ -2,7 +2,7 @@
 """Independent BLE inventory and telemetry probe for Windows/Linux. Lab-only."""
 import argparse, asyncio, collections, datetime, json, pathlib, struct
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-PROFILE=json.loads((ROOT/'gatt_profile.json').read_text())
+PROFILE=json.loads((ROOT/'gatt_profile.json').read_text(encoding='utf-8'))
 BASE='-0000-1000-8000-00805f9b34fb'
 def normalize(u):return '0000'+u.lower()+BASE if len(u)==4 else u.lower()
 METRICS={'hr':normalize('2a37'),'battery':normalize('2a19'),'steps':'00030001-78fc-48fe-8e23-433b3a1942d0','motion':'00030002-78fc-48fe-8e23-433b3a1942d0'}
@@ -22,7 +22,7 @@ def compare(expected,actual):
     def count(chars):
         return collections.Counter((normalize(c['uuid']),tuple(sorted(p for p in c['properties'] if p in ('read','write','write-without-response','notify','indicate')))) for c in chars)
     result=[]
-    byid={x['uuid']:x for x in actual}
+    byid={normalize(x['uuid']):x for x in actual}
     for s in expected:
         key=normalize(s['uuid']); obs=byid.get(key)
         e=count(s['characteristics']); a=count(obs['characteristics']) if obs else collections.Counter()

@@ -54,6 +54,11 @@ int main(){
     assert(command(m,"set steps 0").ok&&m.steps==0);
     assert(elapsed(20u,UINT32_MAX-9u,30u));assert(!elapsed(19u,UINT32_MAX-9u,30u));
     assert(command(m,"   status  ").action==Action::Status);
+    assert(command(m,"save").action==Action::Save);
+    assert(command(m,"  save  ").action==Action::Save);
+    assert(command(m,"forget").action==Action::Forget);
+    assert(command(m,"  forget ").action==Action::Forget);
+    assert(!command(m,"save extra").ok);
     assert(!command(m,"one two three four five six seven eight").ok);
     char verylong[200];memset(verylong,'x',199);verylong[199]=0;assert(!command(m,verylong).ok);
     puts("PASS: manifest size, encoding, signed extrema, strict commands, faults, cadence, counter saturation, wrap-safe timer");

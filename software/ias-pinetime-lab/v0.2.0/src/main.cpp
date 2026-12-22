@@ -21,8 +21,10 @@
 #define IAS_REFERENCE_IDENTITY 0
 #endif
 
+#define IAS_VERSION "0.2.0"
+
 namespace {
-constexpr char VERSION[]="0.2.0";
+constexpr char VERSION[]=IAS_VERSION;
 constexpr char REFERENCE[]="1.16.1";
 constexpr const char* NAME= IAS_REFERENCE_IDENTITY ? "InfiniTime" : "InfiniTime-IAS-EMU";
 constexpr char DFU_UUID[]="00001530-1212-efde-1523-785feabcd123";
@@ -83,7 +85,12 @@ class DiscardWrites : public NimBLECharacteristicCallbacks {
     }
 } discardWrites;
 
-uint8_t nybble(char ch){return ch>='0'&&ch<='9'?ch-'0':ch>='a'&&ch<='f'?ch-'a'+10:0;}
+uint8_t nybble(char ch){
+    if(ch>='0'&&ch<='9')return ch-'0';
+    if(ch>='a'&&ch<='f')return ch-'a'+10;
+    if(ch>='A'&&ch<='F')return ch-'A'+10;
+    return 0;
+}
 void initHex(NimBLECharacteristic* ch,const char* hex) {
     uint8_t buf[64]{};
     size_t n=strlen(hex)/2;
@@ -109,7 +116,7 @@ bool makeGatt(){
             auto* ch=service->createCharacteristic(a.uuid,props(a.access),a.maxLen);
             if(!ch)return false;
             initHex(ch,a.hex);
-            if(!IAS_REFERENCE_IDENTITY && strcmp(a.behavior,"serial_identity")==0)ch->setValue("IAS-EMU-01|0.2.0|" IAS_STR(IAS_ENV) " " __DATE__ " " __TIME__);
+            if(!IAS_REFERENCE_IDENTITY && strcmp(a.behavior,"serial_identity")==0)ch->setValue("IAS-EMU-01|" IAS_VERSION "|" IAS_STR(IAS_ENV) " " __DATE__ " " __TIME__);
             if(strcmp(a.behavior,"discard")==0)ch->setCallbacks(&discardWrites);
             ias::Metric m;
             if(ias::metricFrom(a.metric,m)){
@@ -232,16 +239,6 @@ void help(){
     Serial.println("  radio off|on | drop 1..3600  (seconds; advertising resumes; central reconnects)");
 }
 void execute(const char* cmd,uint32_t now){
-    if(!strcmp(cmd,"save")||!strcmp(cmd,"forget")){
-        if(!storage){Serial.println("ERR settings unavailable");return;}
-        bool ok;
-        if(!strcmp(cmd,"save")){
-            uint8_t buf[ias::settingsBytes]{};
-            ias::encodeSettings(model,buf);
-            ok=prefs.putBytes("config",buf,sizeof(buf))==sizeof(buf);
-        }else ok=!prefs.isKey("config")||prefs.remove("config");
-        Serial.println(ok?"OK":"ERR storage operation failed");return;
-    }
     auto r=ias::command(model,cmd);
     if(!r.ok){Serial.printf("ERR %s\n",r.message);return;}
     updateValues();
@@ -252,6 +249,18 @@ void execute(const char* cmd,uint32_t now){
         case ias::Action::RadioOff:radioOff(now,0);break;
         case ias::Action::RadioOn:radioOn();break;
         case ias::Action::Drop:radioOff(now,r.arg);break;
+        case ias::Action::Save:
+        case ias::Action::Forget:{
+            if(!storage){Serial.println("ERR settings unavailable");return;}
+            bool ok;
+            if(r.action==ias::Action::Save){
+                uint8_t buf[ias::settingsBytes]{};
+                ias::encodeSettings(model,buf);
+                ok=prefs.putBytes("config",buf,sizeof(buf))==sizeof(buf);
+            }else ok=!prefs.isKey("config")||prefs.remove("config");
+            Serial.println(ok?"OK":"ERR storage operation failed");
+            return;
+        }
         case ias::Action::Reboot:
             Serial.println("OK reboot");Serial.flush();delay(50);ESP.restart();return;
         default:break;

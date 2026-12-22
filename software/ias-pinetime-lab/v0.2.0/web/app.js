@@ -253,6 +253,7 @@ function disconnected() {
   for (const [ch, fn] of subscriptions) ch.removeEventListener('characteristicvaluechanged', fn);
   subscriptions.clear();
   bleChars = {};
+  bleBuild = null;
   server = null;
   bleBusy = false;
   tag('bleBadge', 'BLE offline');

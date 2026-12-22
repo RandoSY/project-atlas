@@ -17,12 +17,12 @@ Dependency Graph
 |-- NimBLE-Arduino @ 2.5.0
 |-- Preferences @ 2.0.0
 Building in release mode
-Retrieving maximum program size .pio/build/esp32c3_supermini/firmware.elf
-Checking size .pio/build/esp32c3_supermini/firmware.elf
+Retrieving maximum program size .pio\build\esp32c3_supermini\firmware.elf
+Checking size .pio\build\esp32c3_supermini\firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [=         ]   7.3% (used 23812 bytes from 327680 bytes)
-Flash: [====      ]  38.7% (used 507516 bytes from 1310720 bytes)
-========================= [SUCCESS] Took 3.54 seconds =========================
+Flash: [====      ]  38.7% (used 507632 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 5.71 seconds =========================
 
 Processing esp32c3_uart (platform: espressif32@6.12.0; framework: arduino; board: esp32-c3-devkitm-1)
 --------------------------------------------------------------------------------
@@ -43,12 +43,12 @@ Dependency Graph
 |-- NimBLE-Arduino @ 2.5.0
 |-- Preferences @ 2.0.0
 Building in release mode
-Retrieving maximum program size .pio/build/esp32c3_uart/firmware.elf
-Checking size .pio/build/esp32c3_uart/firmware.elf
+Retrieving maximum program size .pio\build\esp32c3_uart\firmware.elf
+Checking size .pio\build\esp32c3_uart\firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [=         ]   7.2% (used 23668 bytes from 327680 bytes)
-Flash: [====      ]  38.9% (used 510004 bytes from 1310720 bytes)
-========================= [SUCCESS] Took 4.04 seconds =========================
+Flash: [====      ]  38.9% (used 510112 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 5.62 seconds =========================
 
 Processing esp32c3_reference (platform: espressif32@6.12.0; framework: arduino; board: esp32-c3-devkitm-1)
 --------------------------------------------------------------------------------
@@ -69,16 +69,16 @@ Dependency Graph
 |-- NimBLE-Arduino @ 2.5.0
 |-- Preferences @ 2.0.0
 Building in release mode
-Retrieving maximum program size .pio/build/esp32c3_reference/firmware.elf
-Checking size .pio/build/esp32c3_reference/firmware.elf
+Retrieving maximum program size .pio\build\esp32c3_reference\firmware.elf
+Checking size .pio\build\esp32c3_reference\firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [=         ]   7.3% (used 23812 bytes from 327680 bytes)
-Flash: [====      ]  38.7% (used 507408 bytes from 1310720 bytes)
-========================= [SUCCESS] Took 3.47 seconds =========================
+Flash: [====      ]  38.7% (used 507544 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 5.63 seconds =========================
 
 Environment        Status    Duration
 -----------------  --------  ------------
-esp32c3_supermini  SUCCESS   00:00:03.542
-esp32c3_uart       SUCCESS   00:00:04.039
-esp32c3_reference  SUCCESS   00:00:03.467
-========================= 3 succeeded in 00:00:11.049 =========================
+esp32c3_supermini  SUCCESS   00:00:05.713
+esp32c3_uart       SUCCESS   00:00:05.624
+esp32c3_reference  SUCCESS   00:00:05.633
+========================= 3 succeeded in 00:00:16.970 =========================

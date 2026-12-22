@@ -7,4 +7,6 @@ __pycache__/
 *.jsonl
 *.pcap
 *.log
+!docs/platformio-build.log
 build/
+00/

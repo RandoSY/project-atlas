@@ -12,8 +12,12 @@ def render(data):
     for i,s in enumerate(data['services']):
         out.append(f'static constexpr Attribute attrs{i}[] = {{')
         for a in s['characteristics']:
+            h=a.get('initial_hex','').lower()
+            if len(h)%2!=0 or len(h)>128:
+                raise ValueError(f'invalid initial_hex length for {a["uuid"]}: {h!r}')
+            bytes.fromhex(h)
             flags=' | '.join({'read':'READ','write':'WRITE','write-without-response':'WRITE_NR','notify':'NOTIFY'}[p] for p in a['properties'])
-            vals=[json.dumps(a['uuid']),flags,str(a['max_len']),json.dumps(a.get('initial_hex','')),json.dumps(a.get('metric','')),json.dumps(a.get('behavior','ram'))]
+            vals=[json.dumps(a['uuid']),flags,str(a['max_len']),json.dumps(h),json.dumps(a.get('metric','')),json.dumps(a.get('behavior','ram'))]
             out.append('    {'+', '.join(vals)+'},')
         out.append('};')
     out.append('static constexpr Service services[] = {')
@@ -24,9 +28,9 @@ def render(data):
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(); p.add_argument('--check',action='store_true'); a=p.parse_args()
-    expected=render(json.loads((ROOT/'gatt_profile.json').read_text()))
+    expected=render(json.loads((ROOT/'gatt_profile.json').read_text(encoding='utf-8')))
     target=ROOT/'include/gatt_profile.hpp'
     if a.check:
-        if target.read_text()!=expected: raise SystemExit('FAIL: manifest/header mismatch')
+        if target.read_text(encoding='utf-8')!=expected: raise SystemExit('FAIL: manifest/header mismatch')
         print('PASS: generated GATT profile is current')
     else: target.write_text(expected,encoding='utf-8')

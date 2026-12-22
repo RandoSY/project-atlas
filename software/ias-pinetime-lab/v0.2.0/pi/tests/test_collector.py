@@ -54,7 +54,7 @@ class RecorderTests(unittest.TestCase):
                 r.packet("motion", struct.pack("<hhh", 0, 0, 1024), "notify")
             r.status("connected")
             r.close()
-            with sqlite3.connect(path) as db:
+            with contextlib.closing(sqlite3.connect(path)) as db:
                 rows = db.execute("select kind,origin,quality,payload_json from observations order by id").fetchall()
             self.assertEqual([row[2] for row in rows[:3]], ["read_freshness_unknown", "invalid", "notification"])
             self.assertEqual(sum(row[0] == "motion" for row in rows), 1)
@@ -69,9 +69,10 @@ class RecorderTests(unittest.TestCase):
             args = SimpleNamespace(simulate=True, sim_drop_after=.6, read_seconds=.3,
                                    status_seconds=.3, retry_seconds=.1, duration=2.5)
             r = p.Recorder(path, "simulated", "test")
-            asyncio.run(p.run_collect(args, r))
+            completed = asyncio.run(p.run_collect(args, r))
+            self.assertTrue(completed)
             r.close()
-            with sqlite3.connect(path) as db:
+            with contextlib.closing(sqlite3.connect(path)) as db:
                 status = [json.loads(row[0])["state"] for row in db.execute("select payload_json from observations where kind='status' order by id")]
                 sources = db.execute("select distinct source from observations").fetchall()
                 kinds = db.execute("select distinct kind from observations").fetchall()
@@ -136,6 +137,33 @@ class RecorderTests(unittest.TestCase):
             r.close()
             self.assertEqual(capture.events[0]["source"], "simulated")
             self.assertEqual(capture.events[0]["payload"], {"percent": 82})
+
+    def test_mark_connected_prevents_premature_stale(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "stale.db"
+            r = p.Recorder(path, "simulated", "test")
+            r.session_start -= 10.0
+            r.mark_connected()
+            r.status("connected")
+            r.close()
+            with contextlib.closing(sqlite3.connect(path)) as db:
+                row = db.execute("select payload_json from observations where kind='status'").fetchone()
+            states = json.loads(row[0])["channel_state"]
+            self.assertEqual(set(states.values()), {"waiting"})
+
+    def test_sim_session_no_duplicate_initial_connected_status(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "nodup.db"
+            args = SimpleNamespace(simulate=True, sim_drop_after=None, read_seconds=60,
+                                   status_seconds=30, retry_seconds=.1, duration=0.2)
+            r = p.Recorder(path, "simulated", "test")
+            completed = asyncio.run(p.run_collect(args, r))
+            self.assertTrue(completed)
+            r.close()
+            with contextlib.closing(sqlite3.connect(path)) as db:
+                states = [json.loads(row[0])["state"] for row in db.execute(
+                    "select payload_json from observations where kind='status' order by id")]
+            self.assertEqual(states, ["connecting", "connected", "stopped"])
 
 
 if __name__ == "__main__":

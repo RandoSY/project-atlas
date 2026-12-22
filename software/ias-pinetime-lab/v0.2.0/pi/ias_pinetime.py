@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import datetime as dt
 import json
 import logging
@@ -80,6 +81,7 @@ class Recorder:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA synchronous=NORMAL")
         self.db.execute("PRAGMA busy_timeout=5000")
         self.db.executescript(SCHEMA)
         self.source, self.device = source, device
@@ -96,7 +98,19 @@ class Recorder:
         self.last_any={}
         self.max_rss_kib=0
         self.min_available_kib=None
+        self._dirty=False
+        self._last_commit=self.started
+        self._commit_interval=2.0
         self.sample_memory()
+
+    def flush(self):
+        if self._dirty:
+            self.db.commit()
+            self._dirty=False
+            self._last_commit=time.monotonic()
+
+    def mark_connected(self):
+        self.session_start=time.monotonic()
 
     def sample_memory(self):
         if not Path('/proc/self/status').exists():return
@@ -108,6 +122,7 @@ class Recorder:
                 self.min_available_kib=x if self.min_available_kib is None else min(x,self.min_available_kib)
 
     def report(self, path, duration, completed):
+        self.flush()
         self.sample_memory()
         elapsed=time.monotonic()-self.started
         for k,v in self.stats.items():
@@ -136,7 +151,9 @@ class Recorder:
             "origin,quality,payload_json) VALUES(?,?,?,?,?,?,?,?)",
             (event["received_utc"], self.run_id, self.source, self.device,
              kind, origin, quality, json.dumps(payload, separators=(",", ":"))))
-        self.db.commit()
+        self._dirty=True
+        if kind == "status" or time.monotonic() - self._last_commit >= self._commit_interval:
+            self.flush()
         if self.mqtt:
             self.mqtt.publish(event)
 
@@ -184,6 +201,7 @@ class Recorder:
         self.event(kind, origin, quality, payload)
 
     def close(self):
+        self.flush()
         self.db.close()
 
 
@@ -207,7 +225,7 @@ async def ble_session(args, recorder):
 
     async with BleakClient(device, disconnected_callback=lost, timeout=15) as client:
         if recorder.source=='emulator':
-            ident=bytes(await client.read_gatt_char('00002a25-0000-1000-8000-00805f9b34fb')).decode()
+            ident=bytes(await client.read_gatt_char('00002a25-0000-1000-8000-00805f9b34fb')).decode(errors='replace')
             if not ident.startswith('IAS-EMU-01|0.2.0|'):
                 raise RuntimeError('Expected a distinct-name IAS emulator v0.2.0')
             recorder.build=ident
@@ -225,8 +243,9 @@ async def ble_session(args, recorder):
                     callback_fault.set_result(exc)
         for kind, char in UUIDS.items():
             await client.start_notify(char, lambda _, data, k=kind: receive(k, data))
+        recorder.mark_connected()
         recorder.status("connected", transport="ble",instrument_build=recorder.build)
-        next_status = 0.0
+        next_status = time.monotonic() + args.status_seconds
         next_read = 0.0
         while client.is_connected and not disconnected.is_set():
             if callback_fault.done():
@@ -258,10 +277,11 @@ async def ble_session(args, recorder):
 
 
 async def sim_session(args, recorder, drop):
+    recorder.mark_connected()
     recorder.status("connected", transport="simulated")
     start = time.monotonic()
     ticks = 0
-    next_status = 0.0
+    next_status = args.status_seconds
     next_read = 0.0
     while True:
         elapsed = time.monotonic() - start
@@ -323,23 +343,27 @@ async def run_collect(args, recorder):
             pass
     collector = asyncio.create_task(collect_loop(args, recorder))
     waiter = asyncio.create_task(stop.wait())
+    completed = False
     try:
         done, _ = await asyncio.wait({collector, waiter}, timeout=args.duration,
                                      return_when=asyncio.FIRST_COMPLETED)
         if collector in done:
             await collector
+        elif not done and args.duration is not None:
+            completed = True
     finally:
         collector.cancel()
         waiter.cancel()
         await asyncio.gather(collector, waiter, return_exceptions=True)
         recorder.status("stopped")
+    return completed
 
 
 def inspect_db(path, limit):
     path = Path(path).expanduser().resolve()
     if not path.is_file():
         raise SystemExit(f"No database: {path}")
-    with sqlite3.connect(path.as_uri() + "?mode=ro", uri=True) as db:
+    with contextlib.closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
         print("Counts by source, measurement, origin and quality:")
         for row in db.execute("SELECT source,kind,origin,quality,count(*) "
                               "FROM observations GROUP BY 1,2,3,4 ORDER BY 1,2,3,4"):
@@ -416,8 +440,7 @@ def main():
         recorder = Recorder(db, source, args.device or "SIM-PineTime", mqtt, args.motion_period)
         done=False
         try:
-            asyncio.run(run_collect(args, recorder))
-            done=bool(args.duration and time.monotonic()-recorder.started>=args.duration)
+            done=asyncio.run(run_collect(args, recorder))
         finally:
             if args.report:passed=recorder.report(args.report,args.duration,done)
         if args.report and not passed:raise SystemExit(1)

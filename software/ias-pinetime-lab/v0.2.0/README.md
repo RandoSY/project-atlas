@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/ias-pinetime-lab-logo.png" alt="IAS PineTime BLE Laboratory" width="760">
+</p>
+
 # IAS PineTime BLE Laboratory — v0.2.0
 
 **A reproducible, phone-free, synthetic wearable test instrument for the Independence Assurance System (IAS).** Project ATLAS / IAS; December 22, 2026.
