@@ -1,0 +1,1296 @@
+{
+  "console_version": "0.2.0",
+  "ble_build": null,
+  "mode": "DEMO - simulated links",
+  "firmware": "0.2.0",
+  "build": "DEMO virtual C3",
+  "usb_address": "DEMO",
+  "ble_name": "InfiniTime-IAS-EMU",
+  "reference": "InfiniTime 1.16.1",
+  "synthetic": true,
+  "started": "2026-12-22T17:43:34.222Z",
+  "duration_s": 0,
+  "result": "PASS",
+  "tests": [
+    {
+      "name": "set steps 903418",
+      "result": "PASS",
+      "evidence": "FA C8 0D 00 • USB stimulus matched BLE",
+      "utc": "2026-12-22T17:43:34.526Z"
+    },
+    {
+      "name": "Default telemetry",
+      "result": "PASS",
+      "evidence": "00 48 / 55 / E8 03 00 00 / 00 00 00 00 00 04",
+      "utc": "2026-12-22T17:43:34.528Z"
+    },
+    {
+      "name": "set hr 75",
+      "result": "PASS",
+      "evidence": "00 4B • 75 BPM",
+      "utc": "2026-12-22T17:43:34.529Z"
+    },
+    {
+      "name": "set battery 10",
+      "result": "PASS",
+      "evidence": "0A • 10%",
+      "utc": "2026-12-22T17:43:34.530Z"
+    },
+    {
+      "name": "set battery 85",
+      "result": "PASS",
+      "evidence": "55 • 85% recovery",
+      "utc": "2026-12-22T17:43:34.530Z"
+    },
+    {
+      "name": "set motion -1024 512 0",
+      "result": "PASS",
+      "evidence": "00 FC 00 02 00 00 • signed X/Y/Z",
+      "utc": "2026-12-22T17:43:34.531Z"
+    },
+    {
+      "name": "set steps 4294967295",
+      "result": "PASS",
+      "evidence": "FF FF FF FF • uint32 max",
+      "utc": "2026-12-22T17:43:34.532Z"
+    },
+    {
+      "name": "set steps 0",
+      "result": "PASS",
+      "evidence": "00 00 00 00 • counter reset",
+      "utc": "2026-12-22T17:43:34.533Z"
+    },
+    {
+      "name": "Pause and read",
+      "result": "PASS",
+      "evidence": "HR stale despite snapshot • motion continued",
+      "utc": "2026-12-22T17:43:38.267Z"
+    },
+    {
+      "name": "resume hr",
+      "result": "PASS",
+      "evidence": "00 4B • fresh notification",
+      "utc": "2026-12-22T17:43:38.319Z"
+    },
+    {
+      "name": "Reject and recover • hr",
+      "result": "PASS",
+      "evidence": "01 • last good value retained",
+      "utc": "2026-12-22T17:43:38.321Z"
+    },
+    {
+      "name": "Reject and recover • battery",
+      "result": "PASS",
+      "evidence": "65 • last good value retained",
+      "utc": "2026-12-22T17:43:38.322Z"
+    },
+    {
+      "name": "Reject and recover • steps",
+      "result": "PASS",
+      "evidence": "00 00 00 • last good value retained",
+      "utc": "2026-12-22T17:43:38.324Z"
+    },
+    {
+      "name": "Reject and recover • motion",
+      "result": "PASS",
+      "evidence": "00 00 00 00 00 • last good value retained",
+      "utc": "2026-12-22T17:43:38.324Z"
+    },
+    {
+      "name": "profile walk",
+      "result": "PASS",
+      "evidence": "03 00 00 00 • walking counter advanced",
+      "utc": "2026-12-22T17:43:40.442Z"
+    },
+    {
+      "name": "profile exercise",
+      "result": "PASS",
+      "evidence": "00 78 • exercise",
+      "utc": "2026-12-22T17:43:40.444Z"
+    },
+    {
+      "name": "profile idle",
+      "result": "PASS",
+      "evidence": "00 48 • idle",
+      "utc": "2026-12-22T17:43:40.444Z"
+    },
+    {
+      "name": "Fault accounting",
+      "result": "PASS",
+      "evidence": "4 rejected • expected 4",
+      "utc": "2026-12-22T17:43:40.445Z"
+    }
+  ],
+  "samples": [],
+  "gatt": "12 / 12",
+  "channels": [
+    {
+      "channel": "hr",
+      "state": "Receiving",
+      "notifications": 22,
+      "invalid": 1,
+      "hz": 3.547,
+      "gaps": 1,
+      "max_interval_ms": 3767,
+      "age_s": 0
+    },
+    {
+      "channel": "battery",
+      "state": "Receiving",
+      "notifications": 19,
+      "invalid": 1,
+      "hz": 3.041,
+      "gaps": 0,
+      "max_interval_ms": 3788,
+      "age_s": 0
+    },
+    {
+      "channel": "steps",
+      "state": "Receiving",
+      "notifications": 24,
+      "invalid": 1,
+      "hz": 3.885,
+      "gaps": 0,
+      "max_interval_ms": 1050,
+      "age_s": 0
+    },
+    {
+      "channel": "motion",
+      "state": "Receiving",
+      "notifications": 47,
+      "invalid": 1,
+      "hz": 7.547,
+      "gaps": 0,
+      "max_interval_ms": 250,
+      "age_s": 0
+    }
+  ],
+  "heap": [
+    {
+      "time": 1797961414524,
+      "bytes": 124000,
+      "low": 123200
+    },
+    {
+      "time": 1797961420445,
+      "bytes": 124000,
+      "low": 123200
+    }
+  ],
+  "heapWarning": false,
+  "instrument": {
+    "synthetic": true,
+    "firmware": "0.2.0",
+    "build": "DEMO virtual C3",
+    "reference": "1.16.1",
+    "name": "InfiniTime-IAS-EMU",
+    "address": "DEMO",
+    "connected": true,
+    "radio": true,
+    "subscribed_mask": 15,
+    "hr": 72,
+    "battery": 85,
+    "steps": 3,
+    "motion": [
+      0,
+      0,
+      1024
+    ],
+    "period_ms": [
+      1000,
+      10000,
+      1000,
+      200
+    ],
+    "profile": "idle",
+    "notify_accepted": [
+      21,
+      18,
+      23,
+      45
+    ],
+    "notify_failed": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "heap_free": 124000,
+    "heap_min": 123200,
+    "connections": 1,
+    "disconnections": 0,
+    "discarded_writes": 0
+  },
+  "cleanup": "Defaults restored",
+  "ended": "2026-12-22T17:43:40.446Z",
+  "trace": [
+    {
+      "utc": "2026-12-22T17:43:34.349Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 1F FF 00 00 00 04 · {\"raw\":[-225,0,1024],\"xyz\":[-0.2197265625,0,1],\"magnitude\":1.0238553424522756}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.523Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "reset"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.524Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 48 · {\"bpm\":72}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.524Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.524Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK E8 03 00 00 · {\"count\":1000}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.524Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.524Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.524Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "status"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.524Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "STATUS {\"synthetic\":true,\"firmware\":\"0.2.0\",\"build\":\"DEMO virtual C3\",\"reference\":\"1.16.1\",\"name\":\"InfiniTime-IAS-EMU\",\"address\":\"DEMO\",\"connected\":true,\"radio\":true,\"subscribed_mask\":15,\"hr\":72,\"battery\":85,\"steps\":1000,\"motion\":[0,0,1024],\"period_ms\":[1000,10000,1000,200],\"profile\":\"manual\",\"notify_accepted\":[1,1,1,1],\"notify_failed\":[0,0,0,0],\"heap_free\":124000,\"heap_min\":123200,\"connections\":1,\"disconnections\":0,\"discarded_writes\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.525Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.525Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "set steps 903418"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.525Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 48 · {\"bpm\":72}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.525Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.525Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK FA C8 0D 00 · {\"count\":903418}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.526Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.526Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.528Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "reset"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.528Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 48 · {\"bpm\":72}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.528Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.528Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK E8 03 00 00 · {\"count\":1000}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.528Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.528Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "set hr 75"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK E8 03 00 00 · {\"count\":1000}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "set battery 10"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.529Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 0A · {\"percent\":10}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK E8 03 00 00 · {\"count\":1000}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "set battery 85"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK E8 03 00 00 · {\"count\":1000}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "set motion -1024 512 0"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK E8 03 00 00 · {\"count\":1000}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.530Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.531Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.531Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "set steps 4294967295"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.531Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.532Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.532Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK FF FF FF FF · {\"count\":4294967295}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.532Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.532Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.532Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "set steps 0"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.532Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.533Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.533Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.533Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.533Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.533Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "pause hr"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.533Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.751Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.885Z",
+      "source": "read",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:34.999Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:35.200Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:35.399Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:35.549Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:35.599Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:35.801Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:35.999Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:36.200Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:36.399Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:36.549Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:36.599Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:36.799Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:36.999Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:37.199Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:37.400Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:37.549Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:37.649Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:37.849Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.049Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.249Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.268Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "resume hr"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.268Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.299Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.320Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "invalid hr"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.320Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "INVALID 01 · truncated heart rate"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "publish"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "invalid battery"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "INVALID 65 · invalid battery percentage"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.321Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.322Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.322Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "publish"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.322Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.322Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.322Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.322Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.322Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "invalid steps"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "INVALID 00 00 00 · invalid step count length"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "publish"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.323Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "invalid motion"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "INVALID 00 00 00 00 00 · invalid motion length"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "publish"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 4B · {\"bpm\":75}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 FC 00 02 00 00 · {\"raw\":[-1024,512,0],\"xyz\":[-1,0.5,0],\"magnitude\":1.118033988749895}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.324Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.325Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "profile walk"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.325Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 5A · {\"bpm\":90}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.325Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.325Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 00 00 00 00 · {\"count\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.325Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK CA 00 00 00 00 04 · {\"raw\":[202,0,1024],\"xyz\":[0.197265625,0,1],\"magnitude\":1.0192711743234186}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.325Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.549Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK F7 FF 00 00 00 04 · {\"raw\":[-9,0,1024],\"xyz\":[-0.0087890625,0,1],\"magnitude\":1.000038623063944}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.749Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 21 FF 00 00 00 04 · {\"raw\":[-223,0,1024],\"xyz\":[-0.2177734375,0,1],\"magnitude\":1.0234379659171173}"
+    },
+    {
+      "utc": "2026-12-22T17:43:38.949Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK C3 00 00 00 00 04 · {\"raw\":[195,0,1024],\"xyz\":[0.1904296875,0,1],\"magnitude\":1.0179702676804208}"
+    },
+    {
+      "utc": "2026-12-22T17:43:39.149Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 3D 00 00 00 00 04 · {\"raw\":[61,0,1024],\"xyz\":[0.0595703125,0,1],\"magnitude\":1.0017727397625409}"
+    },
+    {
+      "utc": "2026-12-22T17:43:39.349Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 5B · {\"bpm\":91}"
+    },
+    {
+      "utc": "2026-12-22T17:43:39.349Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 01 00 00 00 · {\"count\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:39.349Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 0A FF 00 00 00 04 · {\"raw\":[-246,0,1024],\"xyz\":[-0.240234375,0,1],\"magnitude\":1.028451532611839}"
+    },
+    {
+      "utc": "2026-12-22T17:43:39.549Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 90 00 00 00 00 04 · {\"raw\":[144,0,1024],\"xyz\":[0.140625,0,1],\"magnitude\":1.0098392895035329}"
+    },
+    {
+      "utc": "2026-12-22T17:43:39.799Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 07 00 00 00 00 04 · {\"raw\":[7,0,1024],\"xyz\":[0.0068359375,0,1],\"magnitude\":1.0000233647477963}"
+    },
+    {
+      "utc": "2026-12-22T17:43:39.999Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 1A FF 00 00 00 04 · {\"raw\":[-230,0,1024],\"xyz\":[-0.224609375,0,1],\"magnitude\":1.024914323901218}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.204Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK C1 00 00 00 00 04 · {\"raw\":[193,0,1024],\"xyz\":[0.1884765625,0,1],\"magnitude\":1.0176067092014558}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.399Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 5C · {\"bpm\":92}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.399Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 03 00 00 00 · {\"count\":3}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.443Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "profile exercise"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.443Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 78 · {\"bpm\":120}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.443Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.443Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 03 00 00 00 · {\"count\":3}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.443Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK E0 FF 00 00 00 04 · {\"raw\":[-32,0,1024],\"xyz\":[-0.03125,0,1],\"magnitude\":1.0004881620988826}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.443Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.444Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "profile idle"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.444Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 48 · {\"bpm\":72}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.444Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.444Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK 03 00 00 00 · {\"count\":3}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.444Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.444Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.445Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "status"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.445Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "STATUS {\"synthetic\":true,\"firmware\":\"0.2.0\",\"build\":\"DEMO virtual C3\",\"reference\":\"1.16.1\",\"name\":\"InfiniTime-IAS-EMU\",\"address\":\"DEMO\",\"connected\":true,\"radio\":true,\"subscribed_mask\":15,\"hr\":72,\"battery\":85,\"steps\":3,\"motion\":[0,0,1024],\"period_ms\":[1000,10000,1000,200],\"profile\":\"idle\",\"notify_accepted\":[21,18,23,45],\"notify_failed\":[0,0,0,0],\"heap_free\":124000,\"heap_min\":123200,\"connections\":1,\"disconnections\":0,\"discarded_writes\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "reset"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "notify",
+      "channel": "hr",
+      "result": "OK 00 48 · {\"bpm\":72}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "notify",
+      "channel": "battery",
+      "result": "OK 55 · {\"percent\":85}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "notify",
+      "channel": "steps",
+      "result": "OK E8 03 00 00 · {\"count\":1000}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "notify",
+      "channel": "motion",
+      "result": "OK 00 00 00 00 00 04 · {\"raw\":[0,0,1024],\"xyz\":[0,0,1],\"magnitude\":1}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "radio on"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "command",
+      "result": "status"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "STATUS {\"synthetic\":true,\"firmware\":\"0.2.0\",\"build\":\"DEMO virtual C3\",\"reference\":\"1.16.1\",\"name\":\"InfiniTime-IAS-EMU\",\"address\":\"DEMO\",\"connected\":true,\"radio\":true,\"subscribed_mask\":15,\"hr\":72,\"battery\":85,\"steps\":1000,\"motion\":[0,0,1024],\"period_ms\":[1000,10000,1000,200],\"profile\":\"manual\",\"notify_accepted\":[1,1,1,1],\"notify_failed\":[0,0,0,0],\"heap_free\":124000,\"heap_min\":123200,\"connections\":1,\"disconnections\":0,\"discarded_writes\":0}"
+    },
+    {
+      "utc": "2026-12-22T17:43:40.446Z",
+      "source": "USB",
+      "channel": "serial",
+      "result": "OK"
+    }
+  ]
+}

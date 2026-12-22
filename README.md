@@ -147,6 +147,8 @@ Lifecycle labels are `active`, `validated`, `incubator`, `archived`, `upstream`,
 
 **IAS — Independence Assurance System — is intentionally off-GitHub.** It is not part of this public repository estate.
 
+**Narrow public laboratory release, December 22, 2026.** The founder authorized the isolated [IAS PineTime BLE Laboratory v0.2.0](software/ias-pinetime-lab/v0.2.0/README.md) and its [ATLAS exhibit](https://randosy.github.io/project-atlas/atlas/ias/). It contains synthetic test code, sample demo evidence and bench documentation. The production IAS system, private records and deployment materials remain protected. This does not open the broader IAS archive.
+
 ## Recovery priority
 
 When time or storage is limited, preserve in this order:
