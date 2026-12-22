@@ -2,6 +2,11 @@
 
 [Explore Project ATLAS](https://randosy.github.io/project-atlas/atlas/) · [Robot Mathematics and Motion Lab](https://randosy.github.io/project-atlas/atlas/cutebot-scientific-lab/)
 
+## Choose a ten-minute challenge
+
+- [02 · Would you put the first slip back?](matching-pairs.md) — Test two school fair games with four paper slips.
+- [01 · Which robot gets the job?](#01--which-robot-gets-the-job) — Compare stopping distances using a dot plot.
+
 ## 01 · Which robot gets the job?
 
 **10 minutes · Paper and pencil · Measurement, averages and engineering design**
