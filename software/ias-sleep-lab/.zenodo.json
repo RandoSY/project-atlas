@@ -1,0 +1,40 @@
+{
+  "title": "IAS Sleep Lab 1.2.0-preview: Local-First Wearable Sleep Analytics with GUI, CLI, and Read-Only MCP Interfaces",
+  "upload_type": "software",
+  "publication_date": "2026-12-23",
+  "version": "1.2.0-preview",
+  "license": "MIT",
+  "description": "<p>IAS Sleep Lab is a local-first wearable sleep-analytics program exposing a browser dashboard (<code>gui</code>), scriptable JSON interface (<code>cli</code>), and SQLite-enforced read-only Model Context Protocol server (<code>mcp</code>) over a single shared SQLite ledger and Spearman analysis engine.</p><p>Key methodological safeguards include explicit <code>google-wearables</code> vs. <code>all-sources</code> provenance separation, <code>NULL &ne; 0</code> missing-hour semantics, DST-safe local day-to-following-night alignment, overlap-free workout interval unions, deterministic synthetic bench fixtures (<code>seed=815</code>), and OAuth 2.0 + PKCE native loopback ingestion with Google Chrome diagnostics.</p><p>Accompanied by a de-identified 366-day N-of-1 methodological audit and reproducibility capsule under <code>research/ias-sleep-lab-n1/</code>.</p>",
+  "creators": [
+    {
+      "name": "Young, Rando",
+      "affiliation": "Independent Researcher, Project ATLAS",
+      "orcid": "0009-0003-1657-0243"
+    }
+  ],
+  "keywords": [
+    "sleep science",
+    "wearable telemetry",
+    "Model Context Protocol",
+    "N-of-1",
+    "Google Health API",
+    "SQLite",
+    "reproducible research",
+    "OAuth 2.0 PKCE"
+  ],
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/RandoSY/project-atlas",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://randosy.github.io/project-atlas/atlas/ias/sleep-lab/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other",
+      "scheme": "url"
+    }
+  ]
+}

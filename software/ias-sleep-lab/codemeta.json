@@ -1,0 +1,51 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "IAS Sleep Lab",
+  "description": "Local-first wearable sleep-analytics software providing GUI, CLI, and SQLite-enforced read-only Model Context Protocol (MCP) interfaces over Google Health API v4 OAuth 2.0 + PKCE ingestion, with explicit provenance separation, NULL-not-zero missing-hour semantics, and deterministic synthetic bench testing.",
+  "version": "1.2.0-preview",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/RandoSY/project-atlas",
+  "url": "https://randosy.github.io/project-atlas/atlas/ias/sleep-lab/",
+  "issueTracker": "https://github.com/RandoSY/project-atlas/issues",
+  "programmingLanguage": [
+    "Python",
+    "SQL",
+    "HTML",
+    "JavaScript"
+  ],
+  "runtimePlatform": [
+    "Windows x64",
+    "Raspberry Pi OS (64-bit ARM)"
+  ],
+  "softwareRequirements": [
+    "Python >= 3.10",
+    "SQLite 3",
+    "mcp (FastMCP)"
+  ],
+  "applicationCategory": "Scientific Software",
+  "keywords": [
+    "sleep science",
+    "wearable telemetry",
+    "Model Context Protocol",
+    "N-of-1",
+    "Google Health API",
+    "SQLite",
+    "reproducible research",
+    "FAIR4RS"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0003-1657-0243",
+      "givenName": "Rando",
+      "familyName": "Young",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Independent Researcher, Project ATLAS"
+      }
+    }
+  ]
+}

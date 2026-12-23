@@ -1,0 +1,764 @@
+{
+  "acf": {
+    "asleep_min": [
+      {
+        "approx_2se": 0.107,
+        "lag": 1,
+        "n_pairs": 350,
+        "r": -0.123
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 2,
+        "n_pairs": 349,
+        "r": 0.1
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 3,
+        "n_pairs": 348,
+        "r": 0.041
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 4,
+        "n_pairs": 347,
+        "r": 0.034
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 5,
+        "n_pairs": 346,
+        "r": 0.022
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 6,
+        "n_pairs": 345,
+        "r": 0.022
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 7,
+        "n_pairs": 344,
+        "r": 0.18
+      }
+    ],
+    "awake_min": [
+      {
+        "approx_2se": 0.107,
+        "lag": 1,
+        "n_pairs": 350,
+        "r": 0.246
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 2,
+        "n_pairs": 349,
+        "r": 0.113
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 3,
+        "n_pairs": 348,
+        "r": 0.106
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 4,
+        "n_pairs": 347,
+        "r": 0.078
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 5,
+        "n_pairs": 346,
+        "r": 0.039
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 6,
+        "n_pairs": 345,
+        "r": 0.14
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 7,
+        "n_pairs": 344,
+        "r": 0.172
+      }
+    ],
+    "efficiency_pct": [
+      {
+        "approx_2se": 0.107,
+        "lag": 1,
+        "n_pairs": 350,
+        "r": 0.255
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 2,
+        "n_pairs": 349,
+        "r": 0.161
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 3,
+        "n_pairs": 348,
+        "r": 0.117
+      },
+      {
+        "approx_2se": 0.107,
+        "lag": 4,
+        "n_pairs": 347,
+        "r": 0.107
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 5,
+        "n_pairs": 346,
+        "r": 0.048
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 6,
+        "n_pairs": 345,
+        "r": 0.181
+      },
+      {
+        "approx_2se": 0.108,
+        "lag": 7,
+        "n_pairs": 344,
+        "r": 0.187
+      }
+    ]
+  },
+  "change_points": {
+    "asleep_min": {
+      "K_T": 6675.0,
+      "cp_day_index": 231,
+      "cusum_max": 1.743,
+      "direction": "decrease",
+      "n": 351,
+      "p_cusum_block": 0.0023995200959808036,
+      "p_pettitt": 0.004205596451582925
+    },
+    "awake_min": {
+      "K_T": 11619.0,
+      "cp_day_index": 180,
+      "cusum_max": 3.252,
+      "direction": "increase",
+      "n": 351,
+      "p_cusum_block": 0.0001999600079984003,
+      "p_pettitt": 1.5461438636796838e-08
+    },
+    "bed_hr_rel": {
+      "K_T": 12902.0,
+      "cp_day_index": 236,
+      "cusum_max": 3.391,
+      "direction": "increase",
+      "n": 351,
+      "p_cusum_block": 0.0001999600079984003,
+      "p_pettitt": 1.990189090389066e-10
+    },
+    "efficiency_pct": {
+      "K_T": 12051.0,
+      "cp_day_index": 180,
+      "cusum_max": 3.527,
+      "direction": "decrease",
+      "n": 351,
+      "p_cusum_block": 0.0001999600079984003,
+      "p_pettitt": 3.756959502055653e-09
+    },
+    "wake_hr_rel": {
+      "K_T": 14045.0,
+      "cp_day_index": 233,
+      "cusum_max": 3.4,
+      "direction": "increase",
+      "n": 351,
+      "p_cusum_block": 0.0001999600079984003,
+      "p_pettitt": 2.8067087834833252e-12
+    }
+  },
+  "meta": {
+    "block_len_days": 7,
+    "bonferroni_alpha_activity": 0.00333,
+    "complete_hr_days": 332,
+    "complete_step_days": 332,
+    "eligible_nights": 351,
+    "n_bootstrap_perm": 5000,
+    "primary_cp_day_index": 180,
+    "seed": 2026,
+    "status_counts": {
+      "missing": 6,
+      "multiple main records": 7,
+      "ok": 351,
+      "outside night window": 2
+    },
+    "total_days": 366
+  },
+  "overall": {
+    "asleep_iqr": [
+      287.0,
+      406.5
+    ],
+    "asleep_mean": 347.8,
+    "asleep_med": 337.0,
+    "awake_iqr": [
+      50.0,
+      148.5
+    ],
+    "awake_mean": 108.6,
+    "awake_med": 85.0,
+    "bed_hr_med": 0.83,
+    "bed_shift_med": 1.52,
+    "bouts_med": 4.0,
+    "eff_iqr": [
+      69.7,
+      87.9
+    ],
+    "eff_mean": 77.5,
+    "eff_med": 81.0,
+    "n": 351,
+    "pct_asleep_ge_7h": 21.7,
+    "pct_asleep_lt_6h": 57.8,
+    "pct_awake_ge_120": 35.6,
+    "pct_awake_ge_180": 16.5,
+    "pct_eff_ge_85": 35.9,
+    "pct_eff_lt_75": 36.5,
+    "pct_tib_ge_9h": 24.8,
+    "tib_med": 455.0,
+    "wake_hr_med": 8.93
+  },
+  "regime_1": {
+    "asleep_iqr": [
+      293.0,
+      424.8
+    ],
+    "asleep_mean": 359.4,
+    "asleep_med": 355.5,
+    "awake_iqr": [
+      43.2,
+      96.0
+    ],
+    "awake_mean": 79.4,
+    "awake_med": 69.0,
+    "bed_hr_med": 0.43,
+    "bed_shift_med": 1.56,
+    "bouts_med": 4.0,
+    "eff_iqr": [
+      78.5,
+      88.9
+    ],
+    "eff_mean": 82.8,
+    "eff_med": 83.7,
+    "n": 170,
+    "pct_asleep_ge_7h": 27.6,
+    "pct_asleep_lt_6h": 52.4,
+    "pct_awake_ge_120": 17.6,
+    "pct_awake_ge_180": 6.5,
+    "pct_eff_ge_85": 44.7,
+    "pct_eff_lt_75": 17.1,
+    "pct_tib_ge_9h": 22.9,
+    "tib_med": 425.5,
+    "wake_hr_med": 7.98
+  },
+  "regime_2": {
+    "asleep_iqr": [
+      280.0,
+      389.0
+    ],
+    "asleep_mean": 337.0,
+    "asleep_med": 330.0,
+    "awake_iqr": [
+      64.0,
+      186.0
+    ],
+    "awake_mean": 135.9,
+    "awake_med": 128.0,
+    "bed_hr_med": 1.22,
+    "bed_shift_med": 1.5,
+    "bouts_med": 4.0,
+    "eff_iqr": [
+      62.2,
+      85.6
+    ],
+    "eff_mean": 72.6,
+    "eff_med": 72.9,
+    "n": 181,
+    "pct_asleep_ge_7h": 16.0,
+    "pct_asleep_lt_6h": 63.0,
+    "pct_awake_ge_120": 52.5,
+    "pct_awake_ge_180": 26.0,
+    "pct_eff_ge_85": 27.6,
+    "pct_eff_lt_75": 54.7,
+    "pct_tib_ge_9h": 26.5,
+    "tib_med": 468.0,
+    "wake_hr_med": 9.68
+  },
+  "regime_tests": {
+    "asleep_min": {
+      "U": 17606.5,
+      "med1": 355.5,
+      "med2": 330.0,
+      "n1": 170,
+      "n2": 181,
+      "p_mw": 0.01939639630017695
+    },
+    "awake_min": {
+      "U": 9575.5,
+      "med1": 69.0,
+      "med2": 128.0,
+      "n1": 170,
+      "n2": 181,
+      "p_mw": 9.677769298390438e-10
+    },
+    "bed_hr_rel": {
+      "U": 11062.0,
+      "med1": 0.43,
+      "med2": 1.22,
+      "n1": 170,
+      "n2": 181,
+      "p_mw": 5.368738064523767e-06
+    },
+    "bedtime_shift_hr": {
+      "U": 13893.0,
+      "med1": 1.56,
+      "med2": 1.5,
+      "n1": 164,
+      "n2": 176,
+      "p_mw": 0.5521084014161848
+    },
+    "efficiency_pct": {
+      "U": 21410.5,
+      "med1": 83.65,
+      "med2": 72.9,
+      "n1": 170,
+      "n2": 181,
+      "p_mw": 2.2697425027379162e-10
+    },
+    "tib_min": {
+      "U": 12906.5,
+      "med1": 425.5,
+      "med2": 468.0,
+      "n1": 170,
+      "n2": 181,
+      "p_mw": 0.009098417748018416
+    },
+    "wake_hr_rel": {
+      "U": 8794.5,
+      "med1": 7.98,
+      "med2": 9.68,
+      "n1": 170,
+      "n2": 181,
+      "p_mw": 4.017104847399254e-12
+    }
+  },
+  "table2_activity_15": [
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": -0.054,
+      "boot_ci_lo": -0.2,
+      "fdr_q_block": 0.114,
+      "fdr_q_naive": 0.2007,
+      "n": 350,
+      "n_nonzero": 4,
+      "p_block_perm": 0.007598480303939212,
+      "p_naive": 0.013381219277081757,
+      "rho": -0.132,
+      "x": "late_exercise_min",
+      "y": "bouts"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": -0.045,
+      "boot_ci_lo": -0.166,
+      "fdr_q_block": 0.1515,
+      "fdr_q_naive": 0.2916,
+      "n": 351,
+      "n_nonzero": 4,
+      "p_block_perm": 0.020195960807838434,
+      "p_naive": 0.039390479950435486,
+      "rho": -0.11,
+      "x": "late_exercise_min",
+      "y": "asleep_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.195,
+      "boot_ci_lo": 0.007,
+      "fdr_q_block": 0.3022,
+      "fdr_q_naive": 0.2916,
+      "n": 324,
+      "n_nonzero": 324,
+      "p_block_perm": 0.07478504299140172,
+      "p_naive": 0.07536568864451146,
+      "rho": 0.099,
+      "x": "day_bpm",
+      "y": "asleep_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.221,
+      "boot_ci_lo": -0.029,
+      "fdr_q_block": 0.3022,
+      "fdr_q_naive": 0.2916,
+      "n": 333,
+      "n_nonzero": 331,
+      "p_block_perm": 0.08058388322335533,
+      "p_naive": 0.07775261051354114,
+      "rho": 0.097,
+      "x": "steps_evening",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.079,
+      "boot_ci_lo": -0.179,
+      "fdr_q_block": 0.6191,
+      "fdr_q_naive": 0.5524,
+      "n": 351,
+      "n_nonzero": 4,
+      "p_block_perm": 0.20635872825434912,
+      "p_naive": 0.18414397220968637,
+      "rho": -0.071,
+      "x": "late_exercise_min",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.053,
+      "boot_ci_lo": -0.157,
+      "fdr_q_block": 0.7948,
+      "fdr_q_naive": 0.8071,
+      "n": 323,
+      "n_nonzero": 323,
+      "p_block_perm": 0.395120975804839,
+      "p_naive": 0.3711962190696273,
+      "rho": -0.05,
+      "x": "steps_day",
+      "y": "bouts"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.168,
+      "boot_ci_lo": -0.085,
+      "fdr_q_block": 0.7948,
+      "fdr_q_naive": 0.8071,
+      "n": 332,
+      "n_nonzero": 330,
+      "p_block_perm": 0.44991001799640074,
+      "p_naive": 0.4386098168884699,
+      "rho": 0.043,
+      "x": "steps_evening",
+      "y": "bouts"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.099,
+      "boot_ci_lo": -0.18,
+      "fdr_q_block": 0.7948,
+      "fdr_q_naive": 0.8071,
+      "n": 324,
+      "n_nonzero": 324,
+      "p_block_perm": 0.504499100179964,
+      "p_naive": 0.4493307352093734,
+      "rho": -0.042,
+      "x": "day_bpm",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.057,
+      "boot_ci_lo": -0.126,
+      "fdr_q_block": 0.7948,
+      "fdr_q_naive": 0.8071,
+      "n": 351,
+      "n_nonzero": 36,
+      "p_block_perm": 0.528494301139772,
+      "p_naive": 0.5120826030186456,
+      "rho": -0.035,
+      "x": "exercise_min",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.137,
+      "boot_ci_lo": -0.074,
+      "fdr_q_block": 0.7948,
+      "fdr_q_naive": 0.8071,
+      "n": 333,
+      "n_nonzero": 331,
+      "p_block_perm": 0.5588882223555289,
+      "p_naive": 0.559691222756139,
+      "rho": 0.032,
+      "x": "steps_evening",
+      "y": "asleep_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.134,
+      "boot_ci_lo": -0.07,
+      "fdr_q_block": 0.7948,
+      "fdr_q_naive": 0.8071,
+      "n": 324,
+      "n_nonzero": 324,
+      "p_block_perm": 0.5828834233153369,
+      "p_naive": 0.5919077199524296,
+      "rho": 0.03,
+      "x": "steps_day",
+      "y": "asleep_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.091,
+      "boot_ci_lo": -0.141,
+      "fdr_q_block": 0.8566,
+      "fdr_q_naive": 0.842,
+      "n": 323,
+      "n_nonzero": 323,
+      "p_block_perm": 0.6852629474105179,
+      "p_naive": 0.6736055339765743,
+      "rho": -0.024,
+      "x": "day_bpm",
+      "y": "bouts"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.09,
+      "boot_ci_lo": -0.116,
+      "fdr_q_block": 0.907,
+      "fdr_q_naive": 0.9062,
+      "n": 351,
+      "n_nonzero": 36,
+      "p_block_perm": 0.7860427914417116,
+      "p_naive": 0.7891652722643023,
+      "rho": -0.014,
+      "x": "exercise_min",
+      "y": "asleep_min"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.089,
+      "boot_ci_lo": -0.109,
+      "fdr_q_block": 0.9168,
+      "fdr_q_naive": 0.9062,
+      "n": 350,
+      "n_nonzero": 36,
+      "p_block_perm": 0.8584283143371326,
+      "p_naive": 0.8562518915622204,
+      "rho": -0.01,
+      "x": "exercise_min",
+      "y": "bouts"
+    },
+    {
+      "bonf_block": false,
+      "bonf_naive": false,
+      "boot_ci_hi": 0.115,
+      "boot_ci_lo": -0.131,
+      "fdr_q_block": 0.9168,
+      "fdr_q_naive": 0.9062,
+      "n": 324,
+      "n_nonzero": 324,
+      "p_block_perm": 0.9168166366726654,
+      "p_naive": 0.9062222812136325,
+      "rho": -0.007,
+      "x": "steps_day",
+      "y": "awake_min"
+    }
+  ],
+  "table3_timing_persistence": [
+    {
+      "bonf_block": true,
+      "boot_ci_hi": 0.697,
+      "boot_ci_lo": 0.576,
+      "label": "Time in bed -> Awake",
+      "n": 351,
+      "p_block_perm": 0.0001999600079984003,
+      "p_naive": 1.9760599092348234e-41,
+      "rho": 0.638,
+      "x": "tib_min",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": true,
+      "boot_ci_hi": 0.454,
+      "boot_ci_lo": 0.264,
+      "label": "Wake time -> Awake",
+      "n": 351,
+      "p_block_perm": 0.0001999600079984003,
+      "p_naive": 2.007271447926432e-12,
+      "rho": 0.364,
+      "x": "wake_hr_rel",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": true,
+      "boot_ci_hi": -0.21,
+      "boot_ci_lo": -0.389,
+      "label": "Bedtime -> Asleep",
+      "n": 351,
+      "p_block_perm": 0.0001999600079984003,
+      "p_naive": 7.666535410603374e-09,
+      "rho": -0.302,
+      "x": "bed_hr_rel",
+      "y": "asleep_min"
+    },
+    {
+      "bonf_block": true,
+      "boot_ci_hi": 0.36,
+      "boot_ci_lo": 0.14,
+      "label": "Prior-night awake -> Awake",
+      "n": 340,
+      "p_block_perm": 0.0001999600079984003,
+      "p_naive": 1.5519028388465434e-06,
+      "rho": 0.257,
+      "x": "prev_awake_min",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": false,
+      "boot_ci_hi": 0.033,
+      "boot_ci_lo": -0.238,
+      "label": "Bedtime shift -> Awake",
+      "n": 340,
+      "p_block_perm": 0.08318336332733453,
+      "p_naive": 0.05936058328753577,
+      "rho": -0.102,
+      "x": "bedtime_shift_hr",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": true,
+      "boot_ci_hi": -0.133,
+      "boot_ci_lo": -0.341,
+      "label": "Bedtime -> Awake",
+      "n": 351,
+      "p_block_perm": 0.0001999600079984003,
+      "p_naive": 9.53289262222581e-06,
+      "rho": -0.234,
+      "x": "bed_hr_rel",
+      "y": "awake_min"
+    },
+    {
+      "bonf_block": true,
+      "boot_ci_hi": 0.427,
+      "boot_ci_lo": 0.214,
+      "label": "Wake time -> Asleep",
+      "n": 351,
+      "p_block_perm": 0.0001999600079984003,
+      "p_naive": 1.0091017412758116e-09,
+      "rho": 0.319,
+      "x": "wake_hr_rel",
+      "y": "asleep_min"
+    },
+    {
+      "bonf_block": true,
+      "boot_ci_hi": -0.286,
+      "boot_ci_lo": -0.467,
+      "label": "Time in bed -> Efficiency",
+      "n": 351,
+      "p_block_perm": 0.0001999600079984003,
+      "p_naive": 1.7741614866216422e-13,
+      "rho": -0.38,
+      "x": "tib_min",
+      "y": "efficiency_pct"
+    }
+  ],
+  "table4_autopsy_top5": [
+    {
+      "asleep_min": 285,
+      "awake_min": 455,
+      "bed_rel": "21:32",
+      "bouts": 4,
+      "case_night": "Case Night #1",
+      "day_index": 361,
+      "eff_pct": 38.5,
+      "eve_bpm_max": 73.2,
+      "eve_steps_sum": 499,
+      "mode": "Mode A (quiet wake / possible stitching)",
+      "ovn_bpm_min": 55.5,
+      "ovn_steps_sum": 55,
+      "tib_min": 740,
+      "wake_rel": "09:52"
+    },
+    {
+      "asleep_min": 261,
+      "awake_min": 437,
+      "bed_rel": "00:08",
+      "bouts": 2,
+      "case_night": "Case Night #2",
+      "day_index": 353,
+      "eff_pct": 37.4,
+      "eve_bpm_max": 75.1,
+      "eve_steps_sum": 633,
+      "mode": "Mode B (late-evening arousal)",
+      "ovn_bpm_min": 53.9,
+      "ovn_steps_sum": 26,
+      "tib_min": 698,
+      "wake_rel": "11:46"
+    },
+    {
+      "asleep_min": 161,
+      "awake_min": 400,
+      "bed_rel": "22:54",
+      "bouts": 3,
+      "case_night": "Case Night #3",
+      "day_index": 187,
+      "eff_pct": 28.7,
+      "eve_bpm_max": 77.2,
+      "eve_steps_sum": 649,
+      "mode": "Mode B (late-evening arousal)",
+      "ovn_bpm_min": 54.4,
+      "ovn_steps_sum": 13,
+      "tib_min": 561,
+      "wake_rel": "08:15"
+    },
+    {
+      "asleep_min": 395,
+      "awake_min": 374,
+      "bed_rel": "23:47",
+      "bouts": 5,
+      "case_night": "Case Night #4",
+      "day_index": 275,
+      "eff_pct": 51.4,
+      "eve_bpm_max": 74.4,
+      "eve_steps_sum": 1298,
+      "mode": "Mode B (late-evening arousal)",
+      "ovn_bpm_min": 54.3,
+      "ovn_steps_sum": 11,
+      "tib_min": 769,
+      "wake_rel": "12:36"
+    },
+    {
+      "asleep_min": 476,
+      "awake_min": 362,
+      "bed_rel": "22:51",
+      "bouts": 6,
+      "case_night": "Case Night #5",
+      "day_index": 347,
+      "eff_pct": 56.8,
+      "eve_bpm_max": 67.6,
+      "eve_steps_sum": 70,
+      "mode": "Mode A (quiet wake / possible stitching)",
+      "ovn_bpm_min": 57.1,
+      "ovn_steps_sum": 20,
+      "tib_min": 838,
+      "wake_rel": "12:49"
+    }
+  ]
+}

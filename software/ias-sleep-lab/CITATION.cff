@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use IAS Sleep Lab in research, analysis, or teaching, please cite it using the metadata below. Replace the Zenodo DOI placeholder after minting a release."
+title: "IAS Sleep Lab"
+version: "1.2.0-preview"
+date-released: "2026-12-23"
+type: software
+license: "MIT"
+repository-code: "https://github.com/RandoSY/project-atlas"
+url: "https://randosy.github.io/project-atlas/atlas/ias/sleep-lab/"
+abstract: "A local-first, single-executable wearable sleep-analytics laboratory exposing GUI, CLI, and SQLite-enforced read-only Model Context Protocol (MCP) interfaces over Google Health API v4 OAuth 2.0 + PKCE ingestion, enforcing NULL-not-zero missing-data semantics, DST-safe local day-to-night temporal alignment, and deterministic synthetic bench validation."
+keywords:
+  - "sleep science"
+  - "wearable telemetry"
+  - "Google Health API"
+  - "SQLite"
+  - "Model Context Protocol"
+  - "N-of-1"
+  - "reproducible research"
+  - "OAuth 2.0 PKCE"
+authors:
+  - family-names: "Young"
+    given-names: "Rando"
+    orcid: "https://orcid.org/0009-0003-1657-0243"
+    affiliation: "Independent Researcher, Project ATLAS"
+# doi: "10.5281/zenodo.XXXXXXX"  # Uncomment and fill after linking Zenodo to GitHub Release
