@@ -10,6 +10,7 @@ h2{margin:0 0 12px}h3{color:#08685c}a{color:#095ea6}pre{padding:15px;background:
 aside{border-left:5px solid #05856f;padding:12px 16px;background:#ebf9f4}code{overflow-wrap:anywhere}li{margin:10px 0}small{display:block;margin-top:18px}
 @media print{article[hidden]{display:block}article{break-before:page}nav{display:none}pre{color:black}}
 </style></head>
+<body>
 <header><b>PROJECT ATLAS &nbsp; / &nbsp; IAS SLEEP LAB &nbsp; 1.2 PREVIEW</b><h1>One program, three interfaces</h1>
 <p>Do more active days tend to precede nights with fewer minutes awake?</p></header>
 <main><nav id=platform><button aria-pressed=true>Windows 11</button><button aria-pressed=false>Raspberry Pi</button></nav>
@@ -85,4 +86,5 @@ function page(index){
  document.querySelectorAll('article').forEach((a,i)=>a.hidden=i!==index);
 }
 platforms.forEach((b,i)=>b.onclick=()=>choose(i));tabs.forEach((b,i)=>b.onclick=()=>page(i));choose(0);page(0);
-</script></html>
+</script></body>
+</html>

@@ -3,6 +3,7 @@
 <style>
 *{box-sizing:border-box}body{background:#eff4f7;color:#102b46;font:16px system-ui;margin:0 auto;max-width:1120px;padding:3vw}header,.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}header{border-top:6px solid #1269ad;padding-top:14px}b{letter-spacing:1px}h1{margin:12px 0;font-size:clamp(25px,4vw,38px)}button,select{font:inherit;padding:8px 12px;border-radius:7px;border:1px solid #aac;background:white;color:inherit}button{cursor:pointer;background:#094c89;color:white;box-shadow:0 3px #062948}button:disabled{opacity:.45}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:15px 0}article,main{background:white;border-radius:10px;padding:16px}strong{display:block;font-size:1.6em}small,p{color:#486279}#plot{display:flex;align-items:end;height:215px;gap:4px;padding-top:14px;border-bottom:1px solid #346}.bar{flex:1;min-width:0;background:#1064b1;position:relative;border:0;border-radius:3px 3px 0 0;padding:0;box-shadow:none}.bar:hover,.bar:focus{background:#ee9e2f}.gap{background:repeating-linear-gradient(45deg,#ccd5de,#ccd5de 3px,#fff 3px,#fff 6px)}.bar span{position:absolute;top:100%;left:0;color:#345;font-size:12px}#detail{margin-top:32px;font-weight:bold;min-height:2em}table{border-collapse:collapse;width:100%}td,th{padding:6px;text-align:right;border-bottom:1px solid #ddd}summary{cursor:pointer} @media(max-width:620px){.bar:nth-child(even) span{display:none}body{font-size:14px}#plot{gap:2px}}
 </style></head>
+<body>
 <header><b>IAS &nbsp; / &nbsp; SIMULATED</b><small>Indianapolis local time · Offline report</small></header>
 <div class="line"><h1>Beyond Step Count</h1><div><button id="prev" aria-label="Earlier date">‹</button> <select id="pick" aria-label="Day"></select> <button id="next" aria-label="Later date">›</button></div></div>
 <div class="cards" id="cards"></div>
@@ -24,4 +25,5 @@ let b=document.createElement('button');b.className='bar'+(h.steps==null?' gap':'
 let tr=el('data').insertRow();[label,fmt(h.steps),fmt(h.meters),fmt(h.bpm)].forEach(x=>tr.insertCell().textContent=x);
 }}
 sel.onchange=draw;el('prev').onclick=()=>{sel.selectedIndex--;draw()};el('next').onclick=()=>{sel.selectedIndex++;draw()};draw();
-</script></html>
+</script></body>
+</html>

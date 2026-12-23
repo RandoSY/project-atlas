@@ -91,6 +91,44 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 <p style="margin-top:14px"><strong>Why honest auditing changed the conclusion:</strong> naive predictor ranking flagged logged evening exercise (<code>p = 0.0135</code>) — until non-zero counts revealed only <strong>4 of 351 days</strong> had any evening workout logged, all on shorter-sleep nights. Pairing read-only MCP queries with full-year visualization prevented chasing a mirage.</p>
 </section>
 
+<section class="section" id="publication">
+<h2>Academic Publication, Citation &amp; Reproducibility</h2>
+<p>This work is structured as a dual-track, FAIR4RS-compliant scholarly release combining an open-source research software paper (<strong>JOSS</strong> + Zenodo DOI) with a full IMRaD longitudinal sleep-informatics manuscript (<strong>OSF Preprints</strong> &rarr; <em>SLEEP Advances</em> / <em>JMIR Formative Research</em>).</p>
+<div class="actions">
+<a class="button" href="downloads/IAS-Sleep-Lab-N1-Preprint-v1.0.pdf">Download Preprint v1.0 (PDF)</a>
+<a class="button secondary" href="downloads/n1_366day_deidentified.csv" download>De-Identified 366-Day CSV</a>
+<a class="button secondary" href="https://github.com/RandoSY/project-atlas/blob/main/software/ias-sleep-lab/paper/paper.md">JOSS Paper (paper.md)</a>
+<a class="button secondary" href="https://github.com/RandoSY/project-atlas/blob/main/research/ias-sleep-lab-n1/scripts/reproduce_paper.py">reproduce_paper.py</a>
+</div>
+<div class="grid" style="margin-top:14px">
+<article class="card">
+<h3>Peer-Review Statistical Upgrade (Pettitt &amp; Block Bootstrap)</h3>
+<p>Running the deterministic pure-NumPy capsule (<code>seed=2026</code>, <code>B=5,000</code>, <code>block_len=7 d</code>, verified byte-identical <code>SHA-256</code>) pinpointed a sharp two-stage regime shift: <strong>Day 180</strong> consolidation collapse (awake 69 &rarr; 128 m, <code>p = 1.5&times;10<sup>&minus;8</sup></code>; efficiency 83.7% &rarr; 72.9%, <code>p = 3.8&times;10<sup>&minus;9</sup></code>; CUSUM block-perm <code>p = 0.0002</code>) <strong>53 days before</strong> bedtime/wake delayed ~1.7 h (Days 231&ndash;236). <strong>0 / 15</strong> activity pairs beat Bonferroni or BH-FDR.</p>
+<p><a href="https://github.com/RandoSY/project-atlas/blob/main/research/ias-sleep-lab-n1/outputs/reproduced_tables.md">View reproduced tables</a> &middot; <a href="https://github.com/RandoSY/project-atlas/blob/main/research/ias-sleep-lab-n1/data/DATA_DICTIONARY.md">Data dictionary</a></p>
+</article>
+<article class="card">
+<h3>Collaboration &amp; Phase 2 Protocol</h3>
+<p>Open to sleep-medicine, chronobiology, and biomedical-informatics collaborators for clinical framing, multi-participant IRB pilots, or PSG cross-validation. Includes a ready-to-register 6-week A&ndash;B&ndash;A trial template aligned with <strong>CENT 2015</strong>.</p>
+<p><a href="https://github.com/RandoSY/project-atlas/blob/main/research/ias-sleep-lab-n1/COLLABORATOR_BRIEF.md">Collaborator Brief</a> &middot; <a href="https://github.com/RandoSY/project-atlas/blob/main/research/ias-sleep-lab-n1/PROTOCOL_PHASE2_CENT2015.md">CENT-2015 Protocol</a> &middot; <a href="https://github.com/RandoSY/project-atlas/blob/main/research/ias-sleep-lab-n1/PUBLICATION_CHECKLIST.md">Release Checklist</a></p>
+</article>
+</div>
+<article class="card" style="margin-top:16px">
+<h3>How to Cite (ORCID: 0009-0003-1657-0243)</h3>
+<p style="font-size:.91rem;margin-bottom:.6rem"><strong>APA:</strong> Young, R. (2026). <em>Beyond Step Count: A Local-First, Read-Only MCP Architecture for Reproducible Longitudinal Wearable Sleep Analytics and a 366-Day N-of-1 Methodological Audit</em> (Preprint v1.0; IAS Sleep Lab 1.2.0-preview). Project ATLAS. https://github.com/RandoSY/project-atlas</p>
+<pre style="margin:0;padding:11px 13px;background:#eef3f2;border:1px solid #ccd9d7;border-radius:6px;overflow-x:auto;font-size:.82rem;line-height:1.45"><code>@misc{Young2026IASSleepLab,
+  author = {Young, Rando},
+  title  = {Beyond Step Count: A Local-First, Read-Only MCP Architecture for Reproducible
+            Longitudinal Wearable Sleep Analytics and a 366-Day N-of-1 Methodological Audit},
+  year   = {2026},
+  month  = dec,
+  note   = {ORCID: 0009-0003-1657-0243. Software v1.2.0-preview (MIT); Preprint &amp; data (CC-BY-4.0)},
+  url    = {https://github.com/RandoSY/project-atlas}
+}</code></pre>
+<p style="margin:.7rem 0 0;font-size:.88rem"><a href="https://github.com/RandoSY/project-atlas/blob/main/software/ias-sleep-lab/CITATION.cff">CITATION.cff</a> &middot; <a href="https://github.com/RandoSY/project-atlas/blob/main/software/ias-sleep-lab/codemeta.json">codemeta.json</a> &middot; <a href="https://github.com/RandoSY/project-atlas/blob/main/software/ias-sleep-lab/LICENSE">MIT License (code)</a> &middot; <a href="https://github.com/RandoSY/project-atlas/blob/main/software/ias-sleep-lab/LICENSE-DOCS">CC-BY-4.0 (docs &amp; data)</a></p>
+</article>
+<div class="note" style="margin-top:14px"><strong>Ethics, Self-Experimentation &amp; AI-Provenance Disclosure:</strong> Single-subject retrospective observational audit of author-owned wearable records with zero external human participants or clinical intervention. All numeric statistics were generated deterministically by local Python/SQLite code (<code>reproduce_paper.py</code>); LLM tooling accessed only the read-only MCP boundary for hypothesis framing and drafting under human review. Consumer wrist PPG/accelerometry is <em>not</em> equivalent to polysomnography or a medical diagnosis.</div>
+</section>
+
 <section class="section">
 <h2>Verification Status (December 23, 2026)</h2>
 <table class="evidence">

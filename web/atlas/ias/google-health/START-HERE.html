@@ -1,5 +1,6 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>IAS setup & acceptance test</title>
 <style>body{max-width:840px;margin:auto;padding:24px;font:17px/1.55 system-ui;color:#173653;border-top:8px solid #125399}h2,a{color:#005e77}pre,aside{padding:14px;background:#edf5fa;white-space:pre-wrap;overflow-wrap:anywhere}li{margin:.55em 0}code{overflow-wrap:anywhere}</style></head>
+<body>
 <b>ATLAS / BEYOND STEP COUNT · 1.0.0 preview</b><h1>IAS Google Health Importer</h1>
 <p>Open the <a href="demo.html">simulated dashboard</a> before connecting. Choose the middle date and select a striped hour. Missing steps should appear as a dash even if heart rate exists. All files in this release are code, guidance or synthetic examples.</p>
 <h2>1 · Install on one machine first</h2>
@@ -56,4 +57,5 @@ ssh user@raspberrypi.local "chmod 700 IAS-Health &amp;&amp; chmod 600 IAS-Health
 <h2>Troubleshooting</h2>
 <p><b>RefreshError or 401</b> · Log in again. External Testing refresh tokens generally expire after seven days. Check the clock and consent. <b>403</b> · Verify API enabled, project, test user and scopes. <b>400</b> · Retry one day with All sources. Check current beta support. <b>429</b> · Wait and retry a smaller span. <b>KeyError</b> · Check Desktop JSON and response schema. <b>Address in use</b> · Close older sessions. If the console link expires restart and use the new private link.</p>
 <p>Optional independent test with <a href="https://github.com/Google-Health-API/google-health-cli">Google Health CLI</a> in a separate trusted environment. Follow its Go installation instructions, run <code>ghealth setup</code> with read-only permissions, then <code>ghealth data steps daily-rollup --from 2026-12-21 --to 2026-12-23</code>. Inspect the returned dates and source scope before comparing.</p>
-<p><a href="https://developers.google.com/health/data-types">Collections</a> · <a href="https://developers.google.com/health/filters">Source filters</a> · <a href="https://developers.google.com/health/reference/rest/v4/users.dataTypes.dataPoints/rollUp">Hourly API</a> · <a href="https://developers.google.com/identity/protocols/oauth2/native-app">Desktop authorization</a></p></html>
+<p><a href="https://developers.google.com/health/data-types">Collections</a> · <a href="https://developers.google.com/health/filters">Source filters</a> · <a href="https://developers.google.com/health/reference/rest/v4/users.dataTypes.dataPoints/rollUp">Hourly API</a> · <a href="https://developers.google.com/identity/protocols/oauth2/native-app">Desktop authorization</a></p></body>
+</html>
