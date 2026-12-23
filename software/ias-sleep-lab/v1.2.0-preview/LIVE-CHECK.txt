@@ -1,0 +1,35 @@
+IAS 1.2 PREVIEW   |   FIRST LIVE CHECK
+
+The offline PASS result verifies simulated calculations only. No personal
+records or credentials are included. Sign in privately on your own machine.
+
+1. Close the demo. Back up any existing IAS-Health folder with IAS stopped.
+   On the computer you chose for imports, put the Google Desktop OAuth
+   client file at %USERPROFILE%\IAS-Health\client.json on Windows or
+   ~/IAS-Health/client.json on Raspberry Pi OS. The Google project needs
+   Google Health API access and your account must be permitted to sign in.
+
+2. Run .\ias.exe gui in PowerShell or ./ias gui on the Pi. Use Connect,
+   then Sign in with Google. Review read permissions for activity, health
+   measurements and sleep. Leave extra categories unchecked. If using a
+   headless Pi, use the SSH instructions in START-HERE.html.
+
+3. Choose a completed activity day with known steps, heart rate and the
+   following sleep already synced. Set BOTH date fields to that day.
+   Click Check first day’s sources. Expect a wearable step total, meters
+   and hours with heart rate. Compare with Fitbit. This check does not
+   import records or test the sleep endpoint.
+
+4. In Capture click Import selected days. This writes to your local archive.
+   Check Activity for hourly readings. Check Sleep for the next wake date
+   and compare the main sleep and awake minutes with the app. A missing
+   result is not a zero. Check account, sync, permissions and dates before
+   importing more. One day cannot establish an association.
+
+5. Close IAS. Reopen it, select the same day and apply dates. Confirm the
+   saved record appears. Run the source check again to verify saved access.
+   A successful immediate repeat does not test future token renewal.
+
+Stop if consent is denied, the API returns an error or the results do not
+match expectations. Record the step and sanitized error only. Do not send
+anyone your private dashboard URL, OAuth codes, client.json or token.json.

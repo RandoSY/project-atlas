@@ -1,0 +1,13 @@
+client.json
+token.json
+client_secret_*.json
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.venv/
+__pycache__/
+*.pyc
+setup-map.png
+setup-mockup.html
+Annual-Sleep-Analysis-Report-*.pdf
+annual-sleep-insights-*.png

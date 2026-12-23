@@ -1,0 +1,32 @@
+IAS 1.2.0 preview • December 23, 2026
+
+16 offline unit tests passed. Login and API responses were mocked.
+The CLI, local dashboard HTTP endpoint and three MCP tools were tested
+using an MCP client on Linux and under ARM64 emulation. The Pi launcher
+was tested with the emulator inserted at the bundled interpreter invocation.
+The interactive tutorial platform switch and dashboard JavaScript were
+checked in a simulated browser DOM. The demo showed 56 pairs, four
+excluded and Spearman rho -0.876. Constant exercise yielded no variation.
+
+The Windows archive was unpacked and inspected for x64 native components,
+imports, readable embedded files and Python syntax. A Linux test build
+using the same bootstrap passed the three routes, with a closed-stream
+warning at shutdown. Windows 11 execution and physical Pi operation
+have yet to be confirmed. No live OAuth, Fitbit import or token refresh
+was performed. Start with START-HERE.html and run cli test before live use.
+
+---
+Addendum (December 23, 2026 — Windows 11 Live Acceptance & Chrome-Only Patch):
+- Patched ias.py, desktop.py, and explorer.py (repacked into Windows/ias.exe
+  preserving the original CPython 3.12.10 runtime and bootloader) to launch
+  exclusively in Google Chrome (find_chrome() / ias-chrome) for both the local
+  dashboard and OAuth 2.0 callback, reject "web" client JSON with a clear
+  Desktop-app diagnostic, wrap expired token refreshes cleanly, and surface
+  sanitized Google API error details via api_error().
+- Verified Windows 11 x64 native execution: cli test PASS (56 pairs, rho -0.876),
+  unit tests (test_lab.py 5/5 OK), targeted Chrome/error-handling checks OK.
+- Verified live end-to-end Google OAuth 2.0 + PKCE login, Google Health API v4
+  ingestion (366-day local SQLite archive, 351/366 eligible nights), and live
+  read-only MCP stdio JSON-RPC tool exchange (daily_summary, hourly_activity,
+  sleep_association) with Antigravity. No personal records or credentials are
+  included in this release package.

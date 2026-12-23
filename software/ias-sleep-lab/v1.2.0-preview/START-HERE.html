@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAS Sleep Lab • One program, three interfaces</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#142e48;font:17px/1.52 system-ui,sans-serif}
+header{background:#112f50;color:white;padding:30px max(5%,calc(50% - 450px))}header b{letter-spacing:2px;color:#87e4ce;font-size:14px}h1{font-size:clamp(26px,4vw,42px);margin:8px 0}header p{margin:0}
+main{max-width:940px;margin:auto;padding:18px}nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+button{font:inherit;font-weight:650;border:1px solid #a9bad0;background:white;color:#14375a;border-radius:8px;padding:8px 14px;cursor:pointer;box-shadow:0 3px #aec1d5}
+button[aria-pressed=true]{color:white;background:#075eaf;box-shadow:0 3px #073c76}article{background:white;border:1px solid #ccd9e7;border-radius:14px;padding:clamp(15px,3vw,30px)}
+h2{margin:0 0 12px}h3{color:#08685c}a{color:#095ea6}pre{padding:15px;background:#102d4b;color:#e4f3fe;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 monospace}
+aside{border-left:5px solid #05856f;padding:12px 16px;background:#ebf9f4}code{overflow-wrap:anywhere}li{margin:10px 0}small{display:block;margin-top:18px}
+@media print{article[hidden]{display:block}article{break-before:page}nav{display:none}pre{color:black}}
+</style>
+<header><b>PROJECT ATLAS &nbsp; / &nbsp; IAS SLEEP LAB &nbsp; 1.2 PREVIEW</b><h1>One program, three interfaces</h1>
+<p>Do more active days tend to precede nights with fewer minutes awake?</p></header>
+<main><nav id=platform><button aria-pressed=true>Windows 11</button><button aria-pressed=false>Raspberry Pi</button></nav>
+<nav id=lessons><button>1 · Test</button><button>2 · Observe</button><button>3 · Trace</button><button>4 · Connect AI</button><button>5 · Use live data</button></nav>
+<article>
+<h2>Start with a known answer</h2>
+<p data-win>Extract the entire ZIP. Open the Windows folder, click the address bar in File Explorer, type <b>powershell</b> and press Enter. This is an unsigned x64 preview. Review the source or build it yourself if Windows blocks it.</p>
+<p data-pi>Extract the ZIP on 64-bit Raspberry Pi OS Bookworm or newer. Open a terminal in the Pi folder. Run <code>uname -m</code> and check for <b>aarch64</b>. On a 32-bit installation use the source instructions instead.</p>
+<pre data-cmd="cli test"></pre>
+<p>The test creates a temporary SQLite database, asks all three interfaces the same question and deletes the test data. No account is needed. Each launch extracts its own bundled runtime. Allow some time on an SD card.</p>
+<aside><b>Expected output</b><br>PASS | GUI handler = CLI = MCP tool | 56 pairs | rho -0.876</aside>
+<p>This checks the internal routes. The next lesson opens a real window. For a separate client and a full protocol exchange see <a href="source/verify.py">verify.py</a>.</p>
+<h3>What does one executable mean?</h3>
+<p>You can copy just the file in your platform folder. One launch selects one mode. Launch it again to use a second mode at the same time. The two processes share a local database. The Pi and PC each have their own archive.</p>
+</article>
+<article hidden>
+<h2>Experience before equation</h2>
+<p>Run the following command. Leave the terminal open. In <b>Correlate</b>, select Day steps and Awake min. Leave Prior night unchecked. The demo spans September 1 through October 30, 2026.</p>
+<pre data-cmd="gui --demo"></pre>
+<p>Each dot pairs one day's steps from 6 a.m. through 7:59 p.m. with minutes awake during the main sleep ending the following day. The simulator deliberately makes more active days tend to precede less wakefulness.</p>
+<p>Open another terminal in the same folder and request the same analysis.</p>
+<pre data-cmd="cli --demo association 2026-09-01 2026-10-30"></pre>
+<aside>Compare <b>n = 56</b>, <b>excluded = 4</b> and <b>rho = −0.876</b>. The negative sign means higher step ranks tend to pair with lower awake-minute ranks in this simulation. It tells us nothing about your own sleep yet.</aside>
+<h3>Where did four days go?</h3>
+<pre data-cmd="cli --demo hours 2026-09-01"></pre>
+<p>Find noon. Its step value is <code>null</code>. A zero would mean the instrument recorded no steps. A missing reading means we cannot tell. The generator removes noon every fifteenth day, beginning on day one. All 14 daytime hours must be present.</p>
+<p>Now choose Evening exercise min. Every simulated value is zero. With no variation, a correlation is undefined. Press Ctrl+C in the GUI terminal to stop the server. Closing just the browser leaves it running.</p>
+</article>
+<article hidden>
+<h2>Follow one question through the code</h2>
+<p>Open the linked files in a text editor. Start with <a href="source/main.py">main.py</a> and find <code>main(argv)</code>. The operating system supplies words after the program name as a list. Try changing the first word in your head.</p>
+<ol><li><b>gui</b> starts <a href="source/desktop.py">desktop.run()</a>. The browser loads <a href="source/console.tpl">console.tpl</a>. Pressing Apply dates sends a report request to <code>dispatch()</code> over the loopback connection.</li>
+<li><b>cli</b> calls <code>query()</code> once, prints JSON and exits. <code>--x</code> and <code>--y</code> choose which two columns to compare.</li>
+<li><b>mcp</b> waits for a client. In <a href="source/ias_mcp.py">ias_mcp.py</a>, the decorator <code>@server.tool</code> registers each function. The CLI can still call that Python function directly.</li></ol>
+<h3>Find the common measurement</h3>
+<p>In <a href="source/lab.py">lab.py</a> find <code>report()</code>, then <code>correlate()</code>. The first joins observations by day. The second rejects incomplete pairs, assigns ranks, then correlates those ranks. It needs 14 usable pairs and variation on both axes.</p>
+<pre data-cmd="cli --demo association 2026-09-01 2026-09-14"></pre>
+<aside>Predict before running. Fourteen dates include one incomplete day. You should see 13 pairs, <code>rho: null</code> and “Need 14 pairs”. Add September 15 and try again.</aside>
+<p>Read <a href="source/bench.py">bench.py</a> to see how the three replies are compared, then <a href="source/BUILD.md">BUILD.md</a> to run your own edits.</p>
+</article>
+<article hidden>
+<h2>Let an MCP client ask</h2>
+<p>First create the demo database on this computer. Then print the configuration for a local MCP client that supports standard input and output.</p>
+<pre data-cmd="cli --demo summary 2026-09-01 2026-09-01"></pre>
+<pre data-cmd="cli --demo config"></pre>
+<p>Merge the <code>ias-demo</code> entry into your client's existing <code>mcpServers</code> object if it uses that format. Otherwise enter the printed command and arguments in its server settings. Keep the executable at that path. A cloud-only client cannot directly launch a program on your PC or Pi.</p>
+<aside>Ask the connected assistant to call <b>sleep_association</b> with first 2026-09-01, last 2026-10-30, x steps and y awake. Have it report the pair count, excluded days and rho. Compare them to lesson 2.</aside>
+<h3>Why does typing mcp appear to do nothing?</h3>
+<p>The client launches the program with <code>mcp --demo</code>, initializes a session, lists tools and calls them. The program reads requests from standard input. Standard output carries only protocol replies. A printed welcome banner could break the exchange. Stop a manually started session with Ctrl+C.</p>
+<p>The other tools are <code>daily_summary(first,last)</code> and <code>hourly_activity(day)</code>. All three open SQLite read-only. They omit free-text notes. Dates, numeric diary entries and measurements may still reach the AI provider.</p>
+</article>
+<article hidden>
+<h2>Choose where your archive lives</h2><p><a href="LIVE-CHECK.txt">Open the one-day Google sign-in and import checklist</a></p>
+<p>For one consistent history, pick one computer for imports. Running the same software on two computers does not synchronize their databases. Back up the IAS-Health folder privately with the program closed before using an existing archive.</p>
+<pre data-cmd="gui"></pre>
+<p>Without arguments the program also opens the live dashboard. Existing data stays in <code>IAS-Health/archive/ias.sqlite3</code> in your home folder. Synthetic data lives in <code>IAS-Health/lab-demo/synthetic.sqlite3</code>.</p>
+<p>For a new live import you need a Google desktop OAuth client with Google Health access. Save it as <code>IAS-Health/client.json</code>. In Connect authorize the intended account, then check sources. In Capture try one completed activity date with a following night's sleep. Verify coverage before interpreting any result.</p>
+<p data-pi>For a headless Pi, from Windows use <code>ssh -L 8767:127.0.0.1:8767 -L 8766:127.0.0.1:8766 -L 8765:127.0.0.1:8765 user@pi-host</code> with your own account and host. In that SSH session enter the Pi folder and run <code>./ias gui --demo --no-browser</code>. Open the printed private link on Windows. For live OAuth use <code>./ias gui --no-browser --tunnel</code> and follow the terminal authorization link.</p>
+<aside>Keep private links, client.json, token.json and the database out of GitHub. Use <code>cli config</code> without the demo flag only if you intend to share live measurements with your chosen client.</aside>
+<h3>Troubleshooting</h3><p>For a busy port, stop the previous dashboard. For a database error, initialize the matching store via the dashboard. For an HTTP error verify API access, scopes, dates and account. If the packaged runtime fails, follow <a href="source/BUILD.md">the source instructions</a>.</p>
+</article>
+<small>IAS 1.2.0 preview · Synthetic demonstrations are for software testing. This offline tutorial displays commands for you to run and never executes them.</small></main>
+<script>
+const platforms=[...document.querySelectorAll('#platform button')],tabs=[...document.querySelectorAll('#lessons button')];
+function choose(pi){
+ platforms.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pi)));
+ document.querySelectorAll('[data-win]').forEach(e=>e.hidden=!!pi);
+ document.querySelectorAll('[data-pi]').forEach(e=>e.hidden=!pi);
+ document.querySelectorAll('[data-cmd]').forEach(e=>e.textContent=(pi&&e.dataset.cmd==='cli test'?'chmod +x ./ias\n':'')+(pi?'./ias ':'.\\ias.exe ')+e.dataset.cmd);
+}
+function page(index){
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ document.querySelectorAll('article').forEach((a,i)=>a.hidden=i!==index);
+}
+platforms.forEach((b,i)=>b.onclick=()=>choose(i));tabs.forEach((b,i)=>b.onclick=()=>page(i));choose(0);page(0);
+</script></html>
