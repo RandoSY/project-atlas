@@ -149,6 +149,8 @@ Lifecycle labels are `active`, `validated`, `incubator`, `archived`, `upstream`,
 
 **Narrow public laboratory release, December 22, 2026.** The founder authorized the isolated [IAS PineTime BLE Laboratory — latest release](software/ias-pinetime-lab/README.md) and its [ATLAS exhibit](https://randosy.github.io/project-atlas/atlas/ias/). It contains synthetic test code, sample demo evidence and bench documentation. The production IAS system, private records and deployment materials remain protected. This does not open the broader IAS archive.
 
+[IAS 6MWT · Six-Minute Walk Test](https://randosy.github.io/project-atlas/atlas/ias/#six-minute-walk) is a planned extension of the public laboratory. The [design and icons](software/ias-pinetime-lab/README.md#planned-six-minute-walk-test) illustrate a future guided walk. The current emulator release is unchanged.
+
 ## Recovery priority
 
 When time or storage is limited, preserve in this order:
