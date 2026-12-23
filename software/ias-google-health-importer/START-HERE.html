@@ -1,0 +1,59 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>IAS setup & acceptance test</title>
+<style>body{max-width:840px;margin:auto;padding:24px;font:17px/1.55 system-ui;color:#173653;border-top:8px solid #125399}h2,a{color:#005e77}pre,aside{padding:14px;background:#edf5fa;white-space:pre-wrap;overflow-wrap:anywhere}li{margin:.55em 0}code{overflow-wrap:anywhere}</style>
+<b>ATLAS / BEYOND STEP COUNT · 1.0.0 preview</b><h1>IAS Google Health Importer</h1>
+<p>Open the <a href="demo.html">simulated dashboard</a> before connecting. Choose the middle date and select a striped hour. Missing steps should appear as a dash even if heart rate exists. All files in this release are code, guidance or synthetic examples.</p>
+<h2>1 · Install on one machine first</h2>
+<p>Extract the entire ZIP. Use a personal OS account with an encrypted disk. Keep the project and its data outside shared folders. You need internet during setup and for Google requests. This uses Google's API directly and requires neither Go nor Antigravity.</p>
+<b>Windows 10/11</b><p>Install <a href="https://www.python.org/downloads/windows/">Python 3.11 or newer</a> with the py launcher. Open PowerShell inside the extracted folder containing setup.cmd.</p>
+<pre>py -3 --version
+.\setup.cmd
+.\Start.cmd</pre>
+<p>Expect 11 tests OK and a simulated report. On later visits double-click Start.cmd. Keep the terminal open.</p>
+<b>Raspberry Pi OS Bookworm or newer, 64-bit</b>
+<p>From the extracted folder in a terminal, as your normal user</p>
+<pre>sudo apt update
+sudo apt install -y python3-venv python3-pip
+sh setup.sh
+sh start.sh</pre>
+<p>On Pi Lite use this Windows PowerShell SSH command instead, substituting your Pi user and host. Run setup once inside SSH, omit the ordinary start command and use the tunnel option.</p>
+<pre>ssh -L 8764:127.0.0.1:8764 -L 8765:127.0.0.1:8765 user@raspberrypi.local
+cd ~/IAS
+sh setup.sh
+sh start.sh --tunnel</pre>
+<p>Open the full private link printed by the Pi on your PC. During login open the Google link printed in SSH on that same PC within five minutes. Keep the tunnel running. Do not expose either port on the LAN. Stop with Ctrl+C.</p>
+<h2>2 · Set up Google OAuth once</h2>
+<ol><li>Open <a href="https://console.cloud.google.com/">Google Cloud Console</a>. Select project → New project. Name it IAS Personal Importer. Select it again after creation.</li>
+<li>Under APIs &amp; Services → Library, search for <b>Google Health API</b> (health.googleapis.com) and click Enable. Check the active project.</li>
+<li>Open <a href="https://console.cloud.google.com/auth/overview">Google Auth Platform</a> → Get started. Enter IAS Personal Importer, a support email, External audience for personal Gmail and a contact email. Complete the consent setup. Leave the project in Testing for this trial.</li>
+<li>Audience → Test users → Add users. Add the Google account paired with your Fitbit. Save.</li>
+<li>Data Access → Add or remove scopes. Select the following Google Health API scopes, then Update and Save.</li></ol>
+<pre>https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly
+https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly</pre>
+<p>For additional searches add only the desired scopes using the same prefix through googlehealth. and one suffix per permission, such as sleep.readonly, nutrition.readonly, mindfulness.readonly, ecg.readonly or irn.readonly. Some access depends on Google's eligibility and device support.</p>
+<ol start=6><li>Clients → Create client → <b>Desktop app</b>. Name it IAS Desktop. Create and download the JSON immediately. It should contain an installed section. The library handles the temporary loopback redirect automatically.</li>
+<li>Rename the file <b>client.json</b> and place it under your home folder in IAS-Health, created by setup. Windows Explorer accepts <code>%USERPROFILE%\IAS-Health</code>. Show filename extensions to avoid client.json.json. On Pi use <code>~/IAS-Health/client.json</code>. For SSH transfer from the Windows Downloads folder after renaming use the following in a second PowerShell window.</li></ol>
+<pre>scp .\client.json user@raspberrypi.local:IAS-Health/client.json
+ssh user@raspberrypi.local "chmod 700 IAS-Health &amp;&amp; chmod 600 IAS-Health/client.json"</pre>
+<p>Choose Log in, tick optional permissions if needed, then Log in with Google. Verify the app and account, grant both base read scopes and any selected extras. Only approve your own recognized project. Return to the console. The read-only token is stored locally as plaintext token.json. Re-login replaces it, so reselect desired extras. Never share the private link, login URL, JSON credentials, tokens, archive or dashboard. Use one Google account per OS user to avoid mixing records. Revoke via <a href="https://myaccount.google.com/connections">Google connections</a>, stop IAS and remove token.json to sign out locally. Deleting the token leaves the archive intact.</p>
+<h2>3 · Test your actual Fitbit</h2>
+<ol><li>Sync the watch on the phone. Choose a completed day you wore it. Note the date, steps, distance, and hours with heart readings in Google Health. Use Indianapolis dates. Record the watch total separately when possible.</li>
+<li>Search Google → set both dates to that day → Check sources. Expect wearable steps, all-source steps, wearable meters and hours with HR. This test saves nothing. All sources may include the same watch. Never add the two counts. Google wearables includes Pixel Watch as well as Fitbit.</li>
+<li>Choose steps, Google wearables only, Search. Inspect source details where supplied. Repeat for heart-rate and daily-resting-heart-rate. Try All sources for derived daily metrics. Use Next page until the end. Filter searches the displayed page only. Save filtered JSON exports that selection. For sleep use All sources and the wake date. Food catalogs ignore dates. ECG uses only a lower bound. Seven beta types may change. Access depends on consent and actual records.</li>
+<li>Archive &amp; compare → Import wearable hours. Open dashboard. Verify the date and compare its total with the check. Import the same day twice. The totals and row count should remain stable unless Google revised the data. Check a second date, ideally a day when you left your phone on a desk. A discrepancy alone cannot identify which device supplied another app.</li>
+<li>If the wearable reading is missing or materially different, check account, watch sync, units, zone, manual entries, other trackers and missing hours before backfilling. Try a known workout hour. An absent hour is unknown. Do not interpret it as inactivity.</li></ol>
+<h2>4 · Build the archive</h2>
+<p>Import two completed 30-day periods about six months apart. Set From and Through to the recent period, enter the earlier start in Compare and press Compare. Check reporting days, reported hours and paired hours. Average bpm in hours with steps includes rest. This cannot establish physiological cost for the same workload. Match cadence, walking duration and conditions for further study.</p>
+<p>The archive contains hourly wearable steps, distance in meters and average bpm. Other categories stay on demand unless you save JSON. Open IAS-Health/archive for ias.sqlite3, hourly and daily CSV/JSON and dashboard.html. A UTC key preserves both repeated hours in autumn. A day can have 23 or 25 hours. Reports use Indianapolis time throughout, even during travel.</p>
+<h2>5 · Command line and scheduling</h2>
+<p>After browser login, run these in PowerShell. Substitute completed dates. On Pi replace .\ias.cmd with sh ias.sh. A command-line login alternative is <code>sh ias.sh login ~/IAS-Health/client.json --tunnel</code> with the SSH tunnel above.</p>
+<pre>.\ias.cmd check 2026-12-22
+.\ias.cmd backfill 2026-06-01 2026-06-30
+.\ias.cmd sync
+.\ias.cmd export</pre>
+<p>Sync rereads the last stored day and two preceding days through yesterday. A fresh archive starts with three completed days. Backfill older gaps explicitly. Each chunk of up to 13 days commits separately. Empty chunks or lost values stop the operation. Prior chunks remain. Run export to regenerate reports. Avoid simultaneous imports.</p>
+<p>Windows Task Scheduler → Create Basic Task → Daily after your phone sync → Start a program. Choose the full path to .venv\Scripts\python.exe, arguments <code>ias.py sync</code>, Start in the extracted folder. Use the same OS user. Run manually and confirm Last Run Result 0. On Pi use <code>crontab -e</code> with this line if the folder is ~/IAS. Check the log after the first run.</p>
+<pre>15 12 * * * umask 077 &amp;&amp; sh "$HOME/IAS/ias.sh" sync &gt;&gt; "$HOME/IAS-Health/sync.log" 2&gt;&amp;1</pre>
+<h2>Troubleshooting</h2>
+<p><b>RefreshError or 401</b> · Log in again. External Testing refresh tokens generally expire after seven days. Check the clock and consent. <b>403</b> · Verify API enabled, project, test user and scopes. <b>400</b> · Retry one day with All sources. Check current beta support. <b>429</b> · Wait and retry a smaller span. <b>KeyError</b> · Check Desktop JSON and response schema. <b>Address in use</b> · Close older sessions. If the console link expires restart and use the new private link.</p>
+<p>Optional independent test with <a href="https://github.com/Google-Health-API/google-health-cli">Google Health CLI</a> in a separate trusted environment. Follow its Go installation instructions, run <code>ghealth setup</code> with read-only permissions, then <code>ghealth data steps daily-rollup --from 2026-12-21 --to 2026-12-23</code>. Inspect the returned dates and source scope before comparing.</p>
+<p><a href="https://developers.google.com/health/data-types">Collections</a> · <a href="https://developers.google.com/health/filters">Source filters</a> · <a href="https://developers.google.com/health/reference/rest/v4/users.dataTypes.dataPoints/rollUp">Hourly API</a> · <a href="https://developers.google.com/identity/protocols/oauth2/native-app">Desktop authorization</a></p></html>

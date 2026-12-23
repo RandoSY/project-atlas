@@ -1,0 +1,232 @@
+{
+ "active-energy-burned": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "active-minutes": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "active-zone-minutes": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "activity-level": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "altitude": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "blood-glucose": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "body-fat": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "calories-in-heart-rate-zone": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "core-body-temperature": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "daily-heart-rate-variability": [
+  "Daily",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "daily-heart-rate-zones": [
+  "Daily",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "daily-oxygen-saturation": [
+  "Daily",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "daily-respiratory-rate": [
+  "Daily",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "daily-resting-heart-rate": [
+  "Daily",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "daily-sleep-temperature-derivations": [
+  "Daily",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "daily-vo2-max": [
+  "Daily",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "distance": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "electrocardiogram": [
+  "Session",
+  "ecg",
+  "v4"
+ ],
+ "exercise": [
+  "Session",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "floors": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "food": [
+  "Food",
+  "nutrition",
+  "v4"
+ ],
+ "food-measurement-unit": [
+  "Food",
+  "nutrition",
+  "v4"
+ ],
+ "heart-rate": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "heart-rate-notification": [
+  "Interval",
+  "health_metrics_and_measurements",
+  "v4beta"
+ ],
+ "heart-rate-variability": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "height": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "hydration-log": [
+  "Session",
+  "nutrition",
+  "v4"
+ ],
+ "irregular-rhythm-notification": [
+  "Session",
+  "irn",
+  "v4"
+ ],
+ "mindfulness-session": [
+  "Session",
+  "mindfulness",
+  "v4beta"
+ ],
+ "nutrition-log": [
+  "Session",
+  "nutrition",
+  "v4"
+ ],
+ "oxygen-saturation": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "respiratory-rate-sleep-summary": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ],
+ "run-vo2-max": [
+  "Sample",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "running-vertical-oscillation": [
+  "Sample",
+  "activity_and_fitness",
+  "v4beta"
+ ],
+ "sedentary-period": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "skin-temperature-sensors": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4beta"
+ ],
+ "sleep": [
+  "Session",
+  "sleep",
+  "v4"
+ ],
+ "speed": [
+  "Sample",
+  "activity_and_fitness",
+  "v4beta"
+ ],
+ "step-cadence": [
+  "Sample",
+  "activity_and_fitness",
+  "v4beta"
+ ],
+ "steps": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "stride-length": [
+  "Sample",
+  "activity_and_fitness",
+  "v4beta"
+ ],
+ "swim-lengths-data": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "time-in-heart-rate-zone": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "total-calories": [
+  "Interval",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "vo2-max": [
+  "Sample",
+  "activity_and_fitness",
+  "v4"
+ ],
+ "weight": [
+  "Sample",
+  "health_metrics_and_measurements",
+  "v4"
+ ]
+}
