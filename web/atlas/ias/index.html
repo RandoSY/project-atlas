@@ -12,7 +12,12 @@
 <section id="beyond-step-count" aria-labelledby="beyond-title">
 <h2 id="beyond-title">Beyond Step Count</h2>
 <blockquote>Am I accomplishing approximately the same amount of physical activity today as I did six months ago, and is it requiring substantially more physiological effort?</blockquote>
-<p>Two days can have the same step count yet feel very different. Our proposed <a href="#six-minute-walk">Six-Minute Walk Test</a> would compare distance, heart rate, perceived effort and recovery under similar conditions. The lab currently uses synthetic signals.</p>
+<p>Two days can have the same step count yet feel very different. Our proposed <a href="#six-minute-walk">Six-Minute Walk Test</a> would compare distance, heart rate, perceived effort and recovery under similar conditions. The PineTime bench uses synthetic signals. The separate Google Health importer below can read authorized wearable records locally.</p>
+<div id="google-health" style="border-top:1px solid #81f0d6;margin-top:1em;padding-top:1em"><h2>Which device counted the steps?</h2>
+<p>IAS Google Health Importer · Windows and Raspberry Pi · 1.0.0 preview</p>
+<p>Open the simulated dashboard and choose the middle day. At 11 AM, heart rate is present but steps are missing. Would you count that as an hour of rest? Compare it with a reported zero. Decide what evidence you would need before comparing activity six months apart.</p>
+<p><a href="google-health/demo.html">Explore simulated readings</a> · <a href="google-health/IAS-Google-Health-Importer-1.0.0-preview.zip" download>Download importer ZIP</a> · <a href="google-health/START-HERE.html">OAuth and bench guide</a> · <a href="https://github.com/randosy/project-atlas/tree/main/software/ias-google-health-importer">Source code</a></p>
+<p>The local importer compares Google wearable and all-source totals. Hourly heart rate includes rest. Check paired hours and comparable workloads before inferring effort. Offline tests use synthetic data. Live Fitbit and hardware validation are pending. Keep credentials and records on your computer.</p></div>
 </section>
 <p><strong>Current release: v0.2.0-r1</strong> · Firmware/BLE protocol: <code>0.2.0</code> (unchanged) · Updated December 22, 2026.</p>
 <p class="lead">Independence Assurance System (IAS) extends unobtrusive home occupancy monitoring with optional wrist-worn physiological and activity signals. This laboratory gives us a reproducible, phone-free way to develop the Raspberry Pi 5 collector before a genuine watch is available.</p>
