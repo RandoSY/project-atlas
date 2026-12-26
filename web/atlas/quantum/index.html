@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Communication Laboratory · Project ATLAS</title>
+<meta name="description" content="Can matching random bits carry a chosen message? Try a satellite model, transmit one letter and build three ESP32-C3 stations with two OLEDs.">
+<meta property="og:image" content="https://randosy.github.io/project-atlas/atlas/quantum/sky.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#122e46;font:17px/1.5 system-ui,sans-serif}main,header{max-width:1150px;margin:auto;padding:12px 3%}header,#steps,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font:bold 13px monospace;letter-spacing:1px}a{color:#074ea0}h1,h2,h3,p{margin:0 0 .65em}h1,h2{font:700 clamp(29px,3.6vw,45px)/1.09 Georgia,serif;letter-spacing:-.03em}h3{font-size:20px}#steps{margin-bottom:18px;justify-content:start}button,.btn,select{font:700 16px system-ui;padding:10px 14px;border-radius:9px;border:1px solid #b6c8d5;background:white;color:#143c61;box-shadow:0 3px #bdccdb;cursor:pointer;text-decoration:none}button:hover,.btn:hover{filter:brightness(.94)}button:active{transform:translateY(2px)}button[aria-current],.btn{background:#105abb;color:white;border-color:#155195;box-shadow:0 3px #073771}button:disabled{opacity:.5;cursor:default}.gold{background:#ffcc5c;border-color:#edb12f;box-shadow:0 3px #b98519;color:#142c41}.layout{display:grid;grid-template-columns:1.23fr 1fr;gap:18px}.panel,.night{background:white;padding:clamp(16px,2vw,28px);border-radius:18px;box-shadow:0 6px 19px #13314b0c;min-width:0}.night{background:#081e37;color:white}.bleed{padding:0;overflow:hidden}.in{padding:18px 22px}.sky{position:relative}.sky img,svg{display:block;width:100%}.sky span{position:absolute;bottom:6%;background:#061932df;border:1px solid #72dbff;border-radius:30px;font:bold 13px monospace;padding:4px 12px}.sky span:first-of-type{left:6%}.sky span:last-child{right:6%}.tag{display:block;text-transform:uppercase;letter-spacing:1.6px;font:bold 13px monospace;color:#086895;margin:0 0 14px}.night .tag{color:#71deff}.bits{display:flex;gap:4px;margin:5px 0 13px}.bits b{flex:1;text-align:center;background:#204364;color:#c5edff;border-radius:6px;padding:6px 0;font:700 clamp(17px,2vw,24px) monospace}.bits b.on{background:#93ebda;color:#063446}.bits b.err{background:#ffbf52;color:#1d2733}.note{border-left:4px solid #ecab29;padding:10px 13px;background:#fff5d9;margin:14px 0}.result{font:bold 22px monospace;color:#ffdb80;margin:10px 0}small{font-size:14px}input[type=range]{width:100%;accent-color:#0959bf}textarea{width:100%;min-height:110px;font:inherit}li{margin-bottom:8px}summary{font-weight:bold;cursor:pointer}details{margin:16px 0}footer{padding:18px 0;font-size:14px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px;border-bottom:1px solid #bccbd9}
+@media(max-width:780px){.layout{grid-template-columns:1fr}#steps button{flex:auto;padding:9px;font-size:14px}header{font-size:11px}.panel,.in{padding:16px}body{font-size:16px}}
+@media print{#steps,button,.btn,footer{display:none}.layout{display:block}.panel,.night{color:black;background:white;box-shadow:none}.bits b{color:black}textarea{display:none}details>*{display:block}section{break-inside:auto}}
+@media(prefers-reduced-motion:no-preference){
+.sky i{position:absolute;width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 0 12px 4px #44deff;animation:beam 1.6s ease-in-out infinite}
+@keyframes beam{0%{top:17%;left:49%;opacity:0}15%,85%{opacity:1}100%{top:61%;left:var(--end);opacity:0}}}
+</style></head><body>
+<header><a href="../">← PROJECT ATLAS</a> SOFTWARE-DEFINED LABORATORY</header>
+<main><nav id="steps" aria-label="Investigations"></nav>
+<section id="mission"><div class="layout">
+<div class="night bleed"><div class="sky"><img width="1774" height="887" style="height:auto" src="sky.webp" alt="Illustration of a satellite sending paired light signals to two observatories across mountain ranges"><i style="--end:13%"></i><i style="--end:85%"></i><span>ALICE</span><span>BOB</span></div>
+<div class="in"><div class="row"><strong>Station A · Alice</strong><small>Matched settings</small></div><div id="aa"></div>Station B · Bob<div id="bb"></div><button class="gold" id="measure">Measure 8 new pairs</button></div></div>
+<div class="panel"><span class="tag">01 / The satellite experiment</span><h1>Quantum Communication Laboratory</h1>
+<h3>Can Alice send Bob the letter A just by measuring light?</h3>
+<p>Two mountain stations are 1,203 km apart. Their radios are off. A satellite supplies pairs of photons, one photon per station.</p>
+<p>Predict the next bit. Measure again. What can you predict about Bob’s row once you’ve seen Alice’s?</p>
+<div class="note">Each result can be read as a 0 or 1. Alice can’t choose which one she gets. In this ideal model the two rows always match.</div>
+<button class="btn" data-go="radio">Try sending a letter →</button>
+<details><summary>What did China actually demonstrate?</summary><p>In 2017 the Micius team distributed entangled photons to receivers 1,203 km apart and tested correlations with several measurement settings. In 2020 another experiment used entanglement for key distribution over 1,120 km.</p><p>Here we copy random bits in software. Matching rows alone cannot establish entanglement. A real experiment needs different measurement settings and statistical tests. The light paths are illustrative.</p><a href="https://doi.org/10.1126/science.aan3211">Science · 2017</a> / <a href="https://doi.org/10.1038/s41586-020-2401-y">Nature · 2020</a></details></div></div></section>
+<section hidden id="radio"><div class="layout">
+<div class="night"><span class="tag">02 / Alice’s console</span><label>Choose a letter <select id="letter"></select></label>
+<p></p>Message · ASCII<div id="plain"></div>Shared random key<div id="key"></div>
+<svg viewBox="0 0 450 65" role="img" aria-label="An XOR gate combines the message and key to produce radio bits"><g stroke="#73dfff" stroke-width="3" fill="none"><path d="M5 15H130 M5 49H130 M107 4Q140 32 107 60 M118 4Q151 32 118 60Q181 61 208 32Q181 3 118 4Z M208 32H440l-10 -8m10 8-10 8"/></g><g fill="white" font-size="15"><text x="145" y="37">XOR</text><text x="250" y="23">To public radio</text></g></svg>
+Prepared radio bits<div id="cipher"></div><button id="send" class="gold">Turn radio on &amp; send</button> <button id="reset">Fresh pair set</button></div>
+<div class="panel"><span class="tag">Ground stations / live readout</span><h2>What arrives?</h2><h3>Bob’s matching key</h3><div id="bk"></div><b>Eve hears the public radio</b><div id="eve"></div><b>Bob combines radio bits with his key</b><div id="decoded"></div>
+<div class="note" id="answer" aria-live="polite"></div>
+<p>XOR gives 1 when two bits differ and 0 when they match. Applying the same key twice restores the letter. Trace one column by hand.</p>
+<small>Try sending A again with a fresh key. A one-time pad needs an independent, secret, uniformly random key as long as the message, used only once. The whole class can see these practice keys.</small></div></div></section>
+<section hidden id="sample"><div class="layout"><div class="night"><span class="tag">03 / Quality control</span><h2>How many checks are enough?</h2>
+<p>Imagine checking a random sample from a much longer batch. Each dot is one comparison. A gold cross marks a mismatch.</p>
+<svg id="dots" viewBox="0 0 400 160" role="img" aria-label="Random sample of matching and mismatched bits"></svg><div class="result" id="observed" aria-live="polite"></div><button class="gold" id="repeat">Draw another sample</button></div>
+<div class="panel"><h3>Choose a sampling rule</h3><label>Assumed mismatch rate · <b id="rate"></b><input id="p" type="range" min="0" max="50" value="10"></label><label>Bits compared · <b id="size"></b><input id="n" type="range" min="1" max="80" value="20"></label>
+<p>Find the smallest sample that gives at least a 95% chance of spotting one or more mismatches at a 10% error rate.</p><div class="note" id="chance"></div>
+<details><summary>Where does the probability come from?</summary>For independent errors with probability p, a single check passes with probability 1 − p. All n pass with probability (1 − p)ⁿ. Subtract that from 1 to get the chance of seeing at least one mismatch.</details>
+<p>Publicly compared bits are discarded. Ordinary noise can also cause errors. A clean sample cannot certify secrecy.</p><small>Real quantum key distribution also requires an authenticated classical channel, error estimation, reconciliation and privacy amplification. This exercise models sampling only.</small></div></div></section>
+<section hidden id="bench"><div class="layout"><div class="night"><span class="tag">04 / Physical computing</span><h2>Three boards, two screens</h2>
+<svg viewBox="0 0 500 415" role="img" aria-label="Satellite GPIO5 branches to GPIO4 on Alice and Bob. Each station has its own OLED. The message crosses over Wi-Fi.">
+<defs><g id="c3"><rect width="106" height="122" rx="10" fill="#176397" stroke="#98dfff"/><rect x="35" y="-4" width="36" height="21" rx="4" fill="#cad7e3"/><rect x="29" y="38" width="48" height="48" rx="4" fill="#101e2d" stroke="#68889b"/><text x="53" y="69" fill="white" font-size="20">C3</text><path d="M30 104h10v-9h12v9h12v-9h12" stroke="#ffd47f" stroke-width="4" fill="none"/><path d="M10 9V116M96 9V116" stroke="#ffc963" stroke-width="9" stroke-dasharray="7 8"/></g>
+<g id="screen"><rect width="166" height="76" rx="6" fill="#186496"/><rect x="9" y="8" width="148" height="60" rx="5" fill="#040e21"/><text x="83" y="32" fill="#72eaff" font-size="17">Key 10110010</text></g></defs>
+<g font-family="monospace" text-anchor="middle" font-size="17" fill="white"><text x="250" y="17">SATELLITE</text><use href="#c3" x="197" y="29"/>
+<path d="M207 132H84V185 M207 132V161H416V185" fill="none" stroke="#ffcb57" stroke-width="4"/><g fill="#ffda7e"><text x="160" y="122">GPIO5</text><text x="45" y="173">IO4</text><text x="456" y="173">IO4</text></g>
+<use href="#c3" x="31" y="181"/><use href="#c3" x="363" y="181"/>
+<text x="186" y="210">ALICE</text><text x="316" y="210">BOB</text><path d="M149 240H351l-12 -10m12 10-12 10" fill="none" stroke="#84f7da" stroke-width="3" stroke-dasharray="8 3"/><text x="250" y="270" fill="#84f7da">Wi-Fi · 11110011</text>
+<path d="M70 303v30m27 0v-30m304 0v30m27 0v-30" stroke="#77cdff" stroke-width="4"/><text x="250" y="320">I²C · 6 SDA / 7 SCL</text><use href="#screen" x="1" y="332"/><use href="#screen" x="333" y="332"/><text x="84" y="387">Sent A</text><text x="416" y="387">Decoded A</text></g></svg>
+<small>Signal diagram with example readings. Use the GPIO labels in the table for wiring. Power and common ground are omitted above.</small><p></p><a class="btn" href="ATLAS-Quantum-C3.zip">Download firmware + bench guide ↓</a></div>
+<div class="panel"><h3>Build the stations</h3><div id="procedure">
+<p>Use three ESP32-C3 SuperMinis with native USB, two 3.3 V compatible SSD1306 128 × 64 I²C OLEDs (0x3C), jumpers, breadboard and three USB data cables. Disconnect power while wiring.</p>
+<table><tr><th>From</th><th>To</th></tr><tr><td>Satellite GPIO5</td><td>Alice GPIO4 and Bob GPIO4</td></tr><tr><td>All three GND</td><td>Common ground</td></tr><tr><td>Each receiver’s 3V3 / GND</td><td>Its OLED VCC / GND</td></tr><tr><td>Each receiver’s GPIO6 / GPIO7</td><td>Its OLED SDA / SCL</td></tr></table>
+<p>Power each board by USB. Keep their supply rails separate. The satellite copies one byte over a shared wire. Anyone with access to it can read the key.</p>
+<details open><summary>Upload and test</summary><ol>
+<li>In Arduino IDE install Espressif’s ESP32 core, Adafruit SSD1306, GFX and dependencies. Open QuantumLab.ino. Select ESP32C3 Dev Module and enable USB CDC On Boot.</li>
+<li>Set the sketch’s #define ROLE to SOURCE, ALICE or BOB before each upload. Or use the supplied PlatformIO environments satellite, alice and bob. Label the ports.</li>
+<li>Open satellite and Alice serial terminals at 115200. Wait for Bob’s “Radio linked”. Send N to the satellite. Both displays should show the same pair ID and key. Bob should still say READY.</li>
+<li>Send A to Alice. Check that the Air rows match and Bob reads “Decoded A”. Try B without a new pair. Alice should ignore it. Send N again, then B.</li>
+<li>Optional observer: join the isolated open ATLAS-Q-01 Wi-Fi and visit http://192.168.4.1/air for the ID and ciphertext in hex. Disconnect afterward. Use practice letters only.</li></ol>
+<p>Blank screen? Check the OLED address, power and SDA/SCL. Different IDs? Check the shared ground and signal branch, then send N again. For multiple teams change the network name on both stations.</p></details>
+</div><small>Prototype firmware · physical bench verification pending. No quantum hardware or real security.</small></div></div></section>
+<section hidden id="guide"><div class="layout"><div class="panel"><span class="tag">05 / Learner brief</span><h2>A message for the next team</h2>
+<p>Two observatories must coordinate a telescope exposure. A means “open now” and B means “wait.” A third station hears every radio transmission. Design instructions that let the receiver recover the command.</p>
+<ol><li><b>Capture.</b> Predict what Bob will see with the radio off. Record two attempts to send A with different keys. Label the bits Eve sees.</li><li><b>Analyze.</b> Trace one column. Find a sampling rule for a 10% mismatch rate and a 95% detection target. What does checking more bits cost?</li><li><b>Publish.</b> Give your protocol to a second team. Have them send a surprise letter without coaching. Record failures and revise your rule.</li></ol>
+<label>Field notes · saved only when exported<textarea id="notes" placeholder="Prediction, evidence, decision, limits…"></textarea></label><p></p>
+<button class="btn" id="save">Export notes &amp; trials</button> <button onclick="print()">Print guide</button><div id="paper"></div></div>
+<div class="panel"><span class="tag">Teacher guide / Grades 8–12</span><h2>Experience before equation</h2><p>Allow 45 minutes with one browser per team, plus a separate build period for hardware. Assign Alice, Bob and an observer. Give the observer only the public row. Hide the other rows with paper.</p>
+<p><b>5 min</b> · Take a vote on whether Bob can learn a chosen letter with his radio off. <b>15 min</b> · Compare trials. <b>10 min</b> · Investigate sampling. <b>15 min</b> · Exchange instructions and revise.</p>
+<details open><summary>Lesh’s six MEA principles</summary><ol><li>Reality — coordinate two working stations.</li><li>Model construction — specify an encoding rule.</li><li>Self-assessment — compare sent and recovered letters.</li><li>Documentation — preserve trials and decisions.</li><li>Generalizability — handle any uppercase letter.</li><li>Effective prototype — let peers operate the model unaided.</li></ol></details>
+<details><summary>Teacher key and assessment</summary><p>Matching keys cannot carry Alice’s choice. The radio carries it. Example: A is 01000001. With 10110010 the radio sends 11110011. Bob recovers A. At 10%, 28 checks give 94.77% and 29 give 95.29%.</p><p>Award one point each for tracing a correct round trip, explaining the silent radio, justifying sample size and documenting a successful transfer to peers. Ask why matching copied bytes do not prove entanglement.</p></details>
+<p><a href="analyze.py" download>Python sampling activity ↓</a> · Run <code>python analyze.py</code> to compare simulated batches with the formula.</p></div></div></section>
+<footer>Project ATLAS · Classical classroom model · No real secrets · <a href="../exhibits/#engineering">Instruments gallery</a></footer></main>
+<script>
+const $=id=>document.getElementById(id), sections=[...document.querySelectorAll('section')], logs=[];
+function go(id){
+ sections.forEach((s,i)=>{s.hidden=s.id!==id;let b=$('steps').children[i];if(!s.hidden)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ window.scrollTo(0,0)
+}
+sections.forEach((s,i)=>{let b=document.createElement('button');b.textContent=['1 · Satellite','2 · Radio','3 · Sampling','4 · ESP32 bench','5 · Class kit'][i];b.onclick=()=>location.hash=s.id;$('steps').append(b)});
+document.querySelector('[data-go]').onclick=()=>location.hash='radio';
+onhashchange=()=>go(sections.find(s=>'#'+s.id===location.hash)?.id||'mission');onhashchange();
+const bits=x=>x.toString(2).padStart(8,'0');
+function row(id,x){
+ let str=x==null?'--------':bits(x);
+ $(id).className='bits';$(id).innerHTML=[...str].map(c=>'<b class="'+(c==='1'?'on':'')+'">'+c+'</b>').join('')
+}
+for(let c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')$('letter').add(new Option(c,c));
+let key;
+function prepare(){
+ let m=$('letter').value.charCodeAt(0);
+ row('plain',m);row('cipher',m^key);row('eve');row('decoded');
+ $('answer').textContent='Radio off. Change the letter and watch Bob’s key. Can he tell which letter you chose?'
+}
+function fresh(){
+ key=crypto.getRandomValues(new Uint8Array(1))[0];
+ for(let id of ['aa','bb','key','bk'])row(id,key);
+ $('send').disabled=$('letter').disabled=false;prepare();
+ logs.push('Pair set '+bits(key)+' | radio off')
+}
+$('letter').onchange=prepare;$('measure').onclick=$('reset').onclick=fresh;fresh();
+$('send').onclick=()=>{
+ let c=$('letter').value.charCodeAt(0)^key, m=c^key;
+ row('eve',c);row('decoded',m);$('answer').textContent='Bob received '+String.fromCharCode(m)+'. Choose a fresh pair set before sending again.';
+ $('send').disabled=$('letter').disabled=true;
+ logs.push('Letter '+String.fromCharCode(m)+' | key '+bits(key)+' | public '+bits(c)+' | decoded '+bits(m))
+};
+function sample(record){
+ let p=+$('p').value/100,n=+$('n').value,k=0,s='';
+ $('size').textContent=n;$('rate').textContent=$('p').value+'%';
+ for(let i=0;i<n;i++){
+  let fail=Math.random()<p;if(fail)k++;
+  s+='<g transform="translate('+(12+i%16*25)+' '+(20+30*Math.floor(i/16))+')">'+(fail?'<path d="M-7 -7L7 7M7 -7L-7 7" stroke="#ffca60" stroke-width="4"/>':'<circle r="8" fill="#75e6d9"/>')+'</g>'
+ }
+ $('dots').innerHTML=s;$('observed').textContent=k+' mismatches in '+n+' checks';
+ $('chance').textContent=(100*(1-(1-p)**n)).toFixed(2)+'% chance of seeing at least one mismatch.';
+ if(record)logs.push('Rate '+p+' | '+$('observed').textContent+' | '+$('chance').textContent)
+}
+$('p').oninput=$('n').oninput=()=>sample(false);$('repeat').onclick=()=>sample(true);sample(false);
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('notes').value+'\n\n'+logs.join('\n')],{type:'text/plain'}));a.download='ATLAS-trials.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+onbeforeprint=()=>{$('paper').textContent=$('notes').value};
+</script></body></html>
