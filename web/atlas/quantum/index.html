@@ -9,7 +9,7 @@
 @media(prefers-reduced-motion:no-preference){
 .sky i{position:absolute;width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 0 12px 4px #44deff;animation:beam 1.6s ease-in-out infinite}
 @keyframes beam{0%{top:17%;left:49%;opacity:0}15%,85%{opacity:1}100%{top:61%;left:var(--end);opacity:0}}}
-</style></head><body>
+.c3-plate{margin:12px 0 20px;break-inside:avoid}.c3-plate img{display:block;width:100%;height:auto;border-radius:12px}.c3-plate figcaption{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.c3-plate figcaption a{font:bold 15px system-ui;color:#103551;background:#ffda80;border-radius:8px;padding:10px 14px;text-decoration:none}.c3-plate figcaption a:hover{text-decoration:underline}@media print{.c3-plate figcaption{display:none}.c3-plate img{max-height:6.6in;object-fit:contain}}</style></head><body>
 <header><a href="../">← PROJECT ATLAS</a> SOFTWARE-DEFINED LABORATORY</header>
 <main><nav id="steps" aria-label="Investigations"></nav>
 <section id="mission"><div class="layout">
@@ -39,15 +39,8 @@ Prepared radio bits<div id="cipher"></div><button id="send" class="gold">Turn ra
 <details><summary>Where does the probability come from?</summary>For independent errors with probability p, a single check passes with probability 1 − p. All n pass with probability (1 − p)ⁿ. Subtract that from 1 to get the chance of seeing at least one mismatch.</details>
 <p>Publicly compared bits are discarded. Ordinary noise can also cause errors. A clean sample cannot certify secrecy.</p><small>Real quantum key distribution also requires an authenticated classical channel, error estimation, reconciliation and privacy amplification. This exercise models sampling only.</small></div></div></section>
 <section hidden id="bench"><div class="layout"><div class="night"><span class="tag">04 / Physical computing</span><h2>Three boards, two screens</h2>
-<svg viewBox="0 0 500 415" role="img" aria-label="Satellite GPIO5 branches to GPIO4 on Alice and Bob. Each station has its own OLED. The message crosses over Wi-Fi.">
-<defs><g id="c3"><rect width="106" height="122" rx="10" fill="#176397" stroke="#98dfff"/><rect x="35" y="-4" width="36" height="21" rx="4" fill="#cad7e3"/><rect x="29" y="38" width="48" height="48" rx="4" fill="#101e2d" stroke="#68889b"/><text x="53" y="69" fill="white" font-size="20">C3</text><path d="M30 104h10v-9h12v9h12v-9h12" stroke="#ffd47f" stroke-width="4" fill="none"/><path d="M10 9V116M96 9V116" stroke="#ffc963" stroke-width="9" stroke-dasharray="7 8"/></g>
-<g id="screen"><rect width="166" height="76" rx="6" fill="#186496"/><rect x="9" y="8" width="148" height="60" rx="5" fill="#040e21"/><text x="83" y="32" fill="#72eaff" font-size="17">Key 10110010</text></g></defs>
-<g font-family="monospace" text-anchor="middle" font-size="17" fill="white"><text x="250" y="17">SATELLITE</text><use href="#c3" x="197" y="29"/>
-<path d="M207 132H84V185 M207 132V161H416V185" fill="none" stroke="#ffcb57" stroke-width="4"/><g fill="#ffda7e"><text x="160" y="122">GPIO5</text><text x="45" y="173">IO4</text><text x="456" y="173">IO4</text></g>
-<use href="#c3" x="31" y="181"/><use href="#c3" x="363" y="181"/>
-<text x="186" y="210">ALICE</text><text x="316" y="210">BOB</text><path d="M149 240H351l-12 -10m12 10-12 10" fill="none" stroke="#84f7da" stroke-width="3" stroke-dasharray="8 3"/><text x="250" y="270" fill="#84f7da">Wi-Fi · 11110011</text>
-<path d="M70 303v30m27 0v-30m304 0v30m27 0v-30" stroke="#77cdff" stroke-width="4"/><text x="250" y="320">I²C · 6 SDA / 7 SCL</text><use href="#screen" x="1" y="332"/><use href="#screen" x="333" y="332"/><text x="84" y="387">Sent A</text><text x="416" y="387">Decoded A</text></g></svg>
-<small>Signal diagram with example readings. Use the GPIO labels in the table for wiring. Power and common ground are omitted above.</small><p></p><a class="btn" href="ATLAS-Quantum-C3.zip">Arduino source + notes ↓</a></div>
+<figure class="c3-plate"><a href="ATLAS-C3-Wiring.png" title="Open the full-resolution diagram"><img src="ATLAS-C3-Wiring.png" width="3300" height="2550" alt="Component side up, USB-C at top. Satellite GPIO5 goes to GPIO4 on Alice and Bob. All grounds join. Each station powers its own OLED from 3V3 and GND, with GPIO6 to SDA and GPIO7 to SCL."></a>
+<figcaption><a href="ATLAS-C3-Wiring.png">View full size</a><a href="ATLAS-C3-Wiring.pdf">Print wiring diagram · PDF</a></figcaption></figure><p>Unplug all three boards before wiring. Match VCC and GND to the printed labels on your displays. Some modules reverse these two pins.</p><p></p><a class="btn" href="ATLAS-Quantum-C3.zip">Arduino source + notes ↓</a></div>
 <div class="panel"><span class="tag">Windows 11 · Bench kit 1.0</span><h2>Send your first letter</h2>
 <p>Flash three precompiled images, then watch both displays. Can Bob tell whether Alice chose A or B before the radio sends a byte?</p>
 <p><a class="btn" style="display:inline-block" href="ATLAS-Quantum-Windows11.zip">Windows kit · 3 images ↓</a></p>
