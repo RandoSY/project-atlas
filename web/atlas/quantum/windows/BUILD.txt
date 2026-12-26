@@ -1,0 +1,13 @@
+Project ATLAS Quantum Lab | Windows kit 1.0
+Open START-HERE.html to begin. Launch Bench.cmd in the extracted folder.
+GitHub Actions build 51875811663 | branch quantum-c3-build-v1
+Source 8e37ed2f24f63d72d04250d9898f3b313916b04d
+PlatformIO Core 6.2.0, espressif32 9.0.0, Arduino 4.0.0, esptool 4.8.1
+See source/platformio.ini for resolved library versions.
+Application flash used of 1,310,720 bytes
+Satellite 304465 | Alice 1100667 | Bob 1126649
+Merged images start at 0x0. Layout 0x0 bootloader, 0x8000 partitions,
+0xe000 boot_app0, 0x10000 firmware. Checksums in firmware/SHA256SUMS.txt.
+The three roles build from the same sketch with ROLE 0, 1 and 2 respectively.
+Run pio run in source to rebuild. See GitHub workflow for merge commands.
+Classroom prototype. No Windows hardware test or physical radio test claimed.

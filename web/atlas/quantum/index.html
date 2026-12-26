@@ -47,8 +47,13 @@ Prepared radio bits<div id="cipher"></div><button id="send" class="gold">Turn ra
 <use href="#c3" x="31" y="181"/><use href="#c3" x="363" y="181"/>
 <text x="186" y="210">ALICE</text><text x="316" y="210">BOB</text><path d="M149 240H351l-12 -10m12 10-12 10" fill="none" stroke="#84f7da" stroke-width="3" stroke-dasharray="8 3"/><text x="250" y="270" fill="#84f7da">Wi-Fi · 11110011</text>
 <path d="M70 303v30m27 0v-30m304 0v30m27 0v-30" stroke="#77cdff" stroke-width="4"/><text x="250" y="320">I²C · 6 SDA / 7 SCL</text><use href="#screen" x="1" y="332"/><use href="#screen" x="333" y="332"/><text x="84" y="387">Sent A</text><text x="416" y="387">Decoded A</text></g></svg>
-<small>Signal diagram with example readings. Use the GPIO labels in the table for wiring. Power and common ground are omitted above.</small><p></p><a class="btn" href="ATLAS-Quantum-C3.zip">Download firmware + bench guide ↓</a></div>
-<div class="panel"><h3>Build the stations</h3><div id="procedure">
+<small>Signal diagram with example readings. Use the GPIO labels in the table for wiring. Power and common ground are omitted above.</small><p></p><a class="btn" href="ATLAS-Quantum-C3.zip">Arduino source + notes ↓</a></div>
+<div class="panel"><span class="tag">Windows 11 · Bench kit 1.0</span><h2>Send your first letter</h2>
+<p>Flash three precompiled images, then watch both displays. Can Bob tell whether Alice chose A or B before the radio sends a byte?</p>
+<p><a class="btn" style="display:inline-block" href="ATLAS-Quantum-Windows11.zip">Windows kit · 3 images ↓</a></p>
+<p><a href="windows.html"><strong>Illustrated Windows 11 bench guide →</strong></a></p>
+<div class="note"><b>First run</b> · Extract the ZIP and open START-HERE.html. The launcher uses Python 3.12. Choose 5 to check the files, 1–3 to flash, then 4 to test. Flashing replaces existing firmware.</div>
+<details><summary>Arduino source build and manual testing</summary><div id="procedure">
 <p>Use three ESP32-C3 SuperMinis with native USB, two 3.3 V compatible SSD1306 128 × 64 I²C OLEDs (0x3C), jumpers, breadboard and three USB data cables. Disconnect power while wiring.</p>
 <table><tr><th>From</th><th>To</th></tr><tr><td>Satellite GPIO5</td><td>Alice GPIO4 and Bob GPIO4</td></tr><tr><td>All three GND</td><td>Common ground</td></tr><tr><td>Each receiver’s 3V3 / GND</td><td>Its OLED VCC / GND</td></tr><tr><td>Each receiver’s GPIO6 / GPIO7</td><td>Its OLED SDA / SCL</td></tr></table>
 <p>Power each board by USB. Keep their supply rails separate. The satellite copies one byte over a shared wire. Anyone with access to it can read the key.</p>
@@ -59,7 +64,7 @@ Prepared radio bits<div id="cipher"></div><button id="send" class="gold">Turn ra
 <li>Send A to Alice. Check that the Air rows match and Bob reads “Decoded A”. Try B without a new pair. Alice should ignore it. Send N again, then B.</li>
 <li>Optional observer: join the isolated open ATLAS-Q-01 Wi-Fi and visit http://192.168.4.1/air for the ID and ciphertext in hex. Disconnect afterward. Use practice letters only.</li></ol>
 <p>Blank screen? Check the OLED address, power and SDA/SCL. Different IDs? Check the shared ground and signal branch, then send N again. For multiple teams change the network name on both stations.</p></details>
-</div><small>Prototype firmware · physical bench verification pending. No quantum hardware or real security.</small></div></div></section>
+</div></details><small><a href="https://github.com/RandoSY/project-atlas/actions/runs/51875811663">Three successful builds</a> · Physical bench verification pending. No quantum hardware or real security.</small></div></div></section>
 <section hidden id="guide"><div class="layout"><div class="panel"><span class="tag">05 / Learner brief</span><h2>A message for the next team</h2>
 <p>Two observatories must coordinate a telescope exposure. A means “open now” and B means “wait.” A third station hears every radio transmission. Design instructions that let the receiver recover the command.</p>
 <ol><li><b>Capture.</b> Predict what Bob will see with the radio off. Record two attempts to send A with different keys. Label the bits Eve sees.</li><li><b>Analyze.</b> Trace one column. Find a sampling rule for a 10% mismatch rate and a 95% detection target. What does checking more bits cost?</li><li><b>Publish.</b> Give your protocol to a second team. Have them send a surprise letter without coaching. Record failures and revise your rule.</li></ol>
