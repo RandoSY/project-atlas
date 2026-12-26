@@ -1,0 +1,31 @@
+name: ATLAS Quantum C3 firmware
+on:
+  push:
+    branches: [quantum-c3-build-v1]
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.2.0 esptool==4.8.1
+      - working-directory: web/atlas/quantum
+        run: |
+          pio run
+          mkdir -p dist
+          for role in satellite alice bob; do
+            dir=.pio/build/$role
+            esptool.py --chip esp32c3 merge_bin -o dist/$role.bin 0x0 "$dir/bootloader.bin" 0x8000 "$dir/partitions.bin" 0xe000 "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" 0x10000 "$dir/firmware.bin"
+          done
+          cd dist
+          sha256sum *.bin > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ATLAS-Quantum-C3
+          path: web/atlas/quantum/dist
