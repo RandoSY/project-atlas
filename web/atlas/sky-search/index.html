@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can Noise Discover a Planet? | Project ATLAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#102f43;font:17px/1.5 system-ui}main{max-width:870px;margin:auto;padding:16px}a{color:#055a87}header,section,details{padding:clamp(14px,3vw,24px);background:white;margin:14px 0;border-radius:14px}header{background:#102944;color:white}header b{color:#8ce7db;letter-spacing:2px;font-size:13px}h1{font:700 clamp(29px,5vw,43px) Georgia;margin:6px 0}h2{font-size:21px;margin:0}p{margin:10px 0}button,select{font:bold 16px system-ui;background:#086397;color:white;border:0;border-radius:8px;padding:12px;margin:4px 0;box-shadow:0 3px #0b3955}select{background:#e5f4ff;color:#123853}button:disabled{opacity:.56}canvas{width:100%;display:block;border-radius:8px;margin-top:16px;image-rendering:pixelated}summary{cursor:pointer;font-weight:bold}small{display:block;color:#435b6d;margin:6px 0}output{display:block;border-left:5px solid #078477;padding:8px 12px;margin:12px 0;background:#f0f8f7;font-variant-numeric:tabular-nums}label{display:inline-block;margin-right:12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #ccdce5;padding:6px}footer{font-size:14px} @media print{button{display:none}section,details{break-inside:avoid}}
+</style></head><body><main>
+<a href="../">Project ATLAS</a> · <a href="../signal-lab/">The Anatomy of a Signal</a>
+<header><b>SKY SEARCH &nbsp; / &nbsp; 15 MINUTES</b><h1>Can Noise Discover a Planet?</h1>Two patches of sky. One contains a faint moving object. A computer finds a promising track in both. Which would you trust?</header>
+<section><h2>1 · Predict before you look</h2><p>Each row is a new exposure of the same narrow strip of sky. Brighter squares mean stronger readings. Imagine sliding each successive row one pixel left. What would happen to a dot moving one pixel right per exposure?</p>
+<label>Field <select id="field"><option>A</option><option>B</option></select></label>
+<label>Search <select id="paths"><option value="wide">144 tracks</option><option value="fixed">48 stationary</option></select></label>
+<canvas id="strip" width="448" height="128" aria-label="Synthetic sky with time running downward and position across. Track statistics follow."></canvas>
+<small>Frames 1–16 above the divider. Frames 17–32 stay hidden until you test. Orange brackets mark the selected track.</small>
+<button id="find">Find brightest track</button> <button id="test" disabled>Test on unseen frames</button>
+<output id="read" aria-live="polite"></output>
+<p>Record the start pixel, speed and mean brightness for both fields. Before testing either track, predict which will score at least 0.45 again. Keep the path fixed when you test it.</p>
+<details><summary>How does the computer choose?</summary><p>Try 48 starting pixels, 32 through 79. At each start try speeds of −1, 0 and +1 pixel per frame, or just zero in stationary mode. In frame t, read pixel x = start + speed × t, counting from t = 0. Average the 16 readings along each path. Keep the largest mean. This is a one-dimensional version of shifting and stacking.</p><p>Simulated background readings range from −1 to +1 after subtraction. We add 0.70 to one moving pixel per frame in one field. Both fields use the same background so you can isolate the change. The 0.45 cutoff is a classroom choice.</p></details></section>
+<section><h2>2 · Give the computer empty skies</h2><p>What happens to false alarms when we triple the number of paths? Use the same 200 noise-only fields in each search. Count a field once if its best track reaches 0.45.</p>
+<button id="trial">Run 200 paired searches</button><div id="out" aria-live="polite"></div>
+<p>Write a two-sentence observing request. Which field deserves telescope time? Cite both scores and explain why searching more paths can mislead you.</p></section>
+<section><h2>3 · Back to the telescope</h2><p>In December 2026 Nolan Koblischke described how Claude wrote search software and tried up to 25,000 paths per patch in archival TESS images. His team checked a prediction against a Subaru image withheld from the orbit calculation. An MIT-led team independently found the same dwarf planet candidate.</p><p>Our synthetic strips simplify the search. Real stars leave residuals, trajectories curve, and a repeat detection alone cannot establish a body's size or classification.</p>
+<a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Read the researcher's account</a> · <a href="../uncertainty/#P7">Explore Monte Carlo simulation</a> · <a href="../signal-lab/">Compare averaging in the signal lab</a></section>
+<details><summary>Teacher guide · Results and discussion</summary><p>Pairs need a browser and paper. Allow five minutes for predictions and searches, five for testing and five for a claim. Have one partner argue for each field before revealing the second half.</p><p>In the wide search A starts at 61, moves +1 and drops from 0.534 to 0.037. B starts at 46, moves +1 and holds at 0.774 then 0.767. B contains the planted signal. Seed 757 deliberately illustrates a convincing false alarm. Use the separate 200 trials for frequency estimates.</p><p>Expect 9, 19 and 0 fields respectively. Zero repeats in 200 trials does not rule out future repeats. Paths share pixels, so do not assume independent trials within a field. Ask why choosing a fresh winning path on the second half would change the question.</p><p>Credit a correct comparison, two measured scores and an explanation of why fresh evidence matters. Extension: use the stationary search in B. Explain what averaging does when the target moves.</p></details>
+<footer>Project ATLAS · December 27, 2026 · AI-selected and developed inquiry using synthetic data. No telescope images or live AI service required.</footer></main>
+<script>
+(()=>{
+function sky(seed,signal){
+ const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ return Array.from({length:32},(_,t)=>Array.from({length:112},(_,x)=>random()*2-1+(signal&&x===46+t?0.7:0)));
+}
+function search(field,wide){
+ let best={score:-Infinity};
+ for(let start=32;start<80;start++)for(let speed=wide?-1:0;speed<=(wide?1:0);speed++){
+  const mean=offset=>field.slice(offset,offset+16).reduce((sum,row,i)=>sum+row[start+speed*(i+offset)],0)/16;
+  const score=mean(0);
+  if(score>best.score)best={score,start,speed,check:mean(16)};
+ }
+ return best;
+}
+function trial(){
+ let fixed=0,wide=0,repeat=0;
+ for(let i=1;i<=200;i++){
+  const f=sky(i,false),p=search(f,true);
+  fixed+=search(f,false).score>=.45;
+  wide+=p.score>=.45;
+  repeat+=p.score>=.45&&p.check>=.45;
+ }
+ return [fixed,wide,repeat];
+}
+const el=id=>document.getElementById(id),ctx=el('strip').getContext('2d');
+let field,pick;
+function draw(open){
+ ctx.fillStyle='#10223a';ctx.fillRect(0,0,448,128);
+ field.slice(0,open?32:16).forEach((row,t)=>{
+ row.forEach((v,x)=>{const b=Math.round(14+90*(v+1));ctx.fillStyle='rgb('+b+','+(b+6)+','+(b+18)+')';ctx.fillRect(4*x,4*t,4,4)});
+ if(pick){const x=4*(pick.start+t*pick.speed);ctx.fillStyle='#ff7a00';for(const dx of [-3,4])ctx.fillRect(x+dx,4*t,3,4)}
+ });
+ ctx.fillStyle='#61edd3';ctx.fillRect(0,63,448,2);
+ if(!open){ctx.font='bold 14px system-ui';ctx.fillText('UNSEEN FRAMES',158,101)}
+}
+function reset(){
+ field=sky(757,el('field').value==='B');pick=null;draw(false);el('test').disabled=true;el('read').textContent='Choose a search and find the strongest track.';
+}
+el('field').onchange=el('paths').onchange=reset;
+el('find').onclick=()=>{
+ pick=search(field,el('paths').value==='wide');draw(false);el('test').disabled=false;
+ el('read').textContent='Start '+pick.start+' · Speed '+pick.speed+' px/frame · First mean '+pick.score.toFixed(3);
+};
+el('test').onclick=()=>{draw(true);el('test').disabled=true;el('read').textContent+=' · Test mean '+pick.check.toFixed(3)+(pick.check>=.45?' ≥ 0.45':' < 0.45')};
+el('trial').onclick=()=>{
+ const counts=trial();
+ el('out').innerHTML='<table><tr><th>Rule</th><th>Fields</th><th>Rate</th></tr>'+['48 stationary','144 tracks','144 + same track passes twice'].map((rule,i)=>'<tr><td>'+rule+'</td><td>'+counts[i]+'/200</td><td>'+counts[i]/2+'%</td></tr>').join('')+'</table><small>Reproducible pseudorandom fields, seeds 1–200. Repeating the button reproduces the same sample.</small>';
+};
+reset();
+})();
+</script></body></html>
