@@ -1,0 +1,90 @@
+--- a/pi/ias_pinetime.py
++++ b/pi/ias_pinetime.py
+@@ -237,45 +237,54 @@
+             raise RuntimeError("missing GATT characteristics: " + ", ".join(missing))
+         # Supervise asynchronous callback errors instead of silently losing logging.
+         callback_fault = loop.create_future()
++        callback_active = True
++
+         def receive(kind, data):
++            # An already queued callback may outlive its connection. It must
++            # never write observations or refresh another session's state.
++            if not callback_active or disconnected.is_set() or not client.is_connected:
++                return
+             try:
+                 recorder.packet(kind, data, "notify")
+             except Exception as exc:
+                 if not callback_fault.done():
+                     callback_fault.set_result(exc)
+-        for kind, char in UUIDS.items():
+-            await client.start_notify(char, lambda _, data, k=kind: receive(k, data))
+-        recorder.mark_connected()
+-        recorder.status("connected", transport="ble",instrument_build=recorder.build)
+-        next_status = time.monotonic() + args.status_seconds
+-        next_read = 0.0
+-        while client.is_connected and not disconnected.is_set():
+-            if callback_fault.done():
+-                raise RuntimeError("notification processing failed") from callback_fault.result()
+-            now = time.monotonic()
+-            if now >= next_read:
+-                # Snapshots can be cached; never treat these as fresh samples.
+-                for kind, char in UUIDS.items():
+-                    characteristic = client.services.get_characteristic(char)
+-                    if "read" in characteristic.properties:
+-                        try:
+-                            data = await asyncio.wait_for(client.read_gatt_char(char), 10)
+-                        except Exception as exc:
+-                            recorder.event(kind, "read", "unavailable",
+-                                           {"reason": type(exc).__name__})
+-                            if not client.is_connected:
+-                                raise ConnectionError("lost during read") from exc
+-                            continue
+-                        recorder.packet(kind, data, "read")
+-                next_read = time.monotonic() + args.read_seconds
+-            if now >= next_status:
+-                recorder.status("connected", transport="ble",instrument_build=recorder.build)
+-                next_status = time.monotonic() + args.status_seconds
+-            try:
+-                await asyncio.wait_for(disconnected.wait(), 0.5)
+-            except TimeoutError:
+-                pass
+-        raise ConnectionError("BLE link disconnected")
++        try:
++            for kind, char in UUIDS.items():
++                await client.start_notify(char, lambda _, data, k=kind: receive(k, data))
++            recorder.mark_connected()
++            recorder.status("connected", transport="ble",instrument_build=recorder.build)
++            next_status = time.monotonic() + args.status_seconds
++            next_read = 0.0
++            while client.is_connected and not disconnected.is_set():
++                if callback_fault.done():
++                    raise RuntimeError("notification processing failed") from callback_fault.result()
++                now = time.monotonic()
++                if now >= next_read:
++                    # Snapshots can be cached; never treat these as fresh samples.
++                    for kind, char in UUIDS.items():
++                        characteristic = client.services.get_characteristic(char)
++                        if "read" in characteristic.properties:
++                            try:
++                                data = await asyncio.wait_for(client.read_gatt_char(char), 10)
++                            except Exception as exc:
++                                recorder.event(kind, "read", "unavailable",
++                                               {"reason": type(exc).__name__})
++                                if not client.is_connected:
++                                    raise ConnectionError("lost during read") from exc
++                                continue
++                            recorder.packet(kind, data, "read")
++                    next_read = time.monotonic() + args.read_seconds
++                if now >= next_status:
++                    recorder.status("connected", transport="ble",instrument_build=recorder.build)
++                    next_status = time.monotonic() + args.status_seconds
++                try:
++                    await asyncio.wait_for(disconnected.wait(), 0.5)
++                except TimeoutError:
++                    pass
++            raise ConnectionError("BLE link disconnected")
++        finally:
++            callback_active = False
+ 
+ 
+ async def sim_session(args, recorder, drop):
