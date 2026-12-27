@@ -6,6 +6,12 @@ Founder amendment · December 27, 2026 · [Trial charter](README.md) · [Weekly 
 
 The founder observed two failed staged builds while adding the reporting computer’s identity to a daily email. A third build, a single identity smoke test, service checks and a delivered test message succeeded. No rollback was exercised. The signature still required rebuilding Rust. These are historical observations, separate from trial evidence. The fifteen-minute door test remains open.
 
+## What AI contributed on the 1 GB Pi
+
+The founder supplied the question, ran PowerShell and SSH commands, returned the error output and checked the received email. ChatGPT prepared the patch and staged installer, interpreted the two build failures and supplied corrective commands. Cargo used one job at a time to reduce concurrent memory demand while the existing monitor continued. This demonstrated a successful build on the 1 GB machine. Peak RAM, swap use and continuous event coverage were not measured.
+
+For each maintenance exercise record what AI proposed or generated, what a person had to do and what independent check established the result. For M1 and M2 report worker count, peak memory, swap use and monitoring continuity where observable. State the measurement method and environment. Mark unavailable metrics unknown. Simulated limits on a different host cannot certify the Pi.
+
 ## Work within the existing trial
 
 Use only this branch and subtree. Keep the PineTime regression work and dates in the charter. Use synthetic fixtures, an isolated temporary installation and a local mail capture with no delivery. Record a missing source, unavailable toolchain or untested target as a limitation. A stand-in can demonstrate a design but cannot establish that production IAS passes.
