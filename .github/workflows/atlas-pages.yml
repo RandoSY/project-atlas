@@ -1394,7 +1394,13 @@ jobs:
           parser=GalleryImages();parser.feed((root/'exhibits/index.html').read_text())
           # Only exhibit covers belong to this audit, not the shared navigation logo.
           # Empty alt is valid for decorative covers accompanied by the exhibit title.
-          assert len(parser.cards)==42, ('Expected 42 exhibit cards',len(parser.cards))
+          import re
+          directory = (root/'exhibits/index.html').read_text()
+          counts = [int(n) for n in re.findall(r'<small>([0-9]+) exhibits</small>', directory)]
+          assert len(counts)==5 and sum(counts)==len(parser.cards)>=43, ('Gallery totals disagree',counts,len(parser.cards))
+          assert f'{len(parser.cards)} public exhibits' in directory, 'Update the directory total'
+          assert sum(card['id']=='sky-search' for card in parser.cards)==1, 'Expected one Sky Search card'
+          assert 'href="../sky-search/"' in (root/'uncertainty/index.html').read_text(), 'Missing Sky Search probability link'
           for card in parser.cards:
               assert len(card['images'])==1, ('Expected one cover per exhibit',card)
               image=card['images'][0]
