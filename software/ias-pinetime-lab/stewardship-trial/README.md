@@ -1,7 +1,7 @@
 # IAS autonomous stewardship trial — 30 days
 
 **Founder:** Randall S. Young  
-**Authorized scope:** IAS PineTime BLE laboratory, synthetic inputs only  
+**Authorized scope:** IAS PineTime BLE laboratory and isolated IAS maintenance tests, synthetic inputs only  
 **Trial window:** 2026-12-22 through 2027-01-21 (America/Indiana/Indianapolis; 30 elapsed days). Execution checkpoints Dec 23–Jan 21; weekly reports Dec 29, Jan 5, Jan 12, Jan 19; closing assessment Jan 21.
 
 **Public records:** [Weekly reports and final assessment](reports/README.md) · [Daily logs](logs/) · [IAS exhibit](https://randosy.github.io/project-atlas/atlas/ias/)
@@ -25,6 +25,10 @@ Test whether scheduled AI stewardship can improve, preserve, and document one Pr
 3. Week 3 — improve bench and isolated collector reproducibility, documentation, and safe testing readiness; evaluate resource and endurance test plans, not pretend to run hardware.
 4. Week 4 — independently review trial changes, validate documentation and link integrity, make a reproducible candidate handoff with rollback and an explicit accept/reject recommendation.
 5. Days 29–30 — final evidence reconciliation and verdict on feasibility of autonomous stewardship, with outstanding human tasks.
+
+## Maintenance requirements · December 27 amendment
+
+The founder added three required engineering outcomes to the work program. Follow the [maintenance acceptance tests](maintenance.md) for M1 reproducible builds, M2 one-command maintenance with verified rollback and M3 external HTML templates. Track all three in every weekly report and the final assessment. Keep any candidate work in this trial subtree. These requirements confer no production access or release authority.
 
 ## Authority and guardrails
 
