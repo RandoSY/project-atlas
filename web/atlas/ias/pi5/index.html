@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the 1 GB Raspberry Pi 5 | IAS · Project ATLAS</title>
+<meta name="description" content="Follow one motion observation through Zigbee, MQTT, Rust and SQLite. Explore the Pi 5 software stack and the AI-assisted rebuild of IAS.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#183a48;font:16px/1.56 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:18px clamp(14px,4vw,46px) 40px}a{color:#165b87;text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d28a16;outline-offset:4px}
+.crumb,.pages,.choices{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.crumb{font-size:.94rem;margin-bottom:15px}.crumb a{font-weight:650}
+.mast{background:#143746;color:white;border-radius:13px;padding:clamp(18px,3vw,30px);border-top:6px solid #20867c}
+h1,h2,h3{line-height:1.13;letter-spacing:-.028em;margin:.25em 0 .55em}h1{font-size:clamp(1.85rem,4vw,3.1rem)}h2{font-size:clamp(1.55rem,3vw,2.12rem)}h3{font-size:1.2rem;margin-top:1.1em}p{margin:0 0 .82rem}p:last-child{margin-bottom:0}
+.label,figcaption{font-size:.8rem;letter-spacing:.085em;text-transform:uppercase;font-weight:800;color:#14675e}.mast .label{color:#9be4d6}.mast p{max-width:78ch}
+.pages{scroll-margin-top:70px;margin:16px 0 20px}.pages a,button{border-radius:7px;border:1px solid #a5bfbf;box-shadow:0 3px #b5c9c6;padding:9px 13px;font:700 .95rem/1.35 system-ui;color:#143746;background:white;text-decoration:none;cursor:pointer}.pages a{flex:auto;text-align:center}.pages a:hover,button:hover{background:#deefec}.pages a[aria-current],button[aria-pressed=true]{color:white;background:#12675e;border-color:#12675e;box-shadow:0 3px #0b413c}
+section{margin-bottom:20px;scroll-margin-top:85px}.pair{display:grid;grid-template-columns:1fr 1.08fr;gap:18px;align-items:start}.card,figure,details{margin:0;background:#fff;border:1px solid #c9dbd7;border-radius:12px;padding:clamp(16px,2vw,25px);min-width:0}
+figure{padding:16px}figcaption{margin:0 0 9px}svg{display:block;width:100%;max-width:490px;margin:auto}.caption,footer{font-size:.92rem;color:#496373}.caption{margin-top:10px}
+aside,output{display:block;background:#e7f3ef;border-left:4px solid #12675e;padding:12px 15px;margin-top:15px}.amber{background:#fff5df;border-color:#ac721e;color:#71450b}.full,details{margin-top:16px}summary{font-weight:760;color:#14675e;cursor:pointer}summary+p,summary+table{margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{text-align:left;padding:9px 10px;border-bottom:1px solid #d6e2e0;vertical-align:top;overflow-wrap:anywhere}th{color:white;background:#163a48}tbody tr:nth-child(even){background:#f1f7f6}td:first-child{font-weight:650}code,pre{font:.91em/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}code{background:#ecf2f4;padding:2px 4px}pre{white-space:pre-wrap;background:#163a48;color:#f3fbfa;padding:14px;border-radius:7px}ol,ul{padding-left:1.4rem}li{margin:.5em 0}.steps li::marker{font-weight:800;color:#14675e}
+footer{border-top:1px solid #aac5c0;padding-top:16px}footer a{display:inline-block;margin-right:14px}
+@media(max-width:800px){.pair{grid-template-columns:1fr}.pages{display:grid;grid-template-columns:1fr 1fr}.pages a{padding:9px 3px;font-size:.88rem}figure{padding:11px}th,td{padding:7px 5px}table{font-size:.88rem}}
+@media print{.pages,.choices,.crumb{display:none}.pair{display:block}section[hidden]{display:block!important}section+section{break-before:page}figure,tr,aside{break-inside:avoid}svg{max-width:340px}.mast,th,pre{background:white;color:#163a48}main{padding:0}}
+</style></head><body><main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">Project ATLAS</a> / <a href="../">IAS exhibit</a> / Pi 5 software stack</nav>
+<header class="mast"><div class="label">Independence Assurance System · Raspberry Pi 5 · 1 GB</div>
+<h1>From a kitchen walk-by to an email</h1>
+<p>A motion detector sends a few numbers. What has to happen before two people who look out for each other can make sense of them?</p></header>
+<nav class="pages" aria-label="Explore the software stack">
+<a href="#signal">01 · Follow a signal</a><a href="#mqtt">02 · MQTT</a><a href="#ble">03 · BLE setup</a><a href="#rust">04 · Rust &amp; Linux</a><a href="#memory">05 · Memory</a><a href="#ai">06 · AI &amp; upkeep</a>
+</nav>
+<section id="signal"><div class="pair">
+<figure><figcaption>01 / The daily report · follow 1 to 8</figcaption><svg role="img" aria-labelledby="tflow dflow" viewBox="0 0 420 346"><title id="tflow">From motion to mail</title><desc id="dflow">Follow the numbered path down the left and up the right. The computer receives radio events and stores its decisions locally before sending the report.</desc><defs><marker id="flowa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#126b63"/></marker><marker id="flowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#98611a"/></marker></defs><path d="M102 66v30" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#flowa)"/><path d="M102 156v30" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#flowa)"/><path d="M102 246v30" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#flowa)"/><path d="M197 308h24" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#flowa)"/><path d="M318 280v-30" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#flowa)"/><path d="M318 190v-30" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#flowa)"/><path d="M318 100v-30" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#flowa)"/><rect x="7.0" y="10" width="190" height="56" rx="8" fill="#e9f2fc" stroke="#85aacf" /><text x="102" y="34" fill="#153e68" text-anchor="middle" font-size="15" font-weight="750">1   PIR detector</text><text x="102" y="53" fill="#153e68" text-anchor="middle" font-size="13">Motion event</text><rect x="7.0" y="100" width="190" height="56" rx="8" fill="#e9f2fc" stroke="#85aacf" /><text x="102" y="124" fill="#153e68" text-anchor="middle" font-size="15" font-weight="750">2   CC2652P</text><text x="102" y="143" fill="#153e68" text-anchor="middle" font-size="13">Zigbee to USB</text><rect x="7.0" y="190" width="190" height="56" rx="8" fill="#e0f2ee" stroke="#78b3aa" /><text x="102" y="214" fill="#114d49" text-anchor="middle" font-size="15" font-weight="750">3   Zigbee2MQTT</text><text x="102" y="233" fill="#114d49" text-anchor="middle" font-size="13">Decode the message</text><rect x="7.0" y="280" width="190" height="56" rx="8" fill="#e0f2ee" stroke="#78b3aa" /><text x="102" y="304" fill="#114d49" text-anchor="middle" font-size="15" font-weight="750">4   Mosquitto</text><text x="102" y="323" fill="#114d49" text-anchor="middle" font-size="13">Route by topic</text><rect x="223.0" y="280" width="190" height="56" rx="8" fill="#163a48" stroke="#163a48" /><text x="318" y="304" fill="#fff" text-anchor="middle" font-size="15" font-weight="750">5   Rust collector</text><text x="318" y="323" fill="#fff" text-anchor="middle" font-size="13">Qualify the episode</text><rect x="223.0" y="190" width="190" height="56" rx="8" fill="#163a48" stroke="#163a48" /><text x="318" y="214" fill="#fff" text-anchor="middle" font-size="15" font-weight="750">6   SQLite</text><text x="318" y="233" fill="#fff" text-anchor="middle" font-size="13">Keep local history</text><rect x="223.0" y="100" width="190" height="56" rx="8" fill="#163a48" stroke="#163a48" /><text x="318" y="124" fill="#fff" text-anchor="middle" font-size="15" font-weight="750">7   Rust reporter</text><text x="318" y="143" fill="#fff" text-anchor="middle" font-size="13">Render HTML</text><rect x="223.0" y="10" width="190" height="56" rx="8" fill="#e9f2fc" stroke="#85aacf" /><text x="318" y="34" fill="#153e68" text-anchor="middle" font-size="15" font-weight="750">8   SMTP email</text><text x="318" y="53" fill="#153e68" text-anchor="middle" font-size="13">Deliver the report</text></svg>
+<p class="caption">Blue marks the radio hardware and email endpoint. The Pi runs steps 3–7 locally. An internet connection is needed to deliver mail through the configured external server.</p></figure>
+<div class="card"><div class="label">Capture → Analyze → Publish</div>
+<h2>What would zero mean?</h2>
+<p>The kitchen sensor reports motion. The Pi groups notifications into episodes, checks how much of the day it observed and prepares a daily email. A person can trigger the sensor several times. A count of episodes cannot identify who walked past.</p>
+<div id="experiment" hidden><h3>Try a different observation</h3><p class="caption">Illustrative cases only. These controls never contact the Pi.</p>
+<div class="choices"><button type="button" aria-pressed="true">Motion</button><button type="button" aria-pressed="false">Quiet room</button><button type="button" aria-pressed="false">Receiver offline</button></div>
+<output aria-live="polite">The receiver is reporting. Two nearby notifications may describe one walk-by. Check the episode rule before counting them twice.</output></div>
+<noscript><p>Compare a quiet room with an unplugged receiver. Both can produce zero events. Check the last confirmed message before interpreting silence.</p></noscript>
+<p class="caption">IAS offers a passive check-in. A green report cannot establish identity, health or safety.</p></div></div>
+<div class="card full"><h3>Where does a measurement become a judgment?</h3>
+<table><thead><tr><th>Stage</th><th>Example</th><th>Question to ask</th></tr></thead><tbody>
+<tr><td>Observation</td><td>The sensor reports motion.</td><td>When did the receiver last hear it?</td></tr>
+<tr><td>Interpretation</td><td>Rust qualifies a walk-by.</td><td>Did repeated messages describe the same episode?</td></tr>
+<tr><td>Aggregation</td><td>SQLite records support an hourly count.</td><td>How much of that hour was monitored?</td></tr>
+<tr><td>Assessment</td><td>The report compares activity with earlier days.</td><td>Are there enough comparable days with adequate coverage?</td></tr>
+</tbody></table>
+<p class="caption">The rolling 24-hour chart and the count since midnight cover different intervals. The daily check-in also distinguishes first and latest activity, sensor health and developing 7- and 30-day comparisons.</p></div>
+</section>
+<section id="mqtt"><div class="pair"><figure><figcaption>02 / The message broker</figcaption><svg role="img" aria-labelledby="tbus dbus" viewBox="0 0 420 326"><title id="tbus">One MQTT broker, several possible instruments</title><desc id="dbus">The installed route runs from Zigbee2MQTT through Mosquitto to Rust. Dashed branches show possible new sources and subscribers.</desc><defs><marker id="busa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#126b63"/></marker><marker id="busb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#98611a"/></marker></defs><path d="M72 68V99H144V133" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#busa)"/><path d="M215 68V133" fill="none" stroke-width="2.5" stroke="#98611a" stroke-dasharray="5 4" marker-end="url(#busb)"/><path d="M352 68V99H276V133" fill="none" stroke-width="2.5" stroke="#98611a" stroke-dasharray="5 4" marker-end="url(#busb)"/><path d="M144 191V222H72V255" fill="none" stroke-width="2.5" stroke="#126b63" marker-end="url(#busa)"/><path d="M215 191V255" fill="none" stroke-width="2.5" stroke="#98611a" stroke-dasharray="5 4" marker-end="url(#busb)"/><path d="M276 191V222H352V255" fill="none" stroke-width="2.5" stroke="#98611a" stroke-dasharray="5 4" marker-end="url(#busb)"/><rect x="4.0" y="12" width="136" height="56" rx="8" fill="#e0f2ee" stroke="#78b3aa" /><text x="72" y="36" fill="#114d49" text-anchor="middle" font-size="15" font-weight="750">Zigbee2MQTT</text><text x="72" y="55" fill="#114d49" text-anchor="middle" font-size="13">Sensor events</text><rect x="151.0" y="12" width="128" height="56" rx="8" fill="#fff5df" stroke="#af7732" stroke-dasharray="5 3"/><text x="215" y="36" fill="#78490c" text-anchor="middle" font-size="15" font-weight="750">PineTime</text><text x="215" y="55" fill="#78490c" text-anchor="middle" font-size="13">Proposed BLE</text><rect x="290.0" y="12" width="124" height="56" rx="8" fill="#fff5df" stroke="#af7732" stroke-dasharray="5 3"/><text x="352" y="36" fill="#78490c" text-anchor="middle" font-size="15" font-weight="750">Ring bridge</text><text x="352" y="55" fill="#78490c" text-anchor="middle" font-size="13">Prototype</text><rect x="87.0" y="135" width="246" height="56" rx="8" fill="#163a48" stroke="#163a48" /><text x="210" y="159" fill="#fff" text-anchor="middle" font-size="15" font-weight="750">Mosquitto</text><text x="210" y="178" fill="#fff" text-anchor="middle" font-size="13">MQTT broker on the Pi</text><rect x="4.0" y="257" width="136" height="56" rx="8" fill="#e0f2ee" stroke="#78b3aa" /><text x="72" y="281" fill="#114d49" text-anchor="middle" font-size="15" font-weight="750">IAS monitor</text><text x="72" y="300" fill="#114d49" text-anchor="middle" font-size="13">Rust subscriber</text><rect x="151.0" y="257" width="128" height="56" rx="8" fill="#fff5df" stroke="#af7732" stroke-dasharray="5 3"/><text x="215" y="281" fill="#78490c" text-anchor="middle" font-size="15" font-weight="750">Dashboard</text><text x="215" y="300" fill="#78490c" text-anchor="middle" font-size="13">Proposed</text><rect x="290.0" y="257" width="124" height="56" rx="8" fill="#fff5df" stroke="#af7732" stroke-dasharray="5 3"/><text x="352" y="281" fill="#78490c" text-anchor="middle" font-size="15" font-weight="750">Analysis</text><text x="352" y="300" fill="#78490c" text-anchor="middle" font-size="13">Proposed</text></svg>
+<p class="caption">Solid lines trace the kitchen installation. Dashed amber lines show possible integrations. The PineTime lab and Ring bridge are separate projects.</p></figure>
+<div class="card"><div class="label">Software-Defined Laboratory</div><h2>How could we add another instrument?</h2>
+<p>The TI CC2652P USB coordinator receives Zigbee radio traffic. Zigbee2MQTT, running under Node.js, translates device-specific messages and supports pairing, interviews, device setup and removal.</p>
+<p>Here is an illustrative message from a passive infrared (PIR) detector.</p>
+<pre>{"occupancy": true, "battery": 100,
+ "linkquality": 174}</pre>
+<p>Battery is reported as a percentage. Link quality is a radio indicator. Neither tells us how many people are in the kitchen.</p></div></div>
+<div class="card full"><h3>One publisher, several listeners</h3>
+<p>Zigbee2MQTT publishes a message under a named MQTT topic. Eclipse Mosquitto forwards it to interested subscribers. The Rust collector can listen while a separate diagnostic tool watches the same stream. The collector can keep running when the diagnostic tool leaves.</p>
+<p>A new instrument needs a topic, documented units, timestamps and rules for missing data. A future observer could compare household activity, walking frequency and heart rate, then study how exercise timing relates to sleep continuity. Those comparisons would need evidence of data quality and consent.</p>
+<aside><strong>Try the reasoning.</strong> A sensor reports a battery level every hour but sends no motion. Which part of the chain have you verified? Move through its field of view at a known time. Look for a new sensor message and a corresponding recorded episode.</aside>
+<p class="caption"><a href="https://www.zigbee2mqtt.io/guide/usage/mqtt_topics_and_messages.html">Zigbee2MQTT topics and messages</a> · <a href="https://mosquitto.org/">Eclipse Mosquitto</a> · <a href="../#beyond-step-count">Beyond Step Count</a></p></div></section>
+<section id="ble"><div class="pair"><figure><figcaption>03 / Bluetooth Low Energy setup</figcaption><svg role="img" aria-labelledby="tble dble" viewBox="0 0 420 452"><title id="tble">Local setup and remote maintenance</title><desc id="dble">The encrypted tablet channel uses BlueZ and D-Bus. A separate SSH path supports the operator from Windows.</desc><defs><marker id="blea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#126b63"/></marker><marker id="bleb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#98611a"/></marker></defs><path d="M210 68v32" fill="none" stroke-width="2.5" stroke="#126b63" marker-start="url(#blea)" marker-end="url(#blea)"/><path d="M210 162v32" fill="none" stroke-width="2.5" stroke="#126b63" marker-start="url(#blea)" marker-end="url(#blea)"/><path d="M210 256v32" fill="none" stroke-width="2.5" stroke="#126b63" marker-start="url(#blea)" marker-end="url(#blea)"/><path d="M210 350v32" fill="none" stroke-width="2.5" stroke="#126b63" marker-start="url(#blea)" marker-end="url(#blea)"/><rect x="85.0" y="10" width="250" height="56" rx="8" fill="#e9f2fc" stroke="#85aacf" /><text x="210" y="34" fill="#153e68" text-anchor="middle" font-size="15" font-weight="750">Tablet · Web Bluetooth</text><text x="210" y="53" fill="#153e68" text-anchor="middle" font-size="13">Setup client and device key</text><rect x="85.0" y="104" width="250" height="56" rx="8" fill="#e0f2ee" stroke="#78b3aa" /><text x="210" y="128" fill="#114d49" text-anchor="middle" font-size="15" font-weight="750">Pi Bluetooth radio · BlueZ</text><text x="210" y="147" fill="#114d49" text-anchor="middle" font-size="13">Nordic UART Service</text><rect x="85.0" y="198" width="250" height="56" rx="8" fill="#e0f2ee" stroke="#78b3aa" /><text x="210" y="222" fill="#114d49" text-anchor="middle" font-size="15" font-weight="750">Linux D-Bus</text><text x="210" y="241" fill="#114d49" text-anchor="middle" font-size="13">Bluetooth application interface</text><rect x="85.0" y="292" width="250" height="56" rx="8" fill="#163a48" stroke="#163a48" /><text x="210" y="316" fill="#fff" text-anchor="middle" font-size="15" font-weight="750">Rust FirstBoot</text><text x="210" y="335" fill="#fff" text-anchor="middle" font-size="13">ENC1 requests and replies</text><rect x="85.0" y="386" width="250" height="56" rx="8" fill="#e0f2ee" stroke="#78b3aa" /><text x="210" y="410" fill="#114d49" text-anchor="middle" font-size="15" font-weight="750">IAS configuration</text><text x="210" y="429" fill="#114d49" text-anchor="middle" font-size="13">Settings and service checks</text></svg>
+<p class="caption">The tablet exchanges authenticated ENC1 messages with the Pi through the Nordic UART Service. The setup client needs the correct device key.</p></figure>
+<div class="card"><div class="label">Two different radios</div><h2>Can the tablet enroll a Zigbee sensor?</h2>
+<p>The archived FirstBoot v0.1.1 client can ask whether the Zigbee2MQTT service is active. Its BLE command list has no operation to open joining, inventory sensors or remove one. A running service alone cannot confirm that a detector is reporting.</p>
+<p>BlueZ manages Bluetooth on Linux. D-Bus carries requests between the Bluetooth software and the Rust application. Rust processes encrypted JSON commands and returns a response.</p>
+<h3>What the setup client can do</h3>
+<ul><li>Read status, software version and connectivity checks.</li><li>Scan for Wi-Fi networks, review connection status and supply network settings.</li><li>Set the site, add a recipient, configure a management server and select a report hour.</li></ul>
+<p class="caption">The archived prototype blocks activation. This inventory describes the archived client. The installed Pi has additional reporting functions.</p></div></div>
+<div class="card full"><h3>Pairing today</h3><p>Use the intended coordinator’s Zigbee2MQTT interface. Open joining briefly, place the sensor in pairing mode and watch for a successful device interview. Close joining promptly. Trigger a known event and verify it reaches IAS. When two coordinators are nearby, confirm which computer received the message.</p>
+<p><strong>Proposed BLE controls</strong> include timed enrollment, device inventory, identification, renaming, confirmed removal, signal and battery checks, a sensor acceptance test and a labeled test email. These remain engineering goals.</p>
+<p class="caption"><a href="https://www.zigbee2mqtt.io/guide/usage/pairing_devices.html">Zigbee2MQTT pairing guide</a> · <a href="../../essays/design-for-neglect/#test">The fifteen-minute acceptance test</a></p></div></section>
+<section id="rust"><div class="pair"><div class="card">
+<div class="label">Operating the appliance</div><h2>One executable, several jobs</h2>
+<p>The 1 GB Pi runs headless 64-bit Debian-based Linux. It needs no local desktop, keyboard or browser. Linux manages memory and devices. The systemd service manager starts and supervises configured services, including two roles for the same Rust executable.</p>
+<h3>IAS services</h3>
+<p><code>ias-firstboot.service</code> runs <code>--daemon</code> for local BLE administration. <code>ias-monitor.service</code> runs <code>--collector</code> for continuous observations from Zigbee2MQTT through Mosquitto.</p>
+<p>SQLite embeds the database in the application, so the Pi can store timestamped history without operating another database server. The reporting mode reads that history and generates an HTML email styled with CSS.</p>
+<aside><strong>Separate administration path</strong><br>Windows PowerShell → SSH or SCP → Pi Linux shell → service checks, file transfers and maintenance. The tablet uses the separate <a href="#ble">BLE setup channel</a>.</aside>
+</div><div class="card"><div class="label">Installed command reference</div><h2>Inside ias-firstbootd</h2>
+<p><code>/usr/local/sbin/ias-firstbootd</code></p>
+<table><thead><tr><th>Option</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>--console</code></td><td>Interactive configuration and diagnostics</td></tr>
+<tr><td><code>--daemon</code></td><td>Serve the encrypted BLE interface</td></tr>
+<tr><td><code>--collector</code></td><td>Record sensor observations</td></tr>
+<tr><td><code>--activity-preview</code></td><td>Display rolling 24-hour activity bins</td></tr>
+<tr><td><code>--report-preview</code></td><td>Write HTML without sending mail</td></tr>
+<tr><td><code>--report-test</code></td><td>Send labeled mail outside the daily ledger</td></tr>
+<tr><td><code>--report</code></td><td>Generate and send the scheduled report</td></tr>
+<tr><td><code>--version</code></td><td>Identify the build</td></tr>
+</tbody></table><aside class="amber">Use preview for a private layout check. Test mode can email every configured recipient.</aside></div></div>
+<details><summary>Archived local console vocabulary</summary>
+<p>Read-only checks include <code>show status</code>, <code>show version</code>, <code>show wifi</code>, <code>wifi scan</code>, <code>show connect</code>, <code>show zigbee</code> and <code>check</code>.</p>
+<p>Configuration commands include <code>wifi connect</code>, <code>set site</code>, <code>add recipient</code>, <code>set server</code> and <code>set report-hour</code>. The BLE client packages equivalent requests in encrypted frames. A plain-text Bluetooth terminal cannot issue those commands directly.</p></details></section>
+<section id="memory"><div class="pair"><div class="card"><div class="label">1 GB · Planning estimates only</div><h2>How much memory is enough?</h2>
+<table><thead><tr><th>Component</th><th>Estimated MB</th></tr></thead><tbody>
+<tr><td>Headless Linux and core services</td><td>150–250</td></tr>
+<tr><td>Node.js and Zigbee2MQTT</td><td>100–250</td></tr>
+<tr><td>Mosquitto</td><td>5–20</td></tr>
+<tr><td>Rust collector</td><td>5–30</td></tr>
+<tr><td>Rust BLE service</td><td>5–30</td></tr>
+<tr><td>Bluetooth and networking</td><td>20–50</td></tr>
+<tr><td>Other utilities</td><td>20–50</td></tr>
+<tr><td>Illustrative sum</td><td><strong>305–680</strong></td></tr></tbody></table>
+<p class="caption">These are working estimates from the design discussion. Shared pages, filesystem cache and simultaneous peaks complicate addition. The sum cannot establish available memory or predict a successful build.</p></div>
+<div class="card"><div class="label">A repeatable bench investigation</div><h2>Running versus rebuilding</h2>
+<p>Operating IAS and compiling Rust place different demands on the same machine. During the December 27 update the installer limited Cargo to one job at a time. The build finished on the 1 GB Pi. We did not record peak RAM, swap use or uninterrupted event coverage.</p>
+<pre>cargo build --release --locked -j 1 --bin ias-firstbootd</pre>
+<p class="caption">The essential build flags are shown here. The installer also used a separate staging directory. This example alone does not install an update.</p>
+<h3>Measure on a spare bench system</h3>
+<pre>free -h
+swapon --show
+ps -eo comm,rss,pcpu --sort=-rss | head -15
+vmstat 2 15</pre>
+<p>Run the read-only checks at idle and again during a staged build. Compare available memory, resident sizes and swap traffic. Record build time and verify that known synthetic events arrive in order. A short sample can miss peaks.</p></div></div>
+<details><summary>Check the operating system and service inventory</summary><p>Run in a Linux shell on your own Pi. Keep the output private until reviewed.</p><pre>cat /etc/os-release
+systemctl is-active ias-firstboot ias-monitor zigbee2mqtt mosquitto bluetooth
+systemctl list-timers --all --no-pager
+df -h /
+uptime</pre></details></section>
+<section id="ai"><div class="pair"><div class="card"><div class="label">Field note · December 27, 2026</div><h2>All I wanted was a signature.</h2>
+<p>Two computers could have sent a kitchen report. Randall Young wanted the email to identify its sender. Adding the hostname and local address to “Equipment health” took three attempts to build the Rust program.</p>
+<ol class="steps"><li><strong>Compiler.</strong> The system selected Rust 1.85.1. The locked uuid dependency required at least 1.89. ChatGPT interpreted the error and suggested selecting 1.89.0 for the build.</li>
+<li><strong>Native libraries.</strong> The second attempt stopped at D-Bus. The same executable also handles Bluetooth. Installing <code>libdbus-1-dev</code> and <code>pkg-config</code> allowed the build to proceed.</li>
+<li><strong>Proof in the inbox.</strong> The third build finished. One identity test passed, with 17 other tests filtered out. The installer backed up the previous source file and executable, installed the candidate and checked both services. Young sent a labeled test and read the new fields in the delivered email.</li></ol>
+<p><a href="../../essays/design-for-neglect/#signature">Read the first-person account in Design for Neglect</a></p></div>
+<div class="card"><div class="label">Human and AI contributions</div><h2>Where did the intelligence run?</h2>
+<p>Young chose the question, operated the Pi over SSH from Windows, supplied the diagnostic output and judged the result. ChatGPT wrote the staged installer, interpreted each failure and suggested corrective commands. The AI had no direct connection to the private Pi.</p>
+<aside><strong>The Pi ran the instrument.</strong> The AI assistance happened elsewhere. The compiled program can continue to collect observations without a language model running on the Pi or a model call for every event.</aside>
+<h3>Why that matters for cost</h3>
+<p>One maintainer drew on embedded systems, Linux administration, Rust, databases, wireless protocols, web design, MQTT integration, release engineering and recovery. The conversation helped bring those skills to a specific problem as it arose. The operator still had to test the outcome.</p>
+<p>The successful email established the sender’s identity. The separate door-sensor problem still required an observation at the door.</p></div></div>
+<div class="card full"><h2>What must survive the next year?</h2>
+<p>GnuPG encrypted an application recovery archive. Young kept a Windows copy and verified a private GitHub upload by downloading it and comparing checksums. Archive completeness and reconstruction on a replacement Pi still need a restore drill. The public exhibit contains no private backup, sensor records or credentials.</p>
+<ol><li><strong>Reproducible build.</strong> Preserve the compiler, locked crates, native dependencies and exact steps. Rebuild from a clean workspace.</li>
+<li><strong>One-command maintenance.</strong> Stage, verify and install a candidate. Induce a fault on a disposable system and prove automatic rollback.</li>
+<li><strong>External HTML templates.</strong> Move the signature without rebuilding Rust. Preserve status decisions, warnings and a safe fallback.</li>
+<li><strong>Local diagnostics.</strong> Combine memory, storage and service health in a proposed dashboard.</li>
+<li><strong>PineTime research.</strong> Test whether comparable activity requires greater physiological effort over time.</li></ol>
+<p>The <a href="../#stewardship-trial">IAS stewardship trial</a> tracks the first three requirements. The dashboard and <a href="../#beyond-step-count">physiological monitoring</a> are future directions.</p></div></section>
+<footer><p>Project ATLAS · Randall S. Young, Ed.S. · December 27, 2026<br>Based on the operator’s installation notes, the deployed command listing, the archived FirstBoot client and the delivered test email. ChatGPT prepared this walkthrough and its diagrams. Examples are illustrative.</p>
+<a href="../">IAS laboratory</a><a href="../../essays/design-for-neglect/">Design for Neglect</a><a href="../../purpose/">AI disclosure</a></footer></main>
+<script>
+(()=>{
+const panels=[...document.querySelectorAll('main > section')], links=[...document.querySelectorAll('.pages a')];
+function displayPanel(){
+ const current=panels.find(p=>'#'+p.id===location.hash)||panels[0];
+ panels.forEach(p=>p.hidden=p!==current);
+ links.forEach(a=>{if(a.hash==='#'+current.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(location.hash==='#'+current.id)requestAnimationFrame(()=>document.querySelector('.pages').scrollIntoView({block:'start'}));
+}
+displayPanel();window.addEventListener('hashchange',displayPanel);window.addEventListener('load',displayPanel);
+const cases=[document.querySelector('output').textContent,'The sensor recently checked in. No motion was reported in this interval. A quiet room is plausible. Check coverage before comparing days.','No fresh sensor messages reach the Pi. Mark coverage as unknown and show the last verified observation. A zero count cannot establish that the room was quiet.'];
+document.querySelector('#experiment').hidden=false;
+const buttons=[...document.querySelectorAll('.choices button')];
+buttons.forEach((button,i)=>button.onclick=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelector('output').textContent=cases[i]});
+let closed=[];
+window.addEventListener('beforeprint',()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
+})();
+</script></body></html>
