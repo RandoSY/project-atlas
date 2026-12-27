@@ -1,0 +1,24 @@
+<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Teacher guide · The Rocket That Gets Faster</title><link rel='stylesheet' href='style.css'><nav><a href='../'>PROJECT ATLAS</a><a href='./'>Simulator</a><a href='learner.html'>Learner guide</a><a href='teacher.html'>Teacher guide</a><button onclick='window.print()'>Print / Save PDF</button></nav><main class='guide'><header><b>TEACHER GUIDE · FLIGHT LAB</b><h1>The Rocket That Gets Faster</h1></header><article>
+<h2>One engine setting, six explanations</h2>
+<p><b>Grades 8–12 · 45–55 minutes · pairs</b> with a browser, paper and optional spreadsheet. Learners should be able to read a graph and divide. The aim is to explain changing acceleration, distinguish speed from dynamic pressure and defend a useful time step.</p>
+<p><b>Opening, 5 minutes.</b> Show the <a href="https://www.spacex.com/launches/starship-flight-16/">Flight 16 account</a>. Ask why a tower needs both position and velocity. Separate that control problem from today's prediction problem. Draw a tank getting lighter and ask for speed sketches before displaying any curves.</p>
+<p><b>Investigation, 20 minutes.</b> Assign one partner to predict and one to operate. Swap after stage 3. Use the <a href="learner.html">museum brief</a>. Keep thrust, area and step fixed across rows. If time is short, compare 1 and 2, then 4 and 5. Ask students to read values aloud because chart scales change.</p>
+<p><b>Discussion, 10 minutes.</b> Ask which graph gives the slope of the speed graph. At Max Q ask whether speed has stopped increasing. A peak in pressure does not imply a peak in speed. Ask why the shape of drag matches pressure in this model.</p>
+<p><b>Decision, 10–20 minutes.</b> Have teams choose their tolerance before reading the convergence table. Exchange display proposals for reproduction. Ask whether the omitted physics could matter more than another decimal place.</p>
+<h2>Reference runs</h2>
+<p>20,000 N thrust, 0.25 m² area and 0.01 s forward Euler steps. Values are simulated at 80 s, immediately before cutoff.</p>
+<table><tr><th>Stage</th><th>Speed (m/s)</th><th>Height (m)</th><th>Key observation</th></tr>
+<tr><td>1</td><td>1,600.00</td><td>63,992</td><td>800 m/s gained in each half</td></tr>
+<tr><td>2</td><td>3,218.48</td><td>95,598</td><td>20 → 40 → 100 m/s² at 0, 50, 80 s</td></tr>
+<tr><td>3</td><td>2,433.68</td><td>64,210</td><td>784.8 m/s lost to gravity</td></tr>
+<tr><td>4</td><td>481.14</td><td>26,021</td><td>17,724 N drag at cutoff</td></tr>
+<tr><td>5</td><td>1,883.83</td><td>47,552</td><td>46.29 kPa at 42.65 s → 8.08 kPa at cutoff</td></tr>
+<tr><td>6</td><td>1,886.92</td><td>47,604</td><td>Local gravity falls to 9.665 m/s²</td></tr></table>
+<h2>Two checks independent of the simulator</h2>
+<p>Stage 1 gives an exact height of ½ × 20 × 80² = 64,000 m. Euler uses the speed at the beginning of each interval. The missing triangles under the speed graph total 8 m. Draw one triangle, then multiply its area by 8,000.</p>
+<p>Stage 2 treats the rocket as an open system. Exhaust momentum is already in thrust. Effective exhaust speed is 20,000 / 10 = 2,000 m/s. Integrating T/(1,000 − 10t) gives Δv = 2,000 ln(1,000/200) ≈ 3,218.88 m/s. The numerical result is about 0.40 m/s low. See the <a href="../cutebot-scientific-lab/#calculus">integration lab</a>.</p>
+<p>Stage 6 gaps relative to 0.001 s are about 1,789, 182 and 17 m for steps of 1, 0.1 and 0.01 s. Choose 0.01 s for 25 m or 0.1 s for 200 m. The benchmark is approximate. A smaller step cannot repair a poor air model.</p>
+<h2>Transfer and assessment</h2>
+<p>At constant speed the descending vehicles would be 18 m and 0 m above the target after one second. The second is still moving at 20 m/s. Ask what lateral position and braking ability would add. A controller must use measurements to change commands. Our ascent engine receives no feedback.</p>
+<p>Award one point each for a prediction, a controlled comparison with units, a density versus speed explanation, and a justified tolerance with a limitation. For extension, compare three areas at fixed step. Ask what evidence would justify assigning each area a probability before using <a href="../uncertainty/#P7">Monte Carlo sampling</a>.</p>
+</article><footer><a class="button" href="./">Open simulator →</a></footer></main></html>
