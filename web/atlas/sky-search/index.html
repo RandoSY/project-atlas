@@ -2,9 +2,19 @@
 <title>Can Noise Discover a Planet? | Project ATLAS</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#102f43;font:17px/1.5 system-ui}main{max-width:870px;margin:auto;padding:16px}a{color:#055a87}header,section,details{padding:clamp(14px,3vw,24px);background:white;margin:14px 0;border-radius:14px}header{background:#102944;color:white}header b{color:#8ce7db;letter-spacing:2px;font-size:13px}h1{font:700 clamp(29px,5vw,43px) Georgia;margin:6px 0}h2{font-size:21px;margin:0}p{margin:10px 0}button,select{font:bold 16px system-ui;background:#086397;color:white;border:0;border-radius:8px;padding:12px;margin:4px 0;box-shadow:0 3px #0b3955}select{background:#e5f4ff;color:#123853}button:disabled{opacity:.56}canvas{width:100%;display:block;border-radius:8px;margin-top:16px;image-rendering:pixelated}summary{cursor:pointer;font-weight:bold}small{display:block;color:#435b6d;margin:6px 0}output{display:block;border-left:5px solid #078477;padding:8px 12px;margin:12px 0;background:#f0f8f7;font-variant-numeric:tabular-nums}label{display:inline-block;margin-right:12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #ccdce5;padding:6px}footer{font-size:14px} @media print{button{display:none}section,details{break-inside:avoid}}
+
+#albedo-lab{scroll-margin-top:12px}
+#sizebox{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:20px}
+#sizebox svg{width:100%;max-width:310px;justify-self:center;background:#102944;border-radius:12px}
+#sizebox label{display:block;margin:0;font-weight:bold}
+#reflect{width:100%;margin:0;height:40px;accent-color:#087569;cursor:pointer}
+#sizebox button{min-width:54px;cursor:pointer}
+#sizebox strong{font-size:26px}
+#albedo-lab details{background:#eff4f6;padding:12px;margin-bottom:0}
+@media(max-width:600px){#sizebox{grid-template-columns:1fr;gap:10px}#sizebox svg{max-width:235px}#sizebox button{min-width:0;padding:11px}}
 </style></head><body><main>
 <a href="../">Project ATLAS</a> · <a href="../signal-lab/">The Anatomy of a Signal</a>
-<header><b>SKY SEARCH &nbsp; / &nbsp; 15 MINUTES</b><h1>Can Noise Discover a Planet?</h1>Two patches of sky. One contains a faint moving object. A computer finds a promising track in both. Which would you trust?</header>
+<header><b>SKY SEARCH &nbsp; / &nbsp; 15 MINUTES</b><h1>Can Noise Discover a Planet?</h1>Two patches of sky. One contains a faint moving object. A computer finds a promising track in both. Which would you trust?<p><a style="color:#8ce7db" href="#albedo-lab">5-minute extension · How big is it?</a></p></header>
 <section><h2>1 · Predict before you look</h2><p>Each row is a new exposure of the same narrow strip of sky. Brighter squares mean stronger readings. Imagine sliding each successive row one pixel left. What would happen to a dot moving one pixel right per exposure?</p>
 <label>Field <select id="field"><option>A</option><option>B</option></select></label>
 <label>Search <select id="paths"><option value="wide">144 tracks</option><option value="fixed">48 stationary</option></select></label>
@@ -19,7 +29,32 @@
 <p>Write a two-sentence observing request. Which field deserves telescope time? Cite both scores and explain why searching more paths can mislead you.</p></section>
 <section><h2>3 · Back to the telescope</h2><p>In December 2026 Nolan Koblischke described how Claude wrote search software and tried up to 25,000 paths per patch in archival TESS images. His team checked a prediction against a Subaru image withheld from the orbit calculation. An MIT-led team independently found the same dwarf planet candidate.</p><p>Our synthetic strips simplify the search. Real stars leave residuals, trajectories curve, and a repeat detection alone cannot establish a body's size or classification.</p>
 <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Read the researcher's account</a> · <a href="../uncertainty/#P7">Explore Monte Carlo simulation</a> · <a href="../signal-lab/">Compare averaging in the signal lab</a></section>
-<details><summary>Teacher guide · Results and discussion</summary><p>Pairs need a browser and paper. Allow five minutes for predictions and searches, five for testing and five for a claim. Have one partner argue for each field before revealing the second half.</p><p>In the wide search A starts at 61, moves +1 and drops from 0.534 to 0.037. B starts at 46, moves +1 and holds at 0.774 then 0.767. B contains the planted signal. Seed 757 deliberately illustrates a convincing false alarm. Use the separate 200 trials for frequency estimates.</p><p>Expect 9, 19 and 0 fields respectively. Zero repeats in 200 trials does not rule out future repeats. Paths share pixels, so do not assume independent trials within a field. Ask why choosing a fresh winning path on the second half would change the question.</p><p>Credit a correct comparison, two measured scores and an explanation of why fresh evidence matters. Extension: use the stationary search in B. Explain what averaging does when the target moves.</p></details>
+<section id="albedo-lab">
+<h2>4 · How big is TESS TNO-2?</h2>
+<p>Imagine two worlds at the same distance. One is dark and the other is icy and bright. Both send the same amount of light to our telescope. <b>Which one has to be bigger?</b></p>
+<p>Try changing the candidate’s assumed <b>albedo</b>, a measure of how bright its surface looks in reflected sunlight. Keep the observed brightness and distance fixed. Predict what will happen as you move from 11% to 8%.</p>
+<div id="sizebox">
+<svg viewBox="0 0 300 262" role="img" aria-label="Model disk compared with a fixed dashed circle 700 kilometers across">
+<circle id="world" cx="150" cy="117" r="65" fill="#748798"/>
+<circle cx="150" cy="117" r="65" stroke="#ffda82" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="150" y="247" fill="#ffda82" font-size="15" text-anchor="middle">Dashed circle · 700 km</text>
+</svg>
+<div>
+<label for="reflect">Assumed albedo &nbsp; <span id="pct">11%</span></label>
+<input id="reflect" type="range" min="4" max="80" value="11" step="1" aria-valuetext="11 percent">
+<div style="display:flex;justify-content:space-between;margin-top:-8px"><small>4% · Darker</small><small>Brighter · 80%</small></div>
+<button data-albedo="8">8%</button> <button data-albedo="11">11%</button> <button data-albedo="22">22%</button> <button data-albedo="44">44%</button>
+<output id="diameter" for="reflect" aria-live="polite">Estimated diameter<br><strong>700 km</strong> · 435 mi</output>
+<small>Disk diameter is to scale. Shading illustrates surface brightness. The slider explores possibilities beyond the published estimates.</small>
+</div></div>
+<p><b>Challenge</b> · Start at 11%. Can you cut the diameter in half? Record the albedo you needed. Explain why the telescope could see the same amount of light from both worlds.</p>
+<details><summary>Why does the disk change size?</summary>
+<p>Double the diameter and the visible disk covers four times the area. To keep the same total light, each patch must then look one quarter as bright.</p>
+<p>For a fixed absolute magnitude, albedo × diameter² stays constant. Starting with the researcher’s approximate 700 km at 11%, use <b>D = 700 × √(11 / p) km</b>, where p is the slider number in percent.</p>
+<p>The <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">discovery account, note 9</a> also quotes an MIT estimate of 910 km at 8%. Our model gives about 821 km at 8%. Changing albedo alone cannot reproduce both reported values. The slider uses one reference estimate throughout. It does not measure the candidate from the simulated sky strips.</p>
+<a href="https://cneos.jpl.nasa.gov/tools/ast_size_est.html">Explore the NASA/JPL size estimator</a></details>
+</section>
+<details><summary>Teacher guide · Results and discussion</summary><p>Allow five extra minutes for the extension. At 22% students get about 495 km. At 44% they get 350 km. Four times the albedo offsets one quarter of the disk area. Ask which quantity they observed and which they assumed.</p><p>Pairs need a browser and paper. Allow five minutes for predictions and searches, five for testing and five for a claim. Have one partner argue for each field before revealing the second half.</p><p>In the wide search A starts at 61, moves +1 and drops from 0.534 to 0.037. B starts at 46, moves +1 and holds at 0.774 then 0.767. B contains the planted signal. Seed 757 deliberately illustrates a convincing false alarm. Use the separate 200 trials for frequency estimates.</p><p>Expect 9, 19 and 0 fields respectively. Zero repeats in 200 trials does not rule out future repeats. Paths share pixels, so do not assume independent trials within a field. Ask why choosing a fresh winning path on the second half would change the question.</p><p>Credit a correct comparison, two measured scores and an explanation of why fresh evidence matters. Extension: use the stationary search in B. Explain what averaging does when the target moves.</p></details>
 <footer>Project ATLAS · December 27, 2026 · AI-selected and developed inquiry using synthetic data. No telescope images or live AI service required.</footer></main>
 <script>
 (()=>{
@@ -71,5 +106,21 @@ el('trial').onclick=()=>{
  el('out').innerHTML='<table><tr><th>Rule</th><th>Fields</th><th>Rate</th></tr>'+['48 stationary','144 tracks','144 + same track passes twice'].map((rule,i)=>'<tr><td>'+rule+'</td><td>'+counts[i]+'/200</td><td>'+counts[i]/2+'%</td></tr>').join('')+'</table><small>Reproducible pseudorandom fields, seeds 1–200. Repeating the button reproduces the same sample.</small>';
 };
 reset();
+})();
+</script><script>
+(()=>{
+ const slider=document.getElementById('reflect');
+ function estimate(){
+   const p=Number(slider.value), km=700*Math.sqrt(11/p);
+   slider.setAttribute('aria-valuetext',p+' percent');
+   document.getElementById('pct').textContent=p+'%';
+   const disk=document.getElementById('world');
+   disk.setAttribute('r',65*km/700);
+   disk.setAttribute('fill','hsl(205,24%,'+(15+76*Math.sqrt(p/100))+'%)');
+   document.getElementById('diameter').innerHTML='Estimated diameter<br><strong>'+Math.round(km)+' km</strong> · '+Math.round(km/1.609344)+' mi';
+ }
+ slider.addEventListener('input',estimate);
+ document.querySelectorAll('#sizebox button').forEach(btn=>btn.onclick=()=>{slider.value=btn.dataset.albedo;estimate()});
+ estimate();
 })();
 </script></body></html>
