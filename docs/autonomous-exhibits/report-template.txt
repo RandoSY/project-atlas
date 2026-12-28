@@ -1,0 +1,44 @@
+Subject: Project ATLAS | Independent science search | [Month D, YYYY] | [Exact exhibit title] published
+
+Rando,
+
+I chose and published a [duration] investigation called [exact exhibit title]
+[direct live exhibit URL]
+
+[Credit the founder’s direction and describe what the system chose, designed and integrated.]
+
+The question that decided it
+
+[One question a learner can test.]
+
+[Discovery, evidence, verified AI contribution and uncertainty.]
+[primary source URL]
+[corroborating source URL]
+
+What I added
+
+• [Activity, purpose and location.]
+• [Experiment, learner prompts and teacher support.]
+• [Gallery name, listing, topic links and mathematical connections.]
+[directory entry URL]
+[related ATLAS URLs, one per line]
+
+What happened
+
+[Results with units, comparison, sample size and limitations. Identify simulations.]
+
+[Independent checks, live verification, deployment status and any gaps.]
+[commit URL]
+[Actions run URL]
+
+Other leads considered
+
+• [First finding, possible learner investigation, reason deferred and what would change that decision.]
+[source URL]
+
+• [Second finding, possible learner investigation, reason deferred and what would change that decision.]
+[source URL]
+
+[Shared trend if supported.]
+
+The next question I would test is [question]. That extension is still a proposal.
