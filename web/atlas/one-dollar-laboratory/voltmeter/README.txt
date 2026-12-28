@@ -8,7 +8,24 @@ Use only the board's own GND to 3V3 range. Never attach mains, 5 V or an
 external powered circuit. USB shares ground with the host.
 
 Build
-Arduino CLI 1.6.1, WCH ch32v 1.0.8-dev.4, Seeed Arduino support v1.1.
+Arduino CLI 1.6.1, WCH ch32v 1.0.8-dev.4, Seeed support kit v1.4 per included README.
+The Seeed download filename says v1.1. The archive used here has SHA-256
+94c9708362ba16703fb1de26b8f9e70b339c9aff75750f864e6b8c1f1cdf2fc4
+
+Arduino IDE 2.x on Windows 11 x64 (optional if using the prebuilt UF2)
+1. Install Python 3 and verify python --version in PowerShell.
+2. File > Preferences > Additional Boards Manager URLs. Add this line:
+https://raw.githubusercontent.com/openwch/arduino_core_ch32/dev-index/package_ch32v_dev_index.json
+3. In Boards Manager search for CH32. Install CH32 MCU EVT Boards by WCH
+   version 1.0.8-dev.4. Close the IDE.
+4. Extract the official Seeed XIAO board support kit:
+https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip
+   Follow Seeed's Windows instructions for install.ps1 in the extracted folder.
+5. Reopen Arduino IDE. Select Seeed Studio XIAO CH32X035, USB CDC Serial,
+   16K Bootloader (app at 0x4000), UF2 upload and 48 MHz. Leave reset enabled.
+   Verify the sketch. For upload, hold R during connection to get XIAO035BOOT.
+   The serial COM port is for the meter. Close Serial Monitor before connecting.
+Official illustrated instructions:
 https://wiki.seeedstudio.com/xiao-ch32x035-getting-started/
 Put Voltmeter.ino in a Voltmeter folder. With Seeed's board kit installed:
 arduino-cli compile --fqbn WCH:ch32v:XIAO_CH32X035 --output-dir out Voltmeter
