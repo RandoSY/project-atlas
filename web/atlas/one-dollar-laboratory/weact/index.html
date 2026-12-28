@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeAct USB voltmeter | The One-Dollar Laboratory · Project ATLAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#17394a;font:17px/1.55 system-ui,sans-serif}main,nav{max-width:1050px;margin:auto;padding:0 4%}nav{display:flex;gap:1.2em;flex-wrap:wrap;padding-block:16px;font-size:.9em}a{color:#006760;font-weight:650;text-underline-offset:3px}header{background:#103747;color:white;padding:34px 0}header a{color:#9fe9dc}h1,h2{font:700 clamp(2rem,5vw,3.3rem)/1.04 Georgia,serif;margin:.26em 0}h2{font-size:2rem}h3{margin:0}small{font-weight:750;letter-spacing:.11em}header small{color:#91dfce}section{border-bottom:1px solid #bbcec6;padding:28px 0}img{display:block;width:100%;border-radius:10px}figure{margin:18px 0}figcaption{font-size:.87em;margin-top:.5em}p{margin:.7em 0}li{margin:.6em 0}ol{padding-left:1.4em}.btn,button{display:inline-block;border:0;border-radius:7px;padding:.62em .95em;background:#006760;color:white;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}header .btn{background:#ffd181;color:#102e3d;margin:4px 12px 4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}aside{border-left:5px solid #c97a12;background:#fff0cd;padding:14px 18px}code{font-size:.93em;overflow-wrap:anywhere}pre{background:#102e3d;color:white;padding:12px;border-radius:6px;white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;text-align:left;border-bottom:1px solid #a1bcb5}input{width:100%;max-width:7em;font:inherit;border:1px solid #80a09c;padding:.3em}footer{padding:24px 0 55px}summary{cursor:pointer;font-weight:700}details{margin:14px 0}@media(max-width:740px){.grid{display:block}table{font-size:13px}input{min-width:0}nav{gap:.7em}}@media print{body{font:11pt/1.3 sans-serif;background:white}header{color:#143747;padding:0}nav,button,.btn{display:none}figure,table,aside{break-inside:avoid}img{max-height:2in;object-fit:contain}section{padding:10px 0}}
+</style></head><body>
+<nav><a href="../">← The One-Dollar Laboratory</a><a href="#install">USB installation</a><a href="#bench">Bench test</a><a href="#help">Recovery</a><a href="../../handbook/#weact">Handbook · p. 60</a></nav>
+<header><div style="max-width:1050px;margin:auto;padding:0 4%"><small>PROJECT ATLAS / WEACT CH32X035F8U6</small><h1>Can you trust the USB voltmeter?</h1>
+<p>Try a known zero. Sweep a dial. Then find out whether ten steady readings agree with an independent meter.</p>
+<a class="btn" href="ATLAS-WeAct-UF2-v0.1.zip" download>Download WeAct kit · v0.1</a> <a href="Voltmeter.html">Open LCD voltmeter →</a></div></header>
+<main><section><div class="grid"><div><small>01 / IDENTIFY THE BOARD</small><h2>Look for F8U6</h2>
+<p>Use a spare WeAct Core Board, a USB-C data cable and Windows 11. For the bench test add jumpers, a 10 kΩ linear potentiometer and a reference meter.</p>
+<p>With USB on the left, find <b>BOOT</b> near the right edge and <b>A0</b> and <b>A1</b> along the bottom. In the firmware these are PA0 and PA1.</p></div>
+<figure><a href="board.png"><img src="board.png" alt="WeAct board illustration with USB on the left, BOOT on right, 3V3 at top left and A0 and A1 along bottom"></a><figcaption><a href="https://github.com/WeActStudio/WeActStudio.CH32X035CoreBoard">WeAct Studio</a> · Select image to enlarge · <a href="WeAct-schematic.pdf">V1.0 schematic</a></figcaption></figure></div>
+<aside><b>Experimental build.</b> Both binaries compiled. Simulated flash and browser tests passed. Physical USB, flash, reboot and ADC behavior still need bench testing. Installation replaces the application. Save anything you need before flashing. The <a href="../#recovery">XIAO</a> uses different firmware.</aside></section>
+<section id="install"><small>02 / WINDOWS USB INSTALLATION</small><h2>Two ways to start the board</h2>
+<figure><a href="boot.svg"><img src="boot.svg" alt="Hold BOOT during connection for WCH ISP. For ATLAS035 bridge A1 to the GND beside A0 at power-up."></a><figcaption>Use the button for the first installation. Use the jumper for later instrument changes. The orange line points to the button. Only the green line represents a wire.</figcaption></figure>
+<div class="grid" style="align-items:start"><div><h3>First install · WCH USB ISP</h3><ol>
+<li>Extract the ZIP. Put <a href="https://github.com/ch32-rs/wchisp/releases">wchisp.exe for Windows</a> beside <code>loader.bin</code>. Disconnect other WCH devices and all wiring.</li>
+<li>Hold BOOT while plugging in USB. Release it. A drive is not expected yet. Open PowerShell in the extracted folder.</li>
+<li>Identify the chip.<pre>.\wchisp.exe info</pre>Stop unless you see <b>CH32X035F8U6</b> with read protection off (RDPR 0xA5). Leave option bytes alone.</li>
+<li>Run this only after checking the chip.<pre>.\wchisp.exe flash .\loader.bin</pre>Require <b>Verify OK</b>, then unplug.</li></ol></div>
+<div><h3>Install the meter · ATLAS035</h3><ol>
+<li>With power off, connect A1 to GND. Plug USB back in without pressing BOOT.</li>
+<li>Once <b>ATLAS035</b> appears, remove the jumper. Check INFO_UF2.TXT for <code>ATLAS-WeAct-X035F8-24K</code>.</li>
+<li>Copy <b>ATLAS-Voltmeter.uf2</b> to that drive. Wait for copying to finish. The drive should disappear and a serial port should appear.</li>
+<li>For later changes repeat this column. Use compatible ATLAS WeAct builds only. The XIAO UF2 and generic UF2 files have different layouts.</li></ol>
+<p><a href="README.txt">Plain-text setup guide</a> · <a href="#help">Troubleshooting</a></p></div></div></section>
+<section id="bench"><small>03 / CAPTURE</small><h2>Test zero first</h2>
+<p>Unplug USB. Leave A1 free and connect A0 directly to GND. Reconnect USB. Close other serial monitors. In desktop Chrome or Edge open the <a href="Voltmeter.html" target="_blank" rel="noopener">LCD in a new tab</a>. Choose Controls → Connect USB → WeAct USB Voltmeter.</p>
+<p>Check for <b>USB LIVE</b>, readings near zero and roughly 100 samples in ten seconds. A simulated reading cannot establish a hardware pass. Save CSV before switching sources.</p>
+<aside><b>Unplug before rewiring.</b> Remove the A0 ground jumper. Use only the board’s regulated 3V3 and GND. VBUS, VCC, 5 V, negative voltages and external powered circuits can damage this unprotected input.</aside>
+<figure><a href="pot.svg"><img src="pot.svg" alt="Connect outer potentiometer legs to top-left 3V3 and bottom GND. Connect center wiper to A0, fourth lower pin from left."></a><figcaption>Wire the middle terminal to A0. Swap the two outer leads with USB disconnected if you want the dial to turn the other way.</figcaption></figure>
+<p>Reconnect and sweep slowly from low to high. Look for a smooth increase from around 0 to near 4095. Midpoint should be near 2048. Power-cycle with A1 free and confirm that the meter returns.</p></section>
+<section><small>04 / ANALYZE AND PUBLISH</small><h2>Does a steady number mean an accurate one?</h2>
+<p>Stop at three positions away from the end stops. For each, save ten consecutive readings and enter the mean raw code below. Measure the same A0-to-GND voltage with a reference meter set to DC volts. Keep the original CSV to calculate the spread.</p>
+<table><thead><tr><th>Position</th><th>Mean code</th><th>Reference V</th><th>LCD V</th><th>Δ mV</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Estimated volts = mean code × 3.300 ÷ 4096. The difference is the estimate minus the reference, in millivolts. Empty fields remain blank.</p>
+<button id="save">Save bench CSV</button> <span id="msg" role="status"></span>
+<p>Report the board revision, date, firmware, reference meter and observed spread. If the difference grows as the dial turns, what assumption about the 3.300 V reference could you test? The entries stay in this tab until you leave.</p></section>
+<section id="help"><small>05 / RECOVERY</small><h2>Which step failed?</h2>
+<details><summary>Windows cannot see factory ISP</summary><p>Retry BOOT with a known data cable. For USB Module 1A86:55E0 only, use <a href="https://zadig.akeo.ie/">Zadig</a> → Options → List All Devices → WinUSB. Never change the disk or serial drivers. If identity or protection is unclear, stop.</p></details>
+<details><summary>No ATLAS035 drive or interrupted copy</summary><p>Never format the drive. Disconnect, bridge A1 to GND, reconnect, remove the jumper and copy the complete UF2 again. If the drive stays absent, check factory ISP with the info command. An interrupted copy has no automatic rollback.</p></details>
+<details><summary>No readings or a wandering zero</summary><p>Check USB LIVE, close other programs using the port and reconnect. Check the A0 ground connection with USB unplugged. A floating input can wander. A stuck end code can indicate saturation.</p></details></section>
+<footer><a href="https://github.com/RandoSY/project-atlas/tree/main/hardware/weact-ch32x035-tinyuf2">Source, tests and build notes</a> · <a href="../../handbook/#weact">Handbook v2.31</a> · <a href="../">All instruments</a></footer></main>
+<script>
+const rows=document.querySelector('#rows'),positions=['Low','Middle','High'];
+for(const pos of positions)rows.insertAdjacentHTML('beforeend','<tr><th>'+pos+'</th><td><input type="number" min="0" max="4095" step="any" aria-label="'+pos+' mean code"></td><td><input type="number" min="0" max="3.3" step="any" aria-label="'+pos+' reference volts"></td><td></td><td></td></tr>');
+function compute(){
+ let data=[];
+ for(const tr of rows.rows){
+ const [a,b]=tr.querySelectorAll('input'), v=a.valueAsNumber*3.3/4096, ok=a.value!==''&&a.validity.valid, pair=ok&&b.value!==''&&b.validity.valid;
+ tr.cells[3].textContent=ok?v.toFixed(3):'—';
+ tr.cells[4].textContent=pair?((v-b.valueAsNumber)*1000).toFixed(2):'—';
+ if(pair)data.push([tr.cells[0].textContent,a.valueAsNumber,b.valueAsNumber,v.toFixed(6),tr.cells[4].textContent].join(','));
+ }
+ return data;
+}
+rows.oninput=()=>{compute();document.querySelector('#msg').textContent=''};compute();
+document.querySelector('#save').onclick=()=>{
+ const data=compute();if(data.length!==3){document.querySelector('#msg').textContent=' Enter all three pairs within range.';return}
+ const link=document.createElement('a');link.download='ATLAS-WeAct-bench.csv';link.href=URL.createObjectURL(new Blob([['position,mean_code,reference_V,estimate_V,difference_mV',...data].join('\r\n')],{type:'text/csv'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+</script></body></html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS V01 · USB Voltmeter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030910;color:#e3eff8;font:16px/1.45 system-ui,sans-serif}main{width:min(1160px,96%);margin:2vh auto}header,section,footer{background:linear-gradient(145deg,#0a1826,#040d16);border:1px solid #254056;border-radius:21px;padding:clamp(14px,2vw,24px);box-shadow:inset 0 1px #ffffff0d}header,footer,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.spread{justify-content:space-between}h1,h2,p{margin:.35em 0}h1{font:700 clamp(20px,3vw,31px) monospace}h2{font-size:19px}.badge,small,.tag,button,a{font:bold 14px/1.4 monospace}small,.tag{color:#a4bbce;letter-spacing:.08em}a,.gold{color:#ffd666}.badge{border-radius:32px;border:1px solid currentColor;padding:9px 16px;color:#ffdb68;background:#18190b}.live{color:#82fb9e;background:#052214}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}section{min-width:0}button,.key{cursor:pointer;font-size:15px;display:inline-block;text-decoration:none;color:#dfedf9;padding:12px 16px;border-radius:12px;border:1px solid #395771;background:linear-gradient(#183149,#091622);box-shadow:0 3px 0 #02060c;touch-action:manipulation}button:disabled{opacity:.48;cursor:default}button:enabled:hover,.key:hover,button[aria-pressed=true],.primary{background:linear-gradient(#554920,#251f0b);color:#ffdc6d;border-color:#9a853b}button:active{transform:translateY(2px)}nav{gap:6px;border-bottom:1px solid #264057;padding-bottom:14px}nav button{flex:1;padding:11px 5px}.box{border:1px solid #20374b;background:#081421;border-radius:15px;padding:14px;margin-top:16px}.box .row{margin-top:9px}.shell{padding:clamp(11px,2vw,25px);border:1px solid #485136;border-radius:25px;background:linear-gradient(170deg,#111a0e,#29301e,#0c100a);box-shadow:inset 0 4px 18px #0009;margin:18px 0}.lcd{background:linear-gradient(#e3edc9,#bdcda2);color:#202b17;font:bold 16px monospace;box-shadow:0 0 0 5px #0a0f08,0 0 0 7px #758360,inset 0 2px 10px #44513480;border-radius:16px;padding:5%;text-shadow:1px 2px 3px #51633755}.reading{display:flex;align-items:baseline;justify-content:center;gap:2%;font-size:clamp(52px,8.5vw,103px);margin:8% 0 3%;border-bottom:2px solid #56664470;letter-spacing:-.055em}.unit{font-size:.45em}.bar{margin-top:18px;border-radius:5px;overflow:hidden;background:#39432e;height:15px}.bar i{display:block;height:100%;background:repeating-linear-gradient(to right,#73ce4b 0 6px,#182411 6px 8px)}.stats{display:flex;justify-content:space-around;text-align:center;gap:5px}.stats span{font-size:12px}.stats b{display:block;font-size:clamp(14px,1.7vw,20px)}input[type=range]{width:100%;accent-color:#ffd664;height:30px}.muted{color:#aec4d5;font-size:14px}.warning{color:#ffdc84;font-size:14px;margin:10px 3px}svg{width:100%;height:auto;display:block}li{margin:7px 0}ol{padding-left:22px}code{overflow-wrap:anywhere}#status{flex:1;min-width:200px}#source{border:2px solid;padding:3px 7px;border-radius:5px}footer{padding:14px 20px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.reading{font-size:clamp(52px,16vw,94px)}main{margin:8px auto}.lcd{font-size:13px}.shell{padding:16px}.row{gap:8px}button{padding:11px}.box{padding:11px}nav button{font-size:14px}}
+</style>
+</head><body>
+<main>
+<header><div><a href="https://randosy.github.io/project-atlas/atlas/one-dollar-laboratory/">← ONE-DOLLAR LABORATORY</a><h1>USB Voltmeter · WeAct CH32X035</h1></div><span id="badge" class="badge">SIMULATION</span></header>
+<div class="grid"><section>
+<div class="row spread"><small>ATLAS · V01</small><small>PA0 / GND</small><small>12 BIT</small></div>
+<div class="shell"><div class="lcd">
+<div class="row spread"><span id="source">SIM</span><span>DC V</span><span id="state">RUN</span></div>
+<div class="reading"><output id="digits">-.---</output><span class="unit">V</span></div>
+<div class="stats"><span>MIN V<b id="lo">—</b></span><span>ADC CODE<b id="raw">—</b></span><span>MAX V<b id="hi">—</b></span></div>
+<div class="bar"><i id="fill"></i></div></div></div>
+<div class="row spread"><small>LAST 100 SAMPLES</small><small>0 – 3.3 V</small></div>
+<svg viewBox="0 0 500 97" role="img" aria-label="Recent voltage trace, newest sample on the right"><defs><pattern id="mesh" width="25" height="23" patternUnits="userSpaceOnUse"><path d="M25 0H0V23" fill="none" stroke="#2c485e"/></pattern></defs><rect width="500" height="97" fill="url(#mesh)"/><polyline id="trace" stroke="#8beb9d" stroke-width="2.5" fill="none"/></svg>
+<p class="muted">Nominal 3.300 V reference · Uncalibrated estimate</p>
+</section><section>
+<nav aria-label="Dashboard views"><button aria-pressed="true" data-view="controls">Controls</button><button aria-pressed="false" data-view="wire">Wiring</button><button aria-pressed="false" data-view="setup">Firmware</button></nav>
+<div id="controls">
+<div class="box"><small>CONNECTION</small><div class="row"><button class="primary" id="usb">Connect USB</button><button id="stop" disabled>Disconnect</button><button id="sim">Simulate</button></div><p id="hint" class="muted"></p></div>
+<div class="box" id="knob"><label for="pot" class="tag">SIMULATED INPUT</label><input id="pot" type="range" value="2048" min="0" max="4095"><div class="row spread"><button data-code="0">0 V</button><button data-code="2048">Half scale</button><button data-code="4095">Full scale</button></div></div>
+<div class="box"><small>CAPTURE</small><div class="row"><button id="hold">Hold</button><button id="clear">Clear</button><button id="save">Save CSV</button></div>
+<p class="muted"><span id="count">0</span> samples · Hold pauses capture. CSV keeps the latest 6,000 samples. Save before switching sources.</p></div>
+</div>
+<div id="wire" hidden><h2>Measure a 10 kΩ linear potentiometer</h2><p>Unplug USB before wiring. Use the regulated 3.3 V pin only. Never use VCC or VBUS. Use the board’s own 3V3 and GND for this experiment.</p>
+<svg viewBox="0 0 440 174" role="img" aria-label="Outer terminals to 3V3 and ground. Wiper to PA0."><g stroke-width="4" fill="none"><path stroke="#ff987f" d="M62 50V82H145"/><path stroke="#c4d3df" d="M295 82H378V50"/><rect x="145" y="69" width="150" height="26" stroke="#fff"/><path stroke="#ffd664" d="M220 138V101m-10 12 10-12 10 12"/></g><g text-anchor="middle" fill="white" font-family="monospace" font-size="19"><text x="62" y="38">3V3</text><text x="378" y="38">GND</text><text x="220" y="50">10 kΩ</text><text x="220" y="160">Wiper → PA0 / D0</text></g></svg>
+<a href="WeAct-schematic.pdf" target="_blank" rel="noopener">Open WeAct schematic ↗</a>
+<p>Reconnect USB. Turn the knob slowly. Half travel should give roughly 2,048 counts. An unconnected input can wander.</p><p class="muted">Estimated volts = code × 3.300 / 4096. At 4095 the display reads 3.299 V. Either end code may mean saturation. Display precision does not establish accuracy.</p></div>
+<div id="setup" hidden><h2>Install on WeAct F8U6</h2><p>First install loader.bin via WCH ISP. Follow <a href="README.txt">the USB guide</a>. Never run the XIAO installer.</p>
+<p>For later updates, unplug, jumper PA1 to GND, reconnect and remove the jumper once ATLAS035 appears. Copy <a href="ATLAS-Voltmeter.uf2" download>ATLAS-Voltmeter.uf2</a> to ATLAS035. Wait for the USB serial port.</p>
+<p>Close other serial tools. Use desktop Edge or Chrome, Controls → Connect USB. Select WeAct USB Voltmeter. The board sends ATLAS1 readings at 10 Hz.</p></div>
+</section></div>
+<footer><span id="status" role="status">Simulation only · no USB data</span><a href="WeAct-schematic.pdf">Pinout</a><a href="README.txt">Recovery</a></footer>
+<p class="warning">Unprotected PA0 input · Keep between GND and board 3V3. Never connect 5 V, mains, unknown circuits or external powered systems.</p>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),serial=!!navigator.serial;
+let mode='SIM',paused=false,rows=[],last=0,low=Infinity,high=-Infinity,reader=null,ending=false;
+const volts=n=>(n*3.3/4096).toFixed(3);
+$('hint').textContent=serial?'First visit? Open Firmware to install the meter.':'USB requires Web Serial. Open the published page in desktop Chrome or Edge. Simulation is available here.';
+function blank(){
+ for(const id of ['raw','lo','hi'])$(id).textContent='—';
+ $('digits').textContent='-.---';$('fill').style.width='0%';
+}
+function setMode(m,msg){
+ mode=m;paused=false;$('hold').textContent='Hold';$('badge').className=m==='USB'?'badge live':'badge';
+ $('badge').textContent=m==='SIM'?'SIMULATION':m==='USB'?'USB LIVE':m;
+ $('source').textContent=m;$('status').textContent=msg;$('state').textContent=['SIM','USB'].includes(m)?'RUN':'—';
+ $('knob').hidden=m!=='SIM';$('hold').disabled=!['SIM','USB'].includes(m);
+ $('sim').disabled=!!reader||m==='OPENING'||m==='SIM';$('usb').disabled=!serial||!!reader||m==='OPENING';$('stop').disabled=!reader||ending;
+ if(m!=='USB'&&m!=='SIM')blank();
+}
+function clearData(){
+ rows=[];low=Infinity;high=-Infinity;blank();$('trace').setAttribute('points','');$('count').textContent=0;$('save').disabled=true;
+}
+function capture(n){
+ if(paused)return;
+ low=Math.min(n,low);high=Math.max(n,high);
+ $('digits').textContent=volts(n);$('raw').textContent=n;$('lo').textContent=volts(low);$('hi').textContent=volts(high);
+ $('fill').style.width=n*100/4095+'%';
+ rows.push([new Date().toISOString(),mode,n,volts(n)]);
+ if(rows.length>6000)rows.shift();
+ $('count').textContent=rows.length;$('save').disabled=false;
+ const part=rows.slice(-100);
+ $('trace').setAttribute('points',part.map((row,i)=>((100-part.length+i)*5+2)+','+(94-row[2]*91/4095)).join(' '));
+ $('state').textContent=n===0||n===4095?'LIMIT':'RUN';
+}
+function simulate(){clearData();setMode('SIM','Simulation only · no USB data');capture(+$('pot').value)}
+$('sim').onclick=simulate;
+$('clear').onclick=()=>{clearData();if(paused)$('hold').click()};
+$('hold').onclick=()=>{paused=!paused;$('state').textContent=paused?'HOLD':'RUN';$('hold').textContent=paused?'Resume':'Hold'};
+document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{$('pot').value=b.dataset.code});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>document.querySelectorAll('[data-view]').forEach(a=>{
+ $(a.dataset.view).hidden=a!==b;a.setAttribute('aria-pressed',a===b?'true':'false');
+}));
+$('save').onclick=()=>{
+ if(!rows.length)return;
+ const csv=['received_utc,source,adc_code,estimated_volts',...rows.map(r=>r.join(','))].join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ link.download='ATLAS-'+rows[0][1]+'-'+Date.now()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+$('stop').onclick=async()=>{if(reader){ending=true;$('stop').disabled=true;try{await reader.cancel()}catch{}}};
+$('usb').onclick=async()=>{
+ let port,opened=false,reason='USB disconnected · capture stopped';
+ setMode('OPENING','Choose the WeAct serial port.');
+ try{
+  port=await navigator.serial.requestPort();
+  await port.open({baudRate:115200});opened=true;
+  reader=port.readable.getReader();
+  clearData();last=performance.now();setMode('WAIT','Waiting for ATLAS1 samples…');
+  const decoder=new TextDecoder();let pending='';
+  while(!ending){
+   const {value,done}=await reader.read();if(done||ending)break;
+   const lines=(pending+decoder.decode(value,{stream:true})).split('\n');
+   pending=lines.pop();if(pending.length>64)pending='!';
+   for(const line of lines){
+    const match=/^ATLAS1,(\d{1,4})\r?$/.exec(line);
+    if(!match||+match[1]>4095)continue;
+    last=performance.now();
+    if(mode!=='USB')setMode('USB','USB serial · receiving PA0 samples');
+    capture(+match[1]);
+   }
+  }
+ }catch(e){reason=e.name==='NotFoundError'?'Selection cancelled. Choose Simulate or reconnect.':'USB unavailable · check the cable, close Serial Monitor and reconnect.'}
+ finally{
+  if(reader)reader.releaseLock();
+  reader=null;setMode('OPENING','Closing connection…');
+  if(opened)try{await port.close()}catch{}
+  ending=false;setMode('OFFLINE',reason);
+ }
+};
+setInterval(()=>{
+ if(mode==='SIM')capture(+$('pot').value);
+ if((mode==='USB'||mode==='WAIT')&&performance.now()-last>2000)setMode('NO DATA','No valid samples for 2 s · check firmware and port.');
+},100);
+simulate();
+</script></body></html>
