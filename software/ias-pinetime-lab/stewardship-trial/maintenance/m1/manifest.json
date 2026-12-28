@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "isolated IAS maintenance source only; not production",
+  "source_revision": null,
+  "cargo_toml_sha256": null,
+  "cargo_lock_sha256": null,
+  "os_id": null,
+  "os_version_id": null,
+  "machine": null,
+  "rust_host": null,
+  "rustc_version": null,
+  "cargo_version": null,
+  "cc_version": null,
+  "pkg_config_version": null,
+  "dbus_pkgconfig_version": null,
+  "native_packages": {"libdbus-1-dev": null, "pkg-config": null},
+  "default_features": null,
+  "features": null,
+  "jobs": 1,
+  "test_selection": null,
+  "historical_observations_not_pins": {
+    "source": "../maintenance.md",
+    "rust_release": "1.89.0",
+    "uuid": "1.28.0",
+    "native_dependencies": ["libdbus-1-dev", "pkg-config"],
+    "workers": 1,
+    "device": "Pi 5, 1 GB",
+    "note": "Obtain an authorized sanitized candidate checkout and independently verify all pins; do not infer a lockfile or production source from this history."
+  }
+}
