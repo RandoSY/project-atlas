@@ -1,6 +1,6 @@
 # How Project ATLAS chooses an exhibit
 
-**Operating reference · December 27, 2026**
+**Operating reference · December 28, 2026**
 
 Start with [the astronomy decision and original email](runs/2026-12-27-sky-search.md). Compare it with the [reusable email template](report-template.txt) and the [ATLAS instructions for the scheduled task](procedure.txt). Browse [all decisions](runs/) to see which ideas were deferred and why.
 
@@ -24,7 +24,18 @@ The **Weekly Master Project Review** runs Fridays at 3 pm Indianapolis time. Its
 3. Begin with a learner prediction. Let the experiment reveal why mathematics is useful. Provide teacher and learner guidance, credit contributions and link both ways. Use original or authorized material.
 4. Independently check calculations and exercise the browser controls. Record expected and observed results, sample sizes, failure cases and limitations. Preserve reproducible inputs or test code when available.
 5. Feature the new activity in its subject gallery in the [Exhibits directory](https://randosy.github.io/project-atlas/atlas/exhibits/). Update gallery and overall counts. Add relevant topic links, including [Probability and Uncertainty](https://randosy.github.io/project-atlas/atlas/uncertainty/) when appropriate. Revise an existing entry in place.
-6. Commit scoped changes on `RandoSY/project-atlas` branch `atlas-web-preview`. Preserve concurrent work. Check the deployment, direct page, gallery search by title, topic links and return links. Reserve “published” for verified live results.
+6. Update the handbook and its illustrated PDF in the same release. Follow the checks below.
+7. Commit scoped changes on `RandoSY/project-atlas` branch `atlas-web-preview`. Preserve concurrent work. Check the deployment, direct page, gallery search by title, topic links and return links. Reserve “published” for verified live results.
+
+## Handbook release rule adopted December 28, 2026
+
+Every autonomous exhibit belongs in the Successor’s Curriculum Handbook, including a new investigation in an existing lab. Apply this rule to scheduled and directly requested independent searches. Before selecting another addition, review the latest decision records for incomplete releases and finish those first. A scan with no addition requires no edition change.
+
+1. Read the [current handbook](https://randosy.github.io/project-atlas/atlas/handbook/). Advance its version and retain previous editions. Update the live index, versioned source, contents, pagination and download links across ATLAS. Keep the Pages build and version-specific audits in sync.
+2. Write a teaching entry with the exhibit title, learner prediction, experiment, mathematical connection, teacher guidance and a labeled figure with a caption. Link to the activity and back to the handbook. Explain AI’s contribution where relevant.
+3. Append a row to [the register](handbook.json). Use the directory article ID for `gallery`, the handbook section ID for `section`, the shared title and the exhibit link relative to the handbook. Retain existing rows. For revisions, keep the existing entry current.
+4. Regenerate the illustrated PDF. Run `python3 tools/check_autonomous_handbook.py _site` on the built site with PyMuPDF installed. Pages checks each registered title and destination in the directory, web chapter and PDF, plus an anchor link and graphics. Keep the title, graphic and clickable link together on a PDF page. Compare new directory entries against the register yourself. The checker cannot identify an omitted registration.
+5. Open both live editions. Follow the contents and exhibit links. Inspect the rendered pages for legibility, clipping and correct captions and page numbers. Record the edition, section, pages, both direct URLs and checks in the report and decision record. If either edition is missing or stale, report a partial or blocked release and name the repair needed. Send the usual report even when blocked.
 
 ## How to check the report
 
@@ -42,6 +53,7 @@ For each scan, add one dated record under `runs/YYYY-MM-DD-topic.md`. Use the fo
 - [ ] Sources, alternatives, selection rationale and reasons to reconsider
 - [ ] Changed paths, original supporting materials, test procedure, results and limits
 - [ ] Exhibit commit, deployment run, live gallery entry and related links, or precise blocker
+- [ ] For new exhibits, handbook edition, section, PDF pages, both live URLs and verification results or outstanding repairs
 - [ ] Next question clearly marked as proposed
 
 Verify the record on GitHub. Keep contact details, message identifiers, private correspondence and unrelated review material private. Link third-party sources. If GitHub is unavailable, retain the record privately and flag the gap in the checkpoint. Send the email on time regardless.

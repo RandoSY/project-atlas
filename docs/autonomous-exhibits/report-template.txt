@@ -20,6 +20,9 @@ What I added
 • [Activity, purpose and location.]
 • [Experiment, learner prompts and teacher support.]
 • [Gallery name, listing, topic links and mathematical connections.]
+• [For new exhibits, handbook edition, section and illustrated PDF pages.]
+[direct handbook section URL]
+[direct illustrated PDF URL with page number]
 [directory entry URL]
 [related ATLAS URLs, one per line]
 
@@ -28,6 +31,7 @@ What happened
 [Results with units, comparison, sample size and limitations. Identify simulations.]
 
 [Independent checks, live verification, deployment status and any gaps.]
+[For new exhibits, live handbook and rendered PDF checks, including figure and links. Identify unfinished repairs.]
 [commit URL]
 [Actions run URL]
 

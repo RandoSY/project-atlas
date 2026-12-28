@@ -8,6 +8,8 @@ on:
       - 'web/releases/catalase-open-lab/v1.1/**'
       - '.github/workflows/atlas-pages.yml'
       - 'tools/audit_atlas_site.py'
+      - 'tools/check_autonomous_handbook.py'
+      - 'docs/autonomous-exhibits/handbook.json'
   workflow_dispatch:
 
 permissions:
@@ -1300,6 +1302,7 @@ jobs:
           print(f'Quick Start: {len(pdf.pages)} pages; {target.stat().st_size} bytes')
           PY
           python3 tools/audit_atlas_site.py _site
+          python3 tools/check_autonomous_handbook.py _site
       - name: Audit v2.0.10 handbook resource links and rendered graphics
         run: |
           python3 -m pip install --disable-pip-version-check pymupdf pillow
