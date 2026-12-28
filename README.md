@@ -1,5 +1,7 @@
 # Project Atlas
 
+[How ATLAS chooses an exhibit](docs/autonomous-exhibits/README.md) · [Independent science search decisions](docs/autonomous-exhibits/runs/)
+
 **Front door to the Rando Young Intellectual Estate**
 
 Project Atlas is the authoritative public map for this body of work in physical computing, science and engineering education, measurement, robotics, human performance, embedded tools, and AI-assisted laboratories.
