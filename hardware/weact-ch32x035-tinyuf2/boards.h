@@ -1,0 +1,17 @@
+#pragma once
+#define BOARD_FLASH_APP_START 0x6000u
+#define BOARD_FLASH_ADDR_ZERO BOARD_FLASH_APP_START
+#define BOARD_UF2_FAMILY_ID 0xA735F806u
+#define CFG_UF2_FLASH_SIZE 0x9700
+#define CFG_UF2_NUM_BLOCKS 8192
+#define UF2_VERSION "ATLAS 0.1"
+#define UF2_PRODUCT_NAME "ATLAS WeAct X035F8"
+#define UF2_BOARD_ID "ATLAS-WeAct-X035F8-24K"
+#define UF2_VOLUME_LABEL "ATLAS035   "
+#define UF2_INDEX_URL "https://github.com/WeActStudio/WeActStudio.CH32X035CoreBoard"
+#define USB_VID 0xcafe
+#define USB_PID 0x4035
+#define USB_MANUFACTURER "Project ATLAS"
+#define USB_PRODUCT UF2_PRODUCT_NAME
+#define TUF2_LOG 0
+#define TINYUF2_CONST const
