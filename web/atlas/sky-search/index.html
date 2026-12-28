@@ -12,9 +12,20 @@
 #sizebox strong{font-size:26px}
 #albedo-lab details{background:#eff4f6;padding:12px;margin-bottom:0}
 @media(max-width:600px){#sizebox{grid-template-columns:1fr;gap:10px}#sizebox svg{max-width:235px}#sizebox button{min-width:0;padding:11px}}
+#occultation{scroll-margin-top:16px}
+.occ-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+#occultation svg{display:block;width:100%}
+#occultation table{font-size:15px;font-variant-numeric:tabular-nums}
+#occultation td,#occultation th{padding:4px}
+#occultation input[type=number]{width:5em;max-width:100%;font:16px system-ui;border:1px solid #527084;border-radius:6px;padding:8px 4px}
+#occultation .times{display:flex;justify-content:space-between}
+#occultation th small{margin:0;white-space:nowrap}
+#occultation button,#fit{cursor:pointer}
+#fit{width:100%;height:32px;accent-color:#087569;margin:0}
+@media(max-width:700px){.occ-grid{grid-template-columns:minmax(0,1fr)}#occultation table{font-size:14px}#occultation td input[type=number]{width:4em}}
 </style></head><body><main>
 <a href="../">Project ATLAS</a> · <a href="../signal-lab/">The Anatomy of a Signal</a>
-<header><b>SKY SEARCH &nbsp; / &nbsp; 15 MINUTES</b><h1>Can Noise Discover a Planet?</h1>Two patches of sky. One contains a faint moving object. A computer finds a promising track in both. Which would you trust?<p><a style="color:#8ce7db" href="#albedo-lab">5-minute extension · How big is it?</a></p></header>
+<header><b>SKY SEARCH &nbsp; / &nbsp; 15 MINUTES</b><h1>Can Noise Discover a Planet?</h1>Two patches of sky. One contains a faint moving object. A computer finds a promising track in both. Which would you trust?<p><a style="color:#8ce7db" href="#albedo-lab">5-minute extension · How big is it?</a><br><a style="color:#8ce7db" href="#occultation">10-minute investigation · Can a Disappearing Star Measure a Planet?</a></p></header>
 <section><h2>1 · Predict before you look</h2><p>Each row is a new exposure of the same narrow strip of sky. Brighter squares mean stronger readings. Imagine sliding each successive row one pixel left. What would happen to a dot moving one pixel right per exposure?</p>
 <label>Field <select id="field"><option>A</option><option>B</option></select></label>
 <label>Search <select id="paths"><option value="wide">144 tracks</option><option value="fixed">48 stationary</option></select></label>
@@ -54,7 +65,44 @@
 <p>The <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">discovery account, note 9</a> also quotes an MIT estimate of 910 km at 8%. Our model gives about 821 km at 8%. Changing albedo alone cannot reproduce both reported values. The slider uses one reference estimate throughout. It does not measure the candidate from the simulated sky strips.</p>
 <a href="https://cneos.jpl.nasa.gov/tools/ast_size_est.html">Explore the NASA/JPL size estimator</a></details>
 </section>
-<details><summary>Teacher guide · Results and discussion</summary><p>Allow five extra minutes for the extension. At 22% students get about 495 km. At 44% they get 350 km. Four times the albedo offsets one quarter of the disk area. Ask which quantity they observed and which they assumed.</p><p>Pairs need a browser and paper. Allow five minutes for predictions and searches, five for testing and five for a claim. Have one partner argue for each field before revealing the second half.</p><p>In the wide search A starts at 61, moves +1 and drops from 0.534 to 0.037. B starts at 46, moves +1 and holds at 0.774 then 0.767. B contains the planted signal. Seed 757 deliberately illustrates a convincing false alarm. Use the separate 200 trials for frequency estimates.</p><p>Expect 9, 19 and 0 fields respectively. Zero repeats in 200 trials does not rule out future repeats. Paths share pixels, so do not assume independent trials within a field. Ask why choosing a fresh winning path on the second half would change the question.</p><p>Credit a correct comparison, two measured scores and an explanation of why fresh evidence matters. Extension: use the stationary search in B. Explain what averaging does when the target moves.</p></details>
+<section id="occultation">
+<h2>5 · Can a Disappearing Star Measure a Planet?</h2>
+<p><b>Five stations · One star · 10 minutes</b></p>
+<p>A distant star briefly vanishes as a world passes in front of it. Astronomers call this a <b>stellar occultation</b>. Can the time in darkness tell you which of the sizes in <a href="#albedo-lab">part 4</a> fits?</p>
+<small>This fictional observation uses the same brightness model as TESS TNO-2. These timings are simulated. The real candidate’s size and albedo remain open questions for this investigation.</small>
+<p><b>1. Measure the shadow.</b> The shadow moves east at <b>25 km/s</b>. Five stations lie on a north–south line. Their clocks start together. Each dip shows when the star goes dark during a 40-second recording.</p>
+<p>Subtract the disappearance time from the return time. Multiply by 25 to get the distance the shadow traveled in kilometers. Enter each distance to draw a line across the shadow, called a <b>chord</b>.</p>
+<div class="occ-grid"><div>
+<table aria-label="Five simulated star recordings"><thead><tr><th>Site</th><th>Out (s)</th><th>Back (s)</th><th>Chord<br>(km)</th></tr></thead><tbody>
+<tr><th scope="row">A<small>320 N</small></th><td colspan="2"><div class="times"><span>10.4</span><span>29.6</span></div><svg viewBox="0 0 200 28" aria-hidden="true"><path d="M0 4 H52 V24 H148 V4 H200" fill="none" stroke="#086397" stroke-width="3"/></svg></td><td><input type="number" inputmode="numeric" min="0" max="1000" id="chordA" aria-label="Station A chord in kilometers"></td></tr>
+<tr><th scope="row">B<small>240 N</small></th><td colspan="2"><div class="times"><span>7.2</span><span>32.8</span></div><svg viewBox="0 0 200 28" aria-hidden="true"><path d="M0 4 H36 V24 H164 V4 H200" fill="none" stroke="#086397" stroke-width="3"/></svg></td><td><input type="number" inputmode="numeric" min="0" max="1000" id="chordB" aria-label="Station B chord in kilometers"></td></tr>
+<tr><th scope="row">C<small>0</small></th><td colspan="2"><div class="times"><span>4.0</span><span>36.0</span></div><svg viewBox="0 0 200 28" aria-hidden="true"><path d="M0 4 H20 V24 H180 V4 H200" fill="none" stroke="#086397" stroke-width="3"/></svg></td><td><input type="number" inputmode="numeric" min="0" max="1000" id="chordC" aria-label="Station C chord in kilometers"></td></tr>
+<tr><th scope="row">D<small>240 S</small></th><td colspan="2"><div class="times"><span>7.2</span><span>32.8</span></div><svg viewBox="0 0 200 28" aria-hidden="true"><path d="M0 4 H36 V24 H164 V4 H200" fill="none" stroke="#086397" stroke-width="3"/></svg></td><td><input type="number" inputmode="numeric" min="0" max="1000" id="chordD" aria-label="Station D chord in kilometers"></td></tr>
+<tr><th scope="row">E<small>320 S</small></th><td colspan="2"><div class="times"><span>10.4</span><span>29.6</span></div><svg viewBox="0 0 200 28" aria-hidden="true"><path d="M0 4 H52 V24 H148 V4 H200" fill="none" stroke="#086397" stroke-width="3"/></svg></td><td><input type="number" inputmode="numeric" min="0" max="1000" id="chordE" aria-label="Station E chord in kilometers"></td></tr>
+</tbody></table>
+<small>Site offsets are kilometers north (N) or south (S) of C. All five dips have the same midpoint.</small></div>
+<div><svg viewBox="0 0 360 338" role="img" aria-label="Shadow map with student chords in gold and a trial circular outline in white">
+<rect width="360" height="338" rx="12" fill="#102944"/>
+<circle id="limb" cx="184" cy="159" r="105" fill="#24526b" stroke="white" stroke-width="2"/>
+<g transform="translate(184 63)"><text x="-173" y="5" fill="white" font-size="15">A</text><path d="M-150 0H150" stroke="#86aec4" stroke-dasharray="3 4"/><line id="lineA" stroke="#ffda82" stroke-width="5"/></g>
+<g transform="translate(184 87)"><text x="-173" y="5" fill="white" font-size="15">B</text><path d="M-150 0H150" stroke="#86aec4" stroke-dasharray="3 4"/><line id="lineB" stroke="#ffda82" stroke-width="5"/></g>
+<g transform="translate(184 159)"><text x="-173" y="5" fill="white" font-size="15">C</text><path d="M-150 0H150" stroke="#86aec4" stroke-dasharray="3 4"/><line id="lineC" stroke="#ffda82" stroke-width="5"/></g>
+<g transform="translate(184 231)"><text x="-173" y="5" fill="white" font-size="15">D</text><path d="M-150 0H150" stroke="#86aec4" stroke-dasharray="3 4"/><line id="lineD" stroke="#ffda82" stroke-width="5"/></g>
+<g transform="translate(184 255)"><text x="-173" y="5" fill="white" font-size="15">E</text><path d="M-150 0H150" stroke="#86aec4" stroke-dasharray="3 4"/><line id="lineE" stroke="#ffda82" stroke-width="5"/></g>
+<text x="184" y="327" text-anchor="middle" fill="white" font-size="14">Shadow motion east →</text></svg>
+<label for="fit"><b>Trial diameter · <span id="fitkm">700</span> km</b></label>
+<input type="range" id="fit" min="600" max="1000" step="5" value="700">
+<small>600–1,000 km · Adjust until the white circle meets both ends of every gold line.</small></div></div>
+<p><b>2. Fit the disk.</b> Assume a circular shadow. Which pairs of stations have equal chords? Use that symmetry to explain why the center of the trial circle is at C. Would the timing at A alone be enough?</p>
+<button id="checkfit">Check my shadow</button>
+<output id="fitresult" aria-live="polite">Enter five chords and choose a diameter.</output>
+<p><b>3. Infer the albedo.</b> In part 4, 700 km at 11% matched the observed brightness. Now use your fitted diameter D in kilometers. Calculate <b>albedo (%) = 11 × (700 / D)²</b>. Round to two decimal places.</p>
+<label for="guess">Albedo (%)</label><input id="guess" type="number" min="0" step="0.01" inputmode="decimal">
+<button id="checkp">Check albedo</button> <button id="clearocc">Start over</button>
+<output id="occresult" aria-live="polite">Which evidence came from the star, and which came from the planet?</output>
+<p><b>Report your finding.</b> Give the diameter and albedo of your simulated world. If you timed the central blackout one second too long, would your albedo estimate rise or fall? Explain.</p>
+<a href="https://arxiv.org/abs/2410.00561">See how astronomers combined four chords and brightness measurements for 2003 UY117</a>
+</section><details><summary>Teacher guide · Results and discussion</summary><p><b>Occultation key · 10 minutes.</b> A and E go dark for 19.2 s (480 km), B and D for 25.6 s (640 km), C for 32 s (800 km). The equal pairs bracket C symmetrically. A single off-center chord gives only a lower bound. For a geometry check, the half-chord at A is 240 km and its offset is 320 km. The radius is √(240² + 320²) = 400 km. The simulated geometric albedo is 8.42%. Part 4 uses whole percentages, so 8% and 9% bracket the result. One extra second gives 825 km and about 7.92%. Real silhouettes can be elliptical and timing has uncertainty.</p><p>Allow five extra minutes for the extension. At 22% students get about 495 km. At 44% they get 350 km. Four times the albedo offsets one quarter of the disk area. Ask which quantity they observed and which they assumed.</p><p>Pairs need a browser and paper. Allow five minutes for predictions and searches, five for testing and five for a claim. Have one partner argue for each field before revealing the second half.</p><p>In the wide search A starts at 61, moves +1 and drops from 0.534 to 0.037. B starts at 46, moves +1 and holds at 0.774 then 0.767. B contains the planted signal. Seed 757 deliberately illustrates a convincing false alarm. Use the separate 200 trials for frequency estimates.</p><p>Expect 9, 19 and 0 fields respectively. Zero repeats in 200 trials does not rule out future repeats. Paths share pixels, so do not assume independent trials within a field. Ask why choosing a fresh winning path on the second half would change the question.</p><p>Credit a correct comparison, two measured scores and an explanation of why fresh evidence matters. Extension: use the stationary search in B. Explain what averaging does when the target moves.</p></details>
 <footer>Project ATLAS · December 27, 2026 · AI-selected and developed inquiry using synthetic data. No telescope images or live AI service required.</footer></main>
 <script>
 (()=>{
@@ -122,5 +170,50 @@ reset();
  slider.addEventListener('input',estimate);
  document.querySelectorAll('#sizebox button').forEach(btn=>btn.onclick=()=>{slider.value=btn.dataset.albedo;estimate()});
  estimate();
+})();
+</script><script>
+(()=>{
+ const get=id=>document.getElementById(id);
+ const sites=Array.from('ABCDE'), fit=get('fit'), guess=get('guess');
+ function drawShadow(){
+   get('fitkm').textContent=fit.value;
+   get('limb').setAttribute('r',fit.value*.15);
+   for(const s of sites){
+     const n=Number(get('chord'+s).value);
+     const half=n>0 && n<=1000 ? n*.15 : 0;
+     get('line'+s).setAttribute('x1',-half);
+     get('line'+s).setAttribute('x2',half);
+   }
+   get('fitresult').textContent='Check the endpoints against the circle.';
+   clearAnswer();
+ }
+ function clearAnswer(){get('occresult').textContent='Which evidence came from the star, and which came from the planet?'}
+ function check(){
+   const msg=get('fitresult');
+   for(const [i,s] of sites.entries()){
+     const x=get('chord'+s).value;
+     if(!x || Number(x)!==[480,640,800,640,480][i]){
+       msg.textContent='Station '+s+' · '+(!x?'Enter a chord.':'Try again. Multiply (back − out) by 25. Keep the decimal seconds.');
+       return false;
+     }
+   }
+   const d=Number(fit.value);
+   msg.textContent=d===800?'All five chords fit. The central crossing gives an 800 km diameter. Now use it to infer albedo.':'All five chords are correct. The circle is too '+(d<800?'small.':'large.');
+   return d===800;
+ }
+ for(const s of sites) get('chord'+s).oninput=drawShadow;
+ fit.oninput=drawShadow;
+ guess.oninput=clearAnswer;
+ get('checkfit').onclick=check;
+ get('checkp').onclick=()=>{
+   const p=11*(700/Number(fit.value))**2;
+   get('occresult').textContent=!check()?'Check your shadow fit first.':
+     Number(guess.value)===Number(p.toFixed(2))?'Correct! An 800 km disk at 8.42% albedo matches the brightness of a 700 km disk at 11%. This is a simulated result.':
+     'Square the entire ratio 700 / D, multiply by 11 and round only at the end. Enter the percentage.';
+ };
+ get('clearocc').onclick=()=>{
+   for(const s of sites) get('chord'+s).value='';
+   guess.value='';fit.value='700';drawShadow();get('chordA').focus();
+ };
 })();
 </script></body></html>
