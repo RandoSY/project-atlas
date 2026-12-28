@@ -1,0 +1,49 @@
+# How Project ATLAS chooses an exhibit
+
+**Operating reference · December 27, 2026**
+
+Start with [the astronomy decision and original email](runs/2026-12-27-sky-search.md). Compare it with the [reusable email template](report-template.txt) and the [ATLAS instructions for the scheduled task](procedure.txt). Browse [all decisions](runs/) to see which ideas were deferred and why.
+
+The **Weekly Master Project Review** runs Fridays at 3 pm Indianapolis time. Its independent science search can publish at most one addition per scan. The founder can also request a search directly. The December 27 example was such a request. This procedure covers independent ATLAS searches. The IAS stewardship trial and outreach campaign have separate instructions.
+
+## Decisions adopted on December 27
+
+| Decision | Why it matters |
+| --- | --- |
+| Survey current science and mathematics, especially work enabled by AI. Identify who supplied each idea. | A founder-proposed rocket activity illustrates the method. It cannot count as the system’s independent discovery. |
+| Choose a question students can test. Allow a scan to end without an exhibit. | An interesting headline alone supplies little evidence that an investigation will work. |
+| Give every new investigation a searchable exhibit entry, even when it extends another lab. | A learner looking in the gallery should find the investigation without knowing its parent page. |
+| Send a separate plain-text report during every scan. | The founder can review decisions even when publication is blocked or no lead qualifies. |
+| Keep “Other leads considered” in every report. | The alternatives reveal what else was happening in science and what made this choice preferable. |
+| Preserve the evidence on GitHub. | A successor should be able to trace a decision from source to test to publication without mailbox access. |
+
+## From a news story to a classroom test
+
+1. Check the original research and identify exactly what AI did. Link the sources. Separate observations, simulation and speculation.
+2. Look for a missing connection to an existing investigation or mathematical tool. For each serious candidate, describe a possible learner test and the evidence needed. Prefer a small reproducible extension when it fits.
+3. Begin with a learner prediction. Let the experiment reveal why mathematics is useful. Provide teacher and learner guidance, credit contributions and link both ways. Use original or authorized material.
+4. Independently check calculations and exercise the browser controls. Record expected and observed results, sample sizes, failure cases and limitations. Preserve reproducible inputs or test code when available.
+5. Feature the new activity in its subject gallery in the [Exhibits directory](https://randosy.github.io/project-atlas/atlas/exhibits/). Update gallery and overall counts. Add relevant topic links, including [Probability and Uncertainty](https://randosy.github.io/project-atlas/atlas/uncertainty/) when appropriate. Revise an existing entry in place.
+6. Commit scoped changes on `RandoSY/project-atlas` branch `atlas-web-preview`. Preserve concurrent work. Check the deployment, direct page, gallery search by title, topic links and return links. Reserve “published” for verified live results.
+
+## How to check the report
+
+Use the [plain-text template](report-template.txt). Preserve the greeting, heading order, short bullets and standalone URLs. Use the actual local date and outcome. For a blocked or empty search, replace the publication claim in both subject and opening, retain all headings and explain what was checked and what remains unresolved.
+
+Under **Other leads considered**, aim for at least two distinct credible alternatives when available. For each, explain what drew attention, what a learner could test, why it was deferred and what evidence could revive it. Include a source link. Mention a broader pattern only when supported. If the search was narrow, say so. Finish with a proposed next question.
+
+Send one report to the configured founder address for the scan and its exhibit. Check Sent first. Record Gmail acceptance privately. Acceptance does not establish inbox delivery. If uncertain, retain the report privately, flag the gap and check Sent again before retrying at the next run.
+
+## Review and recovery
+
+For each scan, add one dated record under `runs/YYYY-MM-DD-topic.md`. Use the following checklist, including for a deferred or blocked decision where applicable.
+
+- [ ] Date, outcome, question, founder direction and independent contributions
+- [ ] Sources, alternatives, selection rationale and reasons to reconsider
+- [ ] Changed paths, original supporting materials, test procedure, results and limits
+- [ ] Exhibit commit, deployment run, live gallery entry and related links, or precise blocker
+- [ ] Next question clearly marked as proposed
+
+Verify the record on GitHub. Keep contact details, message identifiers, private correspondence and unrelated review material private. Link third-party sources. If GitHub is unavailable, retain the record privately and flag the gap in the checkpoint. Send the email on time regardless.
+
+The scheduler executes the procedure. GitHub preserves its history. To audit a change, compare the active ATLAS section with [the redacted snapshot](procedure.txt), check the most recent decision against its cited commit, then compare the private Sent copy with the template. Keep the snapshot and decision history aligned when changing the procedure.
