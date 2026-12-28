@@ -1,0 +1,87 @@
+{
+  "result": "BLOCKED",
+  "observed": {
+    "rustc_version": null,
+    "cargo_version": null,
+    "cc_version": "cc (Debian 14.2.0-19) 14.2.0",
+    "pkg_config_version": "1.8.1",
+    "dbus_pkgconfig_version": null,
+    "rust_host": null,
+    "os_id": "debian",
+    "os_version_id": "13",
+    "machine": "x86_64",
+    "native_packages": {
+      "libdbus-1-dev": null,
+      "pkg-config": null
+    },
+    "probes": {
+      "rustc_version": {
+        "exit": null,
+        "stdout": "",
+        "stderr": "FileNotFoundError"
+      },
+      "rust_details": {
+        "exit": null,
+        "stdout": "",
+        "stderr": "FileNotFoundError"
+      },
+      "cargo_version": {
+        "exit": null,
+        "stdout": "",
+        "stderr": "FileNotFoundError"
+      },
+      "cc_version": {
+        "exit": 0,
+        "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        "stderr": ""
+      },
+      "pkg_config_version": {
+        "exit": 0,
+        "stdout": "1.8.1",
+        "stderr": ""
+      },
+      "dbus_pkgconfig_version": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Package dbus-1 was not found in the pkg-config search path.\nPerhaps you should add the directory containing `dbus-1.pc'\nto the PKG_CONFIG_PATH environment variable\nPackage 'dbus-1', required by 'virtual:world', not found"
+      },
+      "native_packages": {
+        "libdbus-1-dev": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "dpkg-query: no packages found matching libdbus-1-dev"
+        },
+        "pkg-config": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "dpkg-query: no packages found matching pkg-config"
+        }
+      }
+    },
+    "source_available": false
+  },
+  "issues": [
+    "Supply an authorized sanitized standalone candidate checkout; no production access.",
+    "source_revision: missing verified pin; capture it from the candidate, not history.",
+    "cargo_toml_sha256: missing verified pin; capture it from the candidate, not history.",
+    "cargo_lock_sha256: missing verified pin; capture it from the candidate, not history.",
+    "os_id: missing verified pin; capture it from the candidate, not history.",
+    "os_version_id: missing verified pin; capture it from the candidate, not history.",
+    "machine: missing verified pin; capture it from the candidate, not history.",
+    "rust_host: missing verified pin; capture it from the candidate, not history.",
+    "rustc_version: missing verified pin; capture it from the candidate, not history.",
+    "rustc_version: unavailable; prepare the isolated toolchain/dependency before compiling.",
+    "cargo_version: missing verified pin; capture it from the candidate, not history.",
+    "cargo_version: unavailable; prepare the isolated toolchain/dependency before compiling.",
+    "cc_version: missing verified pin; capture it from the candidate, not history.",
+    "pkg_config_version: missing verified pin; capture it from the candidate, not history.",
+    "dbus_pkgconfig_version: missing verified pin; capture it from the candidate, not history.",
+    "dbus_pkgconfig_version: unavailable; prepare the isolated toolchain/dependency before compiling.",
+    "libdbus-1-dev: missing verified package version.",
+    "pkg-config: missing verified package version.",
+    "default_features: explicitly record true or false.",
+    "features: record the exact enabled feature list (possibly []).",
+    "test_selection: document named tests/checks before a clean build."
+  ],
+  "build_invoked": false
+}
