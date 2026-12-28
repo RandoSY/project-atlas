@@ -1,0 +1,16 @@
+test_changed_lock_detected_by_real_git_and_hash (__main__.GateTests.test_changed_lock_detected_by_real_git_and_hash) ... ok
+test_cli_incomplete_manifest_never_builds (__main__.GateTests.test_cli_incomplete_manifest_never_builds) ... ok
+test_matching_synthetic_versions_and_real_clean_git_hashes (__main__.GateTests.test_matching_synthetic_versions_and_real_clean_git_hashes) ... ok
+test_missing_cargo_rejected (__main__.GateTests.test_missing_cargo_rejected) ... ok
+test_missing_dbus_metadata_rejected (__main__.GateTests.test_missing_dbus_metadata_rejected) ... ok
+test_missing_source_rejected (__main__.GateTests.test_missing_source_rejected) ... ok
+test_native_package_mismatch_rejected (__main__.GateTests.test_native_package_mismatch_rejected) ... ok
+test_older_compiler_rejected_before_build (__main__.GateTests.test_older_compiler_rejected_before_build) ... ok
+test_unverified_manifest_does_not_inherit_historical_pins (__main__.GateTests.test_unverified_manifest_does_not_inherit_historical_pins) ... ok
+test_wrong_architecture_rejected (__main__.GateTests.test_wrong_architecture_rejected) ... ok
+test_wrong_revision_rejected (__main__.GateTests.test_wrong_revision_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.426s
+
+OK
