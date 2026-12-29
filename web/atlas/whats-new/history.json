@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-28",
+    "kind": "Extension",
+    "title": "WeAct USB voltmeter",
+    "path": "one-dollar-laboratory/#weact",
+    "image": "one-dollar-laboratory/weact/board.png",
+    "summary": "Follow the illustrated USB setup and use the bench worksheet to check your first voltage reading."
+  },
+  {
+    "date": "2026-12-27",
+    "kind": "Extension",
+    "title": "Can a Disappearing Star Measure a Planet?",
+    "path": "sky-search/#occultation",
+    "image": "sky-search/track.svg",
+    "summary": "Combine timings from five simulated observing stations to estimate a distant world’s diameter and reflectivity."
+  },
+  {
+    "date": "2026-12-27",
+    "kind": "Exhibit",
+    "title": "The Rocket That Gets Faster",
+    "path": "rocket/",
+    "image": "rocket/cover.svg",
+    "summary": "Hold thrust constant. Explore six flight models to find out why acceleration changes as fuel runs out."
+  },
+  {
+    "date": "2026-12-26",
+    "kind": "Essay",
+    "title": "Design for Neglect",
+    "path": "essays/design-for-neglect/",
+    "image": "assets/atlas-mark.webp",
+    "summary": "What happens after a power failure? Test whether an unattended system can recover in a 15-minute exercise."
+  },
+  {
+    "date": "2026-12-26",
+    "kind": "Exhibit",
+    "title": "Quantum Communication Laboratory",
+    "path": "quantum/",
+    "image": "quantum/sky.webp",
+    "summary": "Follow a question about sending signals from Paul Revere’s lanterns to a satellite experiment."
+  }
+]

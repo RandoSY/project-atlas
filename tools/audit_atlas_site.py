@@ -126,6 +126,10 @@ def install_navigation(site):
         parsed = NavigationMarkup(source)
         assert parsed.body_end is not None and parsed.head_close is not None, f'Incomplete HTML: {rel}'
         expected = [prefix+d for _,d in MENU+GALLERIES]
+        news = ''
+        if rel == 'index.html':
+            news = '<a class="news-link" href="./whats-new/">What’s New <span id="atlas-unread" hidden></span></a>'
+            expected.insert(1, './whats-new/')
         if parsed.global_count:
             assert parsed.global_count == 1 and parsed.global_links == expected, f'Unexpected existing global navigation: {rel}'
             continue
@@ -134,7 +138,7 @@ def install_navigation(site):
             attrs = (' class="atlas-global-home"' if home_link else '') + (' aria-current="page"' if current else '')
             content = (f'<img src="{html.escape(prefix + "assets/logo.png", quote=True)}" width="26" height="26" alt="">ATLAS · Home' if home_link else html.escape(label))
             return f'<a href="{html.escape(prefix+dest,quote=True)}"{attrs}>{content}</a>'
-        nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner">' + link(*MENU[0],home_link=True) + '<button type="button" class="atlas-global-toggle" aria-expanded="false" aria-controls="atlas-global-links" hidden>Menu</button><div class="atlas-global-links" id="atlas-global-links">' + ''.join(link(label,dest) for label,dest in MENU[1:]) + '</div></div></nav>'
+        nav = '<nav id="atlas-global-nav" aria-label="Project Atlas — full site navigation"><div class="atlas-global-inner">' + link(*MENU[0],home_link=True) + news + '<button type="button" class="atlas-global-toggle" aria-expanded="false" aria-controls="atlas-global-links" hidden>Menu</button><div class="atlas-global-links" id="atlas-global-links">' + ''.join(link(label,dest) for label,dest in MENU[1:]) + '</div></div></nav>'
         nav += """<script>
         (()=>{const nav=document.getElementById('atlas-global-nav'),button=nav.querySelector('button'),links=document.getElementById('atlas-global-links'),mobile=matchMedia('(max-width:640px)');
         function setOpen(open){links.hidden=mobile.matches&&!open;button.setAttribute('aria-expanded',String(!links.hidden));}
@@ -211,7 +215,10 @@ def install_navigation(site):
         page.write_text(source,encoding='utf-8')
     print(f'Global navigation: {len(pages)} HTML pages, {len(MENU)+len(GALLERIES)} links per page, all destinations verified')
 
+from build_atlas_news import build
+build(root / "atlas")
 install_navigation(root)
+assert (root / 'atlas/index.html').read_text(encoding='utf-8').count('id="atlas-unread"') == 1
 
 # Published from the project root. Absolute paths also work for nested stale bookmarks.
 (root / '404.html').write_text("""<!doctype html>

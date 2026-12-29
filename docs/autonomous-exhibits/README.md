@@ -29,6 +29,8 @@ The **Weekly Master Project Review** runs Fridays at 3 pm Indianapolis time. Its
 
 ## Keep the homepage clear
 
+For every autonomous exhibit include date (YYYY-MM-DD, Indianapolis publication day), summary and image (existing path relative to web/atlas/) in its handbook.json row. Pages generates What’s New, the gold count index and RSS from that register. For a substantive revision retain history and add a dated entry to web/atlas/whats-new/history.json. Verify the direct link in the live archive and feed before reporting publication.
+
 Preserve the ATLAS homepage. Feature new work in Exhibits, its subject gallery and topic indexes. No homepage promotions, layout or shared style edits. Only sync handbook versions, downloads and edition archive there. Run python3 tools/check_atlas_home.py before publication. Fix violations without weakening the check. Follow docs/autonomous-exhibits/README.md.
 
 The [approved design](https://github.com/RandoSY/project-atlas/commit/43ef16de2ec5117237ca3f7e0b08333cc27bea39) applies to scheduled and on-demand autonomous additions, including extensions. Keep the compact masthead, teal and gold introduction, inquiry message, Capture → Analyze → Publish, five illustrated galleries, tabs, topic strip and four existing features. Preserve the top-of-page opening behavior and direct section links. Keep exhibit styles local. Put announcements in the existing report. Leave the homepage and shared assets alone except for handbook maintenance. Reserve changes to the design and featured selections for a separate editorial request.
@@ -67,3 +69,7 @@ For each scan, add one dated record under `runs/YYYY-MM-DD-topic.md`. Use the fo
 Verify the record on GitHub. Keep contact details, message identifiers, private correspondence and unrelated review material private. Link third-party sources. If GitHub is unavailable, retain the record privately and flag the gap in the checkpoint. Send the email on time regardless.
 
 The scheduler executes the procedure. GitHub preserves its history. To audit a change, compare the active ATLAS section with [the redacted snapshot](procedure.txt), check the most recent decision against its cited commit, then compare the private Sent copy with the template. Keep the snapshot and decision history aligned when changing the procedure.
+
+## What’s New and RSS
+
+The [archive](https://randosy.github.io/project-atlas/atlas/whats-new/) and [RSS feed](https://randosy.github.io/project-atlas/atlas/whats-new/feed.xml) are generated in the staged site by `python3 tools/build_atlas_news.py _site/atlas` during the site audit. The published `whats-new/whats-new.json` drives the homepage count. Never edit the generated files. The archive begins December 26, 2026. Add other releases to history.json using date, kind, title, path, image and summary. Paths are relative to the ATLAS root. Keep the original date and path stable. They identify each update for RSS readers and browser-local history. Combine same-day changes to the same destination. Each registered exhibit must have a dated record with a nonempty summary, existing image and working destination. A missing or duplicate update fails publication. Verify that the news link remains visible with the mobile menu closed. Opening the archive marks its entries seen on that browser only.

@@ -3,12 +3,18 @@
     "gallery": "sky-search",
     "section": "sky-lab",
     "title": "Can Noise Discover a Planet?",
-    "href": "../sky-search/"
+    "href": "../sky-search/",
+    "date": "2026-12-27",
+    "summary": "Track a faint speck across two simulated skies. Which apparent discovery survives a second look?",
+    "image": "sky-search/track.svg"
   },
   {
     "gallery": "one-dollar-laboratory",
     "section": "one-dollar-laboratory",
     "title": "The One-Dollar Laboratory",
-    "href": "../one-dollar-laboratory/"
+    "href": "../one-dollar-laboratory/",
+    "date": "2026-12-28",
+    "summary": "Can a one-dollar board detect a millivolt? Compare two converters and try five virtual instruments.",
+    "image": "instruments/screens/dvm-circuit.webp"
   }
 ]

@@ -8,6 +8,8 @@ on:
       - 'web/releases/catalase-open-lab/v1.1/**'
       - '.github/workflows/atlas-pages.yml'
       - 'tools/audit_atlas_site.py'
+      - 'tools/build_atlas_news.py'
+      - 'tools/check_atlas_home.py'
       - 'tools/check_autonomous_handbook.py'
       - 'docs/autonomous-exhibits/handbook.json'
   workflow_dispatch:
@@ -1645,6 +1647,9 @@ jobs:
           import os, time
           base = os.environ['PUBLISHED_URL'].rstrip('/') + '/'
           expected = {
+              'atlas/whats-new/': ('RSS feed', 'data-news=', 'All updates'),
+              'atlas/whats-new/feed.xml': ('<rss version="2.0">', '<item>', '<guid'),
+              'atlas/whats-new/whats-new.json': ('"summary"', '"id"'),
               'atlas/': ('Choose something to investigate', 'Atlas Portal v4.2', 'from-idea-to-publication/', 'galleryRoutes={experiments:', 'Five subject galleries', 'id="recursive-inquiry"', 'Atlas Recursive Inquiry Cycle', 'recursive-cycle-desc', 'id="biological-computation"', 'Predictive BioMathematics'),
               'atlas/energy-household/': ('The Energy Household', 'Robot', 'Solar'),
               'atlas/exhibits/': ('energy-household/', 'silicon-to-intelligence-feature', 'From Silicon to Intelligence', 'silicon-to-intelligence/teacher-guide.html', 'exhibit-first-move'),
@@ -1728,9 +1733,11 @@ jobs:
               with urlopen(req,timeout=20) as response: body=response.read().decode('utf-8')
               parser=MenuCheck()
               parser.feed(body)
-              assert len(parser.links)==10, (path,parser.links)
+              assert len(parser.links)==(11 if path=='atlas/' else 10), (path,parser.links)
+              if path=='atlas/':
+                  assert './whats-new/' in parser.links and 'id="atlas-unread"' in body
               assert 'atlas-global-galleries"><span' not in body, path
-          print('Public navigation: ten links, no redundant gallery bar')
+          print('Public navigation: ten standard links plus homepage updates')
           class HandbookDownload(HTMLParser):
               def __init__(self):
                   super().__init__()

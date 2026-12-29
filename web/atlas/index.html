@@ -107,10 +107,19 @@ html.atlas-home main.atlas-home-v3{width:calc(100% - 24px);overflow-wrap:anywher
 .portal-intro:not(:has(details[open])) .inquiry-entry{grid-column:1}
 .portal-intro:not(:has(details[open])) .method{grid-row:1/span 2}
 }
-</style></head>
+</style><link rel="alternate" type="application/rss+xml" title="Project ATLAS updates" href="whats-new/feed.xml">
+<style>
+.masthead .mast-nav{gap:clamp(10px,1.3vw,19px)}
+.masthead .news-link{white-space:nowrap}
+#atlas-global-nav .news-link{gap:5px}
+#atlas-unread[hidden]{display:none!important}
+@media(max-width:380px){#atlas-global-nav .atlas-global-inner{column-gap:2px}#atlas-global-nav a{padding:3px;font-size:12px}#atlas-global-nav .atlas-global-home{padding:3px}}
+#atlas-unread{display:inline-block;border-radius:20px;background:#ffda85;color:#10373e;border:1px solid #c29840;padding:1px 6px;font:bold .76rem/1.3 system-ui}
+@media(max-width:1230px){.atlas-home-v3 .masthead{flex-wrap:wrap;gap:8px;padding:10px 0}.masthead .mast-nav{order:3;width:100%;margin:0;justify-content:space-between;flex-wrap:wrap}.masthead .start-action{margin-left:auto}}
+</style><script defer src="whats-new/updates.js"></script></head>
 <body><main class="atlas-home-v3">
 <a class="skip-link" href="#first-inquiry">Skip to the activity</a>
-<header class="masthead"><a class="atlas-brand" href="./" aria-current="page"><img class="atlas-brand-mark" src="assets/atlas-mark.webp" style="border-radius:22%;object-fit:contain;padding:0" width="40" height="40" alt=""><span>PROJECT ATLAS<small>UNDERSTAND · USE · EXTEND</small></span></a><nav class="mast-nav" aria-label="Primary navigation"><a href="purpose/" style="font-weight:750;color:#17685f;white-space:nowrap">AI: Full Disclosure</a><a href="exhibits/">Exhibits</a><a href="ideas/">Ideas</a><a href="inventory/">Projects</a><a href="repositories/">Repositories</a><a href="#about">About</a></nav><a class="start-action" href="#first-inquiry">Start here <span aria-hidden="true">↗</span></a></header>
+<header class="masthead"><a class="atlas-brand" href="./" aria-current="page"><img class="atlas-brand-mark" src="assets/atlas-mark.webp" style="border-radius:22%;object-fit:contain;padding:0" width="40" height="40" alt=""><span>PROJECT ATLAS<small>UNDERSTAND · USE · EXTEND</small></span></a><nav class="mast-nav" aria-label="Primary navigation"><a href="purpose/" style="font-weight:750;color:#17685f;white-space:nowrap">AI: Full Disclosure</a><a href="exhibits/">Exhibits</a><a href="ideas/">Ideas</a><a href="inventory/">Projects</a><a href="repositories/">Repositories</a><a class="news-link" href="whats-new/">What’s New <span id="atlas-unread" hidden></span></a><a href="#about">About</a></nav><a class="start-action" href="#first-inquiry">Start here <span aria-hidden="true">↗</span></a></header>
 
 <section class="intro portal-intro"><div><p class="overline">AN OPEN ARCHIVE BY RANDALL S. YOUNG, Ed.S.</p><h1>How much? <em>Enough?</em></h1><p class="intro-copy">Project ATLAS is an open archive of experiments, instruments and independent research. Pluck a ruler, program a computer or explore what biological evolution can teach us about design.</p><p class="portal-principle"><strong>Inquiry does not require credentials. It requires trying.</strong></p></div><aside class="method" aria-label="Research methodology"><p class="overline">THE ATLAS METHOD</p><div class="method-steps"><span><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 20h7l4-13 6 26 5-21 4 8h8"/></svg>Capture</span><b>→</b><span><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4v31h31 M11 28l8-11 6 5 10-14 M28 8h7v7"/></svg>Analyze</span><b>→</b><span><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 26V4m-7 7 7-7 7 7 M8 18H5v17h30V18h-3"/></svg>Publish</span></div><p>Experience before equation.<br>Need before technology.</p></aside>
 <div class="inquiry-entry"><details class="browse" id="first-inquiry"><summary>Start here · Try a three-step experiment</summary><div id="first-example">

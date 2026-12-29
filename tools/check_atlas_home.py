@@ -46,9 +46,9 @@ def check(html):
         errors.append("unexpected homepage banner or missing aside")
     if (view.cards, view.features) != (5, 4):
         errors.append("keep five gallery cards and four featured investigations")
-    if len(view.links) != 53:
-        errors.append(f"expected 53 links outside About, Future and edition history, found {len(view.links)}")
-    for route in ["exhibits/", "#first-inquiry", "#overview", "#about", "#future",
+    if len(view.links) != 54:
+        errors.append(f"expected 54 links outside About, Future and edition history, found {len(view.links)}")
+    for route in ["whats-new/", "exhibits/", "#first-inquiry", "#overview", "#about", "#future",
                   "exhibits/#science", "exhibits/#computing", "exhibits/#engineering",
                   "exhibits/#human", "exhibits/#research", "handbook/"]:
         if route not in view.links:
