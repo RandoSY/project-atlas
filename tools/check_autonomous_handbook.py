@@ -64,4 +64,6 @@ def check(root):
 
 
 if __name__ == "__main__":
+    from check_atlas_home import check_source
+    check_source()
     check(Path(sys.argv[1]) / "atlas")

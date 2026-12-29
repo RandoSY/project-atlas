@@ -27,6 +27,14 @@ The **Weekly Master Project Review** runs Fridays at 3 pm Indianapolis time. Its
 6. Update the handbook and its illustrated PDF in the same release. Follow the checks below.
 7. Commit scoped changes on `RandoSY/project-atlas` branch `atlas-web-preview`. Preserve concurrent work. Check the deployment, direct page, gallery search by title, topic links and return links. Reserve “published” for verified live results.
 
+## Keep the homepage clear
+
+Preserve the ATLAS homepage. Feature new work in Exhibits, its subject gallery and topic indexes. No homepage promotions, layout or shared style edits. Only sync handbook versions, downloads and edition archive there. Run python3 tools/check_atlas_home.py before publication. Fix violations without weakening the check. Follow docs/autonomous-exhibits/README.md.
+
+The [approved design](https://github.com/RandoSY/project-atlas/commit/43ef16de2ec5117237ca3f7e0b08333cc27bea39) applies to scheduled and on-demand autonomous additions, including extensions. Keep the compact masthead, teal and gold introduction, inquiry message, Capture → Analyze → Publish, five illustrated galleries, tabs, topic strip and four existing features. Preserve the top-of-page opening behavior and direct section links. Keep exhibit styles local. Put announcements in the existing report. Leave the homepage and shared assets alone except for handbook maintenance. Reserve changes to the design and featured selections for a separate editorial request.
+
+Review the homepage diff and check the gallery path to the new work. The Pages handbook check also runs the homepage structure test. It checks the source before generated site navigation, allows edition history to grow and excludes About and Future content from link counts. It cannot assess visual appearance. For intentional design changes, review desktop and phone layouts and update the check alongside the design if needed.
+
 ## Handbook release rule adopted December 28, 2026
 
 Every autonomous exhibit belongs in the Successor’s Curriculum Handbook, including a new investigation in an existing lab. Apply this rule to scheduled and directly requested independent searches. Before selecting another addition, review the latest decision records for incomplete releases and finish those first. A scan with no addition requires no edition change.
