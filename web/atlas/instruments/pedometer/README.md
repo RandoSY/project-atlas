@@ -2,13 +2,13 @@
 
 [Project ATLAS version guide](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/versions/) · [Dashboard](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/) · [SHA-256 checksums](versions/SHA256SUMS.txt)
 
-**[Current hardware · B2 complete download](rev-b2/StepLab-B-XIAO-Prototype-v0.3.zip)** · [B2 KiCad](rev-b2/StepLab-B2-KiCad.zip) · [B2 fabrication files](rev-b2/StepLab-B2-Gerbers.zip) · [B2 checksums](rev-b2/SHA256SUMS.txt)
+**[Current hardware · B2-R1 complete download](rev-b2/r1/StepLab-B-XIAO-Prototype-v0.3.zip)** · [B2 KiCad](rev-b2/r1/StepLab-B2-R1-KiCad.zip) · [B2 fabrication files](rev-b2/r1/StepLab-B2-R1-Gerbers.zip) · [B2 checksums](rev-b2/r1/SHA256SUMS.txt)
 
 Two earlier boards carry the Rev B marking. Identify them by components before flashing or ordering.
 
 | Record | Physical identifier | Processor | Knob / button | Firmware |
 |---|---|---|---|---|
-| **Current B2 · bench candidate** | REV B2 and R4/R5 by trimmer | CH32X035, ESP32C3 or ESP32S3 | D1 / D7 | [0.3](rev-b2/StepLab-B-Arduino.zip) |
+| **Current B2-R1 · bench candidate** | REV B2 and R4/R5 by trimmer | CH32X035, ESP32C3 or ESP32S3 | D1 / D7 | [0.3](rev-b2/StepLab-B-Arduino.zip) |
 | **Production Run 1 · B-AG** | JP1 and JP2 beside XIAO | CH32X035 | A0 / D2 | [0.2](versions/StepLab-Run1-v0.2.zip) |
 | **Archived prototype · B-XIAO** | R4 and R5 between sockets | CH32X035, ESP32C3 or ESP32S3 | D1 / D7 | [0.3](rev-b/StepLab-B-Arduino.zip) |
 | Archived A | Original Pocket layout | CH32X035 | A0 / D2 | [0.2](StepLab.zip) |
@@ -19,9 +19,11 @@ Two earlier boards carry the Rev B marking. Identify them by components before f
 
 The supplied production ZIP and the copy in Pocket.zip are byte-identical. All ten fabrication files match. The project download omits local history, configuration, session files and duplicate ZIP. Its design files retain their original labels. Resolve the parts list's magnetic buzzer versus the assembly sheet's piezo before fitting. Bench validation pending.
 
-## Current B2 · 29 December 2026
+## Current B2-R1 · 29 December 2026
 
-The owner-supplied Google AI revision uses a 74 × 50 mm carrier, female XIAO sockets, a protected buzzer driver and revised mounting clearances. Use the [B2 fit sheet](rev-b2/Fit.pdf), [parts list](rev-b2/BOM.csv), [assembly guide](rev-b2/Assembly.txt) and [schematic](rev-b2/Schematic.pdf). Firmware 0.3 is unchanged. Review the [nine library warnings and check results](rev-b2/Verification.txt). Physical validation is pending.
+Use the corrected B2-R1 rear marking for fabrication. Earlier B2 fabrication files are superseded. [Engineering record](../../../../docs/instruments/steplab/B2-R1/README.md).
+
+The owner-supplied Google AI revision uses a 74 × 50 mm carrier, female XIAO sockets, a protected buzzer driver and revised mounting clearances. Use the [B2 fit sheet](rev-b2/Fit.pdf), [parts list](rev-b2/BOM.csv), [assembly guide](rev-b2/r1/Assembly.txt) and [schematic](rev-b2/Schematic.pdf). Firmware 0.3 is unchanged. Review the [corrections and check results](rev-b2/r1/Verification.txt). Physical validation is pending.
 
 ## Earlier three-processor development
 

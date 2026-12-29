@@ -1,3 +1,5 @@
+> **Superseded for fabrication.** Use [B2-R1](../B2-R1/README.md) with corrected mounting hole copper clearance. This record and its verifier describe only the earlier download.
+
 # StepLab B2 release record
 
 29 December 2026 · Project ATLAS Instrument 06 · Hardware B2 · Firmware 0.3 · Bench candidate

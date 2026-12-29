@@ -2,10 +2,10 @@
   {
     "date": "2026-12-29",
     "kind": "Extension",
-    "title": "StepLab B2 · Three XIAO options",
+    "title": "StepLab B2-R1 · Corrected fabrication files",
     "path": "instruments/pedometer/rev-b2/",
     "image": "instruments/pedometer/rev-b2/Board-B2.webp",
-    "summary": "Build the 74 × 50 mm through-hole carrier with improved buzzer protection and revised mounting clearances. Get the KiCad project, fit sheet and firmware 0.3."
+    "summary": "Use the B2-R1 Gerbers for the three-processor board. All nine footprint warnings are resolved and copper now clears all four mounting holes. Firmware remains 0.3."
   },
   {
     "date": "2026-12-29",
