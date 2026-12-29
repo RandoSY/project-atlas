@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-29",
+    "kind": "Extension",
+    "title": "What Counts as a Step?",
+    "path": "instruments/pedometer/",
+    "image": "instruments/pedometer/preview.webp",
+    "summary": "Tune a recording pedometer for 20 simulated footfalls, then compare sensitivity settings on independent walks. Includes a XIAO build and USB dashboard."
+  },
+  {
     "date": "2026-12-28",
     "kind": "Extension",
     "title": "Why does a voltmeter appear as a drive?",

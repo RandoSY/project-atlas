@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Five bench instruments, real control-dashboard captures, and practical wireless builds.">
+<meta name="description" content="A recording pedometer, five bench instruments, real control-dashboard captures, and practical wireless builds.">
 <title>Virtual Instruments · Randall Young</title>
 <link rel="stylesheet" href="../assets/calculus-theme.css">
 <link rel="stylesheet" href="../assets/atlas.css">
@@ -14,7 +14,7 @@
 <nav class="atlas-nav" aria-label="Project Atlas"><a href="../">Home</a> <a href="../exhibits/" class="atlas-nav-section" aria-current="location">Exhibits</a> <a href="../ideas/">Ideas</a> <a href="../inventory/">Projects</a> <a href="../repositories/">Repositories</a></nav>
 <p>RANDALL YOUNG · SOFTWARE-DEFINED LABORATORY · EXPERIENCE BEFORE EQUATION</p>
 <h1>Virtual Instruments</h1><div class="uncertainty-index" style="display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin:10px 0;grid-column:1/-1;font:600 15px/1.35 system-ui;text-align:left;letter-spacing:normal;text-transform:none"><a style="display:inline-block;padding:8px 12px;border-radius:6px;background:#ffcd58;color:#092f40;font:700 16px/1.4 system-ui" href="../one-dollar-laboratory/">The One-Dollar Laboratory ↗</a><a style="display:inline-block;margin:5px 0;padding:7px 11px;background:#e4f3ff;color:#123853;border-radius:6px;font:650 15px/1.4 system-ui;text-decoration:underline;letter-spacing:normal;text-transform:none" href="../mathematics/#lab-instruments">Math in this lab →</a><a style="display:inline-block;background:#ecf5ff;color:#133c62;padding:7px 10px;border-radius:6px;text-decoration:underline" href="../uncertainty/#scale" title="The Mathematics of Uncertainty" aria-label="The Mathematics of Uncertainty">Mathematical connections ↗</a><a style="display:inline-block;background:#ecf5ff;color:#133c62;padding:7px 10px;border-radius:6px;text-decoration:underline" href="../uncertainty/#P1" title="Descriptive statistics" aria-label="Descriptive statistics">P1 · Descriptive statistics</a><a style="display:inline-block;background:#ecf5ff;color:#133c62;padding:7px 10px;border-radius:6px;text-decoration:underline" href="../uncertainty/#P10" title="Measurement uncertainty" aria-label="Measurement uncertainty">P10 · Measurement uncertainty</a></div>
-<p>Five bench instruments, real control-dashboard captures, and practical wireless builds.</p>
+<p>A recording pedometer, five bench instruments, real control-dashboard captures, and practical wireless builds.</p>
 <p class="lab-lead">The browser becomes the front panel. The Pico W or ESP32 still does the measuring. Keep those two jobs separate and the same instrument can use USB on the bench, Bluetooth across the room, or Wi-Fi on the lab network.</p>
 <nav class="lab-index" aria-label="Jump to an instrument">
   <a href="#dvm"><img src="screens/dvm-controls.webp" width="1240" height="840" alt=""><span><b>01</b> DC voltmeter</span></a>
@@ -22,6 +22,7 @@
   <a href="#scale"><img src="screens/scale-demo.webp" width="1240" height="840" alt=""><span><b>03</b> Electronic scale</span></a>
   <a href="#tof"><img src="screens/tof-pendulum.webp" width="1240" height="1102" alt=""><span><b>04</b> ToF ruler</span></a>
   <a href="#thermometer"><img src="screens/thermometer-lab12.webp" width="1240" height="840" alt=""><span><b>05</b> Thermometer</span></a>
+  <a href="#pedometer"><img src="pedometer/preview.webp" width="960" height="742" alt=""><span><b>06</b> Recording pedometer</span></a>
 </nav>
 <p><a href="#wireless">See the common wireless build pattern</a></p>
 <p class="meta">Full-size images open when you select a capture. These are captures of working interface code, not generated mockups. Captions distinguish idle screens, browser simulations, and wired references. A screenshot is not a hardware validation record.</p>
@@ -133,6 +134,12 @@
 <p><a href="https://github.com/RandoSY/software-defined-laboratory/tree/main/platforms/lab12-pdp12-linc/v1.2">LAB-12 Pico W cooling workbench</a> · <a href="https://github.com/RandoSY/software-defined-laboratory/blob/main/docs/FIRST_ACCEPTANCE_PATH.md">SDL reference thermometer path</a> · <a href="https://www.analog.com/en/products/ds18b20.html">DS18B20 specifications</a></p>
 </section>
 
+<section class="lab-instrument" id="pedometer">
+<p class="lab-label">06 / MOTION · STANDALONE + USB</p><h2>What Counts as a Step?</h2>
+<p>Can one sensitivity setting count two people's steps equally well? Slide the threshold through 20 simulated footfalls. Watch for extra detections as well as missed steps.</p>
+<div class="lab-gallery"><figure><a href="pedometer/"><img src="pedometer/preview.webp" width="960" height="742" alt="StepLab simulated walk, 20 detected steps with an 80 mg threshold"></a><figcaption>Simulated walk · try a different threshold.</figcaption></figure>
+<div><h3>Adjustable recording pedometer</h3><p>A XIAO CH32X035 reads a GY-291 accelerometer. Tune a knob by ear, mark intervals with one button, then read your saved walk over USB. An OLED shows the setting and a dedicated EEPROM keeps eight reports through power loss.</p>
+<p><a href="pedometer/"><strong>Open StepLab dashboard →</strong></a></p><p><a href="pedometer/StepLab.zip">Arduino source and UF2</a> · <a href="pedometer/README.txt">Build and test guide</a></p><p>Bench candidate · physical tests pending</p></div></div></section>
 <section aria-labelledby="lab-next"><h2 id="lab-next">Take it to the bench</h2>
 <p>Try <a href="../singing-rule/">the Singing Rule</a> for a complete example of how a physical event becomes a trace, a model, and a testable prediction. The <a href="../pop-can-calorimeter/">Pop-Can Calorimeter</a> pairs the eScale and thermometer in one CORE 10 experiment. Then start with the instrument your own experiment needs. Save one known input, one raw record, one screenshot, and one comparison against a reference. That is enough to tell a classroom demo from a measurement you can repeat.</p>
 <p><a href="https://github.com/RandoSY/measured-world-lab">Measured World Lab</a> · <a href="https://github.com/RandoSY/software-defined-laboratory">Software-Defined Laboratory</a> · <a href="https://github.com/RandoSY/project-atlas/blob/main/archive-recovery/browser-instruments/manifest.csv">Historical browser-instrument manifest</a> · <a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html">Pico W pinout and manuals</a> · <a href="https://docs.espressif.com/projects/esp-idf/en/v5.0/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html">ESP32-S3 board pinout</a></p>
