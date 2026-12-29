@@ -4,6 +4,7 @@
 
 ## Choose a ten-minute challenge
 
+- [03 · Did the voltage change while the display stood still?](voltmeter-steps.md) — Test a sensor alarm with two virtual meters.
 - [02 · Would you put the first slip back?](matching-pairs.md) — Test two school fair games with four paper slips.
 - [01 · Which robot gets the job?](#01--which-robot-gets-the-job) — Compare stopping distances using a dot plot.
 
