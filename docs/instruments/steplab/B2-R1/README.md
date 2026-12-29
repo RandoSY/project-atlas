@@ -48,3 +48,11 @@ kicad-cli sch erc --exit-code-violations Pocket.kicad_sch -o /tmp/b2r1-erc.txt
 ```
 
 The new archive verifier accepts either the complete ZIP or its r1 release folder. Use python3 verify.py followed by the path. Verify the manufacturer preview before authorizing fabrication. The corrected source and CAM are a bench candidate. No boards have been ordered as part of this change.
+
+## Board identification and fixed J1 connections
+
+[Front · REV B2](../../../../web/atlas/instruments/pedometer/rev-b2/r1/StepLab-B2-R1-Front.png) · [Back · B2-R1](../../../../web/atlas/instruments/pedometer/rev-b2/r1/StepLab-B2-R1-Back.png)
+
+Both images were rendered in KiCad from the published B2-R1 board. The replotted front and rear silkscreen files match the fabrication ZIP apart from timestamps. A fresh zone refill and schematic parity check returned zero violations and zero unconnected pads.
+
+Run 1 JP1 selected sensor power and JP2 tied CS high. The B2-R1 netlist fixes J1 pins 2 (VCC) and 3 (CS) to +3V3 and pin 6 (SDO) to ground. No additional bridge is required. U1 pin 14 (5 V) is unused. Test the actual GY-291 at 3.3 V supply and logic for I²C address 0x53 before ordering. See the [ADXL345 datasheet, Figure 40](https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf#page=17). These views and notes leave CAM, firmware and source archives unchanged.

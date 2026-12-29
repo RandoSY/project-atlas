@@ -4,6 +4,8 @@
 
 **[Current hardware · B2-R1 complete download](rev-b2/r1/StepLab-B-XIAO-Prototype-v0.3.zip)** · [B2 KiCad](rev-b2/r1/StepLab-B2-R1-KiCad.zip) · [B2 fabrication files](rev-b2/r1/StepLab-B2-R1-Gerbers.zip) · [B2 checksums](rev-b2/r1/SHA256SUMS.txt)
 
+[Front view](rev-b2/r1/StepLab-B2-R1-Front.png) · [Back view](rev-b2/r1/StepLab-B2-R1-Back.png) · [Jumper notes](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b2/#board-views)
+
 Two earlier boards carry the Rev B marking. Identify them by components before flashing or ordering.
 
 | Record | Physical identifier | Processor | Knob / button | Firmware |
