@@ -1,0 +1,90 @@
+PROJECT ATLAS INSTRUMENT 06   |   STEP LAB POCKET   |   REV B2
+74 x 50 mm, rounded corners (R 3.5 mm), two copper layers, all through-hole.
+Supports Seeed Studio XIAO CH32X035, ESP32-C3, and ESP32-S3 via 2x7 socket.
+Reviewed & revised candidate. Not assembled or electrically bench tested.
+
+REVISION B2 IMPROVEMENTS (FROM REV B)
+* Board expanded slightly from 68 x 48 mm to 74 x 50 mm for clean clearances.
+* Added D1 (1N4148) flyback diode across BZ1 to clamp inductive coil spikes.
+* Added R6 (100 kOhm) NPN base pull-down on Q1 to suppress boot/reset chirps.
+* Added C3 (47 uF / 16 V radial electrolytic) bulk decoupling near BZ1, and
+  moved C1 (100 nF) directly beside U1 pins 12 (3V3) and 13 (GND).
+* Standardized all axial 1/4 W resistors (R1-R6) to 10.16 mm (0.4 in) pitch.
+* Relocated R4 and R5 out from under U1 to sit directly next to RV1.
+* Moved SW1 inward from board edge (copper >= 3.5 mm from edge) and increased
+  separation between R3 and the 0.96 inch SSD1306 OLED (J2).
+* Added M2 standoff/screw-head copper keepout zones (D 5.4 mm) around all four
+  mounting holes (H1-H4).
+* Re-routed with 0.5 mm power/sink traces, 0.3 mm signals, zero duplicates,
+  zero off-angle stubs, and a single unbroken B.Cu GND plane with stitching vias.
+
+FIRST CHECK THE PAPER PATTERN
+Print Fit.pdf at Actual Size (100% / no scaling) on A4. Check 74 x 50 mm across
+the outside. Match your headers and module bodies physically before sending
+Gerbers to a manufacturer. The four corner holes (H1-H4) are 2.4 mm NPTH for
+M2 fasteners; use insulated standoffs. Hold the page USB-C up.
+* U1 (XIAO CH32X035 / ESP32-C3 / ESP32-S3): USB-C up, A0/D0 top left (unused),
+  rows 15.24 mm apart, 2.54 mm pitch.
+* J1 (GY-291 ADXL345): top to bottom GND VCC CS INT1 INT2 SDO SDA SCL. Body
+  extends to the right. Verify against the particular GY-291 in hand.
+* J2 (0.96 in SSD1306 OLED): left to right GND VCC SCL SDA. Body extends down.
+Some modules swap GND and VCC or have a mirrored connector. If different, do
+not plug in. Use a correctly mapped, insulated harness or revise the layout.
+Only use modules verified for 3.3 V supply and logic. Test the GY-291 at 3.3 V
+on the bench before committing to this layout.
+
+THROUGH-HOLE PARTS (one each unless specified)
+U1      Seeed Studio XIAO CH32X035, ESP32-C3, or ESP32-S3
+        Fit two 1x7 female sockets on carrier, 2.54 mm pitch, ~8.5 mm tall.
+        Fit two matching male strips to XIAO with pins pointing down.
+R4      6.2 kOhm, 1% axial 1/4 W, 10.16 mm pitch
+R5      1 kOhm, 1% axial 1/4 W, 10.16 mm pitch
+RV1     10 kOhm single-turn top-adjust Bourns 3386P-1-103LF trimmer.
+        Trim slot, not a shaft knob. To use a finger knob, wire a panel B10K
+        to RV1 pads 1/2/3 (1=CCW via R5 to GND, 2=Wiper to D1, 3=CW via R4 to 3V3).
+C2      100 nF ceramic radial, 2.54 mm pitch (ADC wiper filter, beside U1 D1)
+C1      100 nF ceramic radial, 2.54 mm pitch (3V3 decoupling, beside U1 3V3/GND)
+C3      47 uF / 16 V radial electrolytic, D5 mm, 2.54 mm pitch (+ pad marked)
+J1      GY-291 ADXL345 with a single 8-pin male strip
+J2      0.96 inch 128x64 SSD1306 I2C 0x3C OLED with 4-pin male strip
+R2, R3  Optional 4.7 kOhm axial 1/4 W pull-ups, 10.16 mm pitch (marked DNP).
+        Omit if your breakout boards already provide adequate I2C pull-ups.
+R1      1 kOhm axial 1/4 W, 10.16 mm pitch (D3 -> Q1 base)
+R6      100 kOhm axial 1/4 W, 10.16 mm pitch (Q1 base pull-down to GND)
+Q1      2N3904 TO-92, legs formed E-B-C at 2.54 mm pitch, flat face DOWN (+Y)
+        matching the silkscreen D-shape and E/B/C legend. Check vendor pinout.
+D1      1N4148 DO-35 axial diode, 7.62 mm pitch (flyback across BZ1).
+        Cathode band (K, pad 1) faces LEFT toward +3V3.
+BZ1     3.3 V active buzzer <=15 mA, <=12 mm diameter, 7.62 mm pitch,
+        positive lead (+) on the LEFT. If different, use insulated leads and
+        isolate mechanically from J1 to prevent vibration self-triggering.
+SW1     Momentary normally open 6x6 mm tactile switch, 6.5 x 4.5 mm leg grid.
+        Rotated 90 deg: left pair = KEY (D7), right pair = GND. Confirm with a
+        continuity tester.
+Power through XIAO USB-C only. Use an external always-on power bank.
+No battery charger on carrier. Insulate the back before pocket use.
+
+ASSEMBLE LOWEST FIRST
+1. Check unpowered board for shorts between +3V3, GND and signals.
+2. Fit D1 (watch cathode band!), resistors R1, R4, R5, R6 (and optional R2, R3
+   only if needed), ceramic caps C1 and C2, and switch SW1. Trim leads.
+3. Fit Q1 (flat face matching silkscreen!), C3 (observe + polarity), RV1, and
+   BZ1 (+ facing left).
+4. Fit the two 1x7 female sockets for U1 square. Check power order again.
+   Insert XIAO by itself first and verify 3.3 V rail voltage and polarity.
+5. Power off, add J1 and J2, support free ends with insulated spacers.
+   Allow clearance above PCB copper. Secure J1 so it cannot waggle.
+6. Follow README.txt. Compare chirps on and off to check for vibration.
+   Use the same enclosure orientation within each comparison condition.
+
+Export reports, then disconnect every supply before swapping XIAO processors.
+Keep the USB-C socket accessible. Leave room for underside connectors.
+
+PROJECT
+Open Pocket.kicad_pro in KiCad 10. Local symbol (Pocket.kicad_sym) and reusable
+footprint (Pocket.pretty/) libraries are included, along with standard KiCad 10
+3D STEP model links. Schematic symbols use real wires, junctions, power symbols,
+and proper electrical pin types.
+fab/ contains candidate Gerbers (including B.SilkS) and separate PTH/NPTH
+Excellon drill files. Verify layer mapping and holes in your manufacturer's
+preview. Use 1.6 mm FR-4, two layers, 1 oz copper. No solder paste or PnP.

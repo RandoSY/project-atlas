@@ -1,0 +1,24 @@
+B2 engineering record | 29 December 2026
+Supplied archive SHA-256 37a9090b4c9b06e80f41087232230953d567bf2dff513d4c748007b65d047ba5
+Source PCB SHA-256 5b69dfbecc72e041dcbc22416ef17348735e2e18f6c7ddbbed4f949ea7114e92
+Original PCB, schematic, local libraries, fabrication outputs and PDFs retained.
+Local session data and edit history omitted. Release notes and parts CSV added.
+
+KiCad 10.0.8 ERC clean. DRC zero errors, zero disconnected pads, zero
+schematic parity issues. Nine library mismatch warnings on H1-H4, C1,
+R2, R3, R5 and SW1. Pad numbers, positions, shapes, sizes and drill diameters
+matched the local library after placement across all 21 footprints. Leave
+placed footprints intact pending review. Do not batch-update from library.
+Original reports are in Pocket. Independent checks are in Checks.
+
+The Gerber archive contains the supplied KiCad 10.0.3 outputs including
+separate PTH and NPTH drills. Independent 10.0.8 plots matched copper,
+edge and drill commands after removing generator and date metadata.
+Mask and silk plots differ in rounded rectangle aperture parameters.
+Use the supplied set together. Inspect polarity, apertures and the hole
+pattern in the board house preview before ordering.
+
+Firmware 0.3 from GitHub 9d938c35d87fbfc7ebe50f4ea8e968a4ba9ccef7
+has the same pin assignments. Original builds retained. All four C++
+host tests passed for detection, flash, NVS and threshold sweep.
+PCB fit, electrical performance and walking trials pending.

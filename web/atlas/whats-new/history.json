@@ -2,6 +2,14 @@
   {
     "date": "2026-12-29",
     "kind": "Extension",
+    "title": "StepLab B2 · Three XIAO options",
+    "path": "instruments/pedometer/rev-b2/",
+    "image": "instruments/pedometer/rev-b2/Board-B2.webp",
+    "summary": "Build the 74 × 50 mm through-hole carrier with improved buzzer protection and revised mounting clearances. Get the KiCad project, fit sheet and firmware 0.3."
+  },
+  {
+    "date": "2026-12-29",
+    "kind": "Extension",
     "title": "StepLab Revision B · Production Run 1 and prototype",
     "path": "instruments/pedometer/versions/",
     "image": "instruments/pedometer/versions/B-AG.webp",

@@ -1,0 +1,19 @@
+Reference,Quantity,Part,Fit,Notes
+U1,1,XIAO CH32X035 or ESP32C3 or ESP32S3,Required,One processor at a time
+U1 sockets,2,1x7 female header,Required,2.54 mm pitch and 15.24 mm row separation
+U1 pins,2,1x7 male header,If needed,Fit to XIAO
+J1,1,GY-291 ADXL345,Required,8-pin 3.3 V module with header
+J2,1,SSD1306 128x64 OLED,Required,0.96 inch I2C 0x3C with GND VCC SCL SDA
+R1,1,1 kOhm,Required,Axial 0.25 W 10.16 mm
+R2 R3,2,4.7 kOhm,Optional,Axial 0.25 W 10.16 mm if pull-ups needed
+R4,1,6.2 kOhm 1%,Required,Axial 0.25 W 10.16 mm
+R5,1,1 kOhm 1%,Required,Axial 0.25 W 10.16 mm
+R6,1,100 kOhm,Required,Axial 0.25 W 10.16 mm
+RV1,1,10 kOhm linear,Required,3386P-1-103LF or wired B10K
+C1 C2,2,100 nF ceramic,Required,2.54 mm
+C3,1,47 uF 16 V,Required,Radial 5 mm diameter 2.54 mm pitch polarized
+Q1,1,2N3904,Required,TO-92 E B C check pin order
+D1,1,1N4148,Required,DO-35 7.62 mm band left
+BZ1,1,3.3 V active buzzer,Required,15 mA max 12 mm diameter max 7.62 mm pitch positive left
+SW1,1,6 mm tactile switch,Required,Normally open 6.5 x 4.5 mm pin grid
+H1 H2 H3 H4,4,M2 insulated mounting sets,Optional,2.4 mm holes

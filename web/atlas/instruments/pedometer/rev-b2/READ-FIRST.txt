@@ -1,0 +1,17 @@
+StepLab REV B2 | Three-processor hardware release | 29 December 2026
+Google AI revision supplied by the project owner. Bench candidate.
+Production Run 1 remains the CH32X035 board with JP1 and JP2 (firmware 0.2).
+
+Look for REV B2 on the right. R4 and R5 are beside the trimmer.
+Use the 74 x 50 mm B2 fit sheet at 100%. Mounting centers are 67 x 43 mm.
+Recheck cases, spacers and the separate Twin AAA prototype before use.
+The carrier uses USB power. Test a single module at a time with power off
+during changes. Do not transfer the Run 1 power jumper instructions to B2.
+
+Use Assembly.txt and BOM.csv for parts. D1 on the schematic is the diode.
+XIAO pin D1 is the knob input. D7 is the button, D3 drives the buzzer and
+D4/D5 are SDA/SCL. Firmware 0.3 is unchanged from B-XIAO. DEVICE reports
+the family B. Label trials B2 manually. Check README.txt before flashing.
+For KiCad 10 open Pocket/Pocket.kicad_pro after extracting the KiCad ZIP.
+See Verification.txt for nine library warnings before any board order.
+https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b2/
