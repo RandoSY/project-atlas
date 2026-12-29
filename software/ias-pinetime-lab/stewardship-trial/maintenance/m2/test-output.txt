@@ -1,0 +1,68 @@
+test_corrupted_backup_refused_before_switch (__main__.MaintenanceTests.test_corrupted_backup_refused_before_switch) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install (): exit=0 INSTALLED
+report=<p>TEST ONLY | candidate | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+before={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "98e5518dab538846100f28e4469ee154ef01d3e6103554687b4617521b4dc323", "source.json": "d423919a91c3af6f97eea00af38cd05eb4cdce942d95a4906728c70389edb1ac", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+after={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "4af1cb10528f32637cfeab8f168617a15cec1dc22354df64de00eec66bc54c16", "source.json": "632a984eb25cae6566917f1217f011d682c17ab1885e5453947fd9e1f73b4358", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+restore ('--backup', 'backup-11c7c63a11c144fcb6744397680d525f'): exit=2 REFUSED
+ok
+test_failed_build_keeps_previous_active (__main__.MaintenanceTests.test_failed_build_keeps_previous_active) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install ('--fault', 'build'): exit=3 STAGE_FAILED_ACTIVE_UNCHANGED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+ok
+test_failed_postcheck_auto_restores_files_and_mock_service (__main__.MaintenanceTests.test_failed_postcheck_auto_restores_files_and_mock_service) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install ('--fault', 'postcheck'): exit=4 POSTCHECK_FAILED_ROLLED_BACK
+report=<p>TEST ONLY | candidate | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+status (): exit=0 STATUS
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+rollback digests={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "98e5518dab538846100f28e4469ee154ef01d3e6103554687b4617521b4dc323", "source.json": "d423919a91c3af6f97eea00af38cd05eb4cdce942d95a4906728c70389edb1ac", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+ok
+test_guard_refuses_existing_unmarked_directory (__main__.MaintenanceTests.test_guard_refuses_existing_unmarked_directory) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+unmarked directory refused, exit=2; remained empty
+ok
+test_guard_refuses_symlink (__main__.MaintenanceTests.test_guard_refuses_symlink) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install (): exit=2 REFUSED
+ok
+test_install_backup_and_offline_report (__main__.MaintenanceTests.test_install_backup_and_offline_report) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install (): exit=0 INSTALLED
+report=<p>TEST ONLY | candidate | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+before={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "98e5518dab538846100f28e4469ee154ef01d3e6103554687b4617521b4dc323", "source.json": "d423919a91c3af6f97eea00af38cd05eb4cdce942d95a4906728c70389edb1ac", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+after={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "4af1cb10528f32637cfeab8f168617a15cec1dc22354df64de00eec66bc54c16", "source.json": "632a984eb25cae6566917f1217f011d682c17ab1885e5453947fd9e1f73b4358", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+ok
+test_repeat_is_verified_no_change (__main__.MaintenanceTests.test_repeat_is_verified_no_change) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install (): exit=0 INSTALLED
+report=<p>TEST ONLY | candidate | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+before={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "98e5518dab538846100f28e4469ee154ef01d3e6103554687b4617521b4dc323", "source.json": "d423919a91c3af6f97eea00af38cd05eb4cdce942d95a4906728c70389edb1ac", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+after={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "4af1cb10528f32637cfeab8f168617a15cec1dc22354df64de00eec66bc54c16", "source.json": "632a984eb25cae6566917f1217f011d682c17ab1885e5453947fd9e1f73b4358", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+install (): exit=0 NO_CHANGE
+report=<p>TEST ONLY | candidate | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+ok
+test_rollback_failure_is_explicit_and_manual_restore_works (__main__.MaintenanceTests.test_rollback_failure_is_explicit_and_manual_restore_works) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install ('--fault', 'rollback'): exit=5 ROLLBACK_FAILED
+report=<p>TEST ONLY | candidate | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+restore ('--backup', 'backup-a78c993a90d94ab3bb30b48430816fd0'): exit=0 RESTORED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+ok
+test_separately_callable_restore (__main__.MaintenanceTests.test_separately_callable_restore) ... init (): exit=0 INITIALIZED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+install (): exit=0 INSTALLED
+report=<p>TEST ONLY | candidate | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+before={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "98e5518dab538846100f28e4469ee154ef01d3e6103554687b4617521b4dc323", "source.json": "d423919a91c3af6f97eea00af38cd05eb4cdce942d95a4906728c70389edb1ac", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+after={"config.json": "a57e772b86946cb519071e031541baa1c5a4a608712bedb2822916f2574aaf1a", "program.bin": "4af1cb10528f32637cfeab8f168617a15cec1dc22354df64de00eec66bc54c16", "source.json": "632a984eb25cae6566917f1217f011d682c17ab1885e5453947fd9e1f73b4358", "template.html": "d6031ceed1c50d732503f421f7f6781563079cf4b16cfab6a0295cad58c90aea"}
+restore ('--backup', 'backup-8ab067995a8e44edbdcaa5ebe3e19243'): exit=0 RESTORED
+report=<p>TEST ONLY | baseline | healthy | SYNTHETIC DATA — NOT A REAL IAS REPORT</p> delivery=offline_capture_only
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.178s
+
+OK
+Linux ru_maxrss KiB: test runner = 12924 ; largest waited child = 12924
