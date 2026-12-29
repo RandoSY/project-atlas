@@ -17,7 +17,7 @@ Only completed, archived reports receive links and a completed status. Scheduled
 
 | Report | Date | Focus | Status |
 | --- | --- | --- | --- |
-| Week 1 | 2026-12-29 | Baseline reproduction and source/evidence inventory | Scheduled |
+| [Week 1](2026-12-29-week-1.md) | 2026-12-29 | Baseline reproduction and source/evidence inventory | Completed — archived 2026-12-29 |
 | Week 2 | 2027-01-05 | Synthetic reliability and regression testing | Scheduled |
 | Week 3 | 2027-01-12 | Collector and bench reproducibility | Scheduled |
 | Week 4 | 2027-01-19 | Review, validation, candidate handoff | Scheduled |
