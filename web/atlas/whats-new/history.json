@@ -2,6 +2,14 @@
   {
     "date": "2026-12-28",
     "kind": "Extension",
+    "title": "Why does a voltmeter appear as a drive?",
+    "path": "one-dollar-laboratory/#why-uf2",
+    "image": "one-dollar-laboratory/uf2.svg",
+    "summary": "Follow a UF2 block into flash and decide how often a logger must sample to catch a voltage dip."
+  },
+  {
+    "date": "2026-12-28",
+    "kind": "Extension",
     "title": "WeAct USB voltmeter",
     "path": "one-dollar-laboratory/#weact",
     "image": "one-dollar-laboratory/weact/board.png",
