@@ -2,6 +2,14 @@
   {
     "date": "2026-12-29",
     "kind": "Extension",
+    "title": "StepLab Revision B",
+    "path": "instruments/pedometer/rev-b/",
+    "image": "instruments/pedometer/rev-b/Board-B.webp",
+    "summary": "One through-hole carrier accepts three XIAO boards. Compare 39 thresholds per walk, then recover eight reports by USB."
+  },
+  {
+    "date": "2026-12-29",
+    "kind": "Extension",
     "title": "What Counts as a Step?",
     "path": "instruments/pedometer/",
     "image": "instruments/pedometer/preview.webp",
