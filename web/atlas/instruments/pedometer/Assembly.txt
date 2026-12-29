@@ -1,0 +1,57 @@
+PROJECT ATLAS INSTRUMENT 06   |   STEP LAB POCKET   |   REV A
+68 x 48 mm, rounded corners, two copper layers, all through-hole.
+Prototype for fit checking. Not assembled or electrically bench tested.
+
+FIRST CHECK THE PAPER PATTERN
+Print Fit.pdf at Actual Size on A4. Check 68 mm across the outside.
+The black outlines show nominal component areas. Match your headers and
+module bodies physically before sending Gerbers to a manufacturer. The four
+corner holes are 2.4 mm for M2 fasteners. Use insulated standoffs.
+Hold the page USB up. The header rows have 2.54 mm pitch.
+* XIAO: USB up, A0 top left, rows 15.24 mm apart.
+* J1: top to bottom GND VCC CS INT1 INT2 SDO SDA SCL. Body extends
+  to the right. Verify against the particular GY-291 in hand.
+* J2: left to right GND VCC SCL SDA. Body extends downward.
+Some modules swap GND and VCC or have a mirrored connector. If different,
+do not plug in. Use a correctly mapped, insulated harness or revise the layout.
+Only use modules verified for 3.3 V supply and logic. Test the GY-291
+at 3.3 V on the bench before committing to this layout.
+
+THROUGH-HOLE PARTS (one each unless specified)
+U1  Seeed Studio XIAO CH32X035 with two 7-pin strips
+J1  GY-291 ADXL345 with a single 8-pin strip
+J2  0.96 inch 128x64 SSD1306 I2C 0x3C with 4-pin strip
+R1  1 kOhm axial 1/4 W, leads formed at 7.62 mm
+R2,R3  optional 4.7 kOhm axial pull-ups, same lead spacing. Omit if
+       your breakout boards already provide adequate I2C pull-ups.
+C1  100 nF ceramic radial 2.54 mm pitch across supply rails
+Q1  2N3904 TO-92, form legs E B C at 2.54 mm pitch, check vendor pinout
+RV1 10 kOhm single-turn top-adjust Bourns 3386P-1-103LF footprint.
+    Trim slot, not a shaft knob. To use a finger knob, wire a panel B10K
+    to RV1 pads 1/2/3 (lower left ground, right wiper, upper left 3V3).
+BZ1 3.3 V active piezo <=15 mA, <=12 mm diameter, 7.62 mm pitch,
+    positive lead left. If different use insulated leads and secure in case.
+SW1 normally open 6 mm tactile switch. Legs 6.5 x 4.5 mm.
+    Each horizontal pair is common. Confirm with continuity tester.
+Power through XIAO USB-C only. Use an external always-on power bank.
+No battery charger on carrier. Insulate the back before pocket use.
+
+ASSEMBLE LOWEST FIRST
+1. Check unpowered board for shorts between 3V3, GND and signals.
+2. Fit resistors, capacitor and switch. Trim leads. Add Q1, pot and buzzer.
+3. Use sockets for trial fitting or straight male headers for low height.
+   Install headers square. Check power order again. Test U1 by itself
+   before attaching other modules. Confirm rail voltage and polarity.
+4. Switch off, add J1 and J2, support free ends with insulated spacers.
+   Allow clearance above PCB copper. Secure J1 so it cannot waggle.
+5. Follow README.txt. Compare chirps on and off to check for vibration.
+   Use the same enclosure orientation within each comparison condition.
+
+PROJECT
+Open Pocket.kicad_pro in KiCad 10. The local symbol and footprint libraries
+are included. Schematic symbols are passive connection diagrams. ERC and DRC
+check wiring consistency, not module polarity, component fit or actual behavior.
+Silkscreen outlines are board graphics. Move them too if revising placement.
+fab/ contains candidate Gerbers and mixed plated/unplated Excellon drill file.
+Verify layer mapping and holes in the manufacturer's preview. Use 1.6 mm
+FR-4, two layers, 1 oz copper. No solder paste or pick-and-place needed.
