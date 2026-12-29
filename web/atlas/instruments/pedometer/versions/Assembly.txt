@@ -1,0 +1,75 @@
+PROJECT ATLAS INSTRUMENT 06   |   STEP LAB POCKET   |   REV B
+68 x 48 mm, rounded corners (R3), two copper layers with B.Cu GND plane.
+All through-hole components plus two SMD solder jumpers (JP1, JP2).
+Prototype revision — ERC/DRC clean with strict checks. Not yet assembled or bench tested.
+
+FIRST CHECK THE PAPER PATTERN
+Print Fit.pdf at Actual Size (100%) on A4. Verify 68.0 mm across the outside.
+Match your headers and module bodies physically before ordering PCBs.
+The four corner mounting holes are 2.4 mm NPTH for M2 fasteners (4.8 mm OD
+standoff keepout). Use insulated standoffs.
+
+Hold the page USB-C up. All header rows use 2.54 mm pitch.
+* U1  (XIAO CH32X035): USB-C up, A0 top-left, 15.24 mm row spacing, 21.0 x 17.8 mm outline.
+* J1  (GY-291 ADXL345): top to bottom GND VCC CS INT1 INT2 SDO SDA SCL.
+      Module body extends right. Clear of bottom-left M2 standoff.
+* J2  (0.96" SSD1306): left to right GND VCC SCL SDA. Body extends downward (27.8 x 28.0 mm).
+      Some modules swap GND/VCC or mirror the header — DO NOT plug in if different;
+      use an insulated harness or revise the layout.
+
+SOLDER JUMPERS (CONFIGURE BEFORE FITTING J1)
+* JP1 (J1_PWR, 3-pad): Default pre-bridged 1-2 (+3V3, top pad) for 3.3 V-direct
+      GY-291 modules or modules with bypassed LDO. If your GY-291 uses an onboard
+      3.3 V LDO (e.g., RT9161/XC6206), cut the trace between pads 1-2 with a hobby
+      knife and bridge pads 2-3 (+5V, bottom pad) with solder.
+* JP2 (J1_CS, 2-pad): Default pre-bridged (ties CS to 3V3 to force I2C mode).
+      Cut this bridge if your GY-291 runs on 5 V VCC and already has an onboard CS pull-up,
+      to prevent back-powering through the ESD diode or exceeding VDD_I/O + 0.3 V.
+
+THROUGH-HOLE PARTS (one each unless specified)
+U1      Seeed Studio XIAO CH32X035 with two 7-pin headers/sockets
+J1      GY-291 ADXL345 with one 8-pin header/socket (verify 3.3 V logic!)
+J2      0.96 inch 128x64 SSD1306 I2C 0x3C with one 4-pin header/socket
+R1      1 kOhm axial 1/4 W, 10.16 mm (0.4") horizontal pitch
+C1      100 nF ceramic disc, 2.54 mm pitch (decoupling next to U1 3V3/GND)
+Q1      2N3904 TO-92, flat face down (toward bottom board edge), E-B-C left to right
+RV1     10 kOhm single-turn top-adjust Bourns 3386P-1-103LF (CCW=-/GND, Wiper, CW=+/3V3).
+        To use a panel knob, wire a B10K pot to pads 1 (GND), 2 (wiper), 3 (3V3).
+BZ1     3.3 V active piezo <=15 mA, <=12 mm dia, 7.62 mm pitch, '+' lead left.
+SW1     6 mm tactile switch, normally open, 6.5 x 4.5 mm pins (rotated 90 deg on Rev B;
+        left pair = KEY, right pair = GND). Confirm continuity with a meter before soldering.
+
+OPTIONAL / DNP FOOTPRINTS (leave unpopulated unless needed)
+R2, R3  4.7 kOhm axial 1/4 W (10.16 mm pitch) I2C pull-ups. Fit only if your J1/J2
+        breakout boards do not already provide adequate pull-ups to 3.3 V.
+D1      1N4148 (DO-35, 7.62 mm pitch, K/band toward top/+3V3) flyback diode across BZ1.
+        Recommended if BZ1 is an electromagnetic (inductive) active buzzer.
+C2      10 uF radial electrolytic (D5 mm, 2.54 mm pitch, '+' left) bulk supply cap.
+C3      100 nF ceramic disc (2.54 mm pitch) extra ADC filter cap on A0 (KNOB) to GND.
+
+Power through XIAO USB-C only using a regulated always-on power bank.
+No battery charger on carrier. Insulate the underside before pocket use.
+
+ASSEMBLE LOWEST FIRST
+1. Configure JP1 and JP2 for your specific GY-291 module and check unpowered board
+   for shorts between +3V3, +5V, GND, and signals.
+2. Fit resistors (R1; optional R2, R3), diode (optional D1), capacitors (C1; optional C2, C3),
+   and switch SW1. Trim leads flush.
+3. Fit Q1 (double-check flat face downward), RV1, and BZ1 ('+' left).
+4. Solder sockets (recommended for trial fit) or straight headers for U1, J1, and J2.
+   Verify rail voltage and polarity on U1 alone before plugging in J1 and J2.
+5. Support free ends of J1 and J2 with insulated spacers and isolate BZ1 vibration from J1.
+6. Follow README.txt for firmware capture and bench acceptance tests.
+
+PROJECT & FABRICATION FILES
+Open Pocket.kicad_pro in KiCad 10. All symbols (including power symbols), footprints
+(with silkscreen, Fab, and courtyards), and strict ERC/DRC rules are self-contained.
+Rev B enforces missing_courtyard, track_not_centered_on_via, silk_overlap,
+silk_over_copper, lib_footprint_mismatch, and schematic parity checks — all passing
+with 0 errors and 0 warnings (see ERC.txt and DRC.txt).
+
+fab/ contains 2-layer Gerbers (F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, Edge.Cuts),
+a Gerber job file (Pocket-job.gbrjob), and separate Excellon drill files:
+* Pocket-PTH.drl  (plated through-holes and vias)
+* Pocket-NPTH.drl (four 2.4 mm M2 mounting holes)
+Spec: 1.6 mm FR-4, 2 layers, 1 oz copper, HASL/ENIG. No stencil/PnP needed.

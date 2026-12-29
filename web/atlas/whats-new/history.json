@@ -2,10 +2,10 @@
   {
     "date": "2026-12-29",
     "kind": "Extension",
-    "title": "StepLab Revision B",
-    "path": "instruments/pedometer/rev-b/",
-    "image": "instruments/pedometer/rev-b/Board-B.webp",
-    "summary": "One through-hole carrier accepts three XIAO boards. Compare 39 thresholds per walk, then recover eight reports by USB."
+    "title": "StepLab Revision B · Production Run 1 and prototype",
+    "path": "instruments/pedometer/versions/",
+    "image": "instruments/pedometer/versions/B-AG.webp",
+    "summary": "Identify your StepLab board and find its matching firmware. Explore the first CH32X035 production run and the socketed three-processor prototype."
   },
   {
     "date": "2026-12-29",
