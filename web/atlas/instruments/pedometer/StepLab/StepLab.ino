@@ -1,8 +1,8 @@
 #include <initializer_list>
-// Project ATLAS | StepLab 0.1 | Seeed Studio XIAO CH32X035
-// Set DISPLAY_ON to 0 for no U8g2 dependency. Enable storage only on dedicated EEPROM.
+// Project ATLAS | StepLab 0.2 | Seeed Studio XIAO CH32X035
+// Set DISPLAY_ON to 0 for no U8g2 dependency.
 #define DISPLAY_ON 1
-#define SAVE_EEPROM 1
+#define SAVE_FLASH 1
 #include <Arduino.h>
 #include <Wire.h>
 #include <math.h>
@@ -46,34 +46,8 @@ bool initSensor(){
  }
  sensor=0;return false;
 }
-#if SAVE_EEPROM
-// Eight journal slots spaced 1 KiB apart. Write checksum and magic last.
-bool writeChunk(int at,const byte* p,int n){
- Wire.beginTransmission(0x50); Wire.write(byte(at>>8)); Wire.write(byte(at));
- while(n--)Wire.write(*p++);
- if(Wire.endTransmission())return false;
- delay(6);return true;
-}
-bool readSlot(int slot,Report &r){
- byte *p=(byte*)&r;
- for(int i=0;i<(int)sizeof r;i+=16){
-  int n=sizeof r-i;
-  if(!getBytes(0x50,slot*1024+i,p+i,n>16?16:n,true))return false;
- }
- return r.magic==0x53540101 && r.used<=16 && r.check==checksum(r);
-}
-bool saveSlot(){
- int start=(last.id%8)*1024;
- byte zero[4]={};
- if(!writeChunk(start,zero,4))return false;
- const byte *p=(const byte*)&last;
- for(int i=8;i<(int)sizeof last;i+=8){
-  int n=sizeof last-i;
-  if(!writeChunk(start+i,p+i,n>8?8:n))return false;
- }
- Report test;
- return writeChunk(start,p,8)&&readSlot(last.id%8,test)&&test.id==last.id;
-}
+#if SAVE_FLASH
+#include "Journal.h"
 #endif
 void chirp(int duration){
  chirpStart=millis();chirpLength=duration;
@@ -90,6 +64,8 @@ void report(const Report &r){
  if(!r.id){Serial.println("EMPTY");return;}
  printPart("REPORT",r.id,0,r.total);
  for(unsigned i=0;i<r.used;i++) printPart("LAP",r.id,i+1,r.laps[i]);
+ Serial.print("RANGE,");Serial.print(r.minLevel);Serial.print(',');Serial.println(r.maxLevel);
+ Serial.print("SWEEP");for(auto v:r.sweep){Serial.print(',');Serial.print(v);}Serial.println();
  Serial.print("INITIAL,");Serial.println(r.initial);
 }
 void beginWalk(bool timed){
@@ -101,8 +77,8 @@ void finishWalk(){
  pending=false;
  if(walk.waiting){walk.active=false;walk.waiting=false;Serial.println("CANCEL");return;}
  walk.stop(millis(),knob,level,last);chirp(260);
-#if SAVE_EEPROM
- durable=saveSlot(); Serial.println(durable?"SAVED":"ERR,EEPROM failed - RAM only");
+#if SAVE_FLASH
+ durable=saveSlot(); Serial.println(durable?"SAVED":"ERR,flash failed - RAM only");
 #else
  durable=false;Serial.println("RAM ONLY");
 #endif
@@ -120,7 +96,7 @@ void command(){
  else if(!strcmp(cmd,"MARK"))markLap();
  else if(!strcmp(cmd,"REPORT"))report(last);
  else if(!strcmp(cmd,"HISTORY")){
-#if SAVE_EEPROM
+#if SAVE_FLASH
  if(walk.active){Serial.println("ERR,Stop before history");return;}
  Report r;bool found=false;for(int i=0;i<8;i++)if(readSlot(i,r)){report(r);found=true;}if(!found)Serial.println("EMPTY");
 #else
@@ -186,7 +162,7 @@ void draw(uint32_t now){
  Stats &t=run?walk.total:last.total;
  unsigned long ms=run?walk.elapsed(now):t.ms;
  switch(row){
- case 0: snprintf(s,sizeof s,"%-16s",!sensor?"SENSOR ERROR":walk.waiting?"GET READY":run?"RECORDING":last.id?(durable?"SAVED":"RAM ONLY"):probe(0x50)?"CALIBRATE":"NO EEPROM");break;
+ case 0: snprintf(s,sizeof s,"%-16s",!sensor?"SENSOR ERROR":walk.waiting?"GET READY":run?"RECORDING":last.id?(durable?"SAVED":"RAM ONLY"):"CALIBRATE");break;
  case 1: snprintf(s,sizeof s,"%6lu steps    ",(unsigned long)t.steps);break;
  case 2: snprintf(s,sizeof s,"%6lu step/min ",ms?t.steps*60000UL/ms:0UL);break;
  case 3: snprintf(s,sizeof s,"%5lu:%02lu elapsed",ms/60000,ms/1000%60);break;
@@ -206,7 +182,7 @@ void setup(){
  screen=probe(0x3c);
  if(screen){oled.begin();oled.setFont(u8x8_font_chroma48medium8_r);oled.clearDisplay();}
 #endif
-#if SAVE_EEPROM
+#if SAVE_FLASH
  Report r;for(int i=0;i<8;i++)if(readSlot(i,r)&&r.id>last.id){last=r;durable=true;}
 #endif
  initSensor();tick=millis();

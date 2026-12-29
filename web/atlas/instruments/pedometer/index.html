@@ -11,7 +11,7 @@
 <div class="lcd"><div><small>STEPS</small><strong id="steps">—</strong></div><div><small>STEPS / MIN</small><strong id="rate">—</strong></div><div><small>TIME</small><strong id="time">—</strong></div><div><small>LIMIT · mg</small><strong id="limit">—</strong></div></div>
 <canvas id="plot" aria-label="Motion in milligravity units or interval thresholds from the last walk"></canvas>
 <div id="hint"></div></div>
-<div class="box" id="sim"><div class="row"><label for="pot">Detector sensitivity</label><b id="sense"></b></div><input id="pot" type="range" min="0" max="4095" value="3250"><div class="row"><small>LESS SENSITIVE</small><small>MORE SENSITIVE</small></div><p id="score"></p>Can you catch all 20 footfalls without counting the smaller bumps? Move the slider and watch the gold line.</div>
+<div class="box" id="sim"><div class="row"><label for="pot">Detector sensitivity</label><b id="sense"></b></div><input id="pot" type="range" min="0" max="4095" value="3250"><div class="row"><small>LESS SENSITIVE</small><small>MORE SENSITIVE</small></div><p id="score"></p>Does the best setting change with pocket position, gait or walker? Can you catch all 20 footfalls without counting the smaller bumps? Move the slider and watch the gold line.</div>
 <div class="box" id="actual" hidden><div class="row"><button data-send="REPORT">Latest walk</button><button data-send="HISTORY">Read memory</button><button id="live">Start live view</button><button id="demo">Simulator</button></div><p id="summary"></p></div>
 </section>
 <section hidden id="records" class="box"><div class="row"><h2>Recorded walks</h2><button id="export">Download CSV</button></div>
@@ -19,17 +19,22 @@
 <select aria-label="Recorded walk" id="choose"><option>No records loaded</option></select>
 <div class="scroll"><table><thead><tr><th>Interval</th><th>Time</th><th>Steps</th><th>Steps/min</th><th>Final mg</th><th>ADC</th><th>Mean peak mg</th><th>Max mg</th><th>Weak</th><th>Too soon</th><th>Errors</th><th>Missed samples</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p><label>Observed steps <input id="observed" type="number" min="1"></label> <b id="error"></b></p>
+<h2>Does the same threshold work for everyone?</h2>
+<p>Choose a walk above. The device tested 39 thresholds on the same motion. Enter your own count to find the settings that agreed with it. Check for missed and extra chirps separately.</p>
+<div class="row"><label>Walker code <input id="person" placeholder="A" size="8"></label><label>Placement <input id="place" placeholder="Right front pocket" size="18"></label><label>Walking style <input id="styleWalk" placeholder="Short steps" size="14"></label><button id="keep">Add trial</button></div>
+<p id="result"></p><div class="scroll"><table><thead><tr><th>Walk</th><th>Walker</th><th>Placement</th><th>Style</th><th>Observed</th><th>Detected</th><th>Equal counts (mg)</th></tr></thead><tbody id="trials"></tbody></table></div>
+<p>Export before leaving. Trial labels are kept in this tab and included in the CSV. Each walk gets one label set. Re-add to correct it.</p>
 <details><summary>USB diagnostics</summary><pre id="log"></pre><button id="raw">Download serial log</button></details></section>
 <section hidden id="build" class="box"><h2>One knob, one button, one beep per detection</h2>
-<p>Experimental Arduino source v0.1. Hardware validation pending. The simulator works without a board. This is an inquiry instrument, not a clinical gait assessment.</p>
+<p>Experimental Arduino source v0.2. Hardware validation pending. The simulator works without a board. This is an inquiry instrument, not a clinical gait assessment.</p>
 <p style="margin:20px 0"><a class="download primary" href="StepLab.zip" download>Get Arduino ZIP</a> &nbsp; <a href="README.txt">Wiring and bench guide</a></p>
-<ol><li>Wire the XIAO CH32X035, GY-291, 10 kΩ knob, button and active buzzer. Add the SSD1306 display and a dedicated 24LC256 for power-off recovery. Follow the guide before uploading.</li>
+<p><a href="StepLab-KiCad.zip">Pocket PCB · KiCad and Gerbers</a> · <a href="Fit.pdf">1:1 fit sheet</a> · <a href="board.webp">Board view</a></p><ol><li>Wire the XIAO CH32X035, GY-291, 10 kΩ knob, button and active buzzer. Add the SSD1306 display and use the XIAO’s internal flash for power-off recovery. Follow the guide before uploading.</li>
 <li>Clip the sensor securely. In idle, tune for one chirp per natural footfall. Have a partner count. Keep the knob fixed during each comparison.</li>
 <li>Tap to start. Double-tap to mark an interval. Tap once to stop. For a six-minute recording, hold from idle for 1.2 seconds and wait five seconds for the start beep.</li>
 <li>Wait for SAVED before power-off. RAM ONLY means keep power applied. Use desktop Chrome or Edge and a USB data cable to retrieve the walk. Export before switching units.</li></ol>
-<h2>Is the same setting fair for everyone?</h2><p>Try three 20-step walks at each of three settings. Use the same unit, belt position and surface. Test a setting on a fresh walk. Count missed footfalls and extra beeps separately, since they can cancel out. Compare the range of successful settings within each walker before comparing walkers. Then swap sensors on one walker to check for instrument differences.</p>
-<p>Peak height measures acceleration at the sensor. It depends on attachment and movement. A change alone cannot diagnose a change in health.</p></section>
-<p><small>ATLAS · EXPERIMENTAL BUILD 0.1 &nbsp; / &nbsp; LOCAL DATA ONLY</small></p>
+<h2>Change one thing at a time</h2><p>Try three 20-step walks at each of three settings. Compare pocket and waist first, then usual and short steps at one position, then different walkers under the same conditions. Use the same unit and surface. Test a setting on a fresh walk. Count missed footfalls and extra beeps separately, since they can cancel out. Compare the range of successful settings within each walker before comparing walkers. Then swap sensors on one walker to check for instrument differences.</p>
+<p>Peak height measures acceleration at the sensor. It depends on attachment and movement. The 39 comparison thresholds run in parallel, independent of the knob. A change alone cannot diagnose a change in health.</p></section>
+<p><small>ATLAS · EXPERIMENTAL BUILD 0.2 &nbsp; / &nbsp; LOCAL DATA ONLY</small></p>
 </main><script>
 const $=s=>document.getElementById(s),tabs=[...document.querySelectorAll('.tabs button')];
 function tab(i){tabs.forEach((t,j)=>{t.classList.toggle('on',j===i);$(['meter','records','build'][j]).hidden=j!==i});if(i===0)paint()}
@@ -60,7 +65,10 @@ function check(){let n=+$('observed').value;$('error').textContent=n>0&&all[sele
 $('observed').oninput=check;
 function show(id){
  if(!all[id])return;
- if(id!=selected)$('observed').value='';
+ if(id!=selected){
+ let tags=all[id].labels||[];
+ ['person','place','styleWalk','observed'].forEach((k,i)=>$(k).value=tags[i]??'')
+ }
  selected=id;$('choose').value=id;let r=all[id],t=r.total;check();
  $('rows').replaceChildren();
  for(let a of [t,...r.laps]){
@@ -81,9 +89,11 @@ function line(s){
  if(a[7])points.push(graph.length-1);threshold=a[6];lcd(a[8],a[9],threshold);paint();return}
  $('log').textContent=($('log').textContent+s+'\n').slice(-5000)
  if(['REPORT','LAP'].includes(tag)&&a.length===12&&a.every(Number.isFinite)){
- if(tag==='REPORT'){current=a[0];all[current]={total:a,laps:[]};$('choose').replaceChildren(...Object.keys(all).reverse().map(id=>new Option('Walk '+id,id)))}
+ if(tag==='REPORT'){current=a[0];all[current]={total:a,laps:[],labels:all[current]?.labels};$('choose').replaceChildren(...Object.keys(all).reverse().map(id=>new Option('Walk '+id,id)))}
  else if(all[a[0]])all[a[0]].laps.push(a);show(a[0]);$('status').textContent='Device report received. Open Walk records for intervals and CSV.'
- }else if(tag==='INITIAL'&&all[current]){all[current].start=a[0];show(current)}
+ }else if(tag==='SWEEP'&&a.length===39&&all[current])all[current].sweep=a
+ else if(tag==='RANGE'&&all[current])all[current].range=a
+ else if(tag==='INITIAL'&&all[current]){all[current].start=a[0];show(current)}
  else if(tag!=='IDLE')$('status').textContent=s
 }
 async function send(s){if(!writer){$('status').textContent='Connect USB first.';return}await writer.write(new TextEncoder().encode(s+'\n'))}
@@ -97,7 +107,7 @@ $('usb').onclick=async()=>{
  try{
  port=await navigator.serial.requestPort();await port.open({baudRate:115200});await port.setSignals({dataTerminalReady:true});
  reader=port.readable.getReader();writer=port.writable.getWriter();$('usb').textContent='Disconnect';
- all={};serial=[];current=selected=undefined;$('rows').replaceChildren();$('choose').replaceChildren();$('observed').value=$('error').textContent=$('log').textContent=$('summary').textContent='';
+ all={};listTrials();serial=[];current=selected=undefined;$('rows').replaceChildren();$('choose').replaceChildren();$('observed').value=$('error').textContent=$('log').textContent=$('summary').textContent='';
  real('USB · WAITING');lcd('—',0,'—');graph=[];points=[];bars=true;$('hint').textContent='Waiting for a stored walk';tab(0);
  $('status').textContent='Connected · requesting latest walk';await send('STREAM OFF');await send('REPORT');
  let dec=new TextDecoder(),tail='';
@@ -106,6 +116,40 @@ $('usb').onclick=async()=>{
  finally{reader?.releaseLock();writer?.releaseLock();reader=writer=null;live=false;$('live').textContent='Start live view';if(port)await port.close().catch(()=>{});port=null;$('usb').textContent='Connect USB';if($('mode').textContent.includes('LIVE'))$('mode').textContent='DISCONNECTED'}
 }
 function save(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$('export').onclick=()=>{if(!Object.keys(all).length){$('status').textContent='No USB walks loaded.';return}save('StepLab.csv',['walk,interval_0_total,ms,steps,final_adc,threshold_mg,mean_mg,max_mg,weak,too_soon,errors,gaps,initial_adc',...Object.values(all).flatMap(r=>[r.total,...r.laps].map(a=>[...a,r.start].join(',')))].join('\n'))}
+function matching(r,n){
+ if(!r.sweep)return 'No sweep in this report'
+ let ranges=[],first=null;
+ for(let j=0;j<=39;j++){
+ let l=20+j*10;
+ if(r.sweep[j]===n){if(first===null)first=l}
+ else if(first!==null){ranges.push(first===l-10?first:first+'–'+(l-10));first=null}
+ }
+ return ranges.join(', ')||'None'
+}
+function listTrials(){
+ $('trials').replaceChildren();
+ for(let r of Object.values(all))if(r.labels){
+ let row=$('trials').insertRow();for(let v of [r.total[0],...r.labels,r.total[3],matching(r,r.labels[3])])row.insertCell().textContent=v;
+ }
+}
+$('keep').onclick=()=>{
+ let r=all[selected],n=Number($('observed').value),tags=['person','place','styleWalk'].map(k=>$(k).value.trim());
+ if(!r||tags.some(v=>!v)||!Number.isInteger(n)||n<=0){$('result').textContent='Select a report, enter all three labels and a positive observed count.';return}
+ r.labels=[...tags,n];listTrials();$('result').textContent='Matched settings are sampled at 10 mg increments. Equal counts can hide paired errors.'
+}
+function field(v){let s=String(v??'');return typeof v==='string'?'"'+s.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"':s}
+$('export').onclick=()=>{
+ if(!Object.keys(all).length){$('status').textContent='No USB walks loaded.';return}
+ let header=['walk,interval_0_total,ms,steps,final_adc,threshold_mg,mean_mg,max_mg,weak,too_soon,errors,gaps,initial_adc,walker,placement,gait,observed,min_mg,max_mg',...Array.from({length:39},(_,i)=>'steps_'+(20+i*10)+'mg')].join(',')
+ let rows=[header]
+ for(let r of Object.values(all)){
+ for(let a of [r.total,...r.laps]){
+ let v=[...a,r.start,...(r.labels||['','','','']).slice(0,3)]
+ if(!a[1])v.push(r.labels?.[3],...(r.range||['','']),...(r.sweep||[]))
+ while(v.length<58)v.push('')
+ rows.push(v.map(field).join(','))
+ }}
+ save('StepLab.csv',rows.join('\n'))
+}
 $('raw').onclick=()=>save('StepLab.log',serial.join('\n'))
 </script></body></html>

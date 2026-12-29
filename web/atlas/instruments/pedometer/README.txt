@@ -1,12 +1,14 @@
-ATLAS INSTRUMENT 06 | What Counts as a Step? | StepLab 0.1
+ATLAS INSTRUMENT 06 | What Counts as a Step? | StepLab 0.2
 Adjustable recording pedometer — XIAO CH32X035 only
 Bench candidate, 29 December 2026. No radio, phone or PC needed during a walk.
 
 BEFORE ASSEMBLY
-Use a dedicated blank 24LC256. Firmware writes addresses within the first 8 KiB
-at I2C address 0x50 on stop. Disconnect any unrelated memory. An EEPROM is
-needed to recover walks after power-off. Without it, only the latest report
-survives while continuously powered. A USB changeover or reset can erase RAM.
+No external EEPROM. This release reserves 0xD800 through 0xF7FF in the
+XIAO code flash for eight rotating 1 KiB slots. Each 864-byte report is
+saved on stop, read back and checked. Wait for SAVED before removing power.
+Export before updating firmware. Updates may erase old walks. The UF2 is
+linked at 0x4000 and ends before 0xD800. Do not use this layout on other
+boards. A runtime image-size guard disables saving on overlap.
 Use a regulated USB-C power bank that stays awake at low current. Test this
 for longer than your walk. Switch off only after SAVED appears.
 
@@ -14,13 +16,11 @@ WIRE WITH POWER REMOVED
 Common 3V3 and GND. Keep I2C short with pull-ups to 3V3 only. Check breakout
 labels, pin order, regulator requirements and existing pull-ups. Use a single
 effective pull-up pair (around 4.7 kOhm per line for a short bus).
- D4 SDA and D5 SCL connect in parallel to all three I2C devices
+ D4 SDA and D5 SCL connect in parallel to both I2C devices
   * GY-291 ADXL345, CS high, SDO low (0x53) or high (0x1D).
     Use a module rated for 3.3 V input and logic.
   * 0.96 inch SSD1306 128x64 four-pin I2C OLED at 0x3C.
-  * 24LC256 at 0x50. Tie EEPROM A0/A1/A2 and WP to GND.
-    For bare DIP-8 pins 1–4 and 7 ground, 5 SDA, 6 SCL, 8 3V3.
-    Place 100 nF between pins 8 and 4 near the chip.
+ Add a 100 nF ceramic capacitor across 3V3 and GND on the carrier.
  XIAO A0 to 10 kOhm linear pot wiper. Outer terminals GND and 3V3.
  Swap the ends if clockwise lowers sensitivity.
  D2 to momentary normally open button to GND. Internal pull-up enabled.
@@ -37,11 +37,11 @@ Source build: extract the ZIP and open StepLab/StepLab.ino in Arduino IDE.
 Use WCH CH32 MCU EVT Boards 1.0.8-dev.4 with Seeed Arduino support kit v1.1,
 16K bootloader at 0x4000, USB CDC Serial, UF2, and U8g2 2.36.19.
 See https://wiki.seeedstudio.com/xiao-ch32x035-getting-started/
-Set DISPLAY_ON or SAVE_EEPROM to 0 and recompile to omit those features.
+Set DISPLAY_ON or SAVE_FLASH to 0 and recompile to omit those features.
 
 CAPTURE
 1. Expect CALIBRATE on a new unit. SENSOR ERROR requires checking power,
-   address and wiring before restarting. NO EEPROM means no durable storage.
+   address and wiring before restarting.
    Knob shows live mg. Final is the previous walk's ending threshold.
 2. Clip firmly at the waist. In idle, start with low sensitivity (400 mg).
    Adjust between short trials until one brief chirp follows each footfall.
@@ -59,7 +59,7 @@ CAPTURE
    close Serial Monitor, Connect USB and select the CDC port. Latest walk
    loads automatically. Read memory retrieves up to eight completed walks,
    oldest overwritten first. Select Walk records and export CSV before
-   switching units. The observed count field is for on-screen comparison.
+   switching units. Add trial saves your labels to this tab for CSV export.
 
 ANALYZE
 50 Hz, full resolution +/-4 g, approximately 3.906 mg per count.
@@ -76,6 +76,8 @@ Serial 115200, uppercase, newline terminated
  BEEP ON BEEP OFF HELP
  S,uptime_ms,x_counts,y_counts,z_counts,motion_mg,adc,limit_mg,hit,steps,elapsed_ms,recording
  REPORT or LAP or MARK,id,interval,ms,steps,adc,limit_mg,mean_mg,max_mg,weak,too_soon,errors,gaps
+ RANGE,min_threshold_mg,max_threshold_mg
+ SWEEP,39 counts from 20 to 400 mg in 10 mg steps
  INITIAL,adc
 Dashboard keeps approximately the latest 60,000 lines in memory until reload
 or reconnection. Download serial log before leaving. No cloud upload.
@@ -93,9 +95,26 @@ BENCH ACCEPTANCE BEFORE USING RESULTS
 
 SOFTWARE CHECKS
 Arduino CLI cross-build for XIAO, UF2 payload comparison, synthetic 100-step
-test and two laps, mock EEPROM rollover and damaged-record rejection,
+test and two laps, mock flash rollover and damaged-record rejection,
 Chromium simulated USB, CSV and small viewport. Physical tests pending.
 Run python test.py from the extracted package root with Playwright
 and Chromium installed (set CHROMIUM to its path). Run the C++ checks with
 g++ -std=c++11 -x c++ StepLab/test.cpp.txt -o check && ./check
 g++ -std=c++11 -Imock mock/test.cpp -o check && ./check
+
+
+EXPERIMENT   |   What changes a detector's sensitivity?
+The knob sets the chirp threshold. Independently, 39 silent counters see
+the very same samples. Each has its own peak, reset and 300 ms timing state.
+The sweep covers the full walk. ADC start, end and threshold range show
+whether the knob changed. No waveform reconstruction is implied.
+1. Use anonymous walker codes. Try one walker and one pace, changing only
+   placement (e.g. waist, close pocket, loose pocket). Record orientation.
+2. At one placement compare usual and shorter steps. Keep surface fixed.
+3. Compare walkers using the same device and placement. Repeat each condition
+   three times in varied order. Stop between conditions. Export every eight
+   trials. Label each under Walk records, then Add trial and Download CSV.
+4. Compare matched thresholds with a new counted walk. Compare the range
+   across repeats. No exact count may occur. Count agreement can hide errors.
+   Discard trials with sensor errors and investigate sampling gaps.
+5. If using multiple modules repeat a condition on each with the same wearer.

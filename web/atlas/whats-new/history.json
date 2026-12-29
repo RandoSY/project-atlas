@@ -5,7 +5,7 @@
     "title": "What Counts as a Step?",
     "path": "instruments/pedometer/",
     "image": "instruments/pedometer/preview.webp",
-    "summary": "Tune a recording pedometer for 20 simulated footfalls, then compare sensitivity settings on independent walks. Includes a XIAO build and USB dashboard."
+    "summary": "How do placement, gait and walker change the count? Test 39 thresholds on each walk with a pocket XIAO recorder, through-hole PCB and USB dashboard."
   },
   {
     "date": "2026-12-28",
