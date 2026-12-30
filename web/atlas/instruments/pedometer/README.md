@@ -6,6 +6,8 @@
 
 [Front view](rev-b2/r1/StepLab-B2-R1-Front.png) · [Back view](rev-b2/r1/StepLab-B2-R1-Back.png) · [Jumper notes](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b2/#board-views)
 
+[GY-291 pre-fabrication bench kit v1.0](rev-b2/bench-v1/StepLab-GY291-3V3-Bench-v1.0.zip) · [Instructions](rev-b2/bench-v1/Kit/README.txt) · [Record sheet](rev-b2/bench-v1/Kit/Bench-record.csv)
+
 Two earlier boards carry the Rev B marking. Identify them by components before flashing or ordering.
 
 | Record | Physical identifier | Processor | Knob / button | Firmware |

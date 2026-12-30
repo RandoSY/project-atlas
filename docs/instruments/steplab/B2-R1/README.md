@@ -56,3 +56,11 @@ The new archive verifier accepts either the complete ZIP or its r1 release folde
 Both images were rendered in KiCad from the published B2-R1 board. The replotted front and rear silkscreen files match the fabrication ZIP apart from timestamps. A fresh zone refill and schematic parity check returned zero violations and zero unconnected pads.
 
 Run 1 JP1 selected sensor power and JP2 tied CS high. The B2-R1 netlist fixes J1 pins 2 (VCC) and 3 (CS) to +3V3 and pin 6 (SDO) to ground. No additional bridge is required. U1 pin 14 (5 V) is unused. Test the actual GY-291 at 3.3 V supply and logic for I²C address 0x53 before ordering. See the [ADXL345 datasheet, Figure 40](https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf#page=17). These views and notes leave CAM, firmware and source archives unchanged.
+
+## GY-291 pre-fabrication check · 29 December 2026
+
+[Bench kit v1.0](../../../../web/atlas/instruments/pedometer/rev-b2/bench-v1/StepLab-GY291-3V3-Bench-v1.0.zip) · [Source](../../../../web/atlas/instruments/pedometer/rev-b2/bench-v1/Kit/GY291_Bench/GY291_Bench.ino) · [Procedure](../../../../web/atlas/instruments/pedometer/rev-b2/bench-v1/Kit/README.txt) · [Record sheet](../../../../web/atlas/instruments/pedometer/rev-b2/bench-v1/Kit/Bench-record.csv)
+
+The standalone diagnostic is separate from walk firmware 0.3. Export walk data before flashing. The original 8,892-byte ZIP has SHA-256 `c8ffb66b6b879f579f1ee632f445714826da659d1939919be8f6f44e299dd1a6`. The extracted files are also included for review. The release does not change fabrication files or firmware builds.
+
+Run `sh Kit/verification/run.sh` from the extracted directory with g++ installed. The publication check reproduced all 11 expected outcomes, including nine fault cases. The kit records prior compilation for all three targets. No physical measurements are recorded. Hold fabrication until the same module passes the voltage checks, three cold starts, six orientations, five minutes stationary and a match to the B2-R1 connections on all three processors. The diagnostic accepts either sensor address. B2-R1 requires 0x53.

@@ -1,0 +1,4 @@
+XIAO,Module ID,Date,VCC idle V,VS idle V,VDD IO V,CS V,SDA idle V,SCL idle V,VCC loaded V,VS loaded V,Address,Cold 1,Cold 2,Cold 3,Six faces,5 min samples,Outside,Digital result,Meter result,Added parts,PCB match,Log file,Notes,Decision
+CH32X035,,,,,,,,,,,,,,,,,,,,,,,,HOLD
+ESP32-C3,,,,,,,,,,,,,,,,,,,,,,,,HOLD
+ESP32-S3,,,,,,,,,,,,,,,,,,,,,,,,HOLD

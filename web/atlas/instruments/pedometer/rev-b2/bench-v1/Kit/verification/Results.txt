@@ -1,0 +1,14 @@
+Arduino CLI 1.6.1 • compile and link only • all three exited 0
+Board                                  Flash bytes   Static RAM bytes
+WCH:ch32v:XIAO_CH32X035                     16376          1616
+esp32:esp32:XIAO_ESP32C3                   300210         13980
+esp32:esp32:XIAO_ESP32S3                   310443         22972
+Versions and defaults as in README. CLI reported missing port discovery
+utilities. No port access, hardware upload or physical testing performed.
+
+Run sh run.sh in this directory on Linux with g++ to repeat simulated
+tests. Scenarios 0 and 1 passed (both addresses, duplicate face ignored,
+including millisecond rollover in case 1). Scenarios 2–10 correctly failed
+for wrong ID, no ACK, short read, missing data ready, frozen data, slow
+updates, configuration loss, both addresses responding and an invalid
+stationary magnitude. The mocks exercise the sketch logic only.
