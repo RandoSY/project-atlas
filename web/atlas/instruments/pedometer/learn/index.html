@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StepLab · Program your own pedometer | Project ATLAS</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf3f4;color:#112e43;font:17px/1.48 system-ui}main{max-width:1000px;margin:auto;padding:18px}a{color:#005e79;font-weight:700;text-underline-offset:3px}header,section,article{border-radius:14px;padding:clamp(16px,3vw,28px);background:white;margin:16px 0}header{background:#10354c;color:white}small{color:#92e8d7;font-weight:bold;letter-spacing:1.6px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,5vw,48px);line-height:1.13;margin:12px 0}header div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}header a{background:#ffce56;color:#102c40;padding:10px 14px;border-radius:8px;box-shadow:0 4px #ad7a1a;text-decoration:none}header a:hover{background:#ffe4a0}section{border-left:6px solid #00796b}summary{cursor:pointer;font-weight:bold;color:#005e79;margin-top:12px}details p{margin-top:12px}article{display:flex;gap:14px;margin:0;padding:18px}article>b{color:#007467;font:700 23px monospace}article a{font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}code{font-size:.93em;background:#edf3f4}nav{font-size:15px}
-</style>
+</style></head><body>
 <main><nav><a href="../../../">Project ATLAS</a> / <a href="../../#pedometer">Instruments</a> / <a href="../">StepLab</a></nav>
 <header><small>XIAO CH32X035 &nbsp; / &nbsp; ARDUINO</small><h1>Program your own pedometer</h1><p>When does motion deserve a beep? Start with four peaks in your browser. Then build the instrument, one sketch at a time.</p><div><a href="StepLab-CH32X035-Ten-Programs.zip">All 10 programs · ZIP</a><a href="StepLab-CH32X035-Programmers-Guide.pdf">Programmer’s guide · PDF</a><a href="Replay.html">Interactive replay</a></div></header>
 <section><h2>Make a prediction before you run it</h2><p>Four peaks reach 110, 120, 65 and 80 mg. A peak must reach the threshold, fall back to half that setting or below, and clear a 300 ms wait after the previous count.</p><p>If you lower the threshold from <b>80 to 60 mg</b>, will you get more counts? Will the beeps come earlier? Write down both predictions.</p>
@@ -24,4 +24,4 @@
 </div>
 <section><h2>Would your setting work for someone else?</h2><p>Count 20 steps independently. With the threshold fixed, repeat at the waist and in a pocket. Log missed beeps and extra beeps separately. A total of 20 can hide one of each.</p><p>Repeat with a different gait, then a different walker. Change one factor per comparison. Which range of settings works across trials? Test that range on a fresh walk.</p>
 <a href="../trials.csv">Trial log</a> · <a href="../">StepLab dashboard</a> · <a href="../../../handbook/#steplab">Handbook</a></section>
-</main></html>
+</main></body></html>

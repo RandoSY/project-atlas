@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StepLab | Replay 07</title>
-<style>*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;background:#eff5f7;color:#102941;margin:0}main{max-width:980px;margin:auto;padding:16px}header{background:#102941;color:white;border-radius:15px;padding:18px 22px}small{font-weight:bold;letter-spacing:2px;color:#ffcf59}h1{margin:4px 0;font-size:clamp(21px,4vw,32px)}section{background:white;padding:18px;margin-top:14px;border-radius:14px}input{width:100%;accent-color:#006d63;cursor:pointer}button{background:#155c91;color:white;font:bold 16px system-ui;border:none;border-radius:7px;box-shadow:0 3px #102941;padding:7px 12px;cursor:pointer;margin:4px}button[aria-pressed=true]{background:#006d63}svg{width:100%;display:block}table{border-collapse:collapse;width:100%;font-size:clamp(12px,2vw,16px);font-variant-numeric:tabular-nums}td,th{text-align:left;padding:6px 3px;border-bottom:1px solid #dbe6eb}th{color:#155c91}strong{color:#006d63}.grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}output{font-size:20px;font-weight:700;color:#006d63}p{margin:8px 0}header p{color:#c6dfeb}h2{margin:0 0 6px;font-size:18px}@media(max-width:680px){.grid{display:block}main{padding:8px}section{padding:12px}}</style>
-<main><header><small>PROJECT ATLAS / STEPLAB 07</small><h1>Which peaks deserve a beep?</h1><p>Simulated samples · 20 ms apart · no device needed</p></header>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StepLab | Replay 07</title>
+<style>*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;background:#eff5f7;color:#102941;margin:0}main{max-width:980px;margin:auto;padding:16px}header{background:#102941;color:white;border-radius:15px;padding:18px 22px}small{font-weight:bold;letter-spacing:2px;color:#ffcf59}h1{margin:4px 0;font-size:clamp(21px,4vw,32px)}section{background:white;padding:18px;margin-top:14px;border-radius:14px}input{width:100%;accent-color:#006d63;cursor:pointer}button{background:#155c91;color:white;font:bold 16px system-ui;border:none;border-radius:7px;box-shadow:0 3px #102941;padding:7px 12px;cursor:pointer;margin:4px}button[aria-pressed=true]{background:#006d63}svg{width:100%;display:block}table{border-collapse:collapse;width:100%;font-size:clamp(12px,2vw,16px);font-variant-numeric:tabular-nums}td,th{text-align:left;padding:6px 3px;border-bottom:1px solid #dbe6eb}th{color:#155c91}strong{color:#006d63}.grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}output{font-size:20px;font-weight:700;color:#006d63}p{margin:8px 0}header p{color:#c6dfeb}h2{margin:0 0 6px;font-size:18px}@media(max-width:680px){.grid{display:block}main{padding:8px}section{padding:12px}}</style></head><body>
+<main><a href='./'>← Ten programming lessons</a><header><small>PROJECT ATLAS / STEPLAB 07</small><h1>Which peaks deserve a beep?</h1><p>Simulated samples · 20 ms apart · no device needed</p></header>
 <section><label>Signal <select id="source"><option value="short">Program 07 · four peaks</option><option value="test">Walk.h test · 100 cycles</option></select></label><p id="mode"></p><label for="limit"><b>Detection threshold</b></label> &nbsp; <output id="value"></output>
 <input type="range" id="limit" min="20" max="400" value="80" step="1">
 <div id="presets"><button>20</button><button>90</button><button>160</button><button>60</button><button>80</button><button>110</button><button>130</button><button>400</button> mg</div>
@@ -35,9 +35,9 @@ function render(){
  const decisions=events.filter(e=>e[0]<=k*20), latest=decisions[decisions.length-1], at=latest&&latest[0]===k*20;
  const held=at?0:Math.max(0,...trace.slice(latest?latest[0]/20+1:0,k+1));
  byId('inspect').textContent='Sample '+k+' at '+(20*k)+' ms. Input '+trace[k]+' mg. '+(at?latest[2]+' at peak '+latest[1]+' mg. ':'No decision. ')+'Peak memory after this sample: '+held+' mg.';
- document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.textContent)===t)));
+ document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.textContent)===t)));
 }
 byId('source').onchange=render;
-document.querySelectorAll('input').forEach(b=>b.oninput=render);
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{byId('limit').value=b.textContent;render()});render();
-</script></html>
+document.querySelectorAll('main input').forEach(b=>b.oninput=render);
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{byId('limit').value=b.textContent;render()});render();
+</script></body></html>
