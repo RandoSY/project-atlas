@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-30",
+    "kind": "Extension",
+    "title": "StepLab · Program your own pedometer",
+    "path": "instruments/pedometer/learn/",
+    "image": "instruments/pedometer/preview.webp",
+    "summary": "Predict which peaks will count in a browser replay. Follow ten XIAO CH32X035 programs and a 30-page guide from the first serial tick to a recorded walk."
+  },
+  {
     "date": "2026-12-29",
     "kind": "Extension",
     "title": "StepLab B2-R1 · Corrected fabrication files",

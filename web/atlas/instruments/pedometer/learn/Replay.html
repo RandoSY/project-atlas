@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StepLab | Replay 07</title>
+<style>*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;background:#eff5f7;color:#102941;margin:0}main{max-width:980px;margin:auto;padding:16px}header{background:#102941;color:white;border-radius:15px;padding:18px 22px}small{font-weight:bold;letter-spacing:2px;color:#ffcf59}h1{margin:4px 0;font-size:clamp(21px,4vw,32px)}section{background:white;padding:18px;margin-top:14px;border-radius:14px}input{width:100%;accent-color:#006d63;cursor:pointer}button{background:#155c91;color:white;font:bold 16px system-ui;border:none;border-radius:7px;box-shadow:0 3px #102941;padding:7px 12px;cursor:pointer;margin:4px}button[aria-pressed=true]{background:#006d63}svg{width:100%;display:block}table{border-collapse:collapse;width:100%;font-size:clamp(12px,2vw,16px);font-variant-numeric:tabular-nums}td,th{text-align:left;padding:6px 3px;border-bottom:1px solid #dbe6eb}th{color:#155c91}strong{color:#006d63}.grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}output{font-size:20px;font-weight:700;color:#006d63}p{margin:8px 0}header p{color:#c6dfeb}h2{margin:0 0 6px;font-size:18px}@media(max-width:680px){.grid{display:block}main{padding:8px}section{padding:12px}}</style>
+<main><header><small>PROJECT ATLAS / STEPLAB 07</small><h1>Which peaks deserve a beep?</h1><p>Simulated samples · 20 ms apart · no device needed</p></header>
+<section><label>Signal <select id="source"><option value="short">Program 07 · four peaks</option><option value="test">Walk.h test · 100 cycles</option></select></label><p id="mode"></p><label for="limit"><b>Detection threshold</b></label> &nbsp; <output id="value"></output>
+<input type="range" id="limit" min="20" max="400" value="80" step="1">
+<div id="presets"><button>20</button><button>90</button><button>160</button><button>60</button><button>80</button><button>110</button><button>130</button><button>400</button> mg</div>
+<p>Try 80 and 60 mg on the short trace. On the 100-cycle test compare 20, 90 and 160 mg.</p></section>
+<div class="grid"><section><h2>Motion above the baseline</h2><svg id="chart" viewBox="0 0 540 310" role="img" aria-label="Motion in mg against time in milliseconds"></svg>
+<p><b style="color:#b45112">Orange</b> is the full threshold. The dotted line is the reset level. Green dots mark accepted decisions on the falling side.</p></section>
+<section><h2 aria-live="polite" id="total"></h2><table><thead><tr><th>ms</th><th>Peak mg</th><th>Fall mg</th><th>Result</th></tr></thead><tbody id="results"></tbody></table><p id="explain"></p></section></div>
+<section><h2>Trace a decision</h2><p>Drag the sample cursor. Imagine pausing the sketch after each call to <code>decide()</code>.</p><input type="range" id="cursor" min="0" max="26" value="6" aria-label="Sample index"><p id="inspect"></p><p>EARLY means less than 300 ms since an accepted step. WEAK means the candidate missed the full threshold. When a decision clears the peak, even a falling tail can start another weak candidate. See pages 12 and 13 of the guide.</p></section></main>
+<script>
+const byId = id=>document.getElementById(id), shortTrace=[0,20,55,110,90,41,40,0,0,120,0,0,65,0,0,0,0,0,0,0,0,0,0,80,55,40,0], simulate=(a,t)=>{let seen=false,last=0,p=0,events=[];a.forEach((m,i)=>{let now=i*20;p=Math.max(p,m);if(p<10||m>Math.floor(t/2)||m>=p)return;let result=p<t?'WEAK':seen&&now-last<300?'EARLY':'STEP';events.push([now,p,result]);p=0;if(result=='STEP'){last=now;seen=true}});return events};
+function render(){
+ const test=byId('source').value==='test';
+ const trace=test?Array.from({length:30},(_,j)=>j===2?150:j===8?130:j===17?40:0):shortTrace;
+ byId('mode').textContent=test?'First of 100 cycles shown. Times are relative to the first sample. Total covers all 60 seconds.':'27 samples. The total covers this complete trace.';
+ byId('cursor').max=trace.length-1;
+ const t=Number(byId('limit').value), k=Math.min(trace.length-1,Number(byId('cursor').value)), half=Math.floor(t/2), events=simulate(trace,t);
+ const ceiling=Math.max(t+20,test?180:140),X=i=>46+475*i/(trace.length-1),Y=m=>260-227*m/ceiling;
+ const line=(a,b,c,d,col,extras='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="2" '+extras+'/>';
+ const label=(x,y,msg)=>'<text x="'+x+'" y="'+y+'" fill="#24445c" font-size="15">'+msg+'</text>';
+ let s=label(6,18,'mg')+label(504,301,'ms');
+ for(let a=0;a<=ceiling;a+=ceiling>200?100:40)s+=line(46,Y(a),521,Y(a),'#dfe8ed')+label(5,Y(a)+5,a);
+ for(let a=0;a<=25;a+=5)s+=label(X(a)-8,283,a*20);
+ s+=line(46,Y(t),521,Y(t),'#be5111')+line(46,Y(half),521,Y(half),'#b45112','stroke-dasharray="5 5"');
+ s+=line(X(k),24,X(k),260,'#667f95');
+ trace.forEach((a,i)=>{if(i)s+=line(X(i-1),Y(trace[i-1]),X(i),Y(a),'#155c91')});
+ for(let [ms,p,r] of events)if(r==='STEP')s+='<circle cx="'+X(ms/20)+'" cy="'+Y(trace[ms/20])+'" r="6" fill="#007462"/>';
+ byId('chart').innerHTML=s;
+ byId('value').textContent=t+' mg / reset at '+half+' mg';
+ byId('total').textContent='Steps counted: '+(test?simulate(Array.from({length:3000},(_,i)=>trace[i%30]),t):events).filter(e=>e[2]==='STEP').length;
+ byId('results').innerHTML=events.map(([ms,p,r])=>'<tr><td>'+ms+'</td><td>'+p+'</td><td>'+trace[ms/20]+'</td><td>'+(r==='STEP'?'<strong>STEP</strong>':r)+'</td></tr>').join('');
+ byId('explain').textContent=test?'In each cycle the three peak heights are 150, 130 and 40 mg. The two larger peaks are only 120 ms apart.':t===80?'The 120 mg peak was strong enough but arrived too soon.':t===60?'The 65 mg candidate now qualifies by height but arrives too soon.':'The threshold also sets the height at which a falling peak is evaluated.';
+ const decisions=events.filter(e=>e[0]<=k*20), latest=decisions[decisions.length-1], at=latest&&latest[0]===k*20;
+ const held=at?0:Math.max(0,...trace.slice(latest?latest[0]/20+1:0,k+1));
+ byId('inspect').textContent='Sample '+k+' at '+(20*k)+' ms. Input '+trace[k]+' mg. '+(at?latest[2]+' at peak '+latest[1]+' mg. ':'No decision. ')+'Peak memory after this sample: '+held+' mg.';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.textContent)===t)));
+}
+byId('source').onchange=render;
+document.querySelectorAll('input').forEach(b=>b.oninput=render);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{byId('limit').value=b.textContent;render()});render();
+</script></html>
