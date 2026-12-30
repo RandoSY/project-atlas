@@ -1,0 +1,2165 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Outlines 6 0 R /PageMode /UseOutlines >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 11 0 R 16 0 R 21 0 R 24 0 R 27 0 R 30 0 R 33 0 R 36 0 R 40 0 R 43 0 R 46 0 R 49 0 R 52 0 R 55 0 R 58 0 R 61 0 R 64 0 R 68 0 R 73 0 R 76 0 R 79 0 R 82 0 R 89 0 R 94 0 R 97 0 R 100 0 R 103 0 R 106 0 R 109 0 R] /Count 30 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Outlines /First 9 0 R /Last 110 0 R /Count 30 >>
+endobj
+7 0 obj
+<< /Length 5692 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td () Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td () Tj ET
+0.063 0.161 0.255 rg 0 476 612 316 re f
+1.000 0.804 0.361 rg 43 748 51 5 re f
+BT /B 10 Tf 1.000 1.000 1.000 rg 43 722 Td (PROJECT ATLAS     /     INSTRUMENT 06                                    PROGRAMMER'S GUIDE) Tj ET
+BT /B 55 Tf 1.000 1.000 1.000 rg 41 647 Td (StepLab) Tj ET
+BT /B 29 Tf 1.000 0.804 0.361 rg 43 601 Td (What counts as a step?) Tj ET
+BT /R 17 Tf 1.000 1.000 1.000 rg 44 555 Td (Ten Arduino programs for the XIAO CH32X035) Tj ET
+BT /B 11 Tf 0.616 0.894 0.851 rg 44 517 Td (RUN 1  +  B2-R1       /       FIRMWARE  0.2  +  0.3       /       GUIDE  1.0) Tj ET
+0.941 0.965 0.976 rg 74 311 487 122 re f
+0.784 0.855 0.890 RG 0.7 w 74 311 m 561 311 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 45 308 Td (0) Tj ET
+0.784 0.855 0.890 RG 0.7 w 74 345.85714285714283 m 561 345.85714285714283 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 45 342.85714285714283 Td (40) Tj ET
+0.757 0.361 0.133 RG 1.5 w 74 380.7142857142857 m 561 380.7142857142857 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 45 377.7142857142857 Td (80) Tj ET
+0.784 0.855 0.890 RG 0.7 w 74 415.57142857142856 m 561 415.57142857142856 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 45 412.57142857142856 Td (120) Tj ET
+0.000 0.427 0.388 RG 2.2 w 74 311 m 92.73076923076923 328.42857142857144 l S
+0.000 0.427 0.388 RG 2.2 w 92.73076923076923 328.42857142857144 m 111.46153846153845 358.92857142857144 l S
+0.000 0.427 0.388 RG 2.2 w 111.46153846153845 358.92857142857144 m 130.19230769230768 406.8571428571429 l S
+0.000 0.427 0.388 RG 2.2 w 130.19230769230768 406.8571428571429 m 148.9230769230769 389.42857142857144 l S
+0.000 0.427 0.388 RG 2.2 w 148.9230769230769 389.42857142857144 m 167.65384615384616 346.7285714285714 l S
+0.000 0.427 0.388 RG 2.2 w 167.65384615384616 346.7285714285714 m 186.3846153846154 345.85714285714283 l S
+0.000 0.427 0.388 RG 2.2 w 186.3846153846154 345.85714285714283 m 205.1153846153846 311 l S
+0.000 0.427 0.388 RG 2.2 w 205.1153846153846 311 m 223.84615384615384 311 l S
+0.000 0.427 0.388 RG 2.2 w 223.84615384615384 311 m 242.57692307692307 415.57142857142856 l S
+0.000 0.427 0.388 RG 2.2 w 242.57692307692307 415.57142857142856 m 261.3076923076923 311 l S
+0.000 0.427 0.388 RG 2.2 w 261.3076923076923 311 m 280.03846153846155 311 l S
+0.000 0.427 0.388 RG 2.2 w 280.03846153846155 311 m 298.7692307692308 367.64285714285717 l S
+0.000 0.427 0.388 RG 2.2 w 298.7692307692308 367.64285714285717 m 317.5 311 l S
+0.000 0.427 0.388 RG 2.2 w 317.5 311 m 336.2307692307692 311 l S
+0.000 0.427 0.388 RG 2.2 w 336.2307692307692 311 m 354.96153846153845 311 l S
+0.000 0.427 0.388 RG 2.2 w 354.96153846153845 311 m 373.6923076923077 311 l S
+0.000 0.427 0.388 RG 2.2 w 373.6923076923077 311 m 392.4230769230769 311 l S
+0.000 0.427 0.388 RG 2.2 w 392.4230769230769 311 m 411.15384615384613 311 l S
+0.000 0.427 0.388 RG 2.2 w 411.15384615384613 311 m 429.88461538461536 311 l S
+0.000 0.427 0.388 RG 2.2 w 429.88461538461536 311 m 448.61538461538464 311 l S
+0.000 0.427 0.388 RG 2.2 w 448.61538461538464 311 m 467.34615384615387 311 l S
+0.000 0.427 0.388 RG 2.2 w 467.34615384615387 311 m 486.0769230769231 311 l S
+0.000 0.427 0.388 RG 2.2 w 486.0769230769231 311 m 504.8076923076923 380.7142857142857 l S
+0.000 0.427 0.388 RG 2.2 w 504.8076923076923 380.7142857142857 m 523.5384615384615 358.92857142857144 l S
+0.000 0.427 0.388 RG 2.2 w 523.5384615384615 358.92857142857144 m 542.2692307692307 345.85714285714283 l S
+0.000 0.427 0.388 RG 2.2 w 542.2692307692307 345.85714285714283 m 561 311 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 69 294 Td (0) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 162.65384615384616 294 Td (100) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 256.3076923076923 294 Td (200) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 349.96153846153845 294 Td (300) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 443.61538461538464 294 Td (400) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 537.2692307692307 294 Td (500) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 122.19230769230768 412.8571428571429 Td (110) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 234.57692307692307 421.57142857142856 Td (120) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 290.7692307692308 373.64285714285717 Td (65) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 496.8076923076923 386.7142857142857 Td (80) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 544 294 Td (ms) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 45 439 Td (mg) Tj ET
+BT /B 18 Tf 0.063 0.161 0.255 rg 44 265 Td (Four peaks. Two steps. Can you explain why?) Tj ET
+BT /R 13 Tf 0.106 0.200 0.282 rg 43 235 Td (The orange line is a decision you can change. Follow this short, simulated signal) Tj ET
+BT /R 13 Tf 0.106 0.200 0.282 rg 43 217 Td (from left to right. Decide where you would sound the buzzer. Revisit your prediction) Tj ET
+BT /R 13 Tf 0.106 0.200 0.282 rg 43 199 Td (in program 7.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 142 Td (A field instrument you can understand) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 123 Td (Build from a one-second tick to a pocket recorder. Keep the working sketch, change one thing,) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 107.29999999999995 Td (and use the result to explain the next line of code.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      01) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 7 0 R /Annots [] >>
+endobj
+9 0 obj
+<< /Title (What counts as a step?) /Parent 6 0 R  /Next 12 0 R  /Dest [8 0 R /Fit] >>
+endobj
+10 0 obj
+<< /Length 6062 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (START HERE    /    COURSE MAP) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (A path through the ten sketches) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (Each numbered folder contains a complete Arduino sketch. For 02, 04, 08 and 09 use RUN1 0) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (for B2-R1 or RUN1 1 for Run 1. Open the .ino inside the matching inner folder. Work on a copy.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (You never need to paste one lesson into the next.) Tj ET
+0.082 0.361 0.569 rg 43 584.9000000000001 526 27 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 593.9000000000001 Td (Page) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 102 593.9000000000001 Td (Open this sketch) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 265 593.9000000000001 Td (Question to answer) Tj ET
+0.918 0.953 0.969 rg 43 557.9000000000001 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 566.9000000000001 Td (5) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 566.9000000000001 Td (SerialClock.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 566.9000000000001 Td (Can a program tell time?) Tj ET
+0.969 0.980 0.988 rg 43 530.9000000000001 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 539.9000000000001 Td (6) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 539.9000000000001 Td (ReadKnob.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 539.9000000000001 Td (Which way is more sensitive?) Tj ET
+0.918 0.953 0.969 rg 43 503.9000000000001 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 512.9000000000001 Td (7) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 512.9000000000001 Td (Chirp.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 512.9000000000001 Td (Can a beep run in the background?) Tj ET
+0.969 0.980 0.988 rg 43 476.90000000000003 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 485.90000000000003 Td (8) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 485.90000000000003 Td (DisplayBus.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 485.90000000000003 Td (Can the knob explain itself?) Tj ET
+0.918 0.953 0.969 rg 43 449.90000000000003 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 458.90000000000003 Td (9) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 458.90000000000003 Td (ReadAxes.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 458.90000000000003 Td (Which way is down?) Tj ET
+0.969 0.980 0.988 rg 43 422.90000000000003 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 431.90000000000003 Td (11) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 431.90000000000003 Td (FindMotion.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 431.90000000000003 Td (Can we remove the steady part?) Tj ET
+0.918 0.953 0.969 rg 43 395.90000000000003 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 404.90000000000003 Td (12) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 404.90000000000003 Td (ReplayPeaks.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 404.90000000000003 Td (What deserves a count?) Tj ET
+0.969 0.980 0.988 rg 43 368.90000000000003 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 377.90000000000003 Td (14) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 377.90000000000003 Td (HearSteps.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 377.90000000000003 Td (Can you tune by ear?) Tj ET
+0.918 0.953 0.969 rg 43 341.90000000000003 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 350.90000000000003 Td (15) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 350.90000000000003 Td (PocketCounter.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 350.90000000000003 Td (Can it remember one walk?) Tj ET
+0.969 0.980 0.988 rg 43 314.90000000000003 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 323.90000000000003 Td (16) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 102 323.90000000000003 Td (StepLab.ino) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 265 323.90000000000003 Td (Read the real instrument) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 289.90000000000003 Td (How to use a lesson) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 270.9000000000001 Td (Read the question with the screen turned away. Write a prediction. Upload, observe, and) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 255.20000000000005 Td (compare. Then change only the suggested line. Explain the result before moving on. See page) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 239.5 Td (22 for C++ terms. The blue code panels are excerpts with line numbers from the included files.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 216.79999999999995 Td (Three stopping points) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 197.79999999999995 Td (After 04 you have a live threshold display. After 07 you have a detector you can challenge with) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 182.0999999999999 Td (repeatable numbers. After 09 you have a working design for a one-walk counter. Program 10) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 166.39999999999986 Td (opens the full recording system.) Tj ET
+0.886 0.957 0.937 rg 43 74.69999999999982 526 82 re f
+0.000 0.427 0.388 rg 43 74.69999999999982 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 139.69999999999982 Td (WHAT HAS BEEN CHECKED) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 120.69999999999982 Td (01-09 are new teaching sketches and still need Arduino compilation and bench checks. 10) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 105.69999999999982 Td (is the previously built B-family release. All example traces are simulations. No physical) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 90.69999999999982 Td (measurements are claimed.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      02) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 10 0 R /Annots [] >>
+endobj
+12 0 obj
+<< /Title (A path through the ten sketches) /Parent 6 0 R  /Prev 9 0 R  /Next 17 0 R  /Dest [11 0 R /Fit] >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 186.5999999999999 381.5710999999998 204.5999999999999] /Border [0 0 0] /A << /S /URI /URI (https://wiki.seeedstudio.com/xiao-ch32x035-getting-started/) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 163.5999999999999 237.09545000000006 181.5999999999999] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/pedometer/) >> >>
+endobj
+15 0 obj
+<< /Length 4537 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (SETUP    /    ARDUINO IDE 2) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (First upload, one board at a time) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 653 Td (1    Preserve any existing data) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 634 Td (If StepLab is already installed, read HISTORY and export the CSV before changing sketches.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 618.3 Td (Uploading can erase reports. For program 01 start with the XIAO alone and a known USB data) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 602.6 Td (cable.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 579.9000000000001 Td (2    Use the XIAO board definition) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 560.9000000000001 Td (Install Python 3 and Arduino IDE 2. Follow the Seeed guide for the WCH board manager index) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 545.2 Td (and Seeed XIAO support kit. Use the exact CH32X035 variant. The previously built release) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 529.5 Td (used these settings.) Tj ET
+0.082 0.361 0.569 rg 43 493.80000000000007 526 26 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 54 501.80000000000007 Td (Setting) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 204 501.80000000000007 Td (Course target) Tj ET
+0.918 0.953 0.969 rg 43 467.80000000000007 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 475.80000000000007 Td (Board) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 204 475.80000000000007 Td (Seeed Studio XIAO CH32X035) Tj ET
+0.969 0.980 0.988 rg 43 441.80000000000007 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 449.80000000000007 Td (Core and support) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 204 449.80000000000007 Td (WCH CH32 MCU EVT Boards 1.0.8-dev.4 + Seeed kit v1.1) Tj ET
+0.918 0.953 0.969 rg 43 415.80000000000007 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 423.80000000000007 Td (Boot and serial) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 204 423.80000000000007 Td (Factory UF2, 16 KB at 0x4000, USB CDC Serial) Tj ET
+0.969 0.980 0.988 rg 43 389.80000000000007 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 397.80000000000007 Td (Libraries) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 204 397.80000000000007 Td (Wire from the core. Install U8g2 2.36.19 for 04, 09 and 10.) Tj ET
+0.918 0.953 0.969 rg 43 363.80000000000007 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 371.80000000000007 Td (Monitor) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 204 371.80000000000007 Td (115200 baud. Select Newline for commands in 10.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 338.80000000000007 Td (3    Verify, then upload) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 319.80000000000007 Td (Open SerialClock.ino and click Verify. Unplug the USB cable. Hold the XIAO button marked R) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 304.1000000000001 Td (while reconnecting. Release when XIAO035BOOT appears. Click Upload. After reboot choose) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 288.4000000000001 Td (the runtime serial port and open Serial Monitor. R is separate from the carrier button SW1.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 265.70000000000005 Td (4    Recognize the two USB identities) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 246.70000000000005 Td (The temporary drive accepts firmware. The serial device carries text after the program starts.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 231 Td (If the board vanishes after upload, reselect the runtime port. Close the dashboard before) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 215.29999999999995 Td (opening Serial Monitor and vice versa.) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 192.5999999999999 Td (Open the Seeed XIAO CH32X035 installation and upload guide) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 189.5999999999999 m 371.5710999999998 189.5999999999999 l S
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 169.5999999999999 Td (Open the StepLab walk dashboard) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 166.5999999999999 m 227.09545000000006 166.5999999999999 l S
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      03) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 15 0 R /Annots [13 0 R 14 0 R] >>
+endobj
+17 0 obj
+<< /Title (First upload, one board at a time) /Parent 6 0 R  /Prev 12 0 R  /Next 22 0 R  /Dest [16 0 R /Fit] >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 151.39999999999975 270.2258 169.39999999999975] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b2/#board-views) >> >>
+endobj
+19 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 128.39999999999975 329.8831999999999 146.39999999999975] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b2/#bench-test) >> >>
+endobj
+20 0 obj
+<< /Length 4789 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (HARDWARE    /    REV B2-R1) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Connect only what you need) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (Power off before rewiring. Orient the XIAO with USB-C uppermost. Use the XIAO pin labels.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (The table shows B2-R1. Run 1 uses A0 and D2 instead. See page 25.) Tj ET
+0.082 0.361 0.569 rg 43 601.6 526 26 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 609.6 Td (Start) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 108 609.6 Td (Connection) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 316 609.6 Td (Purpose) Tj ET
+0.918 0.953 0.969 rg 43 575.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 583.6 Td (01) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 108 583.6 Td (USB-C data cable) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 316 583.6 Td (Power and USB CDC) Tj ET
+0.969 0.980 0.988 rg 43 549.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 557.6 Td (02) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 108 557.6 Td (D1 / PA1) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 316 557.6 Td (Pot wiper and 100 nF to ground) Tj ET
+0.918 0.953 0.969 rg 43 523.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 531.6 Td (03) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 108 531.6 Td (D3 / PA3 through 1 kOhm) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 316 531.6 Td (2N3904 base, 100 kOhm base to GND) Tj ET
+0.969 0.980 0.988 rg 43 497.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 505.6 Td (04) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 108 505.6 Td (D4 / PC19 and D5 / PC18) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 316 505.6 Td (SDA and SCL for both I2C modules) Tj ET
+0.918 0.953 0.969 rg 43 471.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 479.6 Td (05) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 108 479.6 Td (GY-291 at 0x53) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 316 479.6 Td (VCC and CS at 3V3, SDO at GND) Tj ET
+0.969 0.980 0.988 rg 43 445.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 453.6 Td (07) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 108 453.6 Td (XIAO only) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 316 453.6 Td (Synthetic replay, no sensor required) Tj ET
+0.918 0.953 0.969 rg 43 419.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 427.6 Td (09) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 108 427.6 Td (D7 / PB11 to SW1 to GND) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 316 427.6 Td (Internal pull-up, active low) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 394.6 Td (The adjustable voltage) Tj ET
+0.063 0.161 0.255 rg 43 323.6 526 62 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 370.6 Td (3V3 -- R4 6.2k -- RV1 10k linear -- R5 1k -- GND) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 356.6 Td (                     | wiper) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 342.6 Td (                     +---- D1 \(XIAO\) -- 100 nF -- GND) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 303.6 Td (The buzzer driver) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 284.6 Td (Q1 emitter goes to ground. Its collector switches the negative buzzer lead. Connect the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 268.9 Td (positive lead to 3V3. Use a 3.3 V active buzzer up to 15 mA. Fit the 1N4148 across it, band) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 253.19999999999993 Td (toward 3V3. Diode D1 and XIAO pin D1 are different.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 230.4999999999999 Td (Before attaching the sensor) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 211.4999999999999 Td (Verify module pin order and actual 3.3 V supply and logic compatibility. Use the bench kit first.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 195.79999999999984 Td (Check existing I2C pull-ups. J2 is a 128 x 64 SSD1306 at 0x3C. Disconnect external SWD while) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 180.0999999999998 Td (D4 and D5 serve I2C.) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 157.39999999999975 Td (B2-R1 board views, schematic and parts) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 154.39999999999975 m 260.2258 154.39999999999975 l S
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 134.39999999999975 Td (GY-291 voltage and six-face qualification procedure) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 131.39999999999975 m 319.8831999999999 131.39999999999975 l S
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      04) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 20 0 R /Annots [18 0 R 19 0 R] >>
+endobj
+22 0 obj
+<< /Title (Connect only what you need) /Parent 6 0 R  /Prev 17 0 R  /Next 25 0 R  /Dest [21 0 R /Fit] >>
+endobj
+23 0 obj
+<< /Length 3902 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   01     /     SerialClock.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Can a program tell time?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Predict how many lines you will see in ten seconds. Plug in just the XIAO and open) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (Serial Monitor at 115200 baud.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 514 526 90 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 11) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (  uint32_t now = millis\(\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 12) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  if \(now - previous < 1000\) return;  // come back on the next pass) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 13) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  previous = now;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 14) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (  Serial.print\("tick "\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 15) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (  Serial.print\(++count\);) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 494 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 475 Td (setup\(\) runs once. loop\(\) runs over and over. A return goes straight back to the next pass.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 459.3 Td (previous lives outside both functions, so it remembers the last time you printed. A local now is) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 443.6 Td (a new snapshot each pass.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 420.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.90000000000003 Td (Look for tick 1 at ms 1000, then tick 2 near 2000. You may join in the middle. Compare two) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 386.20000000000005 Td (successive times instead of expecting to see the first one.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 363.50000000000006 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 344.50000000000006 Td (Replace 1000 with 250. Expect about four lines per second. Now move previous inside loop\(\)) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 328.80000000000007 Td (and initialize it to zero each time. Predict the flood of lines after 250 ms, then restore the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 313.1000000000001 Td (original.) Tj ET
+0.886 0.957 0.937 rg 43 236.4000000000001 526 67 re f
+0.000 0.427 0.388 rg 43 236.4000000000001 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 286.4000000000001 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 267.4000000000001 Td (Why subtract? Unsigned elapsed time still works when millis\(\) rolls through zero. The) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 252.4000000000001 Td (same idea will let a beep end while the step detector keeps sampling.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 211.4000000000001 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 192.4000000000001 Td (Where should previous live if you want to remember it?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 169.70000000000005 Td (Outside loop, or as a static local.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (millis\(\)  /  now - previous  /  return) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      05) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 23 0 R /Annots [] >>
+endobj
+25 0 obj
+<< /Title (Can a program tell time?) /Parent 6 0 R  /Prev 22 0 R  /Next 28 0 R  /Dest [24 0 R /Fit] >>
+endobj
+26 0 obj
+<< /Length 4297 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   02     /     ReadKnob.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Which way is more sensitive?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Turn the pot slowly from one end to the other. Predict whether a larger ADC code) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (should make it easier or harder to count a step.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 500 526 104 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 34) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (  int raw = analogRead\(potInput\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 35) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  int code = knobCode\(raw\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 36) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  Serial.print\("raw:"\); Serial.print\(raw\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 37) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (  Serial.print\(",code:"\); Serial.print\(code\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 38) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (  Serial.print\(",limit_mg:"\); Serial.println\(thresholdMg\(code\)\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 519 Td ( 39) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 519 Td (  delay\(200\); // OK here. This sketch has no other job.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 480 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 461 Td (analogRead returns a number, not a voltage. With 12 bits the largest code is 4095. The B2-R1) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 445.3 Td (divider uses only part of that range. knobCode stretches the measured span to 0 through 4095.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 429.6 Td (thresholdMg reverses the direction.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 406.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 387.90000000000003 Td (On B2-R1 expect roughly 238, 1429 and 2619 raw at the low end, middle and high end. Run 1) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 372.20000000000005 Td (spans about 0 to 4095. The corresponding thresholds are about 400, 210 and 20 mg. Here mg) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 356.50000000000006 Td (means one thousandth of Earth's gravitational acceleration.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 333.80000000000007 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 314.80000000000007 Td (Write down your measured endpoints. If the travel is smooth but falls slightly short, substitute) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 299.1000000000001 Td (your measurements for lowCode and highCode. Keep lowCode smaller. Do not calibrate away a) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 283.4000000000001 Td (stalled or floating input.) Tj ET
+0.886 0.957 0.937 rg 43 206.70000000000005 526 67 re f
+0.000 0.427 0.388 rg 43 206.70000000000005 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 256.70000000000005 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 237.70000000000005 Td (The L on 380L requests long arithmetic. Adding 2047 before division rounds to the nearest) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 222.70000000000005 Td (integer. A lower threshold accepts smaller excursions.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 181.70000000000005 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 162.70000000000005 Td (Why is full travel smaller than 4095 counts?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 140 Td (The two end resistors limit the voltage span.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (ADC  /  scaling  /  physical units) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      06) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 26 0 R /Annots [] >>
+endobj
+28 0 obj
+<< /Title (Which way is more sensitive?) /Parent 6 0 R  /Prev 25 0 R  /Next 31 0 R  /Dest [27 0 R /Fit] >>
+endobj
+29 0 obj
+<< /Length 3842 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   03     /     Chirp.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Can a beep run in the background?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Listen for one short chirp every second. How many 20 ms sensor slots would a) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (blocking 40 ms delay occupy?) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 500 526 104 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 12) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (void serviceBuzzer\(uint32_t now\) {) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 13) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  if \(sounding && now - chirpStarted >= 40\) {) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 14) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (    digitalWrite\(D3, LOW\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 15) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (    sounding = false;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 16) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (  }) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 519 Td ( 17) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 519 Td (}) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 480 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 461 Td (The active buzzer makes its own pitch. D3 switches Q1, which controls its current. chirp) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 445.3 Td (remembers when the pulse started. serviceBuzzer checks its age on every pass. No separate) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 429.6 Td (thread is needed.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 406.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 387.90000000000003 Td (One chirp should accompany each printed line. If the line appears but sound does not, check) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 372.20000000000005 Td (buzzer polarity and type, R1, and the actual E-B-C order on Q1. Unplug power before rewiring.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 349.50000000000006 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 330.50000000000006 Td (Change 40 to 120, leaving 1000 alone. The sound lasts longer but its start times stay one) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 314.80000000000007 Td (second apart. Restore 40. Then change 1000 to 500 and listen again.) Tj ET
+0.886 0.957 0.937 rg 43 238.10000000000008 526 67 re f
+0.000 0.427 0.388 rg 43 238.10000000000008 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 288.1000000000001 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 269.10000000000014 Td (A 40 ms wait spans two 20 ms periods. Later the detector will need both. Keeping separate) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 254.10000000000014 Td (clocks lets the rest of the instrument run during the sound.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 213.10000000000014 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 194.10000000000014 Td (Who turns D3 off?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 171.4000000000001 Td (The next eligible call to serviceBuzzer.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (state  /  timing  /  active buzzer) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      07) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 29 0 R /Annots [] >>
+endobj
+31 0 obj
+<< /Title (Can a beep run in the background?) /Parent 6 0 R  /Prev 28 0 R  /Next 34 0 R  /Dest [30 0 R /Fit] >>
+endobj
+32 0 obj
+<< /Length 3978 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   04     /     DisplayBus.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Can the knob explain itself?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Connect the OLED and pot. Predict what the displayed number should do when the) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (knob moves toward maximum sensitivity.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 514 526 90 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 53) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (  char line[17]; // 16 columns plus the end marker) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 54) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  snprintf\(line, sizeof line, "Limit %3d mg", thresholdMg\(code\)\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 55) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  Serial.print\(line\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 56) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (  Serial.println\(screen ? " OLED OK" : " No OLED at 0x3C"\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 57) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (  if \(screen\) oled.drawString\(0, 3, line\);) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 494 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 475 Td (Wire.begin starts the shared I2C bus. startDisplay asks address 0x3C to acknowledge. U8x8) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 459.3 Td (writes character tiles directly. A 128 by 64 panel with an 8 by 8 font holds 16 columns and) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 443.6 Td (eight rows.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 420.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.90000000000003 Td (Look for StepLab 04 and the threshold on the display. Serial should agree. A missing display) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 386.20000000000005 Td (produces a diagnostic on USB. If it acknowledges but remains blank, verify controller type and) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 370.50000000000006 Td (128 by 64 geometry.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 347.80000000000007 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 328.80000000000007 Td (Change %3d to %d and move from 400 toward 20. Notice what an old character can leave) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 313.1000000000001 Td (behind. Restore %3d. Try drawing the same line at row 7.) Tj ET
+0.886 0.957 0.937 rg 43 236.4000000000001 526 67 re f
+0.000 0.427 0.388 rg 43 236.4000000000001 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 286.4000000000001 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 267.4000000000001 Td (An array of 17 characters holds one full line plus the terminating zero. snprintf limits the) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 252.4000000000001 Td (write. Fixed-width fields repaint old digits without clearing the whole screen.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 211.4000000000001 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 192.4000000000001 Td (What tells you the bus reached the display?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 169.70000000000005 Td (The display acknowledged address 0x3C.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (I2C  /  text buffers  /  screen coordinates) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      08) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 32 0 R /Annots [] >>
+endobj
+34 0 obj
+<< /Title (Can the knob explain itself?) /Parent 6 0 R  /Prev 31 0 R  /Next 37 0 R  /Dest [33 0 R /Fit] >>
+endobj
+35 0 obj
+<< /Length 4373 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   05     /     ReadAxes.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Which way is down?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Start with a verified 3.3 V GY-291. Put it flat, flip it, then rest it on each edge. Predict) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (which column will change sign.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 472 526 132 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 23) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (bool startSensor\(\) {) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 24) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  byte id;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 25) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  return readRegisters\(0x00, &id, 1\) && id == 0xE5) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 26) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (      && writeRegister\(0x2D, 0x00\) // standby while configuring) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 27) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (      && writeRegister\(0x31, 0x09\) // full resolution, +/-4 g) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 519 Td ( 28) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 519 Td (      && writeRegister\(0x2C, 0x09\) // 50 updates per second) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 505 Td ( 29) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 505 Td (      && writeRegister\(0x2D, 0x08\); // measure) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 491 Td ( 30) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 491 Td (}) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 452 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 433 Td (Register 0x00 should return device ID 0xE5. The writes put the chip in standby, select) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 417.3 Td (full-resolution +/-4 g, set 50 Hz, then start measurement. The same byte 0x09 has different) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.6 Td (meanings in different registers.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 378.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 359.90000000000003 Td (Serial shows signed X, Y and Z counts. One axis should be near +256 or -256 when aligned) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 344.20000000000005 Td (with gravity. The other two should be nearer zero. Real sensors have offsets and noise.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 321.50000000000006 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 302.50000000000006 Td (Make a six-row table with columns for face, X, Y and Z. Try returning to your starting face.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 286.80000000000007 Td (Compare the reading with the first row before deciding what counts as a meaningful) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 271.1 Td (difference.) Tj ET
+0.886 0.957 0.937 rg 43 194.39999999999998 526 67 re f
+0.000 0.427 0.388 rg 43 194.39999999999998 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 244.39999999999998 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 225.39999999999998 Td (Six bytes at 0x32 hold three little-endian pairs. signedAxis combines the low and high bytes) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 210.39999999999998 Td (and interprets the result as signed. For example 00 FF in that order is -256.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 169.39999999999998 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 150.39999999999998 Td (Which byte arrives first?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 127.69999999999993 Td (The low byte of X, then its high byte.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (registers  /  signed integers  /  axes) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      09) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 35 0 R /Annots [] >>
+endobj
+37 0 obj
+<< /Title (Which way is down?) /Parent 6 0 R  /Prev 34 0 R  /Next 41 0 R  /Dest [36 0 R /Fit] >>
+endobj
+38 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 132.79999999999995 391.7037499999998 150.79999999999995] /Border [0 0 0] /A << /S /URI /URI (https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf#page=23) >> >>
+endobj
+39 0 obj
+<< /Length 5040 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (DEEPER LOOK    /    PROGRAM 05) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (A register is a numbered instruction) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (The I2C address selects the chip. The register address selects a location inside it. The value is) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (the instruction or reading at that location. All three may look like hexadecimal numbers. They) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (have different jobs.) Tj ET
+0.082 0.361 0.569 rg 43 581.9000000000001 526 30 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 593.9000000000001 Td (Register) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 202 593.9000000000001 Td (Value) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 291 593.9000000000001 Td (What the transaction means) Tj ET
+0.918 0.953 0.969 rg 43 551.9000000000001 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 563.9000000000001 Td (0x00 DEVID) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 563.9000000000001 Td (read 0xE5) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 291 563.9000000000001 Td (Confirm identity before configuring.) Tj ET
+0.969 0.980 0.988 rg 43 521.9000000000001 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 533.9000000000001 Td (0x2D POWER_CTL) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 533.9000000000001 Td (write 0x00) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 291 533.9000000000001 Td (Enter standby while configuring.) Tj ET
+0.918 0.953 0.969 rg 43 491.9000000000001 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 503.90000000000003 Td (0x31 DATA_FORMAT) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 503.90000000000003 Td (write 0x09) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 291 503.90000000000003 Td (Bit 3 sets full resolution. Range bits 01 mean +/-4 g.) Tj ET
+0.969 0.980 0.988 rg 43 461.90000000000003 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 473.90000000000003 Td (0x2C BW_RATE) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 473.90000000000003 Td (write 0x09) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 291 473.90000000000003 Td (Select 50 Hz output. One interval is 20 ms.) Tj ET
+0.918 0.953 0.969 rg 43 431.90000000000003 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 443.90000000000003 Td (0x2D POWER_CTL) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 443.90000000000003 Td (write 0x08) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 291 443.90000000000003 Td (Set the measurement bit.) Tj ET
+0.969 0.980 0.988 rg 43 401.90000000000003 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 413.90000000000003 Td (0x32 through 0x37) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 413.90000000000003 Td (read 6 bytes) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 291 413.90000000000003 Td (X low, X high, Y low, Y high, Z low, Z high.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 376.90000000000003 Td (Decode one reading by hand) Tj ET
+0.063 0.161 0.255 rg 43 291.90000000000003 526 76 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 352.90000000000003 Td (Bytes from 0x32     00 00    00 00    00 FF) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 338.90000000000003 Td (Pair as 16 bits     0x0000   0x0000   0xFF00) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 324.90000000000003 Td (Signed result            0        0     -256) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 310.90000000000003 Td (Magnitude        sqrt\(0 + 0 + 65536\) = 256 counts) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 271.9000000000001 Td (0xFF00 is 65280 as an unsigned number. As a signed 16-bit value it is 65280 - 65536 = -256.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 256.20000000000005 Td (Multiplying 256 by 3.90625 gives 1000 mg. Flipping the board changes the sign but preserves) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 240.5 Td (the ideal length.) Tj ET
+0.886 0.957 0.937 rg 43 163.79999999999995 526 67 re f
+0.000 0.427 0.388 rg 43 163.79999999999995 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 213.79999999999995 Td (BENCH TEST VERSUS WALK FIRMWARE) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 194.79999999999995 Td (The separate qualification sketch uses +/-2 g at 100 Hz. These lessons use +/-4 g and 50) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 179.79999999999995 Td (Hz for walking. A different measurement range and update rate are intentional.) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 138.79999999999995 Td (ADXL345 datasheet   /   Register map and register descriptions) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 135.79999999999995 m 381.7037499999998 135.79999999999995 l S
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      10) Tj ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 39 0 R /Annots [38 0 R] >>
+endobj
+41 0 obj
+<< /Title (A register is a numbered instruction) /Parent 6 0 R  /Prev 37 0 R  /Next 44 0 R  /Dest [40 0 R /Fit] >>
+endobj
+42 0 obj
+<< /Length 4092 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   06     /     FindMotion.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Can we remove the steady part?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Rotate the module slowly, then give it a gentle vertical movement without striking it.) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (Which signal changes most?) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 514 526 90 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 52) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (int motionMg\(int magnitude\) {) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 53) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  if \(!baseline64\) baseline64 = magnitude * 64;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 54) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  baseline64 += magnitude - baseline64 / 64;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 55) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (  return magnitude - baseline64 / 64;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 56) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (}) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 494 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 475 Td (magnitudeMg squares X, Y and Z, sums them and takes a square root. The result ignores the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 459.3 Td (signs of the axes. Multiplying by 1000/256 converts counts to approximate mg. At rest the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 443.6 Td (magnitude is close to 1000 mg.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 420.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.90000000000003 Td (Use Serial Plotter. The baseline should follow slow changes. Motion is the signed difference) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 386.20000000000005 Td (between magnitude and that moving baseline. It tends toward zero when still. A quick change) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 370.50000000000006 Td (produces a larger excursion.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 347.80000000000007 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 328.80000000000007 Td (Replace both divisors 64 and the initialization multiplier 64 with 8. Compare the same) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 313.1000000000001 Td (movement. The faster baseline absorbs more of it. Restore all three values before the next) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 297.4000000000001 Td (lesson.) Tj ET
+0.886 0.957 0.937 rg 43 205.70000000000005 526 82 re f
+0.000 0.427 0.388 rg 43 205.70000000000005 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 270.70000000000005 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 251.70000000000005 Td (The stored baseline is scaled by 64 to retain fractional changes with integer arithmetic.) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 236.70000000000005 Td (This is a high-pass effect on magnitude. It cannot tell a footfall from an equally strong) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 221.70000000000005 Td (shake.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 180.70000000000005 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 161.70000000000005 Td (What should persist when stationary?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 139 Td (Magnitude near 1000 mg and motion near zero.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (vector length  /  baseline  /  residual) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      11) Tj ET
+endstream
+endobj
+43 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 42 0 R /Annots [] >>
+endobj
+44 0 obj
+<< /Title (Can we remove the steady part?) /Parent 6 0 R  /Prev 41 0 R  /Next 47 0 R  /Dest [43 0 R /Fit] >>
+endobj
+45 0 obj
+<< /Length 4381 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   07     /     ReplayPeaks.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (What deserves a count?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Unplug the sensor if you wish. This program feeds known numbers into the decision) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (rule. Predict the result before reading the table on the next page.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 472 526 132 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 11) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (  if \(motion > peak\) peak = motion;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 12) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  if \(peak < 10 || motion > limit/2 || motion >= peak\) return noise;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 13) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  int candidate = peak;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 14) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (  peak = 0;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 15) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (  if \(candidate < limit\) return weak;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 519 Td ( 16) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 519 Td (  if \(seen && now - lastStep < 300\) return tooSoon;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 505 Td ( 17) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 505 Td (  lastStep = now;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 491 Td ( 18) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 491 Td (  seen = true;) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 452 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 433 Td (peak remembers the largest value seen. A decision waits for the signal to fall to half the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 417.3 Td (threshold or less and below the peak. Peaks below 10 mg never trigger a decision. A) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.6 Td (completed candidate must also clear the full threshold.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 378.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 359.90000000000003 Td (At 80 mg, look for STEP, EARLY, WEAK, STEP. The table starts again every four seconds. Its) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 344.20000000000005 Td (time column is invented by the program, so USB timing cannot change the answer.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 321.50000000000006 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 302.50000000000006 Td (Change limit to 60. Predict the count and the decision times separately. Then try 130. Restore) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 286.80000000000007 Td (80. You can test an idea without asking somebody to repeat a walk.) Tj ET
+0.886 0.957 0.937 rg 43 195.10000000000002 526 82 re f
+0.000 0.427 0.388 rg 43 195.10000000000002 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 260.1 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 241.10000000000002 Td (Only accepted steps move lastStep. The first one is exempt from the time rule. Later) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 226.10000000000002 Td (decisions less than 300 ms after the last accepted one are rejected. At exactly 300 ms, the) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 211.10000000000002 Td (rule allows a step.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 170.10000000000002 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 151.10000000000002 Td (Does a peak at 120 mg always count?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 128.39999999999998 Td (No. The time since the last decision matters.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (peak memory  /  reset level  /  dead time) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      12) Tj ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 45 0 R /Annots [] >>
+endobj
+47 0 obj
+<< /Title (What deserves a count?) /Parent 6 0 R  /Prev 44 0 R  /Next 50 0 R  /Dest [46 0 R /Fit] >>
+endobj
+48 0 obj
+<< /Length 7604 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (WORKED EXAMPLE    /    PROGRAM 07) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Why only two beeps?) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (These are the exact simulated samples in ReplayPeaks.ino. Open Replay.html to move the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (orange 80 mg threshold. Follow each peak down to the 40 mg reset level.) Tj ET
+0.941 0.965 0.976 rg 75 471 485 125 re f
+0.784 0.855 0.890 RG 0.7 w 75 471 m 560 471 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 46 468 Td (0) Tj ET
+0.784 0.855 0.890 RG 0.7 w 75 506.7142857142857 m 560 506.7142857142857 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 46 503.7142857142857 Td (40) Tj ET
+0.757 0.361 0.133 RG 1.5 w 75 542.4285714285714 m 560 542.4285714285714 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 46 539.4285714285714 Td (80) Tj ET
+0.784 0.855 0.890 RG 0.7 w 75 578.1428571428571 m 560 578.1428571428571 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 46 575.1428571428571 Td (120) Tj ET
+0.000 0.427 0.388 RG 2.2 w 75 471 m 93.65384615384616 488.85714285714283 l S
+0.000 0.427 0.388 RG 2.2 w 93.65384615384616 488.85714285714283 m 112.3076923076923 520.1071428571429 l S
+0.000 0.427 0.388 RG 2.2 w 112.3076923076923 520.1071428571429 m 130.96153846153845 569.2142857142858 l S
+0.000 0.427 0.388 RG 2.2 w 130.96153846153845 569.2142857142858 m 149.6153846153846 551.3571428571429 l S
+0.000 0.427 0.388 RG 2.2 w 149.6153846153846 551.3571428571429 m 168.26923076923077 507.60714285714283 l S
+0.000 0.427 0.388 RG 2.2 w 168.26923076923077 507.60714285714283 m 186.9230769230769 506.7142857142857 l S
+0.000 0.427 0.388 RG 2.2 w 186.9230769230769 506.7142857142857 m 205.57692307692307 471 l S
+0.000 0.427 0.388 RG 2.2 w 205.57692307692307 471 m 224.23076923076923 471 l S
+0.000 0.427 0.388 RG 2.2 w 224.23076923076923 471 m 242.8846153846154 578.1428571428571 l S
+0.000 0.427 0.388 RG 2.2 w 242.8846153846154 578.1428571428571 m 261.53846153846155 471 l S
+0.000 0.427 0.388 RG 2.2 w 261.53846153846155 471 m 280.1923076923077 471 l S
+0.000 0.427 0.388 RG 2.2 w 280.1923076923077 471 m 298.8461538461538 529.0357142857142 l S
+0.000 0.427 0.388 RG 2.2 w 298.8461538461538 529.0357142857142 m 317.5 471 l S
+0.000 0.427 0.388 RG 2.2 w 317.5 471 m 336.15384615384613 471 l S
+0.000 0.427 0.388 RG 2.2 w 336.15384615384613 471 m 354.8076923076923 471 l S
+0.000 0.427 0.388 RG 2.2 w 354.8076923076923 471 m 373.46153846153845 471 l S
+0.000 0.427 0.388 RG 2.2 w 373.46153846153845 471 m 392.11538461538464 471 l S
+0.000 0.427 0.388 RG 2.2 w 392.11538461538464 471 m 410.7692307692308 471 l S
+0.000 0.427 0.388 RG 2.2 w 410.7692307692308 471 m 429.4230769230769 471 l S
+0.000 0.427 0.388 RG 2.2 w 429.4230769230769 471 m 448.0769230769231 471 l S
+0.000 0.427 0.388 RG 2.2 w 448.0769230769231 471 m 466.7307692307692 471 l S
+0.000 0.427 0.388 RG 2.2 w 466.7307692307692 471 m 485.38461538461536 471 l S
+0.000 0.427 0.388 RG 2.2 w 485.38461538461536 471 m 504.03846153846155 542.4285714285714 l S
+0.000 0.427 0.388 RG 2.2 w 504.03846153846155 542.4285714285714 m 522.6923076923076 520.1071428571429 l S
+0.000 0.427 0.388 RG 2.2 w 522.6923076923076 520.1071428571429 m 541.3461538461538 506.7142857142857 l S
+0.000 0.427 0.388 RG 2.2 w 541.3461538461538 506.7142857142857 m 560 471 l S
+BT /C 9 Tf 0.286 0.400 0.482 rg 70 454 Td (0) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 163.26923076923077 454 Td (100) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 256.53846153846155 454 Td (200) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 349.8076923076923 454 Td (300) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 443.0769230769231 454 Td (400) Tj ET
+BT /C 9 Tf 0.286 0.400 0.482 rg 536.3461538461538 454 Td (500) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 122.96153846153845 575.2142857142858 Td (110) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 234.8846153846154 584.1428571428571 Td (120) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 290.8461538461538 535.0357142857142 Td (65) Tj ET
+BT /B 9 Tf 0.063 0.161 0.255 rg 496.03846153846155 548.4285714285714 Td (80) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 543 454 Td (ms) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 46 602 Td (mg) Tj ET
+0.082 0.361 0.569 rg 43 409 526 27 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 418 Td (Decision) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 132 418 Td (Peak) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 205 418 Td (Result) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 286 418 Td (Reason) Tj ET
+0.918 0.953 0.969 rg 43 382 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 391 Td (120 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 132 391 Td (110 mg) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 391 Td (STEP) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 286 391 Td (Signal finally fell from 41 to 40 mg.) Tj ET
+0.969 0.980 0.988 rg 43 355 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 364 Td (200 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 132 364 Td (120 mg) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 364 Td (EARLY) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 286 364 Td (Only 80 ms after the first accepted step.) Tj ET
+0.918 0.953 0.969 rg 43 328 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 337 Td (260 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 132 337 Td (65 mg) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 337 Td (WEAK) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 286 337 Td (65 mg did not reach 80 mg.) Tj ET
+0.969 0.980 0.988 rg 43 301 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 310 Td (500 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 132 310 Td (80 mg) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 310 Td (STEP) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 286 310 Td (Equal to the limit. Interval = 380 ms.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 276 Td (The threshold changes two things) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 257 Td (At 60 mg the reset level becomes 30 mg. The first decision moves to 140 ms and the last to) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 241.29999999999995 Td (520 ms. The 65 mg peak now clears the amplitude test but arrives too early. The count is still) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 225.5999999999999 Td (two. At 130 mg the count is zero.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 202.89999999999986 Td (Try one more boundary case) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 183.89999999999986 Td (Suppose the previous accepted decision was at 120 ms. At 419 ms the difference is 299 ms,) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 168.19999999999982 Td (so the candidate is early. At 420 ms it is eligible. What is the largest steady cadence a 300 ms) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 152.49999999999977 Td (gate could admit?) Tj ET
+0.886 0.957 0.937 rg 43 75.79999999999973 526 67 re f
+0.000 0.427 0.388 rg 43 75.79999999999973 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 125.79999999999973 Td (CHECK YOUR REASONING) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 106.79999999999973 Td (60,000 ms per minute divided by 300 ms gives 200 decisions per minute. A signal that fails) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 91.79999999999973 Td (to fall between peaks can produce fewer.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      13) Tj ET
+endstream
+endobj
+49 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 48 0 R /Annots [] >>
+endobj
+50 0 obj
+<< /Title (Why only two beeps?) /Parent 6 0 R  /Prev 47 0 R  /Next 53 0 R  /Dest [49 0 R /Fit] >>
+endobj
+51 0 obj
+<< /Length 4502 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   08     /     HearSteps.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Can you tune by ear?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (Secure the board in one position. Begin near 400 mg. Walk normally with a partner) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (counting footfalls, then lower the threshold between short trials.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 472 526 132 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td (167) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (  knob = \(3 * knob + knobCode\(analogRead\(potInput\)\) + 2\) / 4;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td (168) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  limitMg = thresholdMg\(knob\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td (169) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  int motion = motionMg\(magnitudeMg\(x, y, z\)\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td (170) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (  int result = decide\(now, motion, limitMg\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td (171) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (  if \(result == accepted\) {) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 519 Td (172) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 519 Td (    ++steps;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 505 Td (173) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 505 Td (    chirp\(now\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 491 Td (174) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 491 Td (  }) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 452 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 433 Td (Follow the calls in loop. Every 20 ms the program reads the sensor and smooths the knob. It) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 417.3 Td (applies one quarter of the new code and keeps three quarters of the old. The motion estimate) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.6 Td (and current limit enter decide together.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 378.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 359.90000000000003 Td (Listen for a chirp on accepted events. The plotter shows motion, limit and a hit flag. The flag) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 344.20000000000005 Td (is only 0 or 1, so use Serial Monitor if it is hard to see at the motion scale. A chirp indicates a) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 328.50000000000006 Td (decision, not proof of a step.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 305.80000000000007 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 286.80000000000007 Td (Stand still and lightly disturb the enclosure once. If chirps continue, comment out only) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 271.1 Td (chirp\(now\) and repeat while watching hit. A difference suggests buzzer vibration is reaching) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 255.39999999999998 Td (the sensor.) Tj ET
+0.886 0.957 0.937 rg 43 178.69999999999993 526 67 re f
+0.000 0.427 0.388 rg 43 178.69999999999993 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 228.69999999999993 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 209.69999999999993 Td (A high threshold misses small movements. A low one admits incidental movement. First) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 194.69999999999993 Td (find a usable range and then test it on a different walk. No walk is saved yet.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 153.69999999999993 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 134.69999999999993 Td (What could a vibration feedback loop sound like?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 111.99999999999989 Td (Repeated chirps after a single disturbance.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (sampling  /  filtering  /  audible feedback) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      14) Tj ET
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 51 0 R /Annots [] >>
+endobj
+53 0 obj
+<< /Title (Can you tune by ear?) /Parent 6 0 R  /Prev 50 0 R  /Next 56 0 R  /Dest [52 0 R /Fit] >>
+endobj
+54 0 obj
+<< /Length 4440 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   09     /     PocketCounter.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Can it remember one walk?) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (The knob, OLED, button and sensor now work together. In idle, tune by ear. Predict) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (whether those chirps will be added to the next walk.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 472 526 132 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td (159) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 589 Td (  if \(now - changedAt < 25 || pressed == raw\) return;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td (160) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 575 Td (  pressed = raw;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td (161) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 561 Td (  if \(!pressed\) return; // ignore release) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td (162) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 547 Td (  peak = 0;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td (163) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 533 Td (  seen = false;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 519 Td (164) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 519 Td (  if \(!recording\) {) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 505 Td (165) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 505 Td (    steps = 0;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 491 Td (166) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 491 Td (    startedAt = now;) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 452 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 433 Td (INPUT_PULLUP holds the button input high until a press connects it to ground. checkButton) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 417.3 Td (waits for 25 ms of stability. A press toggles recording. It clears peak and seen at the boundary) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.6 Td (so an idle peak cannot carry into the walk.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 378.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 359.90000000000003 Td (Press once, walk 20 counted steps and press again. Check the frozen total, elapsed seconds) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 344.20000000000005 Td (and Final value. Turn the knob. Limit moves while Final stays put. A new start clears the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 328.50000000000006 Td (count. Loss of power clears the entire report.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 305.80000000000007 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 286.80000000000007 Td (Hold the switch for two seconds. Does it toggle twice? Explain why the pressed flag prevents) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 271.1 Td (that. Then inspect drawRow. It writes one row per 100 ms, so the five rows refresh over) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 255.39999999999998 Td (roughly half a second.) Tj ET
+0.886 0.957 0.937 rg 43 178.69999999999993 526 67 re f
+0.000 0.427 0.388 rg 43 178.69999999999993 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 228.69999999999993 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 209.69999999999993 Td (Only recording increments steps. Idle chirps remain useful for adjustment. This sketch has) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 194.69999999999993 Td (no double tap, no six-minute mode and no flash writes. Its serial format is for the monitor.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 153.69999999999993 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 134.69999999999993 Td (Which number survives a knob change after stop?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 111.99999999999989 Td (The captured Final threshold.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (debouncing  /  state  /  RAM) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      15) Tj ET
+endstream
+endobj
+55 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 54 0 R /Annots [] >>
+endobj
+56 0 obj
+<< /Title (Can it remember one walk?) /Parent 6 0 R  /Prev 53 0 R  /Next 59 0 R  /Dest [55 0 R /Fit] >>
+endobj
+57 0 obj
+<< /Length 4656 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PROGRAM   10     /     StepLab.ino) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Read the real instrument) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 653 Td (For B2-R1 open 10_StepLab/StepLab. For Run 1 open 10_StepLab/Run1/StepLab.) Tj ET
+BT /B 12.5 Tf 0.082 0.361 0.569 rg 43 636.5 Td (Back up old walks first. Line numbers refer to the B2-R1 edition.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 613 Td (Read these lines in the sketch) Tj ET
+0.063 0.161 0.255 rg 43 472 526 132 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 589 Td ( 83) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 589 Td ( walk.stop\(millis\(\),knob,level,last\);chirp\(260\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 575 Td ( 84) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 575 Td (#if SAVE_FLASH) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 561 Td ( 85) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 561 Td ( durable=saveSlot\(\); Serial.println\(durable?"SAVED":"ERR,flash failed - RAM only"\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 547 Td ( 86) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 547 Td (#else) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 533 Td ( 87) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 533 Td ( durable=false;Serial.println\("RAM ONLY"\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 519 Td ( 88) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 519 Td (#endif) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 505 Td ( 89) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 505 Td ( Serial.println\("STOP"\);report\(last\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 491 Td ( 90) Tj ET
+BT /C 9.216867469879519 Tf 1.000 1.000 1.000 rg 81 491 Td (}) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 452 Td (How it works) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 433 Td (Read setup and loop first. buttons handles gestures. sample gets the filtered knob and motion.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 417.3 Td (Walk::observe makes a decision and updates the counters. draw refreshes the OLED.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 401.6 Td (finishWalk closes the report and asks storage to save it.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 378.90000000000003 Td (What to look for) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 359.90000000000003 Td (Tap and release to start. Walk ten steps, double-tap for a boundary, walk ten more, then tap) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 344.20000000000005 Td (once and wait for SAVED. Connect USB and send REPORT. Compare the total with the two) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 328.50000000000006 Td (LAP rows.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 305.80000000000007 Td (Change one thing) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 286.80000000000007 Td (After confirming SAVED, disconnect power and reconnect. Send REPORT again. If the ID and) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 271.1 Td (counts match, read HISTORY. If you see RAM ONLY, keep power on and capture the report) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 255.39999999999998 Td (before troubleshooting.) Tj ET
+0.886 0.957 0.937 rg 43 163.69999999999993 526 82 re f
+0.000 0.427 0.388 rg 43 163.69999999999993 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 228.69999999999993 Td (EXPLAIN IT BACK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 209.69999999999993 Td (The learning sketches introduced one job at a time. The release adds interactions. Its) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 194.69999999999993 Td (one-tap stop waits for a possible second tap, so it feels different from lesson 9. The next) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 179.69999999999993 Td (pages show why.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 138.69999999999993 Td (Quick check) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 43 119.69999999999993 Td (What survives loss of power after SAVED?) Tj ET
+BT /R 11.3 Tf 0.286 0.400 0.482 rg 43 96.99999999999989 Td (The report, including 39 counts, but no waveform.) Tj ET
+BT /C 10 Tf 0.286 0.400 0.482 rg 43 62 Td (reports  /  39 thresholds  /  flash) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      16) Tj ET
+endstream
+endobj
+58 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 57 0 R /Annots [] >>
+endobj
+59 0 obj
+<< /Title (Read the real instrument) /Parent 6 0 R  /Prev 56 0 R  /Next 62 0 R  /Dest [58 0 R /Fit] >>
+endobj
+60 0 obj
+<< /Length 5506 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (SOURCE WALKTHROUGH    /    PROGRAM 10) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Follow one accepted step) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (For 0.3 keep the Arduino tabs open. Search for each name in order. The numbers below follow) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (the execution path of one sample rather than the order in which functions happen to appear in) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (the files.) Tj ET
+0.082 0.361 0.569 rg 43 579.9000000000001 526 32 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 593.9000000000001 Td (Find) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 202 593.9000000000001 Td (Job) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 323 593.9000000000001 Td (Look for) Tj ET
+0.918 0.953 0.969 rg 43 547.9000000000001 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 561.9000000000001 Td (loop, line 210) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 561.9000000000001 Td (Watch the clock) Tj ET
+BT /R 9.12240184757506 Tf 0.106 0.200 0.282 rg 323 561.9000000000001 Td (A new sample every 20 ms. Late periods become gaps.) Tj ET
+0.969 0.980 0.988 rg 43 515.9000000000001 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 529.9000000000001 Td (Carrier.h / readKnob) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 529.9000000000001 Td (Read D1) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 323 529.9000000000001 Td (In 0.2 find analogRead\(A0\) instead.) Tj ET
+0.918 0.953 0.969 rg 43 483.9000000000001 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 497.90000000000003 Td (sample, line 150) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 497.90000000000003 Td (Scale and smooth) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 323 497.90000000000003 Td (One quarter new knob, three quarters old.) Tj ET
+0.969 0.980 0.988 rg 43 451.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 465.90000000000003 Td (getBytes, line 27) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 465.90000000000003 Td (Read motion) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 323 465.90000000000003 Td (Six bytes become three signed axes.) Tj ET
+0.918 0.953 0.969 rg 43 419.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 433.90000000000003 Td (sample / gravity) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 433.90000000000003 Td (Track baseline) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 323 433.90000000000003 Td (Subtract the slow estimate from the length.) Tj ET
+0.969 0.980 0.988 rg 43 387.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 401.90000000000003 Td (Walk.h / observe) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 401.90000000000003 Td (Decide) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 323 401.90000000000003 Td (A valid event increments total and current lap.) Tj ET
+0.918 0.953 0.969 rg 43 355.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 369.90000000000003 Td (chirp, line 56) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 369.90000000000003 Td (Sound) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 323 369.90000000000003 Td (D3 goes high. loop turns it off later.) Tj ET
+0.969 0.980 0.988 rg 43 323.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 337.90000000000003 Td (draw, line 172) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 202 337.90000000000003 Td (Display) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 323 337.90000000000003 Td (One of eight text rows every 120 ms.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 298.90000000000003 Td (Two different kinds of memory) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 279.9000000000001 Td (peak persists across samples until an excursion has fallen far enough. previous persists) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 264.20000000000005 Td (across accepted events. A strong but premature excursion resets peak without moving) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 248.5 Td (previous. That distinction explains the replay on page 13.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 225.79999999999995 Td (Why a chirp can leave the total unchanged) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 206.79999999999995 Td (observe can accept an idle event so you can tune by ear. Only an active walk updates totals) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 191.0999999999999 Td (and the 39 parallel trials. During the five-second preparation the detector ignores events.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 175.39999999999986 Td (Control tones also mark starts, splits and stops.) Tj ET
+0.886 0.957 0.937 rg 43 98.69999999999982 526 67 re f
+0.000 0.427 0.388 rg 43 98.69999999999982 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 148.69999999999982 Td (FIND THE BRIDGE) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 129.69999999999982 Td (Compare decide in 07 with Walk::observe. Match the three outcomes to Stats::peak flags 1,) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 114.69999999999982 Td (2 and 3. Then find the additional timing state in Trial::update.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      17) Tj ET
+endstream
+endobj
+61 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 60 0 R /Annots [] >>
+endobj
+62 0 obj
+<< /Title (Follow one accepted step) /Parent 6 0 R  /Prev 59 0 R  /Next 65 0 R  /Dest [61 0 R /Fit] >>
+endobj
+63 0 obj
+<< /Length 4427 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (SOURCE WALKTHROUGH    /    STORAGE) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Where does the walk go?) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (The live sketch updates counters in RAM. A stop turns those counters into a report. You can) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (inspect it over USB before doing any power-cycle experiment.) Tj ET
+0.082 0.361 0.569 rg 43 599.6 526 28 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 54 609.6 Td (File or object) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 232 609.6 Td (Question answered) Tj ET
+0.918 0.953 0.969 rg 43 571.6 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 581.6 Td (Walk.h / Stats) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 232 581.6 Td (How many accepted, weak and early events occurred?) Tj ET
+0.969 0.980 0.988 rg 43 543.6 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 553.6 Td (Walk.h / Trial) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 232 553.6 Td (What would one fixed threshold have counted?) Tj ET
+0.918 0.953 0.969 rg 43 515.6 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 525.6 Td (Walk.h / Walk) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 232 525.6 Td (When did this walk start, split or stop?) Tj ET
+0.969 0.980 0.988 rg 43 487.6 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 497.6 Td (Walk.h / Report) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 232 497.6 Td (Which summary fields travel together?) Tj ET
+0.918 0.953 0.969 rg 43 459.6 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 469.6 Td (Journal.h) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 232 469.6 Td (How does the CH32X035 validate, write and read a slot?) Tj ET
+0.969 0.980 0.988 rg 43 431.6 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 54 441.6 Td (EspStore.h) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 232 441.6 Td (Why is this tab skipped on the CH32X035?) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 406.6 Td (Why a report fits in one slot) Tj ET
+0.063 0.161 0.255 rg 43 307.6 526 90 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 382.6 Td (5 header words                 5 x 4 =  20 bytes) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 368.6 Td (1 total + 16 laps       17 x 10 x 4 = 680 bytes) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 354.6 Td (39 sweep counts               39 x 4 = 156 bytes) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 340.6 Td (2 threshold limits             2 x 4 =   8 bytes) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 326.6 Td (                                      864 bytes) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 287.6 Td (The release reserves eight slots of 1024 bytes at 0xD800 through 0xF7FF in its CH32X035) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 271.9 Td (layout. ID modulo 8 selects a slot. IDs 1 and 9 share slot 1. Export before overwriting. The) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 256.19999999999993 Td (report holds summaries, not the sample stream.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 233.4999999999999 Td (What SAVED means) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 214.4999999999999 Td (Journal.h checks the program layout, writes pages with the header last and reads back the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 198.79999999999984 Td (report. Keep power connected through SAVED. A failed write can leave a RAM-only report.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 183.0999999999998 Td (Capture it before resetting.) Tj ET
+0.886 0.957 0.937 rg 43 106.39999999999975 526 67 re f
+0.000 0.427 0.388 rg 43 106.39999999999975 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 156.39999999999975 Td (LEAVE THESE ADDRESSES ALONE) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 137.39999999999975 Td (Use only the specified XIAO UF2 layout. Do not reuse this flash code on other boards. For) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 122.39999999999975 Td (RAM-only study set SAVE_FLASH to 0 in a copy of 10 before building.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      18) Tj ET
+endstream
+endobj
+64 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 63 0 R /Annots [] >>
+endobj
+65 0 obj
+<< /Title (Where does the walk go?) /Parent 6 0 R  /Prev 62 0 R  /Next 69 0 R  /Dest [64 0 R /Fit] >>
+endobj
+66 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 96.69999999999982 436.21909999999997 114.69999999999982] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/pedometer/) >> >>
+endobj
+67 0 obj
+<< /Length 5080 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (AT THE BENCH    /    PROGRAM 10) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Operate the instrument over USB) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (DEVICE and endpoint commands are 0.3 only. Close the dashboard before using Serial Monitor.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (Send uppercase commands with a newline at 115200 baud. Only 10 speaks the dashboard) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (protocol.) Tj ET
+0.082 0.361 0.569 rg 43 583.9000000000001 526 28 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 593.9000000000001 Td (Command) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 221 593.9000000000001 Td (Try this) Tj ET
+0.918 0.953 0.969 rg 43 555.9000000000001 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 565.9000000000001 Td (DEVICE) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 565.9000000000001 Td (Check processor, version, raw reading and current endpoints.) Tj ET
+0.969 0.980 0.988 rg 43 527.9000000000001 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 537.9000000000001 Td (STATUS) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 537.9000000000001 Td (Read the operating state, normalized knob and threshold.) Tj ET
+0.918 0.953 0.969 rg 43 499.9000000000001 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 509.90000000000003 Td (MINIMUM / MAXIMUM) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 509.90000000000003 Td (While idle, hold each endpoint steady and send its command.) Tj ET
+0.969 0.980 0.988 rg 43 471.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 481.90000000000003 Td (BEEP OFF / BEEP ON) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 481.90000000000003 Td (Compare vibration with and without chirps.) Tj ET
+0.918 0.953 0.969 rg 43 443.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 453.90000000000003 Td (START / MARK / STOP) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 453.90000000000003 Td (Begin a walk, end one interval, then close the walk.) Tj ET
+0.969 0.980 0.988 rg 43 415.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 425.90000000000003 Td (6MIN) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 425.90000000000003 Td (Allow five seconds of preparation and record for 360 seconds.) Tj ET
+0.918 0.953 0.969 rg 43 387.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 397.90000000000003 Td (REPORT / HISTORY) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 397.90000000000003 Td (Read the latest report or surviving records. Match by ID.) Tj ET
+0.969 0.980 0.988 rg 43 359.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 369.90000000000003 Td (STREAM ON / STREAM OFF) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 221 369.90000000000003 Td (Capture raw readings while connected. Turn off after diagnosis.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 334.90000000000003 Td (Read a sample line) Tj ET
+0.063 0.161 0.255 rg 43 249.90000000000003 526 76 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 310.90000000000003 Td (REPORT,7,0,20000,32,3300,94,140,210,3,1,0,0) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 296.90000000000003 Td (       | |   |   |   |   |) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 282.90000000000003 Td (      ID |   ms  |  code limit_mg) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 268.9000000000001 Td (       total    steps) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 229.9000000000001 Td (This illustrative report describes 32 steps in 20 seconds, or 96 steps per minute. The) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 214.20000000000005 Td (remaining fields are mean and maximum accepted peak, weak events, early events, sensor) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 198.5 Td (errors and missed sample slots. A LAP line uses the same field order.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 175.79999999999995 Td (Button gestures in the release) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 156.79999999999995 Td (Tap and release to start. During a walk double-tap to mark a boundary or tap once to stop after) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 141.0999999999999 Td (the 350 ms decision window. Hold 1.2 seconds from idle for the timed mode. Holding during) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 125.39999999999986 Td (recording stops directly. The board R button is separate.) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 102.69999999999982 Td (Open the local-data dashboard in a Web Serial capable desktop browser) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 99.69999999999982 m 426.21909999999997 99.69999999999982 l S
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      19) Tj ET
+endstream
+endobj
+68 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 67 0 R /Annots [66 0 R] >>
+endobj
+69 0 obj
+<< /Title (Operate the instrument over USB) /Parent 6 0 R  /Prev 65 0 R  /Next 74 0 R  /Dest [68 0 R /Fit] >>
+endobj
+70 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 145.5999999999998 412.19674999999995 163.5999999999998] /Border [0 0 0] /A << /S /URI /URI (https://www.analog.com/en/resources/analog-dialogue/articles/pedometer-design-3-axis-digital-acceler.html) >> >>
+endobj
+71 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 122.5999999999998 308.2516999999999 140.5999999999998] /Border [0 0 0] /A << /S /URI /URI (https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf) >> >>
+endobj
+72 0 obj
+<< /Length 5071 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (COMPARE METHODS    /    NEIL ZHAO) Tj ET
+BT /B 26.266184604925673 Tf 0.063 0.161 0.255 rg 43 685 Td (Should the instrument choose the limit?) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (Neil Zhao's Analog Dialogue article describes a different way to count steps with a three-axis) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (sensor. Read the section on peak detection and compare each choice with your own code.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (These approaches ask different experimental questions.) Tj ET
+0.082 0.361 0.569 rg 43 575.9000000000001 526 36 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 593.9000000000001 Td (Design choice) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 166 593.9000000000001 Td (Zhao article) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 372 593.9000000000001 Td (StepLab 0.3) Tj ET
+0.918 0.953 0.969 rg 43 539.9000000000001 526 36 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 557.9000000000001 Td (Input signal) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 166 557.9000000000001 Td (Select the axis with most variation.) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 372 557.9000000000001 Td (Length of the three-axis vector.) Tj ET
+0.969 0.980 0.988 rg 43 503.9000000000001 526 36 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 521.9000000000001 Td (Reference) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 166 521.9000000000001 Td (Midpoint of recent high and low.) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 372 521.9000000000001 Td (Slow estimate of magnitude.) Tj ET
+0.918 0.953 0.969 rg 43 467.90000000000003 526 36 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 485.90000000000003 Td (Decision) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 166 485.90000000000003 Td (Downward crossing of a moving level.) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 372 485.90000000000003 Td (Peak passes limit and then recedes.) Tj ET
+0.969 0.980 0.988 rg 43 431.90000000000003 526 36 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 449.90000000000003 Td (Timing) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 166 449.90000000000003 Td (Interval window of 0.2 to 2 seconds.) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 372 449.90000000000003 Td (At least 0.3 s, no upper gate.) Tj ET
+0.918 0.953 0.969 rg 43 395.90000000000003 526 36 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 413.90000000000003 Td (Research use) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 166 413.90000000000003 Td (Adapt to a changing gait.) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 372 413.90000000000003 Td (Compare chosen and fixed limits.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 370.90000000000003 Td (One calculation from the article) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 351.90000000000003 Td (At 50 samples per second, 50 samples span one second. Imagine one axis ranges from -120 to) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 336.20000000000005 Td (+200 mg in a window. The midpoint is +40 mg. If the next range is -40 to +80 mg, the new) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 320.50000000000006 Td (midpoint is +20 mg.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 297.80000000000007 Td (Do not equate those numbers with the knob) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 278.80000000000007 Td (The midpoint is a crossing level for a particular axis. StepLab tests peak height above its) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 263.1 Td (slowly changing magnitude estimate. Typing 40 mg on the knob does not implement that) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 247.39999999999998 Td (adaptive detector.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 224.69999999999993 Td (A fair follow-up experiment) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 205.69999999999993 Td (Zhao also uses four successive valid steps to establish rhythm. Capture a live STREAM ON) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 189.9999999999999 Td (log including X, Y and Z. Give both algorithms identical samples and compare the times they) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 174.29999999999984 Td (accept with an independent observer. A saved SWEEP alone cannot recreate the raw axes.) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 151.5999999999998 Td (Neil Zhao   /   Full-Featured Pedometer Design   /   Analog Dialogue) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 148.5999999999998 m 402.19674999999995 148.5999999999998 l S
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 128.5999999999998 Td (Analog Devices   /   ADXL345 datasheet, Rev. G) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 125.5999999999998 m 298.2516999999999 125.5999999999998 l S
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      20) Tj ET
+endstream
+endobj
+73 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 72 0 R /Annots [70 0 R 71 0 R] >>
+endobj
+74 0 obj
+<< /Title (Should the instrument choose the limit?) /Parent 6 0 R  /Prev 69 0 R  /Next 77 0 R  /Dest [73 0 R /Fit] >>
+endobj
+75 0 obj
+<< /Length 5035 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (READ THE SOURCES    /    PROGRAMS 05 AND 06) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (From GetFit to Arduino Wire) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (GetFit, Accelerometer Tutorial \(ADXL-345\), pages 6-8, uses a BeagleBone. Keep the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (experiment and translate the programming interface. Linux pin configuration commands do not) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (belong in the XIAO sketch.) Tj ET
+0.082 0.361 0.569 rg 43 581.9000000000001 526 30 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 52 593.9000000000001 Td (GetFit task) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 197 593.9000000000001 Td (XIAO equivalent) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 385 593.9000000000001 Td (Evidence) Tj ET
+0.918 0.953 0.969 rg 43 551.9000000000001 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 563.9000000000001 Td (Choose the bus) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 197 563.9000000000001 Td (Wire.begin\(\)) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 385 563.9000000000001 Td (D4 and D5 on this board) Tj ET
+0.969 0.980 0.988 rg 43 521.9000000000001 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 533.9000000000001 Td (Recognize the device) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 197 533.9000000000001 Td (readRegisters\(0x00, &id, 1\)) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 385 533.9000000000001 Td (0xE5 at device 0x53) Tj ET
+0.918 0.953 0.969 rg 43 491.9000000000001 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 503.90000000000003 Td (Start measurement) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 197 503.90000000000003 Td (writeRegister\(0x2D, 0x08\)) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 385 503.90000000000003 Td (Changing readings as you tilt) Tj ET
+0.969 0.980 0.988 rg 43 461.90000000000003 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 473.90000000000003 Td (Inspect one Y byte) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 197 473.90000000000003 Td (readAxes\(x, y, z\)) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 385 473.90000000000003 Td (Y uses bytes at 0x34 and 0x35) Tj ET
+0.918 0.953 0.969 rg 43 431.90000000000003 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 443.90000000000003 Td (Test orientation) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 197 443.90000000000003 Td (Turn onto all six faces) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 385 443.90000000000003 Td (One dominant axis per face) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 406.90000000000003 Td (A single byte can fool you) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 387.90000000000003 Td (Imagine Y = +256 counts. Its two bytes arrive as 00 and 01. At -256 they arrive as 00 and FF. If) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 372.20000000000005 Td (you read only the first byte in those two positions, you see zero twice. Nothing is wrong with) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 356.50000000000006 Td (the sensor.) Tj ET
+0.063 0.161 0.255 rg 43 281.80000000000007 526 62 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 328.80000000000007 Td (// Program 05, after the six-byte burst) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 314.80000000000007 Td (y = signedAxis\(data + 2\);   // Y begins two bytes into the buffer) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 300.80000000000007 Td (// Temporarily print data[2] and data[3] here, then compare y.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 261.80000000000007 Td (Try the axis assumption) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 242.80000000000007 Td (The tutorial invites a peak-counting experiment with the vertical axis. First hold Z vertical,) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 227.10000000000002 Td (then turn the board until X is vertical. Repeat the same gentle up-and-down movement. Which) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 211.39999999999998 Td (channel now changes most? Compare with program 06.) Tj ET
+0.886 0.957 0.937 rg 43 119.69999999999993 526 82 re f
+0.000 0.427 0.388 rg 43 119.69999999999993 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 184.69999999999993 Td (READ ALONG) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 165.69999999999993 Td (See the ADXL345 Rev. G datasheet, registers 0x31 through 0x37, for the full-resolution bit,) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 150.69999999999993 Td (byte order and signed format. Labels on your GY-291 still take precedence over a drawing) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 135.69999999999993 Td (of another breakout.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      21) Tj ET
+endstream
+endobj
+76 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 75 0 R /Annots [] >>
+endobj
+77 0 obj
+<< /Title (From GetFit to Arduino Wire) /Parent 6 0 R  /Prev 74 0 R  /Next 80 0 R  /Dest [76 0 R /Fit] >>
+endobj
+78 0 obj
+<< /Length 4473 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (CODE READING    /    A POCKET GLOSSARY) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Read the sketch like a sentence) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (Keep this page beside the Arduino editor. If a line looks complicated, identify its inputs, the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (decision it makes and the thing that changes. Work from the innermost parentheses outward.) Tj ET
+0.082 0.361 0.569 rg 43 601.6 526 26 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 609.6 Td (Code) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 209 609.6 Td (How to read it) Tj ET
+0.918 0.953 0.969 rg 43 575.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 583.6 Td (const int) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 583.6 Td (A whole number the program promises not to change.) Tj ET
+0.969 0.980 0.988 rg 43 549.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 557.6 Td (uint32_t) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 557.6 Td (A 32-bit unsigned integer. Used for the millisecond clock.) Tj ET
+0.918 0.953 0.969 rg 43 523.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 531.6 Td (=  versus  ==) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 531.6 Td (Store a value versus ask whether two values are equal.) Tj ET
+0.969 0.980 0.988 rg 43 497.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 505.6 Td (&&  and  ||) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 505.6 Td (Both conditions must hold, or at least one must hold.) Tj ET
+0.918 0.953 0.969 rg 43 471.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 479.6 Td (!ready) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 479.6 Td (True when ready is false.) Tj ET
+0.969 0.980 0.988 rg 43 445.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 453.6 Td (return) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 453.6 Td (Leave this function now. A value may go back to its caller.) Tj ET
+0.918 0.953 0.969 rg 43 419.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 427.6 Td (int &x) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 427.6 Td (A reference. Writing x changes the caller's variable.) Tj ET
+0.969 0.980 0.988 rg 43 393.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 401.6 Td (byte *p) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 401.6 Td (An address. p[0] is the first byte and p[1] the next.) Tj ET
+0.918 0.953 0.969 rg 43 367.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 375.6 Td (static int row) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 375.6 Td (A local variable whose value survives the next call.) Tj ET
+0.969 0.980 0.988 rg 43 341.6 526 26 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 349.6 Td (walk.observe\(...\)) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 209 349.6 Td (Ask the object named walk to run its observe method.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 316.6 Td (Translate this line from program 08) Tj ET
+0.063 0.161 0.255 rg 43 273.6 526 34 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 292.6 Td (knob = \(3 * knob + knobCode\(analogRead\(potInput\)\) + 2\) / 4;) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 253.60000000000002 Td (Read the pot once. Stretch the reading to the common scale. Add that to three copies of the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 237.89999999999998 Td (previous setting. Add two for rounding, divide by four and store the result for next time.) Tj ET
+0.886 0.957 0.937 rg 43 146.19999999999993 526 82 re f
+0.000 0.427 0.388 rg 43 146.19999999999993 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 211.19999999999993 Td (DO IT BY HAND) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 192.19999999999993 Td (Old knob = 1000. New normalized reading = 1400. First update = 1100. If the reading stays) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 177.19999999999993 Td (at 1400, the second update is 1175. Explain why filtering makes the display steadier but) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 162.19999999999993 Td (adds a little lag.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      22) Tj ET
+endstream
+endobj
+79 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 78 0 R /Annots [] >>
+endobj
+80 0 obj
+<< /Title (Read the sketch like a sentence) /Parent 6 0 R  /Prev 77 0 R  /Next 83 0 R  /Dest [79 0 R /Fit] >>
+endobj
+81 0 obj
+<< /Length 6642 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (FIELD NOTEBOOK    /    COPY THIS PAGE) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (What changes the best setting?) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (Choose an anonymous walker ID. Use one board and one mounting orientation per comparison.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (Have a partner count actual footfalls. Tune by ear before recording and keep the knob fixed) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (during each trial.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 598.9000000000001 Td (Write your prediction) Tj ET
+0.784 0.855 0.890 RG 1 w 43 573.9000000000001 m 569 573.9000000000001 l S
+BT /C 11 Tf 0.106 0.200 0.282 rg 43 544.9000000000001 Td (Walker __________     Module __________     Surface __________     Date __________) Tj ET
+0.082 0.361 0.569 rg 43 493.9000000000001 526 32 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 52 507.90000000000003 Td (Trial) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 101 507.90000000000003 Td (Placement) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 205 507.90000000000003 Td (Gait) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 289 507.90000000000003 Td (Observed) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 365 507.90000000000003 Td (Beep count) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 449 507.90000000000003 Td (Limit mg) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 516 507.90000000000003 Td (Error) Tj ET
+0.918 0.953 0.969 rg 43 461.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 475.90000000000003 Td (1) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 101 475.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 475.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 289 475.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 475.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 449 475.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 516 475.90000000000003 Td () Tj ET
+0.969 0.980 0.988 rg 43 429.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 443.90000000000003 Td (2) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 101 443.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 443.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 289 443.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 443.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 449 443.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 516 443.90000000000003 Td () Tj ET
+0.918 0.953 0.969 rg 43 397.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 411.90000000000003 Td (3) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 101 411.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 411.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 289 411.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 411.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 449 411.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 516 411.90000000000003 Td () Tj ET
+0.969 0.980 0.988 rg 43 365.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 379.90000000000003 Td (4) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 101 379.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 379.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 289 379.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 379.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 449 379.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 516 379.90000000000003 Td () Tj ET
+0.918 0.953 0.969 rg 43 333.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 347.90000000000003 Td (5) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 101 347.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 347.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 289 347.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 347.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 449 347.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 516 347.90000000000003 Td () Tj ET
+0.969 0.980 0.988 rg 43 301.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 52 315.90000000000003 Td (6) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 101 315.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 205 315.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 289 315.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 315.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 449 315.90000000000003 Td () Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 516 315.90000000000003 Td () Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 276.9000000000001 Td (Analyze) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 257.9000000000001 Td (Signed error = device count - observed count. If 40 were observed and 37 recorded, the error is) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 242.20000000000005 Td (-3. Absolute percentage error is 100 x 3 / 40 = 7.5%. For a still trial, record false detections per) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 226.5 Td (minute instead of dividing by zero.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 203.79999999999995 Td (Repeat each condition three times. Compare the 39 SWEEP columns from 20 to 400 mg. Look) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 188.0999999999999 Td (for a range that works across repeats. Choose a threshold and test it on a fresh walk. Stop and) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 172.39999999999986 Td (investigate any read errors or gaps.) Tj ET
+0.886 0.957 0.937 rg 43 95.69999999999982 526 67 re f
+0.000 0.427 0.388 rg 43 95.69999999999982 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 145.69999999999982 Td (THE QUESTION THAT MATTERS) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 126.69999999999982 Td (Can one setting survive a change from waist to pocket, usual to shorter steps, or one) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 111.69999999999982 Td (walker to another? Equal totals can hide a missed footfall and an extra detection.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      23) Tj ET
+endstream
+endobj
+82 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 81 0 R /Annots [] >>
+endobj
+83 0 obj
+<< /Title (What changes the best setting?) /Parent 6 0 R  /Prev 80 0 R  /Next 90 0 R  /Dest [82 0 R /Fit] >>
+endobj
+84 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 291.90000000000003 269.9981 309.90000000000003] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/pedometer/versions/) >> >>
+endobj
+85 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 249.9000000000001 289.46644999999995 267.9000000000001] /Border [0 0 0] /A << /S /URI /URI (https://github.com/RandoSY/project-atlas/tree/cc70e7f118498d4bcbb8f304d9ca8374d367987b/web/atlas/instruments/pedometer/rev-b/StepLab) >> >>
+endobj
+86 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 226.9000000000001 195.76790000000005 244.9000000000001] /Border [0 0 0] /A << /S /URI /URI (https://github.com/RandoSY/project-atlas/tree/atlas-web-preview/docs/instruments/steplab/learn-ch32x035/) >> >>
+endobj
+87 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 203.9000000000001 307.4547499999999 221.9000000000001] /Border [0 0 0] /A << /S /URI /URI (https://github.com/RandoSY/project-atlas/tree/atlas-web-preview/docs/instruments/steplab/B2-R1) >> >>
+endobj
+88 0 obj
+<< /Length 4624 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (REFERENCE    /    RECOVERY) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (When the evidence surprises you) Tj ET
+0.082 0.361 0.569 rg 43 636 526 30 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 648 Td (Symptom) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 226 648 Td (First check) Tj ET
+0.918 0.953 0.969 rg 43 606 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 618 Td (No USB drive) Tj ET
+BT /R 9.9523241954708 Tf 0.106 0.200 0.282 rg 226 618 Td (Try a data cable and hold R during connection. Confirm the XIAO model.) Tj ET
+0.969 0.980 0.988 rg 43 576 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 588 Td (Blank monitor) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 226 588 Td (Select the runtime USB port. Close any program holding it.) Tj ET
+0.918 0.953 0.969 rg 43 546 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 558 Td (Knob does not span 20-400) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 226 558 Td (Use 02 to measure endpoints. Check the divider and wiper.) Tj ET
+0.969 0.980 0.988 rg 43 516 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 528 Td (OLED absent) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 226 528 Td (Check GND and VCC order, 0x3C, D4/D5 and U8g2 installation.) Tj ET
+0.918 0.953 0.969 rg 43 486 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 498 Td (No ADXL345 at 0x53) Tj ET
+BT /R 9.723435225618633 Tf 0.106 0.200 0.282 rg 226 498 Td (Confirm supply, CS high, SDO low, common ground and module pin order.) Tj ET
+0.969 0.980 0.988 rg 43 456 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 468 Td (Beeps at rest) Tj ET
+BT /R 10.542929292929298 Tf 0.106 0.200 0.282 rg 226 468 Td (Raise the limit. Compare with sound off. Secure the accelerometer.) Tj ET
+0.918 0.953 0.969 rg 43 426 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 438 Td (Low count at fast pace) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 226 438 Td (Inspect the reset level and 300 ms rule before changing sensitivity.) Tj ET
+0.969 0.980 0.988 rg 43 396 526 30 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 408 Td (Walk disappears) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 226 408 Td (Check SAVED before unplugging. Lesson 09 uses RAM only.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 371 Td (If you have an earlier board) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 352 Td (Run 1 \(B-AG\) has JP1 and JP2. That wiring uses A0 for the knob and D2 for the button, with a) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 336.3 Td (full-span pot. Do not upload the B2-R1 walking firmware to it. Use the 0.2 release. Read page) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 320.6 Td (25 before connecting either version.) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 297.90000000000003 Td (Board identification and earlier firmware) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 294.90000000000003 m 259.9981 294.90000000000003 l S
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 274.9000000000001 Td (Where to look next) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 255.9000000000001 Td (Source used for program 10   /   StepLab 0.3) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 252.9000000000001 m 279.46644999999995 252.9000000000001 l S
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 232.9000000000001 Td (StepLab course repository) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 229.9000000000001 m 185.76790000000005 229.9000000000001 l S
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 209.9000000000001 Td (Hardware checks and B2-R1 engineering record) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 206.9000000000001 m 297.4547499999999 206.9000000000001 l S
+0.886 0.957 0.937 rg 43 117.90000000000009 526 82 re f
+0.000 0.427 0.388 rg 43 117.90000000000009 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 182.9000000000001 Td (YOUR FINAL CHECK) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 163.9000000000001 Td (Explain why a higher knob code lowers the threshold, why a large peak can be rejected,) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 148.9000000000001 Td (and why two walks with the same total can have different errors. Then point to the lines) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 133.9000000000001 Td (that make each answer true.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      24) Tj ET
+endstream
+endobj
+89 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 88 0 R /Annots [84 0 R 85 0 R 86 0 R 87 0 R] >>
+endobj
+90 0 obj
+<< /Title (When the evidence surprises you) /Parent 6 0 R  /Prev 83 0 R  /Next 95 0 R  /Dest [89 0 R /Fit] >>
+endobj
+91 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 152.69999999999982 326.46769999999987 170.69999999999982] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/pedometer/versions/Assembly.txt) >> >>
+endobj
+92 0 obj
+<< /Type /Annot /Subtype /Link /Rect [43 129.69999999999982 247.34195000000003 147.69999999999982] /Border [0 0 0] /A << /S /URI /URI (https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b2/) >> >>
+endobj
+93 0 obj
+<< /Length 5328 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (TWO HARDWARE PATHS    /    READ BEFORE WIRING) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Which StepLab do you have?) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (The original StepLab.ino identifies itself as 0.2. The production board and corrected socketed) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (board use the same processor but different wiring. Identify the carrier by its printed markings) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (and components before you choose a program.) Tj ET
+0.082 0.361 0.569 rg 43 583.9000000000001 526 28 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 593.9000000000001 Td (Choice) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 160 593.9000000000001 Td (Run 1 / B-AG) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 365 593.9000000000001 Td (B2-R1) Tj ET
+0.918 0.953 0.969 rg 43 555.9000000000001 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 565.9000000000001 Td (Identify) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 160 565.9000000000001 Td (JP1 and JP2 beside processor) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 565.9000000000001 Td (B2-R1 on back, R4/R5 near pot) Tj ET
+0.969 0.980 0.988 rg 43 527.9000000000001 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 537.9000000000001 Td (Pot) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 160 537.9000000000001 Td (A0, outer terminals at GND and 3V3) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 537.9000000000001 Td (D1 between 6.2k and 1k end resistors) Tj ET
+0.918 0.953 0.969 rg 43 499.9000000000001 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 509.90000000000003 Td (Button) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 160 509.90000000000003 Td (D2 to GND) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 509.90000000000003 Td (D7 to GND) Tj ET
+0.969 0.980 0.988 rg 43 471.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 481.90000000000003 Td (Shared) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 160 481.90000000000003 Td (D3 buzzer, D4 SDA, D5 SCL) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 481.90000000000003 Td (Same functions and pins) Tj ET
+0.918 0.953 0.969 rg 43 443.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 453.90000000000003 Td (02, 04, 08, 09) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 160 453.90000000000003 Td (#define RUN1 1) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 453.90000000000003 Td (#define RUN1 0 \(default\)) Tj ET
+0.969 0.980 0.988 rg 43 415.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 425.90000000000003 Td (10 folder) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 160 425.90000000000003 Td (10_StepLab/Run1/StepLab/) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 425.90000000000003 Td (10_StepLab/StepLab/) Tj ET
+0.918 0.953 0.969 rg 43 387.90000000000003 526 28 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 397.90000000000003 Td (Firmware) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 160 397.90000000000003 Td (0.2, original single-board version) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 365 397.90000000000003 Td (0.3, B-family carrier support) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 362.90000000000003 Td (Change one line in each applicable teaching sketch) Tj ET
+0.063 0.161 0.255 rg 43 305.90000000000003 526 48 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 338.90000000000003 Td (#define RUN1 0    // leave at 0 for B2-R1) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 324.90000000000003 Td (// For Run 1, edit 0 to 1 on that same line.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 285.90000000000003 Td (Do this in the four lessons listed above. For 01 and 07 the XIAO alone works. For 03, 05 and 06) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 270.20000000000005 Td (the shared pins need no edit. The sensor lessons expect 0x53. Confirm your module and the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 254.5 Td (original Run 1 straps before applying power.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 231.79999999999995 Td (What you can reuse) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 212.79999999999995 Td (The two releases use identical Walk.h and Journal.h text. Their pin definitions and analog) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 197.0999999999999 Td (scaling differ. In 0.3 the Carrier.h tab normalizes the knob. In 0.2 the potentiometer supplies a) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 181.39999999999986 Td (full-span reading directly.) Tj ET
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 158.69999999999982 Td (Original Run 1 assembly guide and jumper settings) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 155.69999999999982 m 316.46769999999987 155.69999999999982 l S
+BT /B 11 Tf 0.082 0.361 0.569 rg 43 135.69999999999982 Td (B2-R1 wiring and current build guide) Tj ET
+0.082 0.361 0.569 RG 0.5 w 43 132.69999999999982 m 237.34195000000003 132.69999999999982 l S
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      25) Tj ET
+endstream
+endobj
+94 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 93 0 R /Annots [91 0 R 92 0 R] >>
+endobj
+95 0 obj
+<< /Title (Which StepLab do you have?) /Parent 6 0 R  /Prev 90 0 R  /Next 98 0 R  /Dest [94 0 R /Fit] >>
+endobj
+96 0 obj
+<< /Length 4746 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (READ THE TEST    /    PROGRAM 10) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (One hundred steps without walking) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (Open 10_StepLab/HostTest/test.cpp.txt. The two loops repeat one 600 ms pattern 100 times) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (on a desktop.) Tj ET
+0.063 0.161 0.255 rg 43 506.6 526 118 re f
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 609.6 Td (  6) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 609.6 Td ( for\(int i=0;i<100;i++\){) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 595.6 Td (  7) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 595.6 Td (  int t=100+600*i;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 581.6 Td (  8) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 581.6 Td (  for\(int j=0;j<30;j++\){) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 567.6 Td (  9) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 567.6 Td (   int m=j==2?150:j==8?130:j==17?40:0;) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 553.6 Td ( 10) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 553.6 Td (   bool hit=w.observe\(t+j*20,m,90\);assert\(hit==\(j==3\)\);) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 539.6 Td ( 11) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 539.6 Td (  }) Tj ET
+BT /C 9 Tf 0.545 0.847 0.796 rg 53 525.6 Td ( 12) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 81 525.6 Td (  if\(i==49\)assert\(w.split\(t+580,3250,90\)\);) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 486.6 Td (Decode a 600 ms cycle) Tj ET
+0.082 0.361 0.569 rg 43 453.6 526 27 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 462.6 Td (Sample) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 213 462.6 Td (At 90 mg) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 304 462.6 Td (Reason) Tj ET
+0.918 0.953 0.969 rg 43 426.6 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 435.6 Td (j = 2, 150 mg) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 213 435.6 Td (Hold) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 304 435.6 Td (The peak has not fallen yet.) Tj ET
+0.969 0.980 0.988 rg 43 399.6 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 408.6 Td (j = 3, 0 mg) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 213 408.6 Td (STEP) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 304 408.6 Td (The previous sample cleared 90 mg.) Tj ET
+0.918 0.953 0.969 rg 43 372.6 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 381.6 Td (j = 8 then 9, 130 to 0) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 213 381.6 Td (EARLY) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 304 381.6 Td (120 ms after the accepted decision.) Tj ET
+0.969 0.980 0.988 rg 43 345.6 526 27 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 354.6 Td (j = 17 then 18, 40 to 0) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 213 354.6 Td (WEAK) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 304 354.6 Td (Below 90 mg, despite sufficient elapsed time.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 320.6 Td (The outer loop repeats every 600 ms. At a 20 mg threshold the 40 mg excursion is accepted) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 304.90000000000003 Td (exactly 300 ms after the first step. The next cycle starts another accepted step exactly 300) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 289.20000000000005 Td (ms later. The middle peak remains early.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 266.5 Td (Read the assertions as predictions) Tj ET
+0.063 0.161 0.255 rg 43 195.5 526 62 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 242.5 Td (sweep[0]   =  20 mg  ->  200 counts) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 228.5 Td (sweep[7]   =  90 mg  ->  100 counts) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 214.5 Td (sweep[14]  = 160 mg  ->    0 counts) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 175.5 Td (The split makes two 50-step laps. A second assertion checks the six-minute time cap.) Tj ET
+0.886 0.957 0.937 rg 43 98.79999999999995 526 67 re f
+0.000 0.427 0.388 rg 43 98.79999999999995 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 148.79999999999995 Td (CHANGE ONE THING) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 129.79999999999995 Td (Predict what happens at 20 mg if the 40 mg peak moves from j = 17 to j = 16. The) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 114.79999999999995 Td (separation becomes 280 ms, so the second step is rejected.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      26) Tj ET
+endstream
+endobj
+97 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 96 0 R /Annots [] >>
+endobj
+98 0 obj
+<< /Title (One hundred steps without walking) /Parent 6 0 R  /Prev 95 0 R  /Next 101 0 R  /Dest [97 0 R /Fit] >>
+endobj
+99 0 obj
+<< /Length 4037 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (PRACTICUM    /    FROM TEST TO FIELD) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Build a claim you can defend) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 653 Td (1    Verify the software prediction) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 634 Td (Open Replay.html and choose the 100-cycle example. Test 20, 90 and 160 mg. The chart) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 618.3 Td (shows one cycle. The totals cover 100 cycles. Check what happens at 40 versus 41 mg.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 602.6 Td (Explain the boundary using the comparison in Walk.h.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 579.9000000000001 Td (2    Run the original desktop test if you have g++) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 560.9000000000001 Td (Open a terminal in 10_StepLab/HostTest. These commands work in a shell with g++ installed.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 545.2 Td (On Windows use the first line and then run the generated test executable from your terminal.) Tj ET
+0.063 0.161 0.255 rg 43 484.5 526 48 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 517.5 Td (g++ -std=c++11 -x c++ test.cpp.txt -o walktest) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 503.50000000000006 Td (./walktest) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 464.50000000000006 Td (The test is silent when its assertions pass. Work on a copy. Change the expected count from) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 448.80000000000007 Td (100 to 99 and rerun the build and test. An assertion failure demonstrates that your test can) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 433.1000000000001 Td (detect a wrong answer. Restore the expected value.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 410.4000000000001 Td (3    Replace the known signal with real evidence) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 391.4000000000001 Td (Use one walker, a fixed placement and a partner counting 40 footfalls. Record the threshold,) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 375.7000000000001 Td (number of matching chirps, extra chirps and missed steps. Now change placement only. Which) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 360.0000000000001 Td (setting still works? Try again with a fresh walk.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 337.3000000000001 Td (4    Compare your method with the references) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 318.3000000000001 Td (GetFit suggests a simple peak experiment. The ADXL345 register map explains the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 302.60000000000014 Td (measurements you receive. Zhao offers adaptive timing and amplitude decisions. Your Walk.h) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 286.90000000000015 Td (makes 39 fixed comparisons on the same samples. All four help answer a different part of the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 271.20000000000016 Td (question.) Tj ET
+0.886 0.957 0.937 rg 43 179.5000000000001 526 82 re f
+0.000 0.427 0.388 rg 43 179.5000000000001 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 244.5000000000001 Td (FINAL DESIGN QUESTION) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 225.5000000000001 Td (A participant takes two steps, pauses for three seconds and resumes. What will a detector) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 210.5000000000001 Td (with an upper time limit do? What does StepLab do? Decide which behavior serves your) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 195.5000000000001 Td (experiment and state why.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      27) Tj ET
+endstream
+endobj
+100 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 99 0 R /Annots [] >>
+endobj
+101 0 obj
+<< /Title (Build a claim you can defend) /Parent 6 0 R  /Prev 98 0 R  /Next 104 0 R  /Dest [100 0 R /Fit] >>
+endobj
+102 0 obj
+<< /Length 3727 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (ALGORITHM LAB    /    RETURN TO PROGRAM 06) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Three ways to recognize motion) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (Earlier gait projects explored three useful alternatives. Treat these as hypotheses. The) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (release still counts peaks using a user-set limit. The exercises below can be tried in a copy of) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (the teaching sketch.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 598.9000000000001 Td (A    A crossing on the vertical axis) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 579.9000000000001 Td (An earlier 20 Hz design watched a vertical acceleration channel cross its resting level, with) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 564.2 Td (more than 400 ms between events. Mark upward crossings only. Subtract the resting Z) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 548.5 Td (reading before checking the sign. This assumes the sensor stays aligned. Turn it sideways and) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 532.8000000000001 Td (repeat.) Tj ET
+0.063 0.161 0.255 rg 43 458.10000000000014 526 62 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 505.1000000000001 Td (// Pseudocode for one rising crossing, after initialization) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 491.1000000000001 Td (crossed = previousZ <= restZ && z > restZ;) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 477.1000000000001 Td (previousZ = z;) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 438.1000000000001 Td (B    A threshold that follows the noise) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 419.1000000000001 Td (A prior adaptive design considered a lower limit of 120 mg and a multiplier of 1.5 on the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 403.4000000000001 Td (estimated noise. With a noise estimate of 60 mg, the limit stays at 120. At 100 mg it becomes) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 387.7000000000001 Td (150. How would you estimate noise without treating actual steps as noise?) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 365.0000000000001 Td (C    A personal starting point) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 346.0000000000001 Td (Another proposal used 60% of a typical accepted peak. Sort a supervised set of five true) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 330.3000000000001 Td (peaks: 95, 120, 140, 160, 280 mg. Their median is 140 mg. Start at 84 mg. On the sweep) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 314.60000000000014 Td (compare 80 and 90 mg on another trial.) Tj ET
+0.886 0.957 0.937 rg 43 222.90000000000015 526 82 re f
+0.000 0.427 0.388 rg 43 222.90000000000015 4 82 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 287.90000000000015 Td (AVOID A CIRCULAR TEST) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 268.9000000000001 Td (If your first limit hides small steps, a median taken only from accepted events will miss) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 253.9000000000001 Td (them too. Use observed footfalls on a separate calibration walk. Never tune and score on) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 238.9000000000001 Td (the same walk.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      28) Tj ET
+endstream
+endobj
+103 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 102 0 R /Annots [] >>
+endobj
+104 0 obj
+<< /Title (Three ways to recognize motion) /Parent 6 0 R  /Prev 101 0 R  /Next 107 0 R  /Dest [103 0 R /Fit] >>
+endobj
+105 0 obj
+<< /Length 4872 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (ALGORITHM LAB    /    TIMING) Tj ET
+BT /B 27 Tf 0.063 0.161 0.255 rg 43 685 Td (Right count, wrong rhythm) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (An earlier step-quality investigation asked whether accurate counts imply accurate step) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (intervals. Test it with four footfalls at known times. The numbers below are deliberately) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (constructed, not human measurements.) Tj ET
+0.082 0.361 0.569 rg 43 579.9000000000001 526 32 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 593.9000000000001 Td (Footfall) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 152 593.9000000000001 Td (True time) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 266 593.9000000000001 Td (Detected time) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 409 593.9000000000001 Td (Observed interval) Tj ET
+0.918 0.953 0.969 rg 43 547.9000000000001 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 561.9000000000001 Td (1) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 152 561.9000000000001 Td (0 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 266 561.9000000000001 Td (0 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 409 561.9000000000001 Td (-) Tj ET
+0.969 0.980 0.988 rg 43 515.9000000000001 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 529.9000000000001 Td (2) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 152 529.9000000000001 Td (600 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 266 529.9000000000001 Td (640 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 409 529.9000000000001 Td (640 ms) Tj ET
+0.918 0.953 0.969 rg 43 483.9000000000001 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 497.90000000000003 Td (3) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 152 497.90000000000003 Td (1200 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 266 497.90000000000003 Td (1160 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 409 497.90000000000003 Td (520 ms) Tj ET
+0.969 0.980 0.988 rg 43 451.90000000000003 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 465.90000000000003 Td (4) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 152 465.90000000000003 Td (1800 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 266 465.90000000000003 Td (1800 ms) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 409 465.90000000000003 Td (640 ms) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 426.90000000000003 Td (Try the arithmetic) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 407.90000000000003 Td (All four footfalls were counted. The mean detected interval is \(640 + 520 + 640\) / 3 = 600 ms.) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 392.20000000000005 Td (Yet the three intervals look uneven. A late timestamp lengthens one interval and shortens the) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 376.50000000000006 Td (next. This can inflate apparent variability.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 353.80000000000007 Td (Connect that to the physical detector) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 334.80000000000007 Td (Program 07 waits for the motion to fall. Two peaks of the same height can fall at different) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 319.1000000000001 Td (speeds. The slower one will be reported later. A 20 ms sample period adds another limit to) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 303.4000000000001 Td (timing precision.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 280.7000000000001 Td (A better validation) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 261.70000000000005 Td (Collect STREAM ON lines while connected to a workstation. Mark the hit column against) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 246 Td (independent footfall times on a shared time reference. Match each observed step at most) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 230.29999999999995 Td (once. Report misses, extras and timing differences separately.) Tj ET
+0.886 0.957 0.937 rg 43 153.5999999999999 526 67 re f
+0.000 0.427 0.388 rg 43 153.5999999999999 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 203.5999999999999 Td (LIMIT OF THE SAVED REPORT) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 184.5999999999999 Td (The onboard history records aggregate counts and intervals between user marks. It cannot) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 169.5999999999999 Td (recover the timestamps of individual detected steps. Use the live log for this exercise.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      29) Tj ET
+endstream
+endobj
+106 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 105 0 R /Annots [] >>
+endobj
+107 0 obj
+<< /Title (Right count, wrong rhythm) /Parent 6 0 R  /Prev 104 0 R  /Next 110 0 R  /Dest [106 0 R /Fit] >>
+endobj
+108 0 obj
+<< /Length 4543 >>
+stream
+1.000 1.000 1.000 rg 0 0 612 792 re f
+0.000 0.427 0.388 rg 0 785 612 7 re f
+BT /B 9 Tf 0.000 0.427 0.388 rg 43 757 Td (PROJECT ATLAS    /    INSTRUMENTS     +     06) Tj ET
+BT /B 9 Tf 0.286 0.400 0.482 rg 423 757 Td (STEPLAB    /    CH32X035) Tj ET
+0.784 0.855 0.890 RG 1 w 43 743 m 569 743 l S
+BT /B 10 Tf 0.082 0.361 0.569 rg 43 719 Td (ALGORITHM LAB    /    CADENCE) Tj ET
+BT /B 26.76554172669233 Tf 0.063 0.161 0.255 rg 43 685 Td (Does a repeating signal prove walking?) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 653 Td (A frequency-domain prototype asked a different question. Instead of deciding when every foot) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 637.3 Td (struck, it estimated which rhythm dominated a short stretch of acceleration. Compare that) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 621.6 Td (idea with the 39 detectors in StepLab.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 598.9000000000001 Td (Work from the sample clock) Tj ET
+0.063 0.161 0.255 rg 43 513.9000000000001 526 76 re f
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 574.9000000000001 Td (50 samples per second, 128 samples per window) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 560.9000000000001 Td (128 / 50 = 2.56 seconds of data) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 546.9000000000001 Td (50 / 128 = 0.390625 Hz between FFT bins) Tj ET
+BT /C 10.6 Tf 1.000 1.000 1.000 rg 57 532.9000000000001 Td (0.390625 x 60 = 23.4375 cycles/minute per bin) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 493.90000000000003 Td (A simple largest-bin estimate changes in coarse jumps. A 2 Hz signal is 120 cycles per) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 478.20000000000005 Td (minute. Its nearest bin is 5 at about 117.2 cycles per minute. A longer window improves bin) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 462.50000000000006 Td (spacing but delays the response to a change in pace.) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 439.80000000000007 Td (Try to fool both approaches) Tj ET
+0.082 0.361 0.569 rg 43 401.80000000000007 526 32 re f
+BT /B 10.6 Tf 1.000 1.000 1.000 rg 53 415.80000000000007 Td (Condition) Tj ET
+BT /R 10.6 Tf 1.000 1.000 1.000 rg 271 415.80000000000007 Td (Question to investigate) Tj ET
+0.918 0.953 0.969 rg 43 369.80000000000007 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 383.80000000000007 Td (Start, walk four steps, stop) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 271 383.80000000000007 Td (Can the detector tell where the short walk ends?) Tj ET
+0.969 0.980 0.988 rg 43 337.80000000000007 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 351.80000000000007 Td (Swing the device while seated) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 271 351.80000000000007 Td (Can a periodic signal arise without walking?) Tj ET
+0.918 0.953 0.969 rg 43 305.80000000000007 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 319.80000000000007 Td (Alternate a strong and weak step) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 271 319.80000000000007 Td (Will the main rhythm track steps or pairs of steps?) Tj ET
+0.969 0.980 0.988 rg 43 273.80000000000007 526 32 re f
+BT /B 10.6 Tf 0.106 0.200 0.282 rg 53 287.80000000000007 Td (Move the device to a pocket) Tj ET
+BT /R 10.6 Tf 0.106 0.200 0.282 rg 271 287.80000000000007 Td (Which feature changes with the attachment?) Tj ET
+BT /B 12 Tf 0.000 0.427 0.388 rg 43 248.80000000000007 Td (Choose a method by its job) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 229.80000000000007 Td (A threshold detector can give immediate audible feedback. A frequency estimate describes a) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 214.10000000000002 Td (window. A separate walking-bout rule can reject isolated disturbances but may discard a real) Tj ET
+BT /R 11.6 Tf 0.106 0.200 0.282 rg 43 198.39999999999998 Td (two-step trip. Decide what must be measured before adding complexity.) Tj ET
+0.886 0.957 0.937 rg 43 121.69999999999993 526 67 re f
+0.000 0.427 0.388 rg 43 121.69999999999993 4 67 re f
+BT /B 10 Tf 0.000 0.427 0.388 rg 59 171.69999999999993 Td (KEEP THE BASELINE) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 152.69999999999993 Td (Use the original detector as the control. Compare one alternative at a time on the same) Tj ET
+BT /R 11.3 Tf 0.106 0.200 0.282 rg 59 137.69999999999993 Td (time series. These comparisons are extensions, not new features of firmware 0.3.) Tj ET
+0.784 0.855 0.890 RG 1 w 43 39 m 569 39 l S
+BT /B 9 Tf 0.286 0.400 0.482 rg 43 20 Td (StepLab     /     CH32X035      +      0.2 / 0.3) Tj ET
+BT /B 9 Tf 0.000 0.427 0.388 rg 465 20 Td (GUIDE   1.0      /      30) Tj ET
+endstream
+endobj
+109 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /C 5 0 R >> >> /Contents 108 0 R /Annots [] >>
+endobj
+110 0 obj
+<< /Title (Does a repeating signal prove walking?) /Parent 6 0 R  /Prev 107 0 R  /Dest [109 0 R /Fit] >>
+endobj
+xref
+0 111
+0000000000 65535 f 
+0000000009 00000 n 
+0000000097 00000 n 
+0000000362 00000 n 
+0000000459 00000 n 
+0000000561 00000 n 
+0000000656 00000 n 
+0000000730 00000 n 
+0000006474 00000 n 
+0000006628 00000 n 
+0000006729 00000 n 
+0000012844 00000 n 
+0000013000 00000 n 
+0000013125 00000 n 
+0000013340 00000 n 
+0000013565 00000 n 
+0000018155 00000 n 
+0000018324 00000 n 
+0000018452 00000 n 
+0000018688 00000 n 
+0000018932 00000 n 
+0000023774 00000 n 
+0000023943 00000 n 
+0000024064 00000 n 
+0000028019 00000 n 
+0000028175 00000 n 
+0000028294 00000 n 
+0000032644 00000 n 
+0000032800 00000 n 
+0000032923 00000 n 
+0000036818 00000 n 
+0000036974 00000 n 
+0000037102 00000 n 
+0000041133 00000 n 
+0000041289 00000 n 
+0000041412 00000 n 
+0000045838 00000 n 
+0000045994 00000 n 
+0000046107 00000 n 
+0000046352 00000 n 
+0000051445 00000 n 
+0000051607 00000 n 
+0000051738 00000 n 
+0000055883 00000 n 
+0000056039 00000 n 
+0000056164 00000 n 
+0000060598 00000 n 
+0000060754 00000 n 
+0000060871 00000 n 
+0000068528 00000 n 
+0000068684 00000 n 
+0000068798 00000 n 
+0000073353 00000 n 
+0000073509 00000 n 
+0000073624 00000 n 
+0000078117 00000 n 
+0000078273 00000 n 
+0000078393 00000 n 
+0000083102 00000 n 
+0000083258 00000 n 
+0000083377 00000 n 
+0000088936 00000 n 
+0000089092 00000 n 
+0000089211 00000 n 
+0000093691 00000 n 
+0000093847 00000 n 
+0000093965 00000 n 
+0000094191 00000 n 
+0000099324 00000 n 
+0000099486 00000 n 
+0000099612 00000 n 
+0000099874 00000 n 
+0000100109 00000 n 
+0000105233 00000 n 
+0000105402 00000 n 
+0000105536 00000 n 
+0000110624 00000 n 
+0000110780 00000 n 
+0000110902 00000 n 
+0000115428 00000 n 
+0000115584 00000 n 
+0000115710 00000 n 
+0000122405 00000 n 
+0000122561 00000 n 
+0000122686 00000 n 
+0000122912 00000 n 
+0000123201 00000 n 
+0000123462 00000 n 
+0000123712 00000 n 
+0000128389 00000 n 
+0000128572 00000 n 
+0000128698 00000 n 
+0000128946 00000 n 
+0000129180 00000 n 
+0000134561 00000 n 
+0000134730 00000 n 
+0000134851 00000 n 
+0000139650 00000 n 
+0000139806 00000 n 
+0000139935 00000 n 
+0000144025 00000 n 
+0000144182 00000 n 
+0000144308 00000 n 
+0000148089 00000 n 
+0000148247 00000 n 
+0000148376 00000 n 
+0000153302 00000 n 
+0000153460 00000 n 
+0000153584 00000 n 
+0000158181 00000 n 
+0000158339 00000 n 
+trailer
+<< /Size 111 /Root 1 0 R >>
+startxref
+158461
+%%EOF

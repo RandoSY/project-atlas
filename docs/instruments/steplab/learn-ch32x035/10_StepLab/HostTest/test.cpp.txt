@@ -1,0 +1,22 @@
+#include "Walk.h"
+#include <cassert>
+int main(){
+ Walk w; Report r{};
+ w.start(10,3250,false);
+ for(int i=0;i<100;i++){
+  int t=100+600*i;
+  for(int j=0;j<30;j++){
+   int m=j==2?150:j==8?130:j==17?40:0;
+   bool hit=w.observe(t+j*20,m,90);assert(hit==(j==3));
+  }
+  if(i==49)assert(w.split(t+580,3250,90));
+ }
+ w.stop(60100,3333,91,r);
+ assert(r.total.steps==100&&r.total.low==100&&r.total.close==100);
+ assert(r.laps[0].steps==50&&r.laps[1].steps==50&&checksum(r)==r.check);
+ assert(r.sweep[7]==100&&r.sweep[0]==200&&r.sweep[14]==0);
+ assert(r.total.adc==3333&&r.total.mg==91);
+ w.start(100,2000,true);assert(!w.observe(500,190,50));
+ w.waiting=false;w.origin=w.boundary=5100;
+ w.stop(365102,123,388,r);assert(r.id==2&&r.total.ms==360000);
+}
