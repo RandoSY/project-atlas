@@ -5,7 +5,7 @@
 @media(max-width:800px){.layout{grid-template-columns:1fr}.screen{min-height:clamp(260px,60vw,400px)}.ctrl{margin:12px 0}.ratios{gap:5px}.ratio{display:block;padding:10px 6px}.ratio strong{font-size:clamp(16px,4vw,23px);display:block;margin-top:8px}.ratio small{font-size:11px}.tabs{margin:0}main nav{margin:12px 0}.tabs button{font-size:14px;padding:9px}header .push{display:none}.bar{font-size:11px;gap:6px}.card{padding:13px}.ratio{padding:10px 6px}footer{flex-wrap:wrap}h1{font-size:26px}}
 </style></head><body>
 <header><a href="./" rel="noopener"><svg width="49" height="47" viewBox="0 0 50 48"><path d="M4 42 25 5 46 42H4Z" fill="none" stroke="#72efbc" stroke-width="4"/><path d="M14 42 25 23 36 42M5 32H45" stroke="white" stroke-width="3" fill="none"/><circle cx="25" cy="6" r="5" fill="#ffce57"/></svg><div><b>PROJECT ATLAS</b><small>SOFTWARE-DEFINED LABORATORY</small></div></a><span class="push">Experience Before Equation</span></header>
-<main><nav><h1>Sine Lab</h1><a href="./" style="color:#126349">Ramp challenge</a><div class="push tabs"><button id="lab" class="on">Drafting board</button><button id="log">Measurement table</button></div></nav>
+<main id="measure"><nav><h1>Sine Lab</h1><a href="./" style="color:#126349">Ramp challenge</a><div class="push tabs"><button id="lab" class="on">Drafting board</button><button id="log">Measurement table</button></div></nav>
 <section id="work"><div class="layout"><div class="board"><div class="bar"><i></i> PLAN VIEW <span class="push" id="scale"></span><button id="grid">Grid on</button><button id="fit">Fit</button></div><div class="screen"><svg id="svg" aria-label="Right triangle on a metric drafting grid"></svg></div><div class="hint" id="hint"></div></div>
 <div class="card"><div class="line"><h2>Triangle controls</h2><button id="reset">↺ Reset</button></div><div id="controls"></div><p class="note">Angle keeps the hypotenuse fixed. Moving either leg keeps the other leg fixed.</p><div class="row"><button id="prev">−5°</button><button class="go" id="play">▶ Sweep 5°</button><button id="next">+5°</button></div></div></div>
 <div class="ratios" id="ratios"></div></section>
@@ -93,5 +93,5 @@ $('clear').onclick=()=>{if(confirm('Erase all your ruler readings?')){data=targe
 $('save').onclick=()=>{let csv=[heads,...targets.map((t,i)=>[t,...data[i],...results(i)])].map(r=>r.slice(0,hide?5:11).join(',')).join('\r\n')
 let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));link.download='ATLAS-sine-table.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)}
 new ResizeObserver(draw).observe($('svg'));render()
-if(location.hash==='#measure'){hide=true;$('reveal').textContent='Show reference';view(true)}
+if(location.hash==="#measure"){hide=true;$('reveal').textContent='Show reference';view(true)}
 </script></body></html>
