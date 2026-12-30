@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sine Lab · Project ATLAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f0;color:#112f2b;font:15px Arial,sans-serif}header,nav,.row,.bar,.line,footer{display:flex;align-items:center;gap:12px}header{background:#082c28;color:white;padding:16px 4%;border-bottom:3px solid #44daa1}header b{font-size:21px;letter-spacing:2px}header small{display:block;font-size:10px;letter-spacing:2px;color:#99dec5;margin-top:4px}.push{margin-left:auto}header a{color:white;text-decoration:none;display:flex;align-items:center;gap:12px}main{max-width:1440px;margin:auto;padding:0 4%}main nav{margin:21px 0;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:-1px}h2{font-size:18px}button,select,input{font:inherit;color:inherit}button,select{background:white;border:1px solid #cbdad4;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer;box-shadow:0 2px 2px #1232}button:hover{filter:brightness(.94)}button:active{transform:translateY(1px)}.on,.go{background:#076c53;color:white;border-color:#076c53}.tabs{display:flex;gap:5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}.card,.board{background:white;border:1px solid #d0dfda;border-radius:15px;box-shadow:0 4px 10px #1332;overflow:hidden}.board{display:flex;flex-direction:column;background:#03251d;color:#d9fff1;border-color:#124637}.bar{padding:12px 17px;background:#0b382d;font: bold 12px monospace;letter-spacing:1px}.bar button{background:#15493d;color:white;border:1px solid #437668;padding:6px 10px}.bar i{background:#67f6ae;width:8px;height:8px;border-radius:50%;box-shadow:0 0 9px #58f7aa}.screen{flex:1;position:relative;min-height:320px}#svg{position:absolute;width:100%;height:100%;touch-action:none;user-select:none}#svg text{font:bold 15px monospace;paint-order:stroke;stroke:#03251d;stroke-width:5;stroke-linejoin:round}#svg .tick{font:12px monospace;stroke-width:3}.hint{padding:12px 18px;color:#b6dbcd;font-size:13px;border-top:1px solid #255749}.card{padding:19px}.line{justify-content:space-between}.ctrl{margin:16px 0}.ctrl label{font-size:14px;font-weight:bold;display:flex;align-items:center;gap:8px}.dot{display:inline-block;background:var(--c);width:11px;height:11px;border-radius:3px}.ctrl input[type=range]{width:100%;accent-color:var(--ink);margin:9px 0 0;cursor:pointer}.num,input[type=number]{background:#f3f7f6;border:1px solid #cadbd5;padding:7px;border-radius:6px;font:bold 15px monospace;text-align:right;width:90px}.unit{font-size:12px;color:#45645b;width:22px}.row{gap:7px}.row button{flex:1;padding:10px 5px}.note,footer{font-size:13px;color:#49665e;line-height:1.5}.ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}.ratio{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 18px}.ratio strong{font:bold 25px monospace}.ratio small{display:block;color:#526d65;margin-top:5px}.ratio b{font-size:17px}.mini{width:25%;max-width:110px}footer{padding:3px 0 15px}#sheet{margin-bottom:18px}.scroll{overflow:auto;max-height:48vh}table{border-collapse:collapse;width:100%;text-align:right;font:14px monospace}td,th{padding:9px;border-bottom:1px solid #dfebe5;white-space:nowrap}th{position:sticky;top:0;background:#143f35;color:white}tr:nth-child(even){background:#f1f8f5}tr.active{background:#fff0b9}td input[type=number]{width:83px;padding:5px;background:white}#sheet .line{flex-wrap:wrap;margin-bottom:12px}.note{margin:10px 0}.bad{color:#b4411a}[hidden]{display:none!important}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 300px}.mini{display:none}main{padding:0 2%}.ratio{padding:12px}.ratio strong{font-size:21px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.screen{min-height:clamp(260px,60vw,400px)}.ctrl{margin:12px 0}.ratios{gap:5px}.ratio{display:block;padding:10px 6px}.ratio strong{font-size:clamp(16px,4vw,23px);display:block;margin-top:8px}.ratio small{font-size:11px}.tabs{margin:0}main nav{margin:12px 0}.tabs button{font-size:14px;padding:9px}header .push{display:none}.bar{font-size:11px;gap:6px}.card{padding:13px}.ratio{padding:10px 6px}footer{flex-wrap:wrap}h1{font-size:26px}}
+</style></head><body>
+<header><a href="./" rel="noopener"><svg width="49" height="47" viewBox="0 0 50 48"><path d="M4 42 25 5 46 42H4Z" fill="none" stroke="#72efbc" stroke-width="4"/><path d="M14 42 25 23 36 42M5 32H45" stroke="white" stroke-width="3" fill="none"/><circle cx="25" cy="6" r="5" fill="#ffce57"/></svg><div><b>PROJECT ATLAS</b><small>SOFTWARE-DEFINED LABORATORY</small></div></a><span class="push">Experience Before Equation</span></header>
+<main><nav><h1>Sine Lab</h1><a href="./" style="color:#126349">Ramp challenge</a><div class="push tabs"><button id="lab" class="on">Drafting board</button><button id="log">Measurement table</button></div></nav>
+<section id="work"><div class="layout"><div class="board"><div class="bar"><i></i> PLAN VIEW <span class="push" id="scale"></span><button id="grid">Grid on</button><button id="fit">Fit</button></div><div class="screen"><svg id="svg" aria-label="Right triangle on a metric drafting grid"></svg></div><div class="hint" id="hint"></div></div>
+<div class="card"><div class="line"><h2>Triangle controls</h2><button id="reset">↺ Reset</button></div><div id="controls"></div><p class="note">Angle keeps the hypotenuse fixed. Moving either leg keeps the other leg fixed.</p><div class="row"><button id="prev">−5°</button><button class="go" id="play">▶ Sweep 5°</button><button id="next">+5°</button></div></div></div>
+<div class="ratios" id="ratios"></div></section>
+<section class="card" id="sheet" hidden><div class="line"><h2>Build your sine table</h2><div class="row"><button id="reveal">Hide reference</button><button class="go" id="save">↓ CSV</button></div></div>
+<p class="note">Enter your ruler readings in mm. Reread the angle with a protractor if possible. Select a target angle to inspect its ideal triangle. Blank cells stay blank until measured.</p>
+<div class="line"><label>Model hypotenuse (mm) <input type="number" id="model" min="1" max="500" step="any" value="150"></label><b id="summary"></b></div>
+<div id="plot"></div><div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><p class="note">Signed error = measured ratio − target sine. Height gap = measured rise − measured hypotenuse × target sine. Reread error uses the protractor reading instead of the target. Percent error is undefined at 0°. Summary excludes both endpoints.</p><div class="line"><span id="storage" class="note"></span><button id="clear">Clear readings</button></div></section>
+<footer><b>PROJECT ATLAS &nbsp; / &nbsp; TRIGONOMETRY</b><span class="push">Model dimensions in mm · Screen size is not physical scale</span></footer></main>
+<script>
+const $=id=>document.getElementById(id), D=Math.PI/180, clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),fmt=(v,n=2)=>v==null?'—':(Math.abs(v)<.5*10**-n?0:v).toFixed(n)
+let a=35,L=150,x,y,showGrid=true,timer,zoom=1,drag=false,S,X,Y
+const colors=['#ffda65','#f1fff8','#55ddff','#ff916e'],names=['Angle θ','Hypotenuse','Adjacent','Opposite'],inks=['#c98b09','#398769','#078ea9','#d6502c']
+$('controls').innerHTML=names.map((name,i)=>`<div class="ctrl" style="--ink:${inks[i]};--c:${i==1?'#a3cabc':colors[i]}"><div class="line"><label for="r${i}"><i class="dot"></i>${name}</label><div class="row"><input aria-label="${name}" type="number" step="any" id="v${i}"><span class="unit">${i?'mm':'°'}</span></div></div><input type="range" id="r${i}" min="${i==1?1:0}" max="${i?500:90}" step="0.1"></div>`).join('')
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Sweep 5°'}
+function change(i,v){stop();if(i===0)a=clamp(v,0,90);else if(i===1)L=clamp(v,1,500);else{
+let other=i===2?y:x;v=clamp(v,Math.sqrt(Math.max(0,1-other**2)),Math.sqrt(Math.max(0,500**2-other**2)))
+if(i===2)x=v;else y=v;L=Math.hypot(x,y);a=Math.atan2(y,x)/D}render()}
+names.forEach((_,i)=>{let r=$('r'+i),v=$('v'+i);r.oninput=()=>change(i,+r.value);v.onchange=()=>v.value===''?render():change(i,+v.value);v.onkeydown=e=>{if(e.key==='Enter')v.blur()}})
+function render(){
+x=a===90?0:L*Math.cos(a*D);y=L*Math.sin(a*D)
+;[a,L,x,y].forEach((v,i)=>{$('r'+i).value=v;$('v'+i).value=fmt(v)})
+$('hint').textContent=(a===0||a===90?'Endpoint · zero area':'Drag the gold tip to reshape the triangle')+'  ·  Area '+fmt(x*y/2,1)+' mm²  ·  Complement '+fmt(90-a,1)+'°'
+$('ratios').innerHTML=['Sine','Cosine','Tangent'].map((n,i)=>{
+let f=t=>i===0?Math.sin(t*D):i===1?Math.cos(t*D):Math.min(1,Math.tan(t*D)/5)
+let path=Array.from({length:i===2?80:91},(_,j)=>j+4+','+(42-38*f(j))).join(' ')
+return `<div class="card ratio"><div><b>${n}</b><small>${['Opposite / Hypotenuse','Adjacent / Hypotenuse','Opposite / Adjacent'][i]}</small><strong>${i===2&&x===0?'Undefined':fmt([y/L,x/L,y/x][i],6)}</strong></div><svg class="mini" viewBox="0 0 100 48"><path d="M4 2V42H98" stroke="#abbfb8" fill="none"/><polyline points="${path}" fill="none" stroke="${inks[[3,2,1][i]]}" stroke-width="2.5"/><circle opacity="${i===2&&a>79?0:1}" cx="${a+4}" cy="${42-38*f(a)}" r="4" fill="#173e34"/></svg></div>`}).join('')
+draw()}
+function draw(){
+let W=$('svg').clientWidth,H=$('svg').clientHeight;if(!W||!H)return
+X=55;Y=H-52;if(!drag)S=zoom*Math.min((W-128)/Math.max(x,Math.min(130,Math.ceil(L/50)*50)),(H-95)/Math.max(y,Math.min(90,Math.ceil(L/50)*50)))
+let B=X+x*S,C=Y-y*S,step=[.1,.2,.5,1,2,5,10,20,25,50,100,200].find(v=>v*S>=43)||500,g=step*S
+$('scale').textContent=step+' mm / div'
+let s='',line=(u,v,w,z,k,width=1,d='')=>s+=`<line x1="${u}" y1="${v}" x2="${w}" y2="${z}" stroke="${k}" stroke-width="${width}" stroke-dasharray="${d}"/>`,label=(u,v,str,k='#9ecdb7',cl='tick')=>s+=`<text x="${u}" y="${v}" text-anchor="middle" class="${cl}" fill="${k}">${str}</text>`
+if(showGrid)for(let i=-10;i*g/5<W+H;i++){let k=i%5?'#0f392c':'#20583f';line(X+i*g/5,0,X+i*g/5,H,k);line(0,Y-i*g/5,W,Y-i*g/5,k)}
+line(0,Y,W,Y,'#559d7a');line(X,0,X,H,'#559d7a')
+for(let j=0;j*g<W-X-12;j++)label(X+j*g,Y+44,+(j*step).toFixed(2))
+for(let j=1;j*g<Y-8;j++)label(24,Y-j*g+4,+(j*step).toFixed(2))
+s+=`<path d="M${X} ${Y}H${B}V${C}Z" fill="#21dba5" opacity=".14"/>`
+line(X,Y,B,Y,colors[2],3);line(B,Y,B,C,colors[3],3);line(X,Y,B,C,colors[1],3)
+if(Math.min(B-X,Y-C)>17)s+=`<path d="M${B-14} ${Y}v-14h14" stroke="white" fill="none"/>`
+let r=Math.min(70,(B-X)*.38,(Y-C)*.65+20)
+if(r>19&&a>8){s+=`<path d="M${X+r} ${Y}A${r} ${r} 0 0 0 ${X+r*Math.cos(a*D)} ${Y-r*Math.sin(a*D)}" stroke="${colors[0]}" stroke-width="2" fill="none"/>`
+for(let i=5;i<a;i+=5){let u=Math.cos(i*D),v=Math.sin(i*D);line(X+r*u,Y-r*v,X+(r-6)*u,Y-(r-6)*v,colors[0])}}
+label((X+B)/2,Y+23,fmt(x),colors[2],'dim')
+label(B+36,(Y+C)/2+4,fmt(y),colors[3],'dim')
+let high=a>65&&Y-C>80
+label(high?B+44:(X+B)/2,high?C+22:(Y+C)/2-16,fmt(L),colors[1],'dim')
+let outside=a<23||a>65||B-X<190||Y-C<100
+label(outside?W-55:X+(r+37)*Math.cos(a*D/2),outside?24:Y-(r+37)*Math.sin(a*D/2)+5,fmt(a,1)+'°',colors[0],'dim')
+s+=`<circle cx="${X}" cy="${Y}" r="5" fill="white"/><circle cx="${B}" cy="${C}" r="10" fill="#ffda65" stroke="#142d24" stroke-width="3"/><circle id="tip" cx="${B}" cy="${C}" r="23" fill="transparent" style="cursor:grab"/>`
+$('svg').innerHTML=s}
+$('svg').onpointerdown=e=>{if(e.target.id==='tip'){stop();drag=true;$('svg').setPointerCapture(e.pointerId)}}
+$('svg').onpointermove=e=>{if(!drag)return;let b=$('svg').getBoundingClientRect(),u=clamp(e.clientX-b.left-X,0,b.width-X-72),v=clamp(Y-e.clientY+b.top,0,Y-41)
+if(Math.hypot(u,v)<1)return;L=clamp(Math.hypot(u,v)/S,1,500);a=Math.atan2(v,u)/D;render()}
+$('svg').onlostpointercapture=()=>{drag=false;render()}
+$('grid').onclick=()=>{showGrid=!showGrid;$('grid').textContent='Grid '+(showGrid?'on':'off');draw()}
+$('fit').onclick=()=>{stop();zoom=zoom===1?.78:1;$('fit').textContent=zoom===1?'Zoom out':'Fit';draw()}
+$('fit').textContent='Zoom out'
+$('reset').onclick=()=>{zoom=1;$('fit').textContent="Zoom out";L=150;change(0,35)}
+$('prev').onclick=()=>change(0,a-5);$('next').onclick=()=>change(0,a+5)
+$('play').onclick=()=>{if(timer)return stop();a=0;render();$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{a+=5;render();if(a>=90)stop()},550)}
+const targets=Array.from({length:19},(_,i)=>i*5)
+let hide=false,data=targets.map(()=>['','','']),key='atlas-sine-1'
+try{let old=JSON.parse(localStorage.getItem(key));if(old?.length===19)data=old}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(data));$('storage').textContent='Readings saved in this browser.'}catch{$('storage').textContent='Export CSV before closing to keep your readings.'}}
+function results(i){
+let t=targets[i],ref=Math.sin(t*D),[h,l,b]=data[i].map(v=>v===''?null:Number(v)),m=h!=null&&h>=0&&l>0?h/l:null,e=m==null?null:m-ref
+return [m,$('model').valueAsNumber*ref,ref,e,e==null||!t?null:Math.abs(e)*100/ref,e==null?null:e*l,m==null||b==null||b<0||b>90?null:m-Math.sin(b*D)]}
+let heads=['Target °','Rise mm','Hyp. mm','Reread °','Rise / Hyp.','Model rise mm','Sine','Signed error','Abs. %','Gap mm','Reread error']
+function build(){
+$('thead').innerHTML='<tr>'+heads.slice(0,hide?5:11).map(v=>'<th>'+v+'</th>').join('')+'</tr>'
+$('tbody').innerHTML=targets.map((t,i)=>`<tr class="${t===a?'active':''}"><td><button onclick="L=+$('model').value;change(0,${t});view(false)">${t}°</button></td>${[1,2,3].map(j=>`<td><input type="number" step="any" min="${j===2?0.000001:0}" ${j===3?'max="90"':''} aria-label="${t}° ${heads[j]}" id="cell${i}_${j}"></td>`).join('')}${Array.from({length:hide?1:7},(_,j)=>`<td id="res${i}_${j}"></td>`).join('')}</tr>`).join('')
+data.forEach((row,i)=>row.forEach((v,j)=>{let el=$('cell'+i+'_'+(j+1));el.value=v;el.oninput=()=>{row[j]=el.value;update();persist()}}));update()}
+function update(){let errs=[],dots=[]
+targets.forEach((t,i)=>{let values=results(i);if(values[5]!=null)dots.push([t,values[5]]);if(i>0&&i<18&&values[3]!=null)errs.push(Math.abs(values[3]))
+values.slice(0,hide?1:7).forEach((v,j)=>{let el=$('res'+i+'_'+j);el.textContent=fmt(v,[6,2,6,6,2,3,6][j]);el.className=j===0&&v>1?'bad':''})})
+let lim=Math.max(2,...dots.map(d=>Math.abs(d[1])))
+$('plot').innerHTML=hide||!dots.length?'':'<b>Height gap (mm) by target angle</b><svg style="display:block;width:100%;max-height:150px" viewBox="0 0 760 140"><path d="M60 70H740" stroke="#567"/><g font-size="13" fill="#254b41"><text x="5" y="23">+'+fmt(lim,1)+'</text><text x="23" y="74">0</text><text x="5" y="124">−'+fmt(lim,1)+'</text>'+targets.map(t=>'<text x="'+(70+t*7.3)+'" y="139" text-anchor="middle">'+t+'°</text>').join('')+dots.map(([t,v])=>'<rect x="'+(61+t*7.3)+'" y="'+(70-Math.max(0,v)*50/lim)+'" height="'+Math.max(1,Math.abs(v)*50/lim)+'" width="18" fill="'+(v<0?'#c35132':'#007559')+'"><title>'+t+'° · '+fmt(v,3)+' mm</title></rect>').join('')+'</g></svg>'
+$('summary').textContent=errs.length+' / 17 triangles'+(errs.length&&!hide?' · Mean absolute error '+fmt(errs.reduce((p,q)=>p+q)/errs.length,6):'')}
+function view(sheet){stop();$('work').hidden=sheet;$('sheet').hidden=!sheet;$('lab').classList.toggle('on',!sheet);$('log').classList.toggle('on',sheet);if(sheet){$('model').value=fmt(L);build()}else render()}
+$('lab').onclick=()=>view(false);$('log').onclick=()=>view(true)
+$('model').onchange=()=>{$('model').value=clamp(+$('model').value,1,500);L=+$('model').value;update()}
+$('reveal').onclick=()=>{hide=!hide;$('reveal').textContent=hide?'Show reference':'Hide reference';build()}
+$('clear').onclick=()=>{if(confirm('Erase all your ruler readings?')){data=targets.map(()=>['','','']);build();persist()}}
+$('save').onclick=()=>{let csv=[heads,...targets.map((t,i)=>[t,...data[i],...results(i)])].map(r=>r.slice(0,hide?5:11).join(',')).join('\r\n')
+let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));link.download='ATLAS-sine-table.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)}
+new ResizeObserver(draw).observe($('svg'));render()
+if(location.hash==='#measure'){hide=true;$('reveal').textContent='Show reference';view(true)}
+</script></body></html>

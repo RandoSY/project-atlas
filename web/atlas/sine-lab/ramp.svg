@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" width="840" height="380">
+<title>Ramp test at 30 degrees with the height discrepancy enlarged</title>
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" fill="none" stroke="#255846"/></pattern></defs>
+<rect width="840" height="380" rx="10" fill="#082e25"/><rect width="840" height="380" fill="url(#grid)"/>
+<g font-family="sans-serif" fill="white" font-weight="bold"><text x="32" y="44" font-size="21" fill="#8bffcc">SINE LAB   /   RAMP TEST</text>
+<path d="M50 318H450V87Z" fill="#0e493b" stroke="white" stroke-width="5"/>
+<path d="M50 318H450" stroke="#65dfff" stroke-width="6"/><path d="M450 318V87" stroke="#ff936c" stroke-width="6"/>
+<path d="M428 318V296H450" fill="none" stroke="white" stroke-width="3"/>
+<path d="M133 318A83 83 0 0 0 122 276.5" fill="none" stroke="#ffd860" stroke-width="4"/>
+<circle cx="450" cy="87" r="10" fill="#ffd860"/><text x="145" y="300" fill="#ffd860" font-size="26">30°</text>
+<text x="193" y="213" transform="rotate(-30 193 213)" font-size="26">149.5 mm</text>
+<text x="47" y="356" font-size="19">Ideal ramp</text><path d="M465 87L532 142M465 89L532 236" fill="none" stroke="#8bffcc" stroke-dasharray="5 6" stroke-width="2"/>
+<rect x="532" y="53" width="282" height="276" rx="12" fill="#042119" stroke="#408669"/>
+<text x="555" y="89" font-size="18" fill="#8bffcc">TIP · ENLARGED</text>
+<text x="555" y="128" font-size="21">Theory  74.75 mm</text><path d="M551 144H791" stroke="white" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M571 151V232M563 161L571 151L579 161M563 222L571 232L579 222" fill="none" stroke="#ffda65" stroke-width="3"/>
+<text x="596" y="200" font-size="27" fill="#ffda65">−0.75 mm</text><path d="M551 239H791" stroke="#ff936c" stroke-width="4"/>
+<text x="555" y="277" font-size="21" fill="#ff936c">Ruler  74.0 mm</text><text x="555" y="307" font-size="16" fill="#bde1d3">Example readings</text></g></svg>

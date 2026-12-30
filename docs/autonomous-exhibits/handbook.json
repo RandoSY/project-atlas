@@ -1,5 +1,14 @@
 [
   {
+    "gallery": "sine-lab",
+    "section": "sine-lab",
+    "title": "Sine Lab",
+    "href": "../sine-lab/",
+    "date": "2026-12-29",
+    "summary": "Can a handmade sine table predict a ramp’s rise within 2 mm? Compare ruler readings with theory, then test your prediction on a new ramp.",
+    "image": "sine-lab/ramp.svg"
+  },
+  {
     "gallery": "sky-search",
     "section": "sky-lab",
     "title": "Can Noise Discover a Planet?",
