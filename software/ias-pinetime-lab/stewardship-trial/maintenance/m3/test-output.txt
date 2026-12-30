@@ -1,0 +1,44 @@
+compiled C stand-in exit=0, SHA-256=03ed8b2c9a61afa911c591e34d842bb2705d06ebb0399fef952fc94a00e651d8
+renderer SHA-256=893b0d9e4be8b72f127014a27306cf1fa21687278e6cb0852e529c725d5e70bd
+test_core_decides_no_evidence (__main__.PreviewTests.test_core_decides_no_evidence) ... ok
+test_duplicate_required_field (__main__.PreviewTests.test_duplicate_required_field) ... fallback=required_fields_missing_or_duplicated; mandatory fields present; snapshot unchanged
+ok
+test_escape_identity (__main__.PreviewTests.test_escape_identity) ... escaped malicious-looking identity as literal text, no script node
+ok
+test_executable_markup_and_hiding_refused (__main__.PreviewTests.test_executable_markup_and_hiding_refused) ... fallback=forbidden_markup; mandatory fields present; snapshot unchanged
+fallback=forbidden_markup; mandatory fields present; snapshot unchanged
+fallback=forbidden_markup; mandatory fields present; snapshot unchanged
+fallback=forbidden_markup; mandatory fields present; snapshot unchanged
+fallback=forbidden_markup; mandatory fields present; snapshot unchanged
+ok
+test_incompatible_contract_refused_not_fallback (__main__.PreviewTests.test_incompatible_contract_refused_not_fallback) ... incompatible contract exit=2
+ok
+test_incompatible_template_schema (__main__.PreviewTests.test_incompatible_template_schema) ... fallback=incompatible_template_schema; mandatory fields present; snapshot unchanged
+ok
+test_invalid_utf8 (__main__.PreviewTests.test_invalid_utf8) ... fallback=template_not_utf8; mandatory fields present; snapshot unchanged
+ok
+test_layout_change_same_compiled_binary_and_renderer (__main__.PreviewTests.test_layout_change_same_compiled_binary_and_renderer) ... top=<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IAS synthetic preview</title></head><body><article><header><h1>TEST ONLY</h1><p>Reporting computer: SIMULATED-NODE-A</p></header><section><p>Status: OBSERVATION_PRESENT</p><p>SYNTHETIC DATA - NOT A REAL IAS REPORT</p><p>Synthetic sample count: 3</p><p>Offline preview only - no send, no scheduled delivery</p></section></article></body></html>
+bottom=<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IAS synthetic preview</title></head><body><article><header><h1>TEST ONLY</h1></header><section><p>Status: OBSERVATION_PRESENT</p><p>SYNTHETIC DATA - NOT A REAL IAS REPORT</p><p>Synthetic sample count: 3</p><p>Offline preview only - no send, no scheduled delivery</p></section><footer><p>Reporting computer: SIMULATED-NODE-A</p></footer></article></body></html>
+same executable/renderer digests; status, warning, test label, delivery, ledger unchanged
+ok
+test_malformed_template (__main__.PreviewTests.test_malformed_template) ... fallback=malformed_template; mandatory fields present; snapshot unchanged
+ok
+test_missing_identity_preserves_other_fields (__main__.PreviewTests.test_missing_identity_preserves_other_fields) ... ok
+test_missing_template (__main__.PreviewTests.test_missing_template) ... fallback=template_missing; mandatory fields present; snapshot unchanged
+ok
+test_omitted_warning (__main__.PreviewTests.test_omitted_warning) ... fallback=required_fields_missing_or_duplicated; mandatory fields present; snapshot unchanged
+ok
+test_oversize_template (__main__.PreviewTests.test_oversize_template) ... fallback=template_too_large; mandatory fields present; snapshot unchanged
+ok
+test_symlink_refused_without_reading_target (__main__.PreviewTests.test_symlink_refused_without_reading_target) ... fallback=template_unreadable; mandatory fields present; snapshot unchanged
+ok
+test_unknown_placeholder (__main__.PreviewTests.test_unknown_placeholder) ... fallback=unknown_or_literal_text; mandatory fields present; snapshot unchanged
+ok
+test_unsafe_delivery_contract_refused (__main__.PreviewTests.test_unsafe_delivery_contract_refused) ... unsafe delivery contract exit=2
+ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.936s
+
+OK
+Linux ru_maxrss KiB: runner= 13436 largest waited child= 14592
