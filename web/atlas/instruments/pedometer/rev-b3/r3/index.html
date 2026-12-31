@@ -7,9 +7,23 @@
 <nav><a href="../../../../">Project ATLAS</a><a href="../../">StepLab</a><a href="../../versions/">Board identification</a><a href="../../Resources.html">Resources</a></nav>
 <header><small>SOFTWARE-DEFINED LABORATORY · 31 DEC 2026</small><h1>Pocket B3-R3</h1>One XIAO carrier for Robot EDU, StepLab and the Independence Assurance System.</header>
 <main>
-<p class="note"><strong>Engineering prototype · Physical tests pending.</strong> Before ordering, print page 2 of the review at 100%, match your parts and test the startup circuit on a breadboard. The board grew 22 mm to the left.</p>
-<div class="links"><a href="ATLAS-B3-R3-Review.pdf">Review &amp; fit sheet · PDF</a><a href="ATLAS-Pocket-B3-R3-KiCad.zip">KiCad &amp; tests · ZIP</a><a href="Pocket-B3-R3-Gerbers.zip">Carrier Gerbers &amp; drills · ZIP</a></div>
-<p><a href="SHA256SUMS.txt">SHA-256 checksums</a> · <a href="Verification.txt">Check results</a> · <a href="Sensor-test.txt">Bench procedure</a></p>
+<p class="note"><strong>Engineering prototype · Physical tests pending.</strong> Before ordering, print page 2 of the review at 100%, match your parts and <a href="#breadboard">test the startup circuit on a breadboard</a>. The board grew 22 mm to the left.</p>
+<div class="links"><a href="ATLAS-B3-R3-Review.pdf">Review &amp; fit sheet · PDF</a><a href="ATLAS-Pocket-B3-R3-KiCad.zip">KiCad project · ZIP</a><a href="Pocket-B3-R3-Gerbers.zip">Carrier Gerbers &amp; drills · ZIP</a></div>
+<p><a href="SHA256SUMS.txt">SHA-256 checksums</a> · <a href="Verification.txt">Check results</a> · <a href="Sensor-test.txt">Original startup notes</a></p>
+<article id="breadboard">
+<h2>Will the XIAO boot with sensors connected?</h2>
+<p>Build the B3-R3 sensor circuit on a breadboard. The six-page guide shows where to put each wire and how to trace the three signals through U2.</p>
+<div class="links"><a href="ATLAS-B3-R3-Bench-v1.0.zip">Breadboard kit v1.0 · ZIP</a><a href="ATLAS-B3-R3-Bench.pdf">Illustrated bench guide · PDF</a></div>
+<p>Extract the ZIP and keep each Arduino sketch beside its own <code>Bench.h</code>. Use one XIAO at a time and 3.3 V sensor power. Unplug USB before changing connections.</p>
+<ol>
+<li><strong>GateCheck</strong> tests U2 with two temporary resistors. Leave both sensors disconnected.</li>
+<li><strong>BootCheck</strong> compares cold starts and warm resets. Remove both temporary resistors first. Try empty ports, each sensor alone, then both together.</li>
+<li><strong>LoadCheck</strong> measures the HX711 response to known masses.</li>
+<li><strong>TempCheck</strong> checks the DS18B20 data and compares two temperatures against a reference.</li>
+<li><strong>JointCheck</strong> records 60 cycles with both sensors operating.</li>
+</ol>
+<p>The ZIP includes the guide, wiring list and blank CSV logs. All 20 host simulations passed across the CH32X035, ESP32-C3, ESP32-S3 and ESP32-C6 profiles. Arduino board builds and physical tests remain open. Record startup waveforms and measurements before ordering.</p>
+</article>
 <a href="Pocket-B3-R3-Front.png"><img src="Pocket-B3-R3-Front.png" width="1780" height="1030" alt="B3-R3 front with HX711 and DS18B20 connectors at left, XIAO near the center and sonar beside the buzzer at right"></a>
 <p>96 × 50 mm · Two copper layers · Through-hole parts · The optional 74 × 50 mm TwinAAA rear board retains its original mounting pattern. Its separate fabrication files are in the KiCad kit.</p>
 <section><h2>How the laboratory evolved</h2>
@@ -19,7 +33,7 @@
 <article><h3>3 · IAS</h3>The ESP32-C6 is the target for a wireless IAS node. Its need to restart unattended gives every build a useful test. Can it boot with sensors connected and recover after power loss?</article></div></section>
 <section><h2>What does U2 do?</h2>
 <p>U2 is a CD74HC4053E triple switch. At reset, R9 pulls D0 high to disconnect three signal paths. That keeps sensor signals away from ESP32-C3 boot pins and prevents serial startup pulses from clocking the HX711. The sensors still have power.</p>
-<p>After startup, leave D9 as an input, release D8 and set D6 high. Drive D0 low to connect both ports. Wait 100 microseconds before lowering D6. See the SensorGate sketch in the kit. If neither port is needed, omit U2 and the sensor circuit but keep R9, R10 and R11.</p>
+<p>After startup, leave D9 as an input, release D8 and set D6 high. Drive D0 low to connect both ports. Wait 100 microseconds before lowering D6. The KiCad ZIP contains the original SensorGate sketch. Use the separate breadboard kit above for the full test sequence. If neither port is needed, omit U2 and the sensor circuit but keep R9, R10 and R11.</p>
 <ul><li><strong>J6 · HX711</strong> — 3.3 V, DOUT, PD_SCK, ground. Use a 3.3 V compatible amplifier breakout between the board and load cell.</li>
 <li><strong>J7 · DS18B20</strong> — 3.3 V, DQ, ground. Use a three-wire probe. Both left headers read downward with USB at the top.</li>
 <li><strong>J5 · HC-SR04</strong> — Read upward from the buzzer end. Fit both echo divider resistors and leave J4 open when using sonar.</li></ul>

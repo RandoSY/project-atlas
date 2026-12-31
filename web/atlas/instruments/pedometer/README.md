@@ -4,6 +4,8 @@
 
 **[Pocket B3-R3 · shared SDL prototype](rev-b3/r3/)** · [Review](rev-b3/r3/ATLAS-B3-R3-Review.pdf) · [KiCad](rev-b3/r3/ATLAS-Pocket-B3-R3-KiCad.zip) · [Gerbers](rev-b3/r3/Pocket-B3-R3-Gerbers.zip) · [Checksums](rev-b3/r3/SHA256SUMS.txt)
 
+[Breadboard kit v1.0](rev-b3/r3/ATLAS-B3-R3-Bench-v1.0.zip) · [Illustrated bench guide](rev-b3/r3/ATLAS-B3-R3-Bench.pdf) · [Test sequence](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b3/r3/#breadboard)
+
 96 × 50 mm. Four XIAO targets. Physical startup and module fit pending.
 
 **[Current hardware · B2-R1 complete download](rev-b2/r1/StepLab-B-XIAO-Prototype-v0.3.zip)** · [B2 KiCad](rev-b2/r1/StepLab-B2-R1-KiCad.zip) · [B2 fabrication files](rev-b2/r1/StepLab-B2-R1-Gerbers.zip) · [B2 checksums](rev-b2/r1/SHA256SUMS.txt)

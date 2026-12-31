@@ -5,7 +5,7 @@
     "title": "Pocket B3-R3 · One laboratory, three applications",
     "path": "instruments/pedometer/rev-b3/r3/",
     "image": "instruments/pedometer/rev-b3/r3/Pocket-B3-R3-Front.png",
-    "summary": "Follow the evolution of SDL hardware through Robot EDU, StepLab and IAS. Inspect the new sensor ports, see how U2 protects startup and download the prototype files and bench tests."
+    "summary": "Explore the shared SDL carrier for Robot EDU, StepLab and IAS. Download the illustrated breadboard guide and five Arduino sketches to test U2, the HX711 and the DS18B20 on four XIAO processors."
   },
   {
     "date": "2026-12-31",
