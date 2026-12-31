@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-31",
+    "kind": "Hardware",
+    "title": "Pocket B3-R3 · One laboratory, three applications",
+    "path": "instruments/pedometer/rev-b3/r3/",
+    "image": "instruments/pedometer/rev-b3/r3/Pocket-B3-R3-Front.png",
+    "summary": "Follow the evolution of SDL hardware through Robot EDU, StepLab and IAS. Inspect the new sensor ports, see how U2 protects startup and download the prototype files and bench tests."
+  },
+  {
+    "date": "2026-12-31",
     "kind": "Extension",
     "title": "StepLab · What survives a power cycle?",
     "path": "instruments/pedometer/learn/walkthrough.html",

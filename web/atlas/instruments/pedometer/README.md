@@ -2,6 +2,10 @@
 
 [Project ATLAS version guide](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/versions/) · [Dashboard](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/) · [SHA-256 checksums](versions/SHA256SUMS.txt)
 
+**[Pocket B3-R3 · shared SDL prototype](rev-b3/r3/)** · [Review](rev-b3/r3/ATLAS-B3-R3-Review.pdf) · [KiCad](rev-b3/r3/ATLAS-Pocket-B3-R3-KiCad.zip) · [Gerbers](rev-b3/r3/Pocket-B3-R3-Gerbers.zip) · [Checksums](rev-b3/r3/SHA256SUMS.txt)
+
+96 × 50 mm. Four XIAO targets. Physical startup and module fit pending.
+
 **[Current hardware · B2-R1 complete download](rev-b2/r1/StepLab-B-XIAO-Prototype-v0.3.zip)** · [B2 KiCad](rev-b2/r1/StepLab-B2-R1-KiCad.zip) · [B2 fabrication files](rev-b2/r1/StepLab-B2-R1-Gerbers.zip) · [B2 checksums](rev-b2/r1/SHA256SUMS.txt)
 
 [Front view](rev-b2/r1/StepLab-B2-R1-Front.png) · [Back view](rev-b2/r1/StepLab-B2-R1-Back.png) · [Jumper notes](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b2/#board-views)
