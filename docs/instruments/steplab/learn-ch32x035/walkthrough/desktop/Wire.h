@@ -1,0 +1,1 @@
+struct {int n,i;void begin(){} void beginTransmission(byte){} void write(byte){} int endTransmission(bool b=true){return 0;}int requestFrom(byte,byte k){i=0;return n=k;}int read(){int j=i++;return n==1?229:j==4?z&255:j==5?z>>8:0;}} Wire;
