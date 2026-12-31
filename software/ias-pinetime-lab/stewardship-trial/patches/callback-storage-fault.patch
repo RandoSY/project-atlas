@@ -1,0 +1,71 @@
+--- a/pi/ias_pinetime.py
++++ b/pi/ias_pinetime.py
+@@ -242,23 +242,34 @@
+         def receive(kind, data):
+             # An already queued callback may outlive its connection. It must
+             # never write observations or refresh another session's state.
+-            if not callback_active or disconnected.is_set() or not client.is_connected:
++            if (not callback_active or callback_fault.done()
++                    or disconnected.is_set() or not client.is_connected):
+                 return
+             try:
+                 recorder.packet(kind, data, "notify")
+             except Exception as exc:
+                 if not callback_fault.done():
+                     callback_fault.set_result(exc)
++
++        def check_callback_fault():
++            if callback_fault.done():
++                exc = callback_fault.result()
++                # Preserve storage failures for collect_loop's fatal SQLite
++                # path; treating them as transport loss retries a broken disk.
++                if isinstance(exc, sqlite3.Error):
++                    raise exc
++                raise RuntimeError("notification processing failed") from exc
++
+         try:
+             for kind, char in UUIDS.items():
+                 await client.start_notify(char, lambda _, data, k=kind: receive(k, data))
++                check_callback_fault()
+             recorder.mark_connected()
+             recorder.status("connected", transport="ble",instrument_build=recorder.build)
+             next_status = time.monotonic() + args.status_seconds
+             next_read = 0.0
+             while client.is_connected and not disconnected.is_set():
+-                if callback_fault.done():
+-                    raise RuntimeError("notification processing failed") from callback_fault.result()
++                check_callback_fault()
+                 now = time.monotonic()
+                 if now >= next_read:
+                     # Snapshots can be cached; never treat these as fresh samples.
+@@ -268,11 +279,13 @@
+                             try:
+                                 data = await asyncio.wait_for(client.read_gatt_char(char), 10)
+                             except Exception as exc:
++                                check_callback_fault()
+                                 recorder.event(kind, "read", "unavailable",
+                                                {"reason": type(exc).__name__})
+                                 if not client.is_connected:
+                                     raise ConnectionError("lost during read") from exc
+                                 continue
++                            check_callback_fault()
+                             recorder.packet(kind, data, "read")
+                     next_read = time.monotonic() + args.read_seconds
+                 if now >= next_status:
+@@ -282,7 +295,16 @@
+                     await asyncio.wait_for(disconnected.wait(), 0.5)
+                 except TimeoutError:
+                     pass
++            check_callback_fault()
+             raise ConnectionError("BLE link disconnected")
++        except Exception as exc:
++            # The callback may fail during an awaited transport operation
++            # which then raises as well. Do not lose a known SQLite failure.
++            if callback_fault.done():
++                fault = callback_fault.result()
++                if isinstance(fault, sqlite3.Error) and fault is not exc:
++                    raise fault from exc
++            raise
+         finally:
+             callback_active = False
+ 
