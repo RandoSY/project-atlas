@@ -1,0 +1,343 @@
+Dec 31, 2026 synthetic-only primary test evidence; local workspace path normalized.
+Python 3.12.16; SQLite 3.55.0; Linux x86_64.
+
+$ python3 -B test_session_faults.py baseline/pi
+exit=1
+test_cancellation_while_subscribing_retires_callbacks (__main__.SessionFaults.test_cancellation_while_subscribing_retires_callbacks) ... retirement observed: ([71, 99, 100], 3, True, [])
+FAIL
+test_partial_subscription_failure_retires_callbacks_during_and_after_exit (__main__.SessionFaults.test_partial_subscription_failure_retires_callbacks_during_and_after_exit) ... retirement observed: ([71, 99, 100], 3, True, [])
+FAIL
+test_sqlite_failure_during_last_read_wins_over_disconnect (__main__.SessionFaults.test_sqlite_failure_during_last_read_wins_over_disconnect) ... read-disconnect storage fault observed: ('ConnectionError', 'BLE link disconnected', 1, ['connected'], [], 1)
+FAIL
+test_sqlite_failure_during_subscription_is_fatal_not_retried (__main__.SessionFaults.test_sqlite_failure_during_subscription_is_fatal_not_retried) ... session ended: notification processing failed
+subscription storage fault observed: ('RetryObserved', 'retry attempted after local SQLite failure', 2, ['connecting', 'connected', 'offline', 'connecting'], [])
+FAIL
+test_sqlite_failure_wins_over_simultaneous_start_notify_error (__main__.SessionFaults.test_sqlite_failure_wins_over_simultaneous_start_notify_error) ... simultaneous storage and transport fault observed: ('ConnectionError', 'injected simultaneous transport failure', [], [])
+FAIL
+
+======================================================================
+FAIL: test_cancellation_while_subscribing_retires_callbacks (__main__.SessionFaults.test_cancellation_while_subscribing_retires_callbacks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 167, in test_cancellation_while_subscribing_retires_callbacks
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 166, in exercise
+    self.assert_retired(fake)
+  File "<workspace>/test_session_faults.py", line 140, in assert_retired
+    self.assertEqual(observed, ([71], 1, False, []))
+AssertionError: Tuples differ: ([71, 99, 100], 3, True, []) != ([71], 1, False, [])
+
+First differing element 0:
+[71, 99, 100]
+[71]
+
+- ([71, 99, 100], 3, True, [])
++ ([71], 1, False, [])
+
+======================================================================
+FAIL: test_partial_subscription_failure_retires_callbacks_during_and_after_exit (__main__.SessionFaults.test_partial_subscription_failure_retires_callbacks_during_and_after_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 149, in test_partial_subscription_failure_retires_callbacks_during_and_after_exit
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 148, in exercise
+    self.assert_retired(fake)
+  File "<workspace>/test_session_faults.py", line 140, in assert_retired
+    self.assertEqual(observed, ([71], 1, False, []))
+AssertionError: Tuples differ: ([71, 99, 100], 3, True, []) != ([71], 1, False, [])
+
+First differing element 0:
+[71, 99, 100]
+[71]
+
+- ([71, 99, 100], 3, True, [])
++ ([71], 1, False, [])
+
+======================================================================
+FAIL: test_sqlite_failure_during_last_read_wins_over_disconnect (__main__.SessionFaults.test_sqlite_failure_during_last_read_wins_over_disconnect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 203, in test_sqlite_failure_during_last_read_wins_over_disconnect
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 201, in exercise
+    self.assertEqual(observed, ("IntegrityError", SQL_FAILURE, 1,
+AssertionError: Tuples differ: ('ConnectionError', 'BLE link disconnected'[21 chars]], 1) != ('IntegrityError', 'synthetic notification [37 chars]], 0)
+
+First differing element 0:
+'ConnectionError'
+'IntegrityError'
+
+- ('ConnectionError', 'BLE link disconnected', 1, ['connected'], [], 1)
++ ('IntegrityError',
++  'synthetic notification insert rejected',
++  1,
++  ['connected'],
++  [],
++  0)
+
+======================================================================
+FAIL: test_sqlite_failure_during_subscription_is_fatal_not_retried (__main__.SessionFaults.test_sqlite_failure_during_subscription_is_fatal_not_retried)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 183, in test_sqlite_failure_during_subscription_is_fatal_not_retried
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 182, in exercise
+    self.assertEqual(observed, ("IntegrityError", SQL_FAILURE, 1, ["connecting"], []))
+AssertionError: Tuples differ: ('RetryObserved', 'retry attempted after lo[76 chars], []) != ('IntegrityError', 'synthetic notification [35 chars], [])
+
+First differing element 0:
+'RetryObserved'
+'IntegrityError'
+
+- ('RetryObserved',
+-  'retry attempted after local SQLite failure',
+-  2,
+-  ['connecting', 'connected', 'offline', 'connecting'],
++ ('IntegrityError',
++  'synthetic notification insert rejected',
++  1,
++  ['connecting'],
+   [])
+
+======================================================================
+FAIL: test_sqlite_failure_wins_over_simultaneous_start_notify_error (__main__.SessionFaults.test_sqlite_failure_wins_over_simultaneous_start_notify_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 218, in test_sqlite_failure_wins_over_simultaneous_start_notify_error
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 217, in exercise
+    self.assertEqual(observed, ("IntegrityError", SQL_FAILURE, [], []))
+AssertionError: Tuples differ: ('ConnectionError', 'injected simultaneous transport failure', [], []) != ('IntegrityError', 'synthetic notification insert rejected', [], [])
+
+First differing element 0:
+'ConnectionError'
+'IntegrityError'
+
+- ('ConnectionError', 'injected simultaneous transport failure', [], [])
++ ('IntegrityError', 'synthetic notification insert rejected', [], [])
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+FAILED (failures=5)
+
+$ python3 -B test_session_faults.py guarded/pi
+exit=1
+test_cancellation_while_subscribing_retires_callbacks (__main__.SessionFaults.test_cancellation_while_subscribing_retires_callbacks) ... retirement observed: ([71], 1, False, [])
+ok
+test_partial_subscription_failure_retires_callbacks_during_and_after_exit (__main__.SessionFaults.test_partial_subscription_failure_retires_callbacks_during_and_after_exit) ... retirement observed: ([71], 1, False, [])
+ok
+test_sqlite_failure_during_last_read_wins_over_disconnect (__main__.SessionFaults.test_sqlite_failure_during_last_read_wins_over_disconnect) ... read-disconnect storage fault observed: ('ConnectionError', 'BLE link disconnected', 1, ['connected'], [], 1)
+FAIL
+test_sqlite_failure_during_subscription_is_fatal_not_retried (__main__.SessionFaults.test_sqlite_failure_during_subscription_is_fatal_not_retried) ... session ended: notification processing failed
+subscription storage fault observed: ('RetryObserved', 'retry attempted after local SQLite failure', 2, ['connecting', 'connected', 'offline', 'connecting'], [])
+FAIL
+test_sqlite_failure_wins_over_simultaneous_start_notify_error (__main__.SessionFaults.test_sqlite_failure_wins_over_simultaneous_start_notify_error) ... simultaneous storage and transport fault observed: ('ConnectionError', 'injected simultaneous transport failure', [], [])
+FAIL
+
+======================================================================
+FAIL: test_sqlite_failure_during_last_read_wins_over_disconnect (__main__.SessionFaults.test_sqlite_failure_during_last_read_wins_over_disconnect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 203, in test_sqlite_failure_during_last_read_wins_over_disconnect
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 201, in exercise
+    self.assertEqual(observed, ("IntegrityError", SQL_FAILURE, 1,
+AssertionError: Tuples differ: ('ConnectionError', 'BLE link disconnected'[21 chars]], 1) != ('IntegrityError', 'synthetic notification [37 chars]], 0)
+
+First differing element 0:
+'ConnectionError'
+'IntegrityError'
+
+- ('ConnectionError', 'BLE link disconnected', 1, ['connected'], [], 1)
++ ('IntegrityError',
++  'synthetic notification insert rejected',
++  1,
++  ['connected'],
++  [],
++  0)
+
+======================================================================
+FAIL: test_sqlite_failure_during_subscription_is_fatal_not_retried (__main__.SessionFaults.test_sqlite_failure_during_subscription_is_fatal_not_retried)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 183, in test_sqlite_failure_during_subscription_is_fatal_not_retried
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 182, in exercise
+    self.assertEqual(observed, ("IntegrityError", SQL_FAILURE, 1, ["connecting"], []))
+AssertionError: Tuples differ: ('RetryObserved', 'retry attempted after lo[76 chars], []) != ('IntegrityError', 'synthetic notification [35 chars], [])
+
+First differing element 0:
+'RetryObserved'
+'IntegrityError'
+
+- ('RetryObserved',
+-  'retry attempted after local SQLite failure',
+-  2,
+-  ['connecting', 'connected', 'offline', 'connecting'],
++ ('IntegrityError',
++  'synthetic notification insert rejected',
++  1,
++  ['connecting'],
+   [])
+
+======================================================================
+FAIL: test_sqlite_failure_wins_over_simultaneous_start_notify_error (__main__.SessionFaults.test_sqlite_failure_wins_over_simultaneous_start_notify_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_session_faults.py", line 218, in test_sqlite_failure_wins_over_simultaneous_start_notify_error
+    asyncio.run(exercise())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<workspace>/test_session_faults.py", line 217, in exercise
+    self.assertEqual(observed, ("IntegrityError", SQL_FAILURE, [], []))
+AssertionError: Tuples differ: ('ConnectionError', 'injected simultaneous transport failure', [], []) != ('IntegrityError', 'synthetic notification insert rejected', [], [])
+
+First differing element 0:
+'ConnectionError'
+'IntegrityError'
+
+- ('ConnectionError', 'injected simultaneous transport failure', [], [])
++ ('IntegrityError', 'synthetic notification insert rejected', [], [])
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+FAILED (failures=3)
+
+$ python3 -B test_session_faults.py candidate/pi
+exit=0
+test_cancellation_while_subscribing_retires_callbacks (__main__.SessionFaults.test_cancellation_while_subscribing_retires_callbacks) ... retirement observed: ([71], 1, False, [])
+ok
+test_partial_subscription_failure_retires_callbacks_during_and_after_exit (__main__.SessionFaults.test_partial_subscription_failure_retires_callbacks_during_and_after_exit) ... retirement observed: ([71], 1, False, [])
+ok
+test_sqlite_failure_during_last_read_wins_over_disconnect (__main__.SessionFaults.test_sqlite_failure_during_last_read_wins_over_disconnect) ... read-disconnect storage fault observed: ('IntegrityError', 'synthetic notification insert rejected', 1, ['connected'], [], 0)
+ok
+test_sqlite_failure_during_subscription_is_fatal_not_retried (__main__.SessionFaults.test_sqlite_failure_during_subscription_is_fatal_not_retried) ... SQLite failure: synthetic notification insert rejected
+subscription storage fault observed: ('IntegrityError', 'synthetic notification insert rejected', 1, ['connecting'], [])
+ok
+test_sqlite_failure_wins_over_simultaneous_start_notify_error (__main__.SessionFaults.test_sqlite_failure_wins_over_simultaneous_start_notify_error) ... simultaneous storage and transport fault observed: ('IntegrityError', 'synthetic notification insert rejected', [], [])
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+OK
+
+$ python3 -B test_session_notification_freshness.py candidate/pi
+exit=0
+test_previous_session_not_fresh_current_session_is (__main__.SessionFreshness.test_previous_session_not_fresh_current_session_is) ... ok
+test_retired_callback_after_session_exit_is_ignored (__main__.SessionFreshness.test_retired_callback_after_session_exit_is_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+OK
+
+$ (cd candidate/pi && python3 -B -m unittest discover -s tests -v)
+exit=0
+test_battery (test_collector.DecoderTests.test_battery) ... ok
+test_heart_rate (test_collector.DecoderTests.test_heart_rate) ... ok
+test_motion (test_collector.DecoderTests.test_motion) ... ok
+test_steps (test_collector.DecoderTests.test_steps) ... ok
+test_freshness_invalid_and_throttle (test_collector.RecorderTests.test_freshness_invalid_and_throttle) ... ok
+test_mark_connected_prevents_premature_stale (test_collector.RecorderTests.test_mark_connected_prevents_premature_stale) ... ok
+test_mock_ble_session_subscribes_reads_and_disconnects (test_collector.RecorderTests.test_mock_ble_session_subscribes_reads_and_disconnects) ... ok
+test_mqtt_opt_in_event_is_labeled (test_collector.RecorderTests.test_mqtt_opt_in_event_is_labeled) ... ok
+test_sim_session_no_duplicate_initial_connected_status (test_collector.RecorderTests.test_sim_session_no_duplicate_initial_connected_status) ... ok
+test_simulated_drop_and_recovery (test_collector.RecorderTests.test_simulated_drop_and_recovery) ... session ended: injected simulated link loss
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.719s
+
+OK
+
+$ (cd baseline/pi && python3 -B -m unittest discover -s tests -v)
+exit=0
+test_battery (test_collector.DecoderTests.test_battery) ... ok
+test_heart_rate (test_collector.DecoderTests.test_heart_rate) ... ok
+test_motion (test_collector.DecoderTests.test_motion) ... ok
+test_steps (test_collector.DecoderTests.test_steps) ... ok
+test_freshness_invalid_and_throttle (test_collector.RecorderTests.test_freshness_invalid_and_throttle) ... ok
+test_mark_connected_prevents_premature_stale (test_collector.RecorderTests.test_mark_connected_prevents_premature_stale) ... ok
+test_mock_ble_session_subscribes_reads_and_disconnects (test_collector.RecorderTests.test_mock_ble_session_subscribes_reads_and_disconnects) ... ok
+test_mqtt_opt_in_event_is_labeled (test_collector.RecorderTests.test_mqtt_opt_in_event_is_labeled) ... ok
+test_sim_session_no_duplicate_initial_connected_status (test_collector.RecorderTests.test_sim_session_no_duplicate_initial_connected_status) ... ok
+test_simulated_drop_and_recovery (test_collector.RecorderTests.test_simulated_drop_and_recovery) ... session ended: injected simulated link loss
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.725s
+
+OK
