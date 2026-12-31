@@ -1,0 +1,12 @@
+ATLAS   /   POWER C1     |     Independent CAM and circuit checks
+Target front board B3-R4, mounting pattern mirrored around vertical axis.
+PASS  All four M2 NPTH positions match. Two additional holder holes at 39.49 mm spacing.
+PASS  Excellon coordinate and diameter comparison: 30 plated including 12 vias, 6 nonplated.
+PASS  F copper flashes match all 67 pad and via centers.
+PASS  B copper flashes match all 30 pad and via centers.
+PASS  Profile 100 x 50 mm on cutter centerline, eight matched endpoints. Job bounding box includes plot stroke.
+PASS  All 13 connected nets match pin plan. Only DM and DP are isolated.
+Stop nominal 3.0846 V    1% resistor corners 3.0481 to 3.1218 V
+Start nominal 3.5157 V    1% resistor corners 3.4706 to 3.5616 V
+Ideal comparator output and reference. Excludes offset, temperature, sag, leakage and transient effects.
+KiCad 10.0.8 checks are in ERC.txt and DRC.txt. No hardware tests performed.

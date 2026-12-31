@@ -2,6 +2,8 @@
 
 [Project ATLAS version guide](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/versions/) · [Dashboard](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/) · [SHA-256 checksums](versions/SHA256SUMS.txt)
 
+**[Power Board C1 · optional three-AA rear board](rev-b3/r4/power-c1/)** · [KiCad](rev-b3/r4/power-c1/ATLAS-Power-C1-KiCad.zip) · [Gerbers](rev-b3/r4/power-c1/ATLAS-Power-C1-Gerbers.zip) · [Bench procedure](rev-b3/r4/power-c1/START-HERE.txt)
+
 **[Pocket B3-R4 · screw terminals](rev-b3/r4/)** · [Review](rev-b3/r4/ATLAS-B3-R4-Review.pdf) · [KiCad](rev-b3/r4/ATLAS-Pocket-B3-R4-KiCad.zip) · [Gerbers](rev-b3/r4/Pocket-B3-R4-Gerbers.zip) · [Checksums](rev-b3/r4/SHA256SUMS.txt)
 
 100 × 50 mm with two 3.81 mm screw blocks. Same netlist and electrical bench kit as B3-R3. Check fit and startup on hardware before fabrication.

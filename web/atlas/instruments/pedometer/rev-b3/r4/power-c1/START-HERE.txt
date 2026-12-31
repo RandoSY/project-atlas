@@ -1,0 +1,111 @@
+PROJECT ATLAS    /    POWER C    /    C1                      31 DEC 2026
+Rear pack for Pocket B3-R4   •   prototype build and acceptance guide
+
+BUILD ONE FIRST
+Open Power.kicad_pro in KiCad 10. The carrier is unchanged. This is a
+separate rear board. Front.png and Back.png show the bare PCB. Schematic.pdf
+uses named nets. BOM.csv lists one part per reference, positions measured
+from top left on the battery face. Assembly is mixed surface mount and
+through hole. The custom libraries travel with the project. No 3D models.
+Do not order a production batch on CAD checks alone.
+
+MECHANICAL GATE BEFORE ORDERING
+Print Fit.pdf at actual size on A4. Measure the outline at 100 x 50 mm.
+Fit J1, SW1, U1 and the holder against the print. The centerline of the
+profile governs fabrication. The KiCad job file includes stroke width
+in its bounding box. Specify two layers, FR4 1.6 mm, 1 oz copper, solder
+mask both sides, white legend. Check both drill files at the fabricator.
+Gerber ZIP is for bare PCBs. No stencil or factory assembly files.
+
+Place the two boards solder sides facing, top edges together, USB at top.
+Use the four 2.4 mm holes with M2 nylon hardware on 67 x 43 mm centers.
+Start with 8 mm spacers. Insulate the gap, clip leads and verify at least
+1 mm between opposed joints and clearance around the carrier tie wraps.
+Increase spacing if necessary. Check radio range with the actual cells,
+cable and enclosure installed. Metal near an antenna can affect range.
+
+MPD BH3AAW (drawing BH3AA-W), 57.15 x 46.61 mm, wires right. Place within
+the large rectangle. Two optional 2.7 mm clearance holes use the nominal
+39.49 mm holder pitch. Verify before using flush insulating hardware.
+No screw head or shaft may touch cells, springs or the opposite board.
+Alternatively use suitable mounting tape and a retaining enclosure.
+Shorten and strain-relieve wires. The unfused length before F1 must be
+insulated. Remove all cells before soldering. BT1 red lower +, black upper -.
+
+ASSEMBLY
+1  Start with surface parts. F1 goes immediately below BT1. Q1 and Q2
+   are P-channel, Q3 is N-channel. Each pin 1 is by a small numeral 1.
+   U2 is the 6-pin push-pull TLV3012, not its open-drain relative.
+   Populate R1 through R7 and C2 through C4 from the BOM. Inspect bridges.
+2  Install SW1 non-shorting. Verify OFF joins 1-2, ON joins 2-3.
+   J1 opens past top edge. C1 positive on left. Fit leads without force.
+3  Test the disconnect before fitting U1. Then install Pololu 2564 with
+   a straight 3-pin 2.54 mm header, parts facing out, module below pins.
+   Confirm VOUT, GND, VIN left to right against module markings. No swaps.
+4  Use only three matched rechargeable 1.2 V NiMH AA cells in series.
+   Charge separately in a NiMH charger. No lithium 14500, no charging
+   through USB, no motors. J1 is a dedicated 5 V output for a short
+   flexible USB-A to USB-C cable to the XIAO. No data or input capability.
+   Do not backfeed J1 or connect another supply in parallel.
+
+WHY THIS CIRCUIT
+F1 is Littelfuse 1206L075/16WR, resettable PTC, 0.75 A hold and 1.5 A
+trip rating at room temperature. It heats and trips with delay. Current
+can still flow while tripped. Remove cells, correct the fault and allow
+to cool. Never bypass it. Its rated hold current decreases with heat.
+It cannot protect an upstream lead short, an individual reversed cell or
+every USB fault. There is no precision output current limiter. Never
+short the pack or USB to test it. No certified load or runtime claim.
+
+Q1 provides low-loss whole-pack reverse protection. Q2 faces the other
+way to interrupt the boost input. SW1 carries monitor current only.
+OFF grounds RUN, removing U2 power. Q3 releases Q2 and R4 pulls its
+gate to its source. F1 and Q1 remain connected. Remove cells for storage.
+R7 and C4 slow gate drive (nominal on time constant 0.427 ms), helping
+control startup. This is not a guaranteed inrush limit. C1 damps input
+spikes. Probe VIN with an oscilloscope, especially on insertion.
+R6 and C3 filter sense transients (about 8.8 ms nominal). R3 supplies
+positive feedback directly. With A = R6 + R1, the ideal rising level
+is 1.242 x (1 + A/R2 + A/R3). Falling level is rising / (1 + A/R3).
+See Validation.txt for resistor corners. These thresholds apply at RUN,
+after F1 and Q1. This is pack-level automatic cutoff. With SW1 ON, a
+recovered pack may restart automatically. The monitor draws current
+after cutoff. Switch off promptly and check each cell. A weak cell can
+discharge too far even if total voltage looks acceptable.
+
+Budget example only. At 5 V and 200 mA out, 3.0 V converter input and
+80 percent efficiency imply 417 mA input. A 0.29 ohm PTC would lose
+about 121 mV at that current. Two 85 milliohm FETs add about 71 mV.
+These are illustrative values, not measured limits. Check temperature,
+battery sag and converter current capability before adding sensors.
+
+BENCH ACCEPTANCE    /    Use a current-limited supply, no batteries
+A  Check for shorts with power removed. Start at 4.0 V, 50 mA limit,
+   no U1. Verify OFF, then ON. With a temporary 10k load from VIN to
+   ground expect VIN near zero OFF and near pack ON. Check RUN, U2 REF
+   (about 1.242 V ON), Q2 gate and leakage. Stop on unexpected current.
+B  Sweep slowly down through 3.08 V then up through 3.52 V. Record RUN
+   and VIN. Look for a single transition each way. Repeat starting at
+   3.2 V, output should stay off. Check for unwanted startup pulses.
+   Remove dummy and power before installing U1.
+C  At 4.0 V, 100 mA limit and no USB load, check J1 polarity at a USB
+   breakout. Require 4.75 to 5.25 V. Scope input peaks below 5.5 V.
+   Repeat at 4.4 V. Switch OFF and discharge before wiring changes.
+D  Try 100 ohms 1 W at USB with 250 mA input limit. Then 50 ohms 2 W
+   with 400 mA limit. Sweep input to cutoff under load. Verify clean
+   restart, no cycling, no excess heat. Record currents, voltages,
+   temperatures and trip points. Halt if voltage collapses or parts heat.
+E  Test each actual XIAO variant with its intended sensors and cable.
+   Scope the 5 V rail at the XIAO during boot, display, buzzer and radio
+   bursts. Repeat near cutoff and under sustained operation. Reject
+   resets, chatter, unacceptable heat or rail excursions. Validate
+   equipment fit, range and battery retention before portable use.
+   Run supervised tests only until all checks pass.
+
+REFERENCES
+https://www.batteryholders.com/uploads/parts/BH3AAW/datasheets/BH3AAW-datasheet.pdf
+https://www.pololu.com/product/2564
+https://www.ti.com/lit/ds/symlink/tlv3012.pdf
+https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf
+https://www.littelfuse.com/assetdocs/resettable-ptcs-1206l-datasheet?assetguid=2b6a1515-d4ee-4c83-8bd4-152b4901b8f5
+https://www.molex.com/en-us/products/series-chart/67643

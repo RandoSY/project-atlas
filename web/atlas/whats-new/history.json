@@ -2,6 +2,14 @@
   {
     "date": "2026-12-31",
     "kind": "Hardware",
+    "title": "Power Board C1 · Three AA cells for Pocket B3-R4",
+    "path": "instruments/pedometer/rev-b3/r4/power-c1/",
+    "image": "instruments/pedometer/rev-b3/r4/power-c1/Front.png",
+    "summary": "Print the fit sheet, download the KiCad and Gerber files and measure the difference between cutoff and restart voltage on the bench."
+  },
+  {
+    "date": "2026-12-31",
+    "kind": "Hardware",
     "title": "Pocket B3-R4 · Screw terminals for sensor cables",
     "path": "instruments/pedometer/rev-b3/r4/",
     "image": "instruments/pedometer/rev-b3/r4/Pocket-B3-R4-Terminal-view.png",
