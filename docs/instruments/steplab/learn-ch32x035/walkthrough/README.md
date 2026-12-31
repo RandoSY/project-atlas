@@ -1,6 +1,6 @@
 # StepLab teaching edition · 31 December 2026
 
-Start with walkthrough.html from the unpacked study pack or the [online reader](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/learn/walkthrough.html). The 14-page reading notes accompany the numbered source. These edited lessons preserve the progression of the ten programs. They are not a transcript. The Arduino and board releases remain unchanged.
+Start with walkthrough.html from the unpacked study pack or the [online reader](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/learn/walkthrough.html). The 21-page illustrated reading notes accompany the numbered source. These edited lessons preserve the progression of the ten programs. They are not a transcript. The Arduino and board releases remain unchanged.
 
 Export existing walks first. Run 1 uses the separate 0.2 firmware. The annotated 0.3 path covers B2-R1 on CH32X035. Test on the intended carrier before relying on power-cycle recovery.
 

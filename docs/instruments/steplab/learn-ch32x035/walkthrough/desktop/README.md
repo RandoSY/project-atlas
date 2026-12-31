@@ -1,6 +1,6 @@
 # Repeat the desktop checks
 
-In the repository checkout, run `bash docs/instruments/steplab/learn-ch32x035/walkthrough/desktop/run.sh` with Bash and g++ (C++11). This supplementary harness is in GitHub. The smaller check.cpp test is also in the offline pack.
+In the repository checkout, run `bash docs/instruments/steplab/learn-ch32x035/walkthrough/desktop/run.sh` with Bash and g++ (C++11). In the study pack, run bash walkthrough/desktop/run.sh from StepLab-Course.
 
 The headers here are test doubles only. Keep them out of Arduino libraries and sketch folders. Programs 01 through 09 receive a syntax check. Both editions of 10 run the actual sketch loop using a simulated clock, constant ADC input, synthetic accelerometer readings, captured serial output and MOCK_FLASH. The display and output pins are stubs. These checks do not exercise USB, physical controls, linker layout, timing on the board, flash electronics or walking accuracy.
 

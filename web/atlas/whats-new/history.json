@@ -5,7 +5,7 @@
     "title": "StepLab · What survives a power cycle?",
     "path": "instruments/pedometer/learn/walkthrough.html",
     "image": "instruments/pedometer/preview.webp",
-    "summary": "Follow all ten Arduino sketches line by line. Test 39 thresholds on one simulated walk, then see which report survives a damaged record. Includes reading notes and an offline study pack."
+    "summary": "Follow all ten Arduino sketches line by line. Test 39 thresholds on one simulated walk, then see which report survives a damaged record. Includes 14 illustrated examples, discussion and an offline study pack."
   },
   {
     "date": "2026-12-30",
