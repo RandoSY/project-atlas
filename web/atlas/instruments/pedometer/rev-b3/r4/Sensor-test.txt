@@ -1,0 +1,33 @@
+B3-R4 bench plan | pending physical validation
+Use a breadboard equivalent before ordering. Repeat on the first assembly.
+One XIAO at a time, USB supply, J4 open. Use board aliases D0/D6/D8/D9.
+Check the installed core definitions against the table in START-HERE.
+SensorGate/SensorGate.ino is a one-shot scope stimulus. Compile for the actual
+XIAO. No UART, USB console, sensor drivers or application firmware required.
+Only the mock was compiled here. Reproduce with g++ -std=c++17 gate.cpp -o gate
+and run ./gate from Bench. Never include gate.cpp in an MCU build.
+
+1. Check pin order, 3V3 supply and current under load. Scope D0, D8 and D9
+   from cold power-up through reset. Require highs at C3 strap sampling in
+   normal mode. Verify intentional BOOT operation separately. Check USB upload
+   and recovery on each target. Verify U2 inhibit and lack of D6 boot pulses
+   on J6.3 while the rail is valid. R12 should hold J6.3 high.
+2. Repeat 10 cold boots and 10 reset cycles with modules absent, each alone
+   and both attached. Include warm resets during conversion, DOUT low, and
+   a low on sensor-side DQ through 1k while isolated. Never force a driven
+   output. Confirm the application starts each time. Test watchdog, sleep
+   and software resets used by your firmware. Disable GPIO holds across reset.
+3. After setup starts, expect about 2 seconds isolated then D0 low for 5 s
+   and D0 high again. A low on a sampled host pin aborts the pulse. Check
+   J6.3 falls about 100 us after enable, then rises on isolation. With HX711
+   connected DOUT should go low when ready. Check D8 and J7.2 idle high.
+4. In the application use connectSensors() after boot. Keep D6 low between
+   reads. Use a timing-safe HX711 driver (clock high 0.2 to 50 us, >60 us
+   requests shutdown). Verify tare, known mass, drift and recovery. Use open
+   drain 1-Wire on D8, check ROM and scratchpad CRC, two temperatures and
+   missing probes. Run both drivers together under display, buzzer and radio
+   load. Scope timing, especially if interrupts are disabled by either driver.
+   Stop all transfers before isolateSensors(). Test battery power separately.
+5. Record board revision, core, loads, peak current, rail minima, sensor lot,
+   boot counts and failures. Investigate any unintended loader entry, rail
+   collapse, boot clock leakage or bus contention before release.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket B3-R4 · Software-Defined Laboratory · Project ATLAS</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:22px;background:#f7f6ef;color:#112e40;font:17px/1.5 system-ui,sans-serif}a{color:#07596c;font-weight:650}nav,.links{display:flex;gap:10px 20px;flex-wrap:wrap}header{margin:26px 0 16px;background:#103447;color:white;padding:clamp(18px,4vw,38px);border-radius:14px}small{font-weight:750;letter-spacing:.08em;color:#ffdb83}h1,h2,h3{line-height:1.12;margin:13px 0}h1{font-size:clamp(34px,6vw,60px)}img{display:block;width:100%;height:auto;border-radius:10px}section{padding:16px 0}article{background:white;border:1px solid #ccd7d2;padding:14px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.links a{background:#07596c;padding:10px 13px;border-radius:7px;color:white}.note{padding:14px 18px;border-left:5px solid #c67d00;background:#fff0cb}li{margin:8px 0}footer{border-top:1px solid #aec0bc;padding:16px 0}
+</style></head><body>
+<nav><a href="../../../../">Project ATLAS</a><a href="../../">StepLab</a><a href="../../versions/">Board identification</a><a href="../../Resources.html">Resources</a></nav>
+<header><small>SOFTWARE-DEFINED LABORATORY · 31 DEC 2026</small><h1>Pocket B3-R4</h1>Screw terminals for the HX711 amplifier and DS18B20 probe · 100 × 50 mm</header>
+<main>
+<figure style="margin:0"><a href="Pocket-B3-R4-Terminal-view.png"><img src="Pocket-B3-R4-Terminal-view.png" width="2010" height="1150" alt="Pocket B3-R4 with four upper and three lower screw positions along the left edge"></a><figcaption>KiCad preview with the two terminal blocks fitted. The models show approximate dimensions. Other parts are omitted. Select blue solder mask and white silkscreen at ordering to match this view.</figcaption></figure>
+<p class="note"><strong>Engineering prototype · Physical tests pending.</strong> Before ordering, print page 2 of the review at 100%, match your parts and <a href="#breadboard">test the startup circuit on a breadboard</a>. Allow 4 mm more space at the left than B3-R3.</p>
+<div class="links"><a href="ATLAS-B3-R4-Review.pdf">Review &amp; fit sheet · PDF</a><a href="ATLAS-Pocket-B3-R4-KiCad.zip">KiCad project · ZIP</a><a href="Pocket-B3-R4-Gerbers.zip">Carrier Gerbers &amp; drills · ZIP</a></div>
+<p><a href="SHA256SUMS.txt">SHA-256 checksums</a> · <a href="Verification.txt">Check results</a> · <a href="Sensor-test.txt">Startup notes</a></p>
+<section><h2>Connecting a probe or amplifier</h2>
+<p>Disconnect USB. With the USB connector at the top, insert wires from the left and tighten the screws from above. Read each block from top to bottom. Verify probe leads by function before connecting power.</p>
+<div class="grid"><article><h3>J6 · HX711</h3><strong>3V3 · DT · CK · GND</strong><p>Use the upper four-position block. DT connects to DOUT and CK to PD_SCK. Connect the bridge to the amplifier. Tie the cable jacket above J6.</p><a href="https://www.phoenixcontact.com/us/products/1727036">Phoenix Contact 1727036</a></article>
+<article><h3>J7 · DS18B20</h3><strong>3V3 · DQ · GND</strong><p>Use the lower three-position block. Secure the jacket below J7. Leave slack at the clamp. Keep the electronics dry and immerse only the rated portion of the probe.</p><a href="https://www.phoenixcontact.com/us/products/1727023">Phoenix Contact 1727023</a></article></div>
+<p>Both blocks use 3.81 mm pitch. Check the fit sheet, wire gauge, driver access and cable bend before fabrication. The two pairs of 3 mm holes take narrow cable ties. The four 2.4 mm mounting holes stay in their original positions.</p>
+<p>J3 remains a plug-in I²C header, J4 accepts a jumper and J5 still takes an ultrasonic module. For 2.54 mm sensor sockets use <a href="../r3/">B3-R3 and its matching Gerbers</a>.</p>
+<div class="grid"><a href="Pocket-B3-R4-Front.png"><img src="Pocket-B3-R4-Front.png" alt="Component side with terminal labels">Front · USB up</a><a href="Pocket-B3-R4-Back.png"><img src="Pocket-B3-R4-Back.png" alt="Solder side with mirrored layout and signal labels">Back · USB up</a></div></section>
+<article id="breadboard">
+<h2>Will the XIAO boot with sensors connected?</h2>
+<p>The R3 and R4 electrical netlists match. Use the B3-R3 kit for the electrical tests and the R4 fit sheet for mechanical checks. The six-page guide shows where to put each wire and how to trace the three signals through U2.</p>
+<div class="links"><a href="../r3/ATLAS-B3-R3-Bench-v1.0.zip">Breadboard kit v1.0 · ZIP</a><a href="../r3/ATLAS-B3-R3-Bench.pdf">Illustrated bench guide · PDF</a></div>
+<p>Extract the ZIP and keep each Arduino sketch beside its own <code>Bench.h</code>. Use one XIAO at a time and 3.3 V sensor power. Unplug USB before changing connections.</p>
+<ol>
+<li><strong>GateCheck</strong> tests U2 with two temporary resistors. Leave both sensors disconnected.</li>
+<li><strong>BootCheck</strong> compares cold starts and warm resets. Remove both temporary resistors first. Try empty ports, each sensor alone, then both together.</li>
+<li><strong>LoadCheck</strong> measures the HX711 response to known masses.</li>
+<li><strong>TempCheck</strong> checks the DS18B20 data and compares two temperatures against a reference.</li>
+<li><strong>JointCheck</strong> records 60 cycles with both sensors operating.</li>
+</ol>
+<p>The ZIP includes the guide, wiring list and blank CSV logs. All 20 host simulations passed across the CH32X035, ESP32-C3, ESP32-S3 and ESP32-C6 profiles. Arduino board builds and physical tests remain open. Record startup waveforms and measurements before ordering.</p>
+</article>
+<p>100 × 50 mm · Two copper layers · Through-hole parts · The optional 74 × 50 mm TwinAAA rear board retains its original mounting pattern. Its separate fabrication files are in the KiCad kit.</p>
+<section><h2>How the laboratory evolved</h2>
+<p>Randall Young recalls the ideas developing in this order. The projects overlap, and each gives the others something to reuse.</p>
+<div class="grid"><article><h3>1 · Robot EDU</h3>Root RT0 experiments bring distance sensing to the board. The right-edge HC-SR04 can also measure the distance to a stationary target in a classroom experiment.</article>
+<article><h3>2 · StepLab</h3>StepLab asks which bumps count as steps. Its accelerometer and repeatable motion tests can also help distinguish real movement from vibration.</article>
+<article><h3>3 · IAS</h3>The ESP32-C6 is the target for a wireless IAS node. Its need to restart unattended gives every build a useful test. Can it boot with sensors connected and recover after power loss?</article></div></section>
+<section><h2>What does U2 do?</h2>
+<p>U2 is a CD74HC4053E triple switch. At reset, R9 pulls D0 high to disconnect three signal paths. That keeps sensor signals away from ESP32-C3 boot pins and prevents serial startup pulses from clocking the HX711. The sensors still have power.</p>
+<p>After startup, leave D9 as an input, release D8 and set D6 high. Drive D0 low to connect both ports. Wait 100 microseconds before lowering D6. The KiCad ZIP contains the original SensorGate sketch. Use the separate breadboard kit above for the full test sequence. If neither port is needed, omit U2 and the sensor circuit but keep R9, R10 and R11.</p>
+<ul><li><strong>J6 · HX711</strong> — 3.3 V, DOUT, PD_SCK, ground. Use a 3.3 V compatible amplifier breakout between the board and load cell.</li>
+<li><strong>J7 · DS18B20</strong> — 3.3 V, DQ, ground. Use a three-wire probe. Both terminal blocks read downward with USB at the top.</li>
+<li><strong>J5 · HC-SR04</strong> — Read upward from the buzzer end. Fit both echo divider resistors and leave J4 open when using sonar.</li></ul>
+</section><section><h2>What has been checked?</h2><p>The carrier drill files contain 145 plated and eight nonplated holes. KiCad electrical, layout and schematic parity checks passed. Both copper files matched all 111 numbered pads. Host tests exercised startup logic for the XIAO CH32X035, ESP32-C3, ESP32-S3 and ESP32-C6. Compile and test on your actual processor. The kit does not include finished robot or IAS firmware.</p></section></main>
+<footer><a href="../../rev-b2/">Looking for the 74 × 50 mm B2-R1 build?</a></footer></body></html>

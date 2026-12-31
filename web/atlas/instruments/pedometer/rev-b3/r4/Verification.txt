@@ -1,0 +1,21 @@
+PASS 108 original pads retained. 7 screw terminals on 3.81 mm pitch with 1.10 mm holes.
+PASS R3 and R4 XML nets identical, including signal order on J6 and J7.
+PASS U2 - HX_SER - SCK_HOST HX_CLK ISO_OFF GND GND GND GND GND ONEWIRE - OW_HOST HX_HOST +3V3
+PASS J6 +3V3 HX_DATA HX_CLK GND
+PASS J7 +3V3 ONEWIRE GND
+PASS C4 +3V3 GND
+PASS R9 ISO_OFF +3V3
+PASS R10 OW_HOST +3V3
+PASS R11 HX_HOST +3V3
+PASS R12 HX_CLK +3V3
+PASS R13 ONEWIRE +3V3
+PASS R14 HX_DATA HX_SER
+PASS 111 numbered pad nets and positions, schematic XML, PCB and F_Cu.gtl
+PASS 111 numbered pad nets and positions, schematic XML, PCB and B_Cu.gbl
+PASS - PTH 145 unique holes including any vias. All component drill locations and sizes match.
+PASS - NPTH 8 unique holes including any vias. All component drill locations and sizes match.
+PASS 100 x 50 mm Gerber profile extents, 67 x 43 mm mounting pattern, 10 fab files.
+PASS B3-R4/Pocket KiCad ERC, DRC with parity and refilled zones. See reports for ignored categories.
+PASS B3-R4/Power KiCad ERC, DRC with parity and refilled zones. See reports for ignored categories.
+GY291 host mock results 2 passes, 9 injected faults rejected. No physical tests.
+PASS B3-R3 bench kit v1.0 cross-check on R4 XML (10 nets). All 20 host runs matched. No native MCU or physical test.

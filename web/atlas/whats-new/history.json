@@ -2,6 +2,14 @@
   {
     "date": "2026-12-31",
     "kind": "Hardware",
+    "title": "Pocket B3-R4 · Screw terminals for sensor cables",
+    "path": "instruments/pedometer/rev-b3/r4/",
+    "image": "instruments/pedometer/rev-b3/r4/Pocket-B3-R4-Terminal-view.png",
+    "summary": "Connect a wired temperature probe and load-cell amplifier. Inspect the new terminals, check the full-size pattern and reuse the B3-R3 breadboard tests."
+  },
+  {
+    "date": "2026-12-31",
+    "kind": "Hardware",
     "title": "Pocket B3-R3 · One laboratory, three applications",
     "path": "instruments/pedometer/rev-b3/r3/",
     "image": "instruments/pedometer/rev-b3/r3/Pocket-B3-R3-Front.png",

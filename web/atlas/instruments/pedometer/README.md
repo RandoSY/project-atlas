@@ -2,6 +2,10 @@
 
 [Project ATLAS version guide](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/versions/) · [Dashboard](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/) · [SHA-256 checksums](versions/SHA256SUMS.txt)
 
+**[Pocket B3-R4 · screw terminals](rev-b3/r4/)** · [Review](rev-b3/r4/ATLAS-B3-R4-Review.pdf) · [KiCad](rev-b3/r4/ATLAS-Pocket-B3-R4-KiCad.zip) · [Gerbers](rev-b3/r4/Pocket-B3-R4-Gerbers.zip) · [Checksums](rev-b3/r4/SHA256SUMS.txt)
+
+100 × 50 mm with two 3.81 mm screw blocks. Same netlist and electrical bench kit as B3-R3. Check fit and startup on hardware before fabrication.
+
 **[Pocket B3-R3 · shared SDL prototype](rev-b3/r3/)** · [Review](rev-b3/r3/ATLAS-B3-R3-Review.pdf) · [KiCad](rev-b3/r3/ATLAS-Pocket-B3-R3-KiCad.zip) · [Gerbers](rev-b3/r3/Pocket-B3-R3-Gerbers.zip) · [Checksums](rev-b3/r3/SHA256SUMS.txt)
 
 [Breadboard kit v1.0](rev-b3/r3/ATLAS-B3-R3-Bench-v1.0.zip) · [Illustrated bench guide](rev-b3/r3/ATLAS-B3-R3-Bench.pdf) · [Test sequence](https://randosy.github.io/project-atlas/atlas/instruments/pedometer/rev-b3/r3/#breadboard)
