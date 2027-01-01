@@ -162,7 +162,23 @@ h = h + change;</pre></div>
 <p>Start at 10 cm. The rate is 1 cm/s. After one second the estimate is 11 cm. Algebra says <b>11 = 10 + 1</b>. In C++, the computer reads the old h on the right, adds 1, then stores 11 in h on the left. The assignment sign hides the passage from one instant to the next. The subscripts make it visible.</p>
 <p>This is <b>Euler’s method</b>. In the original tank each rate holds for its entire minute. Here the drain responds continuously. Starting at 10 cm, will the one-second estimate be a little high or a little low?</p>
 <details><summary>Check by cutting the step in half</summary><p>After half a second we estimate 10.5 cm. Recalculate the rate and get 0.95 cm/s. Another half second adds 0.475 cm, giving 10.975 cm. The full step overshoots because the rising water increases the outflow.</p></details>
-<h3>6 · Read the differential equation from the inside out</h3>
+<h3>6 · How can we measure a rate at one instant?</h3><p>Go back to the closed drain. At 2 seconds the ruler reads 2 × 2 + 3 = 7 cm. At 5 seconds it reads 2 × 5 + 3 = 13 cm. How much did it rise? How long did that take?</p>
+<div class="pair"><div>Δh = 13 − 7 = 6 cm<br>Δt = 5 − 2 = 3 s<br>Δh / Δt = 6 / 3 = 2 cm/s</div><pre>double dh = depth(5) - depth(2);
+double dt = 5 - 2;
+double average = dh / dt;</pre></div>
+<p>The triangle Δ means “change in.” We subtracted twice before dividing. The answer describes three whole seconds. With a steady pump and the drain closed, every shorter interval gives the same answer. That makes it easy to miss what “instantaneous” means.</p>
+<p>Try a different pump. Suppose we have measured a curved depth graph described by <b>h(t) = 3 + t²</b>, with t in seconds and h in centimetres. At t = 2 the depth is again 7 cm. Keep that first reading fixed. Move the second reading closer.</p>
+<div class="work">At 3 s, h = 3 + 3 × 3 = 12 cm.<br>(12 − 7) / (3 − 2) = 5 cm/s.<br><br>At 2.1 s, h = 3 + 2.1 × 2.1 = 7.41 cm.<br>(7.41 − 7) / (2.1 − 2) = 0.41 / 0.1 = 4.1 cm/s.<br><br>At 2.01 s, h = 3 + 2.01 × 2.01 = 7.0401 cm.<br>(7.0401 − 7) / 0.01 = 4.01 cm/s.</div>
+<p>What number are we approaching? Check from the other side too. At 1.99 s the depth is 6.9601 cm. From there to 2 s the average is (7 − 6.9601) / 0.01 = 3.99 cm/s.</p>
+<div class="pair"><div>Δh / Δt approaches 4 cm/s<br>dh/dt at t = 2 is 4 cm/s</div><pre>double curve(double t) {
+    return 3 + t*t;
+}
+double dt = 0.01;
+double average =
+    (curve(2+dt) - curve(2))/dt;</pre></div>
+<p>The code still gives 4.01. Putting zero in for dt would divide by zero. Instead, we ask what value the averages approach as the interval shrinks from either side. That shared limit, when it exists, is the <b>derivative</b>. Read dh/dt as “the rate of change of depth with respect to time.”</p>
+<details><summary>How can we be sure the limit is exactly 4?</summary><p>Call the time step s. Multiply out (2 + s)(2 + s). The four products are 4, 2s, 2s and s². Add 3 to get the new depth 7 + 4s + s². Subtract the old depth 7 to get 4s + s². Divide by s while s is nonzero. That leaves 4 + s, which approaches 4 whether s is positive or negative.</p></details>
+<h3>7 · Read the differential equation from the inside out</h3>
 <p>Let the pump speed up with time. Its contribution now increases by 0.05 cm/s every second. The drain still responds to depth.</p>
 <div class="pair"><div>f(h, t) = 2 + 0.05t − 0.1h<br>f(10, 4) = 1.2 cm/s</div><pre>double rate(double h, double t) {
     return 2 + 0.05*t - 0.1*h;
@@ -174,7 +190,7 @@ double dxdt = rate(x, t);</pre></div>
 <p>Here <code>depth(t)</code> stands for the depth at that instant in this new experiment. We could read it from a sensor. The earlier closed-drain formula no longer applies.</p>
 <p>First read <b>x(t)</b> as the present depth. Feed that depth and the clock reading into <b>f</b>. The result tells you the instantaneous slope of the depth graph, <b>dx/dt</b>. Writers often shorten this to <b>dx/dt = f(x,t)</b>.</p>
 <p>We can know how the pump and drain work before we know the shape of the graph. <b>The unknown we seek is an entire function</b> giving depth at every time. To pick out our particular history we also need a starting depth.</p>
-<h3>7 · Read the story backward</h3>
+<h3>8 · Read the story backward</h3>
 <p>Given two ruler readings, subtract and divide by the elapsed time to recover an average rate. Given a rate history, multiply each rate by its short duration and add the signed changes to reconstruct the ruler reading.</p>
 <div class="pair"><div>Average rate = Δh / Δt<br>hₙ ≈ h₀ + Σ rᵢ Δt</div><pre>double h = 3, t = 0, dt = 0.1;
 for (int i=0; i&lt;50; ++i) {
@@ -182,6 +198,14 @@ for (int i=0; i&lt;50; ++i) {
     t += dt;
 }</pre></div>
 <p>Σ means “add the terms.” The loop does this 50 times. The shorthand <code>+=</code> adds to the stored value. Cover the mathematics. Can you find the initial condition, the rate rule and the five seconds of elapsed time in the code?</p>
+<div class="work"><b>Trace the first trip through the loop.</b><ol>
+<li>Set h to 3 cm, t to 0 s and dt to 0.1 s. The counter i starts at 0. Since 0 is less than 50, enter the loop.</li>
+<li>Call rate(3, 0). The pump contributes 2 + 0.05 × 0 = 2 cm/s. The drain takes away 0.1 × 3 = 0.3 cm/s. That leaves 1.7 cm/s.</li>
+<li>Multiply by the duration. 1.7 cm/s × 0.1 s = 0.17 cm. Now we have a change in depth.</li>
+<li>Add it to the stored depth. 3 + 0.17 = 3.17 cm.</li>
+<li>Advance the clock. 0 + 0.1 = 0.1 s. The instruction ++i increases the counter to 1.</li>
+</ol>Which two numbers go into the next call?</div>
+<details><summary>Check the second trip</summary><p>Call rate(3.17, 0.1). The result is 2 + 0.005 − 0.317 = 1.688 cm/s. Multiply by 0.1 s to get 0.1688 cm. Add it to 3.17 cm to get 3.3388 cm at 0.2 s. The loop uses counter values 0 through 49. When i reaches 50 it stops. Fifty intervals of 0.1 s span 5 s.</p></details>
 <details><summary>Where does the integral fit?</summary>
 <p>For our smooth model, as we refine the time steps, the accumulated estimate approaches the solution. The exact relationship is</p>
 <div class="formula">x(t) = x(0) + ∫₀ᵗ f(x(τ), τ) dτ</div>
