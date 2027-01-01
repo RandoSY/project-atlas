@@ -2,33 +2,71 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Change, Rate and Accumulation · Project ATLAS</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#123635;background:#f6f5ed;font:17px/1.5 system-ui,sans-serif}main,header{width:min(1060px,94%);margin:auto}
-header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}header{padding:16px 0;border-bottom:1px solid #c2cfc9}header a:first-child{margin-right:auto;font-weight:900;letter-spacing:.08em}
-a{color:#095d65;text-underline-offset:4px}h1,h2,h3,p{margin:.55em 0}h1,h2{font-family:Georgia,serif;line-height:1.07}h1{font-size:clamp(32px,5vw,54px);margin-bottom:8px}h2{font-size:clamp(26px,3vw,36px)}nav{margin:20px 0;gap:9px}nav a,button{border:1px solid #a7bfba;background:white;color:#103938;border-radius:8px;padding:9px 15px;box-shadow:0 3px #becdc7;font:600 16px system-ui;text-decoration:none;cursor:pointer}nav a[aria-current],button[aria-pressed=true]{background:#124b46;color:white}a:hover,button:hover{text-decoration:underline}section{background:white;border:1px solid #cddad2;border-radius:15px;padding:clamp(14px,2.5vw,28px);margin-bottom:25px}section>:first-child{margin-top:0}.split{display:grid;grid-template-columns:1fr 1.55fr;align-items:center;gap:24px}label{display:grid;grid-template-columns:1fr auto;gap:4px;margin:12px 0;font-weight:600}input{grid-column:1/-1;width:100%;accent-color:#1568ab;margin:0;height:24px}output{font-variant-numeric:tabular-nums}svg{display:block;width:100%;background:#f2f8f6;border-radius:12px}.note,details{padding:12px 16px;background:#fff5d6;border-left:4px solid #dfaa38;margin:15px 0}summary{font-weight:700;cursor:pointer}li{margin-bottom:10px}article{max-width:76ch}small{color:#375951}footer{padding-bottom:28px}
-@media(max-width:740px){.split{grid-template-columns:1fr;gap:12px}nav a{padding:8px 10px}body{font-size:16px}}
-@media print{nav,button,input,footer{display:none}section[hidden]{display:block}section{break-inside:avoid}body{font-size:11pt}details>*{display:block}}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#122f46;font:17px/1.45 system-ui,sans-serif}
+main,header{width:min(1040px,94%);margin:auto}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{padding:13px 0;font-size:14px}header a:first-child{margin-right:auto;font-weight:900;letter-spacing:.1em}
+a{color:#075ba1;text-underline-offset:3px}h1,h2,h3,p{margin:.45em 0}h1{font-size:clamp(18px,3vw,26px);margin:0}h2{font: bold clamp(26px,4vw,40px)/1.12 Georgia,serif;margin:0 0 10px}
+nav{margin:12px 0 18px;gap:7px}nav a,button,.next{font:700 16px/1.2 system-ui;background:white;border:1px solid #a8bdcb;border-radius:8px;padding:11px 13px;text-decoration:none;color:#143753;box-shadow:0 3px #c3d1dc;cursor:pointer}
+nav a{font-size:15px}nav a[aria-current],.next,button:hover{background:#124f92;color:white;border-color:#124f92;box-shadow:0 3px #082d58}
+:focus-visible{outline:3px solid #cf6100;outline-offset:3px}button:active{transform:translateY(2px)}
+section{background:white;padding:clamp(14px,2.5vw,28px);border:1px solid #d1dee6;border-radius:16px}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center;margin-top:16px}
+.panel{background:#092e47;color:#fff;border-radius:13px;padding:12px}
+svg{display:block;width:100%;font:15px system-ui}svg text{fill:currentColor}
+.tag{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#076859}
+#question{font-size:21px;line-height:1.28}#choices{margin:16px 0}#choices button{background:#075cba;color:white;border-color:#075cba;box-shadow:0 3px #073e77}
+#choices button:hover{background:#003f88}#choices button[aria-pressed=true]{background:#fae092;color:#132d45}
+.note,#result{background:#e7f6f0;padding:12px;border-left:4px solid #087963;border-radius:4px}#result:empty{display:none}
+#readout{display:flex;justify-content:space-around;gap:6px;font-weight:700;font-size:16px}#readout span:first-child{color:#ffdc83}
+small,footer{font-size:14px;color:#415d72}footer{padding:16px 0}
+details{margin-top:16px;border-top:1px solid #cddbe4;padding-top:12px}summary{font-weight:bold;cursor:pointer;color:#075ba1}
+li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{width:100%;accent-color:#005ab6;min-height:24px}output{float:right;color:#00539d;font-weight:800}
+[hidden]{display:none!important}.next{display:inline-block;margin:8px 0 4px}.link{background:transparent;color:#075ba1;border:none;box-shadow:none;text-decoration:underline;padding:9px}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}nav a{flex:1 0 28%;text-align:center;font-size:14px;padding:9px 2px}header{font-size:12px}body{font-size:16px}.panel{padding:7px}#readout{font-size:14px}#question{font-size:18px}#choices{margin:10px 0}#choices button{padding:10px}h2{font-size:25px}}
 </style></head>
-<body><header><a href="../">PROJECT ATLAS</a><a href="../handbook/#s12">Week 13</a><a href="../mathematics/">Mathematics index</a></header>
+<body><header><a href="../">PROJECT ATLAS</a><a href="../handbook/#s12">Week 13</a><a href="../mathematics/">Mathematics</a></header>
 <main><h1>Change, Rate and Accumulation</h1>
-<div>From Heraclitus to the Software-Defined Laboratory</div>
-<nav aria-label="Lesson"><a href="#try">Try it</a><a href="#reverse">Work backward</a><a href="#field">Field labs</a><a href="#history">History</a><a href="#teach">Teacher guide</a></nav>
-<section id="try"><h2>Could two walks end at 180 steps?</h2>
-<p>Make one walker pause for a minute and still finish with 180 new steps. Predict which part of the green line will go flat.</p>
-<div class="split"><div><div class="row"><button id="walk" aria-pressed="true">Steps</button><button id="tank" aria-pressed="false">Water</button><button id="reset">Reset</button></div>
-<div id="controls"></div>
-<strong id="total" aria-live="polite"></strong></div>
-<div><svg id="plot" viewBox="0 0 400 302" role="img" aria-label="Interval rates and running totals"></svg>
-<small>Model data · Each bar lasts one minute. The line joins boundary readings. Real step counts rise one step at a time.</small></div></div>
-<p id="prompt" class="note"></p>
-<details><summary>Check your prediction</summary>Try 90, 0, 90 and then 60, 60, 60. Both add 180 steps. Only the first has a flat middle minute. Raise the starting count by 50. Every green point rises by 50 while the bars stay put.</details></section>
-<section id="reverse"><h2>Where did the missing minute go?</h2><article>
-<p>A counter reads <b>40</b> at the start, <b>70</b> after 30 seconds and <b>160</b> after two minutes. Someone forgot to record the one-minute reading.</p>
-<p>Which interval had the higher average cadence?</p><div class="row"><button data-answer="first">First 30 s</button><button data-answer="same">Same rate</button><button data-answer="last">Last 90 s</button></div>
-<p id="feedback" aria-live="polite"></p>
-<details><summary>Can you recover the lost reading?</summary><p>At a steady 60 steps/min, the missing count would be 100. But the walker could have paused from 30 to 60 seconds, then taken 90 steps in the last minute. That gives 70 at one minute and the same finish. Name one extra measurement that would distinguish those walks.</p></details>
-<h3>The idea behind calculus</h3>
-<p>Going forward, multiply each average rate by its duration and add the changes to the starting value. Going backward, divide each change by its elapsed time. The units tell you why seconds must become minutes here.</p>
-<p>For a continuous rate, the slope of its accumulated area gives back the rate at each instant. Integrating a continuously differentiable quantity’s derivative gives its net change. This is the fundamental theorem of calculus. Sampled readings give interval averages and cannot reveal every event between samples.</p></article></section>
+<nav aria-label="Lesson"><a href="#try">1 · Tank</a><a href="#walk">2 · Steps</a><a href="#reverse">3 · Reverse</a><a href="#field">Field labs</a><a href="#history">History</a><a href="#teach">Teacher guide</a></nav>
+<noscript>Enable JavaScript to run the simulations. The field labs below also work with paper and a timer.</noscript>
+<section id="try">
+<h2>When the pump stops, what happens to the water?</h2>
+<p>Pick a prediction to run each minute. Watch the tank and the graph together. Can you tell how fast the water is moving from the shape of the line?</p>
+<div class="grid">
+<div><div class="tag" id="stage"></div><p id="story"></p>
+<h3 id="question"></h3><div class="row" id="choices"></div>
+<div id="result" role="status"></div><div class="row"><button id="advance" class="next" hidden>Next minute →</button><a id="go" href="#walk" hidden>Try the step counter →</a><button class="link" id="restart">Start over</button></div>
+</div>
+<div><div class="panel"><div id="readout"><span id="flow"></span><span id="amount"></span></div>
+<svg viewBox="0 0 490 244" role="img" id="tank"></svg></div>
+<small>Simulation · A minute plays in two seconds. The line traces the water in the tank over time.</small></div>
+</div>
+<details id="idea"><summary>How does this connect to calculus?</summary>
+<p>Trace the line with your finger. Its height tells you how much water you have. Its slope tells you how quickly that amount changes. A steeper climb means faster filling. A flat line means the amount stays the same.</p>
+<p><b>From rate to amount.</b> A pump delivering 4 litres per minute adds 2 litres in half a minute. Multiply each rate by the time it lasts, then add those changes to the starting amount. Adding up the changes is accumulation.</p>
+<p><b>From amount to rate.</b> Divide a change in volume by the time it took. That gives the average rate over that interval. Shorter intervals let us examine what happens near a particular moment.</p>
+<p>For a continuous flow rate, the slope of the accumulated volume at each instant gives back the net flow rate. This is one part of the fundamental theorem of calculus. At a sharp corner in our model, the rate switches abruptly and the two sides have different slopes.</p></details>
+</section>
+<section id="walk"><h2>Can you take a minute off and still finish tied?</h2>
+<p>Sam walks at 60 steps per minute for three minutes. Your counter starts at zero, just like Sam’s. Match Sam’s 180 steps while resting for the entire second minute.</p>
+<div class="grid"><div>
+<div class="tag">Set your pace · steps per minute</div>
+<p>First, slide minute 2 to zero. Then adjust the other two minutes to catch up.</p>
+<div id="sliders"></div>
+<button id="reset">Reset walk</button></div>
+<div><div class="panel"><div class="row" style="justify-content:space-around"><b style="color:#6df1c7">● You</b><b style="color:#ffdc83">– – Sam</b></div><svg id="plot" viewBox="0 0 460 235" role="img"></svg></div>
+<div id="score" class="note" role="status"></div></div></div>
+<details><summary>What does the flat stretch mean?</summary><p>During a rest, your pace drops to zero. Your counter keeps every step you already took. Try 90, 0, 90. Now try 120, 0, 60. Would the final reading tell you which walk you took?</p><p>Each dot shows a counter reading. The lines connect readings for comparison. A real pedometer adds steps one at a time.</p></details>
+<a href="#reverse" class="next">Read a counter backward →</a></section>
+<section id="reverse"><h2>Can a counter tell you how fast someone walked?</h2>
+<p>This walker already had 40 steps on the counter. You find three readings in the log.</p>
+<div class="row note"><b>Start · 40 steps</b> → <b>30 seconds · 70 steps</b> → <b>2 minutes · 160 steps</b></div>
+<h3>Which stretch had the higher average pace?</h3>
+<p>Look at how many steps were added and how much time passed. Pick one.</p>
+<div class="row"><button data-answer="first">First 30 seconds</button><button data-answer="same">Same pace</button><button data-answer="last">Last 90 seconds</button></div>
+<p id="feedback" role="status"></p>
+<details><summary>Could you fill in the missing one-minute reading?</summary>
+<p>At a steady 60 steps per minute, the counter would read 100. But the walker could have rested from 30 to 60 seconds, leaving the count at 70, then taken 90 steps in the final minute. Both stories fit every reading. What extra measurement would settle it?</p></details>
+<a class="next" href="#field">Test it with real measurements →</a></section>
 <section id="field"><h2>Take the same question to another lab</h2>
 <p class="note">What is changing? How rapidly? How much change has accumulated? What can you recover by working backward?</p>
 <ol><li><a href="../instruments/pedometer/learn/">StepLab</a> · Record the counter every 30 seconds for two minutes, or use a partner’s tally. Double each difference to get steps per minute. Compare the reconstructed total with the tally. Could the sensor have missed a step even if your arithmetic agrees?</li>
@@ -42,7 +80,7 @@ a{color:#095d65;text-underline-offset:4px}h1,h2,h3,p{margin:.55em 0}h1,h2{font-f
 <p>That ancient puzzle gives us a question to investigate. The mathematical tools came much later. Archimedes used geometric exhaustion to determine areas. In the seventeenth century, Newton and Leibniz independently developed methods connecting rates and accumulated quantities. This is a classroom connection across centuries, with no claim of direct influence.</p>
 <p>Read <a href="https://plato.stanford.edu/entries/heraclitus/">Heraclitus, fragment B12 and its interpretations</a> and <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/">MacTutor’s history of calculus</a>.</p></article></section>
 <section id="teach"><h2>One counter, two stories</h2><article>
-<p>Allow 25 minutes. Give pairs paper, a timer and a tally sheet. Finger taps or the simulated counter work equally well. Keep the formulas covered until students have sketched a prediction.</p>
+<p>Start with the tank. Ask learners to point to the water they expect to keep when the pump stops. Then use the Steps and Reverse tabs to compare different walks. For the follow-up below, allow 25 minutes. Give pairs paper, a timer and a tally sheet. Finger taps or the simulated counter work equally well. Keep the formulas covered until students have sketched a prediction.</p>
 <h3>Capture · 5 minutes</h3><p>Have one partner tap for 15 seconds, pause for 15 and resume for 15. The other records the cumulative count at 0, 15, 30 and 45 seconds. Swap roles. Can the second partner reach the same total with a different rhythm?</p>
 <h3>Analyze · 12 minutes</h3><p>Draw the two running totals. Mark the steepest interval and explain why the pause leaves a horizontal line above zero. Multiply each interval count by four to express taps per minute. Trade just the rates and ask partners what else they need to reconstruct the graph.</p>
 <h3>Publish · 8 minutes</h3><p>Submit both sketches with units, a reconstruction using the starting count and interval length, and one statement the data cannot support. Award one point for each. Ask a peer to challenge the statement using a different possible rhythm.</p>
@@ -59,38 +97,84 @@ function page(){
  window.scrollTo(0,0);
 }
 onhashchange=page;page();
-document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>el('feedback').textContent=b.dataset.answer==='same'?'Yes. 30 steps in half a minute and 90 in one and a half minutes both give 60 steps/min.':'Check the duration. The second interval lasts three times as long. How many half-minute blocks does it contain?');
-let water=false;
-function setup(w){
- water=w;
- const u=w?'L':'steps';
- el('walk').setAttribute('aria-pressed',!w);el('tank').setAttribute('aria-pressed',w);
- document.querySelector('h2').textContent=w?'Can a tank finish where it started?':'Could two walks end at 180 steps?';
- document.querySelector('#try p').textContent=w?'Balance filling and draining over three minutes. A negative rate means water leaves. Watch what happens to the slope.':'Make one walker pause for a minute and still finish with 180 new steps. Predict which part of the green line will go flat.';
- el('controls').innerHTML=(w?[12,4,-2,-2]:[0,60,90,30]).map((v,i)=>'<label>'+(i?'Minute '+i+' · '+u+'/min':'Start · '+u)+'<output></output><input type="range" aria-label="'+(i?'Minute '+i+' '+u+' per minute':'Starting '+u)+'" min="'+(w?(i?-4:12):0)+'" max="'+(w?(i?4:24):120)+'" step="'+(w?1:10)+'" value="'+v+'"></label>').join('');
- draw();
+const mint='#6df1c7',gold='#ffdc83';
+function label(x,y,t,a='middle'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>'}
+function line(x,y,u,v,c='#426079',w=1){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function trace(vals,X,Y,color,dash=false){
+ const pts=vals.map((v,i)=>X(i)+','+Y(v));
+ return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="4" '+(dash?'stroke-dasharray="8 6"':'')+'/>'+pts.map((_,i)=>'<circle cx="'+X(i)+'" cy="'+Y(vals[i])+'" r="5" fill="'+color+'"/>').join('')
 }
-function draw(){
- document.querySelector('#try details').hidden=water;
- const w=water, vals=[...document.querySelectorAll('input')].map(e=>{e.previousElementSibling.value=e.value;return +e.value});
- const [start,...rates]=vals, sums=[start];
- rates.forEach(r=>sums.push(sums.at(-1)+r));
- const base=w?81:128,scale=w?10:.69,Y=v=>268-v*(w?2.85:.216),X=i=>52+106*i;
- const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" fill="#143633">'+t+'</text>';
- const line=(x,y,x2,y2)=>'<path d="M'+x+' '+y+'L'+x2+' '+y2+'" stroke="#a6c5bf"/>';
- let g=label(204,18,w?'Net flow · L/min':'Cadence · steps/min')+label(204,151,w?'Volume · L':'Counter · steps')+line(52,268,370,268)+label(25,base+4,0)+label(25,272,0);
- sums.forEach((v,i)=>{
- const x=X(i),y=Y(v);
- g+=line(x,26,x,128)+line(x,160,x,268)+label(x,291,i+' min');
- if(i<3){const r=rates[i],h=r*scale;
- g+='<rect x="'+x+'" y="'+Math.min(base,base-h)+'" width="106" height="'+Math.abs(h)+'" fill="'+(r<0?'#f5b274':'#92c8ef')+'" stroke="#346589"/>'+label(x+53,base-h+(r<0?14:-6),r)}
- g+='<circle fill="#007256" cx="'+x+'" cy="'+y+'" r="4"/>'+label(x,y-9,v);
- });
- el('plot').innerHTML=g+line(52,base,370,base)+'<polyline fill="none" stroke="#007256" stroke-width="3" points="'+sums.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';
- el('plot').setAttribute('aria-label','Rates per minute: '+rates.join(', ')+'. Boundary readings: '+sums.join(', ')+(w?' litres':' steps'));
- const delta=sums[3]-start;
- el('total').textContent='Change '+(delta>0?'+':'')+delta+' · Finish '+sums[3]+(w?' L':' steps');
- el('prompt').textContent=w?(delta===0?'The level returns to its start. How much water entered? How much left?':'Change one rate to bring the final volume closer to the start.'):(delta===180&&rates.includes(0)?'You found a pause. Can you move it and keep the total?':'Aim for 180 new steps with one zero bar. How many steps must the other two bars supply?');
+const levels=[2,6,6,4],rates=[4,0,-2];
+const rounds=[
+ ['The tank holds 2 litres. The pump will add 4 litres per minute for one minute. The drain is closed.','How much will be in the tank?',[2,4,6],'The pump added 4 L to the 2 L already there. The line climbs from 2 to 6.'],
+ ['The pump stops for one minute. The drain stays closed.','What will the tank hold after the pause?',[0,6,10],'The flow fell to zero. All 6 L stayed in the tank. That’s why the line runs flat at 6.'],
+ ['Open the drain for one minute. Water leaves at 2 litres per minute. The pump stays off.','How much will be left?',[2,4,8],'The tank lost 2 L. The line slopes down. We started with 2 L and ended with 4 L, a net gain of 2 L.']
+];
+let n=0,frame;
+function draw(p){
+ const v=levels[n]+p*rates[n],t=n+p,X=i=>195+i*90,Y=a=>192-19*a;
+ const points=levels.slice(0,n+1);
+ let s=label(63,24,'Tank')+label(330,24,'Water in tank (L)');
+ s+='<rect x="14" y="'+Y(v)+'" width="100" height="'+(192-Y(v))+'" fill="#118ebc"/>'+line(14,Y(v),114,Y(v),mint,3);
+ s+='<path d="M13 40 V193 H115 V40" stroke="#c2e5f8" fill="none" stroke-width="3"/>';
+ for(let i=0;i<=8;i+=2){
+  s+=line(14,Y(i),26,Y(i),'white',2)+label(36,Y(i)+5,i,'start')+line(X(0),Y(i),X(3),Y(i))+label(181,Y(i)+5,i,'end');
+ }
+ for(let i=0;i<=3;i++)s+=line(X(i),40,X(i),192)+label(X(i),214,i);
+ s+=label(330,237,'Time (minutes)')+label(64,216,v.toFixed(1)+' L');
+ s+=trace(points,X,Y,mint)+line(X(n),Y(levels[n]),X(t),Y(v),mint,4)+'<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="6" fill="'+gold+'"/>';
+ el('tank').innerHTML=s;
+ el('tank').setAttribute('aria-label','At '+t.toFixed(2)+' minutes the tank holds '+v.toFixed(1)+' litres.');
+ el('flow').textContent=['Pump +4 L/min','Off · 0 L/min','Drain −2 L/min'][n];
+ el('amount').textContent='Tank '+v.toFixed(1)+' L';
 }
-el('controls').oninput=draw;el('walk').onclick=()=>setup(false);el('tank').onclick=()=>setup(true);el('reset').onclick=()=>setup(water);setup(false);
+function begin(i){
+ cancelAnimationFrame(frame);n=i;
+ el('stage').textContent='Minute '+(i+1)+' of 3 · Predict';
+ el('story').textContent=rounds[i][0];
+ el('question').textContent=rounds[i][1];
+ el('choices').replaceChildren();
+ el('result').textContent='';
+ el('advance').hidden=el('go').hidden=true;
+ for(const a of rounds[i][2]){
+  const b=document.createElement('button');b.textContent=a+' L';
+  b.onclick=()=>{
+   for(const item of el('choices').children){item.disabled=true;item.setAttribute('aria-pressed',item===b)}
+   el('stage').textContent='Minute '+(n+1)+' of 3 · Watch';
+   if(innerWidth<=730)el("question").scrollIntoView({block:"start"});
+   const start=performance.now();
+   function run(now){
+    const p=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(0,Math.min(1,(now-start)/2000));
+    draw(p);
+    if(p<1){frame=requestAnimationFrame(run);return}
+    el('stage').textContent='Minute '+(n+1)+' of 3 · Check';
+    el('result').textContent=(a===levels[n+1]?'You got it! ':'You predicted '+a+' L. The tank holds '+levels[n+1]+' L. ')+rounds[n][3];
+    el('advance').hidden=n===2;el('go').hidden=n!==2;
+   }
+   frame=requestAnimationFrame(run);
+  };
+  el('choices').append(b);
+ }
+ draw(0);
+}
+el('advance').onclick=()=>{begin(n+1);el('choices').firstChild.focus({preventScroll:true});if(innerWidth<=730)el("stage").scrollIntoView()};
+el('restart').onclick=()=>begin(0);begin(0);
+for(let i=1;i<=3;i++)el('sliders').insertAdjacentHTML('beforeend','<label for="m'+i+'">Minute '+i+' <output id="o'+i+'"></output></label><input aria-label="Minute '+i+' steps per minute" id="m'+i+'" type="range" min="0" max="120" step="10" value="60">');
+function walk(){
+ const r=[1,2,3].map(i=>+el('m'+i).value),a=[0];
+ r.forEach((v,i)=>{el('o'+(i+1)).value=v;a.push(a[i]+v)});
+ const X=i=>46+124*i,Y=v=>190-v*150/360;
+ let s=label(232,19,'Running total (steps)');
+ for(let v=0;v<=360;v+=60)s+=line(46,Y(v),418,Y(v))+label(38,Y(v)+5,v,'end');
+ for(let i=0;i<=3;i++)s+=label(X(i),218,i?i+' min':'Start')+line(X(i),40,X(i),190);
+ s+=trace(a,X,Y,mint)+trace([0,60,120,180],X,Y,gold,true);
+ el('plot').innerHTML=s;el('plot').setAttribute('aria-label','Your counts '+a.join(', ')+'. Sam’s counts 0, 60, 120, 180.');
+ let d=180-a[3];
+ el('score').textContent=a[3]+' / 180 steps. '+(r[1]!==0?'Set minute 2 to zero to take your break.':d===0?'Tied! Your counter stayed at '+a[1]+' during the rest. Can you tie again with a different first minute?':(d>0?'Add ':'Remove ')+Math.abs(d)+' steps across minutes 1 and 3. The flat line marks your rest.');
+}
+el('sliders').oninput=walk;el('reset').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=60);walk()};walk();
+document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+ el('feedback').className='note';
+ el('feedback').textContent=({first:'The first 30 steps took half a minute. How many sets of 30 seconds fit in the last stretch?',last:'The last stretch added three times as many steps, but it also lasted three times as long. Try comparing steps per minute.',same:'Yes. The first stretch added 30 steps in half a minute. The last added 90 steps in a minute and a half. Both average 60 steps per minute.'})[b.dataset.answer]
+});
 </script></body></html>
