@@ -34,10 +34,11 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 #ledger{display:grid;gap:3px;font-size:15px}
 #ledger div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px}
 @media(max-width:500px){.model{padding:9px}.formula{font-size:19px}.work{font-size:15px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;border-radius:10px;overflow:hidden;background:#eaf4fe;color:#123f69}.pair div,.pair pre{padding:16px;margin:0;align-content:center;font:21px/1.55 Georgia,serif}.pair pre{background:#102c43;color:#dbf8ed;font:15px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.experiment{padding:16px;border-radius:12px;background:#eff6fc}#reading{font-variant-numeric:tabular-nums;margin:16px 0}#notation{overflow-wrap:anywhere}#notation h3{margin-top:1.6em}#notation p{max-width:76ch}@media(max-width:730px){.pair{grid-template-columns:1fr}.pair pre{font-size:14px;padding:10px}}
 </style></head>
 <body><header><a href="../">PROJECT ATLAS</a><a href="../handbook/#s12">Week 13</a><a href="../mathematics/">Mathematics</a></header>
 <main><h1>Change, Rate and Accumulation</h1>
-<nav aria-label="Lesson"><a href="#try">1 · Tank</a><a href="#walk">2 · Steps</a><a href="#reverse">3 · Reverse</a><a href="#field">Field labs</a><a href="#history">History</a><a href="#teach">Teacher guide</a></nav>
+<nav aria-label="Lesson"><a href="#try">1 · Tank</a><a href="#walk">2 · Steps</a><a href="#reverse">3 · Reverse</a><a href="#field">Field labs</a><a href="#history">History</a><a href="#teach">Teacher guide</a><a href="#notation">Appendix · Math &amp; code</a></nav>
 <noscript>Enable JavaScript to run the simulations. The field labs below also work with paper and a timer.</noscript>
 <section id="try">
 <h2>When the pump stops, what happens to the water?</h2>
@@ -61,7 +62,7 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 <p>Imagine starting a stopwatch at the beginning of each minute. Plot volume <b>V</b> on the vertical axis and stopwatch time <b>Δt</b> on the horizontal axis. In <b>y = mx + b</b>, the slope <b>m</b> is net flow <b>q</b>, and the intercept <b>b</b> is the volume when you started the stopwatch.</p>
 <p>Halfway through the first minute, the change is <b>ΔV = q Δt = (4 L/min) × (0.5 min) = 2 L</b>. The minutes cancel, leaving litres. Add those 2 L to the initial 2 L and the tank holds 4 L.</p>
 <p>The ending volume of one interval becomes the starting volume of the next. Join the straight segments and you have a <b>piecewise linear</b> graph. Find a positive slope, a zero slope and a negative slope. What was happening at the tank in each case?</p>
-</details>
+<p><a href="#notation">How does y = f(x) become a rule for change? Read the math beside C++ →</a></p></details>
 <details><summary>How do the three minutes add up?</summary>
 <p>The symbol Δ means “change in.” Each interval contributes a signed change, <b>ΔV = q Δt</b>. Add the three changes to find the net change.</p>
 <div class="work">ΔV = (+4 × 1) + (0 × 1) + (−2 × 1) = +2 L<br>Final volume = 2 L + 2 L = 4 L</div>
@@ -116,6 +117,77 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 <p>This is a <b>steady state</b>. The volume stays constant even as water moves through the pond. A photograph of the waterline misses the entire exchange. What would a second instrument need to measure?</p>
 <p>That ancient puzzle gives us a question to investigate. The mathematical tools came much later. Archimedes used geometric exhaustion to determine areas. In the seventeenth century, Newton and Leibniz independently developed methods connecting rates and accumulated quantities. This is a classroom connection across centuries, with no claim of direct influence.</p>
 <p>Read <a href="https://plato.stanford.edu/entries/heraclitus/">Heraclitus, fragment B12 and its interpretations</a> and <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/">MacTutor’s history of calculus</a>.</p></article></section>
+<section id="notation">
+<div class="tag">Appendix · Mathematics and programming</div>
+<h2>When did x stop being the input?</h2>
+<p>Imagine a photograph of our tank. You can read the water level from the scale. Can you tell whether it’s rising or falling? What would a second photograph, taken a minute later, let you calculate?</p>
+<p>Keep those two questions separate as you read the pairs below. Go from the equation to the code, then cover the equation and try to reconstruct it from the code.</p>
+<h3>1 · What does a function give back?</h3>
+<div class="pair"><div>f(x) = x<br>y = f(5) = 5</div><pre>double f(double x) {
+    return x;
+}
+double y = f(5);</pre></div>
+<p>This is the <b>identity function</b>. Every input comes back unchanged. In <i>y = f(x)</i>, the letter <i>f</i> names a rule. The expression <i>f(x)</i> gives its result. Only a rule that returns its input for every allowed x gives us the identity.</p>
+<p>In these C++ examples, <code>double</code> holds a number that can have a fractional part. Parentheses supply inputs. <code>return</code> hands the result back. Read each example separately.</p>
+<div class="pair"><div>f(x) = 2x + 3<br>y = f(5) = 13</div><pre>double f(double x) {
+    return 2*x + 3;
+}
+double y = f(5);</pre></div>
+<p>Same call, different rule. The notation <i>f(5)</i> alone cannot tell you which answer to expect. You need the definition.</p>
+<h3>2 · Give the letters a physical job</h3>
+<p>The Tank tab reads volume in litres. Put a ruler beside a straight-sided tank with a base area of 100 cm². Each centimetre of depth adds 100 cm³, or 0.1 L. So 2 L reads 20 cm on this ruler. Both scales describe the same water.</p>
+<p>For a new experiment, start at 3 cm and add 200 cm³ each second with the drain closed. Dividing flow by area gives a rise of 2 cm/s. Start the clock.</p>
+<div class="pair"><div>h(t) = 2t + 3<br>h(5) = 13 cm</div><pre>double depth(double t) {
+    return 2*t + 3;
+}
+double h = depth(5);</pre></div>
+<p>In the familiar <i>y = 2x + 3</i>, replace the horizontal axis label x with time t and the vertical label y with depth h. The arithmetic survives intact. Now 13 is a ruler reading.</p>
+<p>Another writer might call that depth <i>x</i> and write <b>x(t) = 2t + 3</b>. Now x is the output. Follow the parentheses to find the input.</p>
+<h3>3 · What if the function returns a speed?</h3>
+<p>Open a controlled drain. Suppose it removes water at a rate equivalent to 0.1 times the current depth per second. This is a simple proportional model. An ordinary hole in the bottom typically gives a square-root dependence on depth.</p>
+<div class="pair"><div>r(h) = 2 − 0.1h<br>r(5) = 1.5 cm/s</div><pre>double rate(double h) {
+    return 2 - 0.1*h;
+}
+double r = rate(5);</pre></div>
+<p>Read the two calls aloud. <code>depth(5)</code> asks how deep the water is after five seconds with the drain closed. <code>rate(5)</code> asks how fast the level is rising at five centimetres with the drain open. <b>Check the units of the answer.</b> That tells you which question you answered.</p>
+<h3>4 · Can water keep moving while the ruler stands still?</h3>
+<p>Predict what happens at 10, 20 and 30 cm. Then try each starting depth. Each press uses the current rate for one whole second. Watch what the next calculation takes as its input.</p>
+<div class="experiment"><div class="row" id="starts"><b>Start at</b> <button>10 cm</button><button>20 cm</button><button>30 cm</button></div>
+<div id="reading" role="status"></div><button class="next" id="tick">Advance one second →</button></div>
+<details><summary>Why does the level settle at 20 cm?</summary><p>At 20 cm, the pump adds 2 cm/s and the drain removes 2 cm/s. The net rate is zero. Below 20 cm the pump wins. Above 20 cm the drain wins. Either disturbance brings the level back toward 20 cm. This is a <b>stable steady state</b>.</p></details>
+<h3>5 · How can h equal h plus something?</h3>
+<div class="pair"><div>Δh ≈ r(h) Δt<br>h<sub>next</sub> = h<sub>now</sub> + Δh</div><pre>double dt = 1;
+double change = rate(h)*dt;
+h = h + change;</pre></div>
+<p>Start at 10 cm. The rate is 1 cm/s. After one second the estimate is 11 cm. Algebra says <b>11 = 10 + 1</b>. In C++, the computer reads the old h on the right, adds 1, then stores 11 in h on the left. The assignment sign hides the passage from one instant to the next. The subscripts make it visible.</p>
+<p>This is <b>Euler’s method</b>. In the original tank each rate holds for its entire minute. Here the drain responds continuously. Starting at 10 cm, will the one-second estimate be a little high or a little low?</p>
+<details><summary>Check by cutting the step in half</summary><p>After half a second we estimate 10.5 cm. Recalculate the rate and get 0.95 cm/s. Another half second adds 0.475 cm, giving 10.975 cm. The full step overshoots because the rising water increases the outflow.</p></details>
+<h3>6 · Read the differential equation from the inside out</h3>
+<p>Let the pump speed up with time. Its contribution now increases by 0.05 cm/s every second. The drain still responds to depth.</p>
+<div class="pair"><div>f(h, t) = 2 + 0.05t − 0.1h<br>f(10, 4) = 1.2 cm/s</div><pre>double rate(double h, double t) {
+    return 2 + 0.05*t - 0.1*h;
+}
+double r = rate(10, 4);</pre></div>
+<p>At the same depth four seconds later, the rate would be 1.4 cm/s. Time now matters even when you hold depth fixed. Call the state x and write the rule in full.</p>
+<div class="pair"><div>dx/dt = f(x(t), t)</div><pre>double x = depth(t);
+double dxdt = rate(x, t);</pre></div>
+<p>Here <code>depth(t)</code> stands for the depth at that instant in this new experiment. We could read it from a sensor. The earlier closed-drain formula no longer applies.</p>
+<p>First read <b>x(t)</b> as the present depth. Feed that depth and the clock reading into <b>f</b>. The result tells you the instantaneous slope of the depth graph, <b>dx/dt</b>. Writers often shorten this to <b>dx/dt = f(x,t)</b>.</p>
+<p>We can know how the pump and drain work before we know the shape of the graph. <b>The unknown we seek is an entire function</b> giving depth at every time. To pick out our particular history we also need a starting depth.</p>
+<h3>7 · Read the story backward</h3>
+<p>Given two ruler readings, subtract and divide by the elapsed time to recover an average rate. Given a rate history, multiply each rate by its short duration and add the signed changes to reconstruct the ruler reading.</p>
+<div class="pair"><div>Average rate = Δh / Δt<br>hₙ ≈ h₀ + Σ rᵢ Δt</div><pre>double h = 3, t = 0, dt = 0.1;
+for (int i=0; i&lt;50; ++i) {
+    h += rate(h, t)*dt;
+    t += dt;
+}</pre></div>
+<p>Σ means “add the terms.” The loop does this 50 times. The shorthand <code>+=</code> adds to the stored value. Cover the mathematics. Can you find the initial condition, the rate rule and the five seconds of elapsed time in the code?</p>
+<details><summary>Where does the integral fit?</summary>
+<p>For our smooth model, as we refine the time steps, the accumulated estimate approaches the solution. The exact relationship is</p>
+<div class="formula">x(t) = x(0) + ∫₀ᵗ f(x(τ), τ) dτ</div>
+<p>τ is a clock reading along the way. The integral adds up the signed contributions from time zero to t. It gives the change. Adding the starting depth gives the state. Two tanks with identical constant inflow and closed drains can have identical rates forever and still differ in depth. What information would you need to tell their graphs apart?</p></details>
+<p><a href="#try">Return to the tank</a> · <a href="#reverse">Recover a rate from counter readings</a></p>
+</section>
 <section id="teach"><h2>One counter, two stories</h2><article>
 <p>Start with the tank. Ask learners to point to the water they expect to keep when the pump stops. Then use the Steps and Reverse tabs to compare different walks. For the follow-up below, allow 25 minutes. Give pairs paper, a timer and a tally sheet. Finger taps or the simulated counter work equally well. Ask students to read the equation aloud and sketch a prediction before calculating.</p>
 <div class="model"><div><div class="tag">From water to taps</div><div class="formula"><i>N</i><sub>new</sub> = <i>N</i><sub>start</sub> + <i>r</i> Δ<i>t</i></div></div><p>Ask which symbol plays the role of water volume. Here <b>N</b> counts taps, <b>r</b> is the average tapping rate in taps per minute, and <b>Δt</b> is elapsed time in minutes.</p></div>
@@ -123,9 +195,19 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 <h3>Analyze · 12 minutes</h3><p>Draw the two running totals. Mark the steepest interval and explain why the pause leaves a horizontal line above zero.</p><div class="work"><b>Work backward.</b> In 15 s = 0.25 min, the count rises from 8 to 13. The average rate is r = ΔN / Δt = (13 − 8) / 0.25 = 20 taps/min.<br><b>Check forward.</b> N<sub>new</sub> = 8 + 20 × 0.25 = 13 taps.</div><p> Trade just the rates and ask partners what else they need to reconstruct the graph.</p>
 <h3>Publish · 8 minutes</h3><p>Submit both sketches with units, a reconstruction using the starting count and interval length, and one statement the data cannot support. Award one point for each. Ask a peer to challenge the statement using a different possible rhythm.</p>
 <h3>Exit ticket</h3><p>A pump adds 6 L/min for 30 seconds, then removes 2 L/min for a minute. Sketch the level from an initial 5 L in a straight-sided tank. Label volume at each turn and write the two state updates.</p><details><summary>Teacher key</summary><div class="work">V₁ = 5 + 6 × 0.5 = 8 L<br>V₂ = 8 + (−2) × 1 = 6 L<br>ΔV = 6 − 5 = +1 L</div>In total, 3 L entered and 2 L left, so 5 L crossed the boundary. Ask why a flat graph could still hide flow.</details>
-<p><a href="../rocket/teacher.html">Rocket teacher guide</a> · <a href="../handbook/#s12">Week 13 handbook</a></p></article></section>
+<p>Pair readers at the <a href="#notation">math and code appendix</a>. Have one translate an equation into words and the other reconstruct it from the code. Ask which units belong to each input and output.</p><p><a href="../rocket/teacher.html">Rocket teacher guide</a> · <a href="../handbook/#s12">Week 13 handbook</a></p></article></section>
 <footer>Project ATLAS · Experience Before Equation · <a href="../">Home</a></footer></main>
 <script>
+(()=>{
+let h=10,t=0;
+const show=()=>{
+ const r=2-0.1*h;
+ document.getElementById('reading').innerHTML='<b>At '+t+' s the depth is '+h.toFixed(3)+' cm.</b><br>Net rate = 2 − '+(0.1*h).toFixed(4)+' = '+r.toFixed(4)+' cm/s<br>Next estimate = '+h.toFixed(3)+' + ('+r.toFixed(4)+' × 1) ≈ <b>'+(h+r).toFixed(3)+' cm</b>';
+};
+document.querySelectorAll('#starts button').forEach(b=>b.onclick=()=>{h=parseInt(b.textContent,10);t=0;show()});
+document.getElementById('tick').onclick=()=>{h+=2-0.1*h;t++;show()};
+show();
+})();</script><script>
 const el=id=>document.getElementById(id);
 function page(){
  const sections=[...document.querySelectorAll('section')];
