@@ -23,6 +23,11 @@ details{margin-top:16px;border-top:1px solid #cddbe4;padding-top:12px}summary{fo
 li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{width:100%;accent-color:#005ab6;min-height:24px}output{float:right;color:#00539d;font-weight:800}
 [hidden]{display:none!important}.next{display:inline-block;margin:8px 0 4px}.link{background:transparent;color:#075ba1;border:none;box-shadow:none;text-decoration:underline;padding:9px}
 @media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}nav a{flex:1 0 28%;text-align:center;font-size:14px;padding:9px 2px}header{font-size:12px}body{font-size:16px}.panel{padding:7px}#readout{font-size:14px}#question{font-size:18px}#choices{margin:10px 0}#choices button{padding:10px}h2{font-size:25px}}
+.model{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap;padding:12px 16px;border-left:4px solid #087963;background:#eaf6f3;border-radius:6px}
+.model p{flex:1 1 380px;margin:0;font-size:16px}
+.formula{font:clamp(21px,2.6vw,28px)/1.35 Georgia,serif}
+.formula sub{font-size:.62em}
+#calculation{border-top:1px solid #426079;padding:7px 0 0;text-align:center;color:#ffdc83;font:600 clamp(15px,2vw,21px)/1.4 system-ui;font-variant-numeric:tabular-nums}
 </style></head>
 <body><header><a href="../">PROJECT ATLAS</a><a href="../handbook/#s12">Week 13</a><a href="../mathematics/">Mathematics</a></header>
 <main><h1>Change, Rate and Accumulation</h1>
@@ -30,16 +35,27 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 <noscript>Enable JavaScript to run the simulations. The field labs below also work with paper and a timer.</noscript>
 <section id="try">
 <h2>When the pump stops, what happens to the water?</h2>
-<p>Pick a prediction to run each minute. Watch the tank and the graph together. Can you tell how fast the water is moving from the shape of the line?</p>
+<p>The tank’s <b>state</b> is the volume of water it holds. To predict the next volume, add the change during this interval to the volume you started with.</p>
+<div class="model">
+<div><div class="tag">Tank state equation</div>
+<div class="formula" aria-label="New volume equals starting volume plus net flow rate times elapsed time"><i>V</i><sub>new</sub> = <i>V</i><sub>start</sub> + <i>q</i> Δ<i>t</i></div></div>
+<p><b>V</b> is volume in litres. <b>q</b> is net flow in litres per minute (inflow minus outflow). <b>Δt</b> is the time in minutes since this interval began. While <b>q</b> is constant, the graph is a straight line with slope <b>q</b>.</p>
+</div>
 <div class="grid">
 <div><div class="tag" id="stage"></div><p id="story"></p>
 <h3 id="question"></h3><div class="row" id="choices"></div>
 <div id="result" role="status"></div><div class="row"><button id="advance" class="next" hidden>Next minute →</button><a id="go" href="#walk" hidden>Try the step counter →</a><button class="link" id="restart">Start over</button></div>
 </div>
 <div><div class="panel"><div id="readout"><span id="flow"></span><span id="amount"></span></div>
-<svg viewBox="0 0 490 244" role="img" id="tank"></svg></div>
-<small>Simulation · A minute plays in two seconds. The line traces the water in the tank over time.</small></div>
+<svg viewBox="0 0 490 244" role="img" id="tank"></svg>
+<div id="calculation"></div></div>
+<small>Pick a prediction to run one minute in two seconds. Watch elapsed time (Δt) start at zero each minute as the graph keeps total time.</small></div>
 </div>
+<details><summary>How does this match the straight-line equation y = mx + b?</summary>
+<p>Imagine starting a stopwatch at the beginning of each minute. Plot volume <b>V</b> on the vertical axis and stopwatch time <b>Δt</b> on the horizontal axis. In <b>y = mx + b</b>, the slope <b>m</b> is net flow <b>q</b>, and the intercept <b>b</b> is the volume when you started the stopwatch.</p>
+<p>Halfway through the first minute, the change is <b>ΔV = q Δt = (4 L/min) × (0.5 min) = 2 L</b>. The minutes cancel, leaving litres. Add those 2 L to the initial 2 L and the tank holds 4 L.</p>
+<p>The ending volume of one interval becomes the starting volume of the next. Join the straight segments and you have a <b>piecewise linear</b> graph. Find a positive slope, a zero slope and a negative slope. What was happening at the tank in each case?</p>
+</details>
 <details id="idea"><summary>How does this connect to calculus?</summary>
 <p>Trace the line with your finger. Its height tells you how much water you have. Its slope tells you how quickly that amount changes. A steeper climb means faster filling. A flat line means the amount stays the same.</p>
 <p><b>From rate to amount.</b> A pump delivering 4 litres per minute adds 2 litres in half a minute. Multiply each rate by the time it lasts, then add those changes to the starting amount. Adding up the changes is accumulation.</p>
@@ -104,7 +120,9 @@ function trace(vals,X,Y,color,dash=false){
  const pts=vals.map((v,i)=>X(i)+','+Y(v));
  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="4" '+(dash?'stroke-dasharray="8 6"':'')+'/>'+pts.map((_,i)=>'<circle cx="'+X(i)+'" cy="'+Y(vals[i])+'" r="5" fill="'+color+'"/>').join('')
 }
-const levels=[2,6,6,4],rates=[4,0,-2];
+const rates=[4,0,-2],levels=[2];
+function tankVolume(start,q,minutes){return start+q*minutes}
+for(const q of rates) levels.push(tankVolume(levels.at(-1),q,1));
 const rounds=[
  ['The tank holds 2 litres. The pump will add 4 litres per minute for one minute. The drain is closed.','How much will be in the tank?',[2,4,6],'The pump added 4 L to the 2 L already there. The line climbs from 2 to 6.'],
  ['The pump stops for one minute. The drain stays closed.','What will the tank hold after the pause?',[0,6,10],'The flow fell to zero. All 6 L stayed in the tank. That’s why the line runs flat at 6.'],
@@ -112,7 +130,7 @@ const rounds=[
 ];
 let n=0,frame;
 function draw(p){
- const v=levels[n]+p*rates[n],t=n+p,X=i=>195+i*90,Y=a=>192-19*a;
+ const v=tankVolume(levels[n],rates[n],p),t=n+p,X=i=>195+i*90,Y=a=>192-19*a;
  const points=levels.slice(0,n+1);
  let s=label(63,24,'Tank')+label(330,24,'Water in tank (L)');
  s+='<rect x="14" y="'+Y(v)+'" width="100" height="'+(192-Y(v))+'" fill="#118ebc"/>'+line(14,Y(v),114,Y(v),mint,3);
@@ -121,16 +139,18 @@ function draw(p){
   s+=line(14,Y(i),26,Y(i),'white',2)+label(36,Y(i)+5,i,'start')+line(X(0),Y(i),X(3),Y(i))+label(181,Y(i)+5,i,'end');
  }
  for(let i=0;i<=3;i++)s+=line(X(i),40,X(i),192)+label(X(i),214,i);
- s+=label(330,237,'Time (minutes)')+label(64,216,v.toFixed(1)+' L');
+ s+=label(330,237,'Time (minutes)')+label(64,216,v.toFixed(2)+' L');
  s+=trace(points,X,Y,mint)+line(X(n),Y(levels[n]),X(t),Y(v),mint,4)+'<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="6" fill="'+gold+'"/>';
  el('tank').innerHTML=s;
- el('tank').setAttribute('aria-label','At '+t.toFixed(2)+' minutes the tank holds '+v.toFixed(1)+' litres.');
+ el('tank').setAttribute('aria-label','At '+t.toFixed(2)+' minutes the tank holds '+v.toFixed(2)+' litres.');
  el('flow').textContent=['Pump +4 L/min','Off · 0 L/min','Drain −2 L/min'][n];
- el('amount').textContent='Tank '+v.toFixed(1)+' L';
+ el('amount').textContent='Tank '+v.toFixed(2)+' L';
+ const q=rates[n]<0?'(−'+Math.abs(rates[n])+')':rates[n];
+ el('calculation').textContent='V = '+levels[n]+' + '+q+' × '+p.toFixed(2)+' = '+v.toFixed(2)+' L';
 }
 function begin(i){
  cancelAnimationFrame(frame);n=i;
- el('stage').textContent='Minute '+(i+1)+' of 3 · Predict';
+ el('stage').textContent='Minute '+(i+1)+' of 3 · Pick a prediction';
  el('story').textContent=rounds[i][0];
  el('question').textContent=rounds[i][1];
  el('choices').replaceChildren();
@@ -145,7 +165,7 @@ function begin(i){
    const start=performance.now();
    function run(now){
     const p=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(0,Math.min(1,(now-start)/2000));
-    draw(p);
+    draw(Math.floor(p*100)/100);
     if(p<1){frame=requestAnimationFrame(run);return}
     el('stage').textContent='Minute '+(n+1)+' of 3 · Check';
     el('result').textContent=(a===levels[n+1]?'You got it! ':'You predicted '+a+' L. The tank holds '+levels[n+1]+' L. ')+rounds[n][3];
