@@ -28,6 +28,12 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 .formula{font:clamp(21px,2.6vw,28px)/1.35 Georgia,serif}
 .formula sub{font-size:.62em}
 #calculation{border-top:1px solid #426079;padding:7px 0 0;text-align:center;color:#ffdc83;font:600 clamp(15px,2vw,21px)/1.4 system-ui;font-variant-numeric:tabular-nums}
+.work{font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums;margin:10px 0;padding:8px 12px;border-left:3px solid #176293;background:#eff6fc}
+.work b{color:#114982}
+.model .formula{overflow-wrap:anywhere}
+#ledger{display:grid;gap:3px;font-size:15px}
+#ledger div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px}
+@media(max-width:500px){.model{padding:9px}.formula{font-size:19px}.work{font-size:15px}}
 </style></head>
 <body><header><a href="../">PROJECT ATLAS</a><a href="../handbook/#s12">Week 13</a><a href="../mathematics/">Mathematics</a></header>
 <main><h1>Change, Rate and Accumulation</h1>
@@ -35,11 +41,11 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 <noscript>Enable JavaScript to run the simulations. The field labs below also work with paper and a timer.</noscript>
 <section id="try">
 <h2>When the pump stops, what happens to the water?</h2>
-<p>The tank’s <b>state</b> is the volume of water it holds. To predict the next volume, add the change during this interval to the volume you started with.</p>
+<p>The tank’s <b>state variable</b> is the volume of water it holds. Read the equation aloud. “New volume equals starting volume plus net flow rate times elapsed time.”</p>
 <div class="model">
 <div><div class="tag">Tank state equation</div>
 <div class="formula" aria-label="New volume equals starting volume plus net flow rate times elapsed time"><i>V</i><sub>new</sub> = <i>V</i><sub>start</sub> + <i>q</i> Δ<i>t</i></div></div>
-<p><b>V</b> is volume in litres. <b>q</b> is net flow in litres per minute (inflow minus outflow). <b>Δt</b> is the time in minutes since this interval began. While <b>q</b> is constant, the graph is a straight line with slope <b>q</b>.</p>
+<p><b>V</b> is volume in litres. <b>q</b> is net flow in litres per minute (inflow minus outflow). <b>Δt</b> is the time in minutes since this interval began. The product <b>q Δt</b> is the change in volume, <b>ΔV</b>. While <b>q</b> is constant, the graph is a straight line with slope <b>q</b>.</p>
 </div>
 <div class="grid">
 <div><div class="tag" id="stage"></div><p id="story"></p>
@@ -56,6 +62,10 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 <p>Halfway through the first minute, the change is <b>ΔV = q Δt = (4 L/min) × (0.5 min) = 2 L</b>. The minutes cancel, leaving litres. Add those 2 L to the initial 2 L and the tank holds 4 L.</p>
 <p>The ending volume of one interval becomes the starting volume of the next. Join the straight segments and you have a <b>piecewise linear</b> graph. Find a positive slope, a zero slope and a negative slope. What was happening at the tank in each case?</p>
 </details>
+<details><summary>How do the three minutes add up?</summary>
+<p>The symbol Δ means “change in.” Each interval contributes a signed change, <b>ΔV = q Δt</b>. Add the three changes to find the net change.</p>
+<div class="work">ΔV = (+4 × 1) + (0 × 1) + (−2 × 1) = +2 L<br>Final volume = 2 L + 2 L = 4 L</div>
+<p>Across all three minutes, the average net flow is ΔV / Δt = 2 L / 3 min ≈ 0.67 L/min. Would a steady pump at that rate produce the same graph?</p></details>
 <details id="idea"><summary>How does this connect to calculus?</summary>
 <p>Trace the line with your finger. Its height tells you how much water you have. Its slope tells you how quickly that amount changes. A steeper climb means faster filling. A flat line means the amount stays the same.</p>
 <p><b>From rate to amount.</b> A pump delivering 4 litres per minute adds 2 litres in half a minute. Multiply each rate by the time it lasts, then add those changes to the starting amount. Adding up the changes is accumulation.</p>
@@ -64,43 +74,55 @@ li{margin:14px 0}label{display:block;margin-bottom:10px;font-weight:600}input{wi
 </section>
 <section id="walk"><h2>Can you take a minute off and still finish tied?</h2>
 <p>Sam walks at 60 steps per minute for three minutes. Your counter starts at zero, just like Sam’s. Match Sam’s 180 steps while resting for the entire second minute.</p>
+<div class="model"><div><div class="tag">Step counter state equation</div><div class="formula"><i>N</i><sub>new</sub> = <i>N</i><sub>start</sub> + <i>c</i> Δ<i>t</i></div></div>
+<p>The counter stores <b>N</b> steps. Its rate <b>c</b> is average cadence in steps per minute. Multiply by the interval length <b>Δt</b> in minutes to get the steps added. Each new reading starts the next interval.</p></div>
 <div class="grid"><div>
 <div class="tag">Set your pace · steps per minute</div>
 <p>First, slide minute 2 to zero. Then adjust the other two minutes to catch up.</p>
 <div id="sliders"></div>
-<button id="reset">Reset walk</button></div>
+<button id="reset">Reset walk</button>
+<div class="work"><b>Sam’s walk</b><br>0 + 60 × 3 = 180 steps</div></div>
 <div><div class="panel"><div class="row" style="justify-content:space-around"><b style="color:#6df1c7">● You</b><b style="color:#ffdc83">– – Sam</b></div><svg id="plot" viewBox="0 0 460 235" role="img"></svg></div>
+<div class="work" id="ledger"></div>
 <div id="score" class="note" role="status"></div></div></div>
-<details><summary>What does the flat stretch mean?</summary><p>During a rest, your pace drops to zero. Your counter keeps every step you already took. Try 90, 0, 90. Now try 120, 0, 60. Would the final reading tell you which walk you took?</p><p>Each dot shows a counter reading. The lines connect readings for comparison. A real pedometer adds steps one at a time.</p></details>
+<details><summary>What does the flat stretch mean?</summary><p>During a rest, your pace drops to zero. Then ΔN = 0 × 1 = 0 steps, so N<sub>new</sub> = N<sub>start</sub>. Your counter keeps every step you already took. Try 90, 0, 90. Now try 120, 0, 60. Would the final reading tell you which walk you took?</p><p>Each dot shows a counter reading. The lines connect readings for comparison. A real pedometer adds steps one at a time.</p></details>
 <a href="#reverse" class="next">Read a counter backward →</a></section>
 <section id="reverse"><h2>Can a counter tell you how fast someone walked?</h2>
 <p>This walker already had 40 steps on the counter. You find three readings in the log.</p>
+<div class="model"><div><div class="tag">Solve for average cadence</div>
+<div class="formula"><i>c</i> = Δ<i>N</i> / Δ<i>t</i></div></div>
+<p>Start with <b>N<sub>new</sub> = N<sub>start</sub> + c Δt</b>. Subtract the starting count to find <b>ΔN = N<sub>new</sub> − N<sub>start</sub></b>. Divide by elapsed time <b>Δt</b> in minutes to get steps per minute.</p></div>
 <div class="row note"><b>Start · 40 steps</b> → <b>30 seconds · 70 steps</b> → <b>2 minutes · 160 steps</b></div>
 <h3>Which stretch had the higher average pace?</h3>
-<p>Look at how many steps were added and how much time passed. Pick one.</p>
+<p>Convert seconds to minutes by dividing by 60. Pick a prediction to see both calculations.</p>
 <div class="row"><button data-answer="first">First 30 seconds</button><button data-answer="same">Same pace</button><button data-answer="last">Last 90 seconds</button></div>
+<div id="comparison" class="work" hidden><b>First 30 seconds</b> · Δt = 30/60 = 0.5 min<br>c = (70 − 40) / 0.5 = 60 steps/min<br><b>Last 90 seconds</b> · Δt = 90/60 = 1.5 min<br>c = (160 − 70) / 1.5 = 60 steps/min</div>
 <p id="feedback" role="status"></p>
 <details><summary>Could you fill in the missing one-minute reading?</summary>
-<p>At a steady 60 steps per minute, the counter would read 100. But the walker could have rested from 30 to 60 seconds, leaving the count at 70, then taken 90 steps in the final minute. Both stories fit every reading. What extra measurement would settle it?</p></details>
+<p>At a steady 60 steps per minute, the counter would read 100. But the walker could have rested from 30 to 60 seconds, leaving the count at 70, then taken 90 steps in the final minute. At one minute those models give <b>70 + 60 × 0.5 = 100</b> or <b>70 + 0 × 0.5 = 70</b> steps. Both stories fit every reading. What extra measurement would settle it?</p></details>
 <a class="next" href="#field">Test it with real measurements →</a></section>
 <section id="field"><h2>Take the same question to another lab</h2>
-<p class="note">What is changing? How rapidly? How much change has accumulated? What can you recover by working backward?</p>
-<ol><li><a href="../instruments/pedometer/learn/">StepLab</a> · Record the counter every 30 seconds for two minutes, or use a partner’s tally. Double each difference to get steps per minute. Compare the reconstructed total with the tally. Could the sensor have missed a step even if your arithmetic agrees?</li>
-<li><a href="../water-clock/model.html">The Changing World</a> · Compare ideal and variable flow. Compare the simulated run at two analysis intervals. Predict the final water level using the first observed rate alone, then update it interval by interval. Which error shrinks?</li>
-<li><a href="../rocket/">The Rocket That Gets Faster</a> · Estimate velocity gain from acceleration over a short interval. Repeat with shorter intervals. What happens to velocity if acceleration falls to zero?</li>
-<li><a href="../energy-household/">Household energy</a> · Compare 100 W for half an hour with 50 W for one hour. Both use 50 Wh. Can the energy bill alone tell you which load ran?</li></ol>
+<div class="model"><div><div class="tag">One rule for four instruments</div><div class="formula">Δ<i>X</i> = <i>r</i> Δ<i>t</i></div></div><p>Choose a quantity <b>X</b> to track. Its change <b>ΔX</b> equals its average rate <b>r</b> times the interval length <b>Δt</b>. Add that change to the starting value. When you only know the starting rate, this gives an estimate if the rate varies.</p></div>
+<ol><li><a href="../instruments/pedometer/learn/">StepLab</a> · Record the counter every 30 seconds for two minutes, or use a partner’s tally. <div class="work"><b>Cadence c = ΔN / Δt.</b> If count N rises from 20 to 38 steps in 0.5 min, c = (38 − 20) / 0.5 = 36 steps/min. Check by going forward again, 20 + 36 × 0.5 = 38 steps.</div> Compare the reconstructed total with the tally. Could the sensor have missed a step even if your arithmetic agrees?</li>
+<li><a href="../water-clock/model.html">The Changing World</a> · Compare steady and variable flow. Predict the final volume using only the first flow reading. Then update the rate at the start of each interval.<div class="work"><b>ΔV ≈ q Δt.</b> At an initial flow q of 3 L/min for 0.5 min, the estimated volume change ΔV is 1.5 L. Compare with the measured change. Absolute error = |estimate − measurement|.</div>Halve the interval length and repeat over the same total time. How does the final error change?</li>
+<li><a href="../rocket/">The Rocket That Gets Faster</a> · Estimate velocity gain from acceleration over a short interval. <div class="work"><b>Δv = a Δt.</b> With average net acceleration a of 6 m/s² for 2 s, velocity v increases by 12 m/s. If it started at 20 m/s, it reaches 32 m/s.</div>What happens to velocity if net acceleration falls to zero?</li>
+<li><a href="../energy-household/">Household energy</a> · Compare 100 W for half an hour with 50 W for one hour. <div class="work"><b>ΔE = P Δt.</b> Average power P in watts times time in hours gives energy used ΔE in watt-hours. Both loads use the same energy, 100 × 0.5 = 50 × 1 = 50 Wh.</div> Can the energy bill alone tell you which load ran?</li></ol>
 <p>Continue with <a href="../mathematics/#C">rates</a>, <a href="../mathematics/#A">accumulation</a> or <a href="../calculus/">Ten Problems That Teach Calculus</a>.</p></section>
 <section id="history"><h2>What stays the same in a river?</h2><article>
 <p>Heraclitus describes people entering the same rivers as different waters flow past. Which feature would you measure to show that a river has changed? Which might persuade you it’s still the same river?</p>
-<p>Imagine a pond with 4 litres entering and 4 leaving every minute. After ten minutes, 40 litres have entered. The level has stayed steady. A photograph of the waterline misses the entire exchange. What would a second instrument need to measure?</p>
+<p>Imagine a pond with 4 litres entering and 4 leaving every minute. How much water passes through in ten minutes? Would the waterline move?</p>
+<div class="model"><div><div class="tag">A modern model of the pond</div><div class="formula">Δ<i>V</i> = (<i>q</i><sub>in</sub> − <i>q</i><sub>out</sub>) Δ<i>t</i></div></div><p>Volume <b>V</b> changes by the difference between inflow and outflow rates in L/min multiplied by elapsed time <b>Δt</b> in minutes. Assume these are the only flows.</p></div>
+<div class="work"><b>Water entering</b> · 4 × 10 = 40 L<br><b>Water leaving</b> · 4 × 10 = 40 L<br><b>Change in storage</b> · ΔV = (4 − 4) × 10 = 0 L</div>
+<p>This is a <b>steady state</b>. The volume stays constant even as water moves through the pond. A photograph of the waterline misses the entire exchange. What would a second instrument need to measure?</p>
 <p>That ancient puzzle gives us a question to investigate. The mathematical tools came much later. Archimedes used geometric exhaustion to determine areas. In the seventeenth century, Newton and Leibniz independently developed methods connecting rates and accumulated quantities. This is a classroom connection across centuries, with no claim of direct influence.</p>
 <p>Read <a href="https://plato.stanford.edu/entries/heraclitus/">Heraclitus, fragment B12 and its interpretations</a> and <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/">MacTutor’s history of calculus</a>.</p></article></section>
 <section id="teach"><h2>One counter, two stories</h2><article>
-<p>Start with the tank. Ask learners to point to the water they expect to keep when the pump stops. Then use the Steps and Reverse tabs to compare different walks. For the follow-up below, allow 25 minutes. Give pairs paper, a timer and a tally sheet. Finger taps or the simulated counter work equally well. Keep the formulas covered until students have sketched a prediction.</p>
+<p>Start with the tank. Ask learners to point to the water they expect to keep when the pump stops. Then use the Steps and Reverse tabs to compare different walks. For the follow-up below, allow 25 minutes. Give pairs paper, a timer and a tally sheet. Finger taps or the simulated counter work equally well. Ask students to read the equation aloud and sketch a prediction before calculating.</p>
+<div class="model"><div><div class="tag">From water to taps</div><div class="formula"><i>N</i><sub>new</sub> = <i>N</i><sub>start</sub> + <i>r</i> Δ<i>t</i></div></div><p>Ask which symbol plays the role of water volume. Here <b>N</b> counts taps, <b>r</b> is the average tapping rate in taps per minute, and <b>Δt</b> is elapsed time in minutes.</p></div>
 <h3>Capture · 5 minutes</h3><p>Have one partner tap for 15 seconds, pause for 15 and resume for 15. The other records the cumulative count at 0, 15, 30 and 45 seconds. Swap roles. Can the second partner reach the same total with a different rhythm?</p>
-<h3>Analyze · 12 minutes</h3><p>Draw the two running totals. Mark the steepest interval and explain why the pause leaves a horizontal line above zero. Multiply each interval count by four to express taps per minute. Trade just the rates and ask partners what else they need to reconstruct the graph.</p>
+<h3>Analyze · 12 minutes</h3><p>Draw the two running totals. Mark the steepest interval and explain why the pause leaves a horizontal line above zero.</p><div class="work"><b>Work backward.</b> In 15 s = 0.25 min, the count rises from 8 to 13. The average rate is r = ΔN / Δt = (13 − 8) / 0.25 = 20 taps/min.<br><b>Check forward.</b> N<sub>new</sub> = 8 + 20 × 0.25 = 13 taps.</div><p> Trade just the rates and ask partners what else they need to reconstruct the graph.</p>
 <h3>Publish · 8 minutes</h3><p>Submit both sketches with units, a reconstruction using the starting count and interval length, and one statement the data cannot support. Award one point for each. Ask a peer to challenge the statement using a different possible rhythm.</p>
-<details><summary>Exit ticket and teacher key</summary>A pump adds 6 L/min for 30 seconds, then removes 2 L/min for a minute. Sketch the level from an initial 5 L in a straight-sided tank. Label volume at each turn. The volume rises to 8 L and ends at 6 L. Net change is +1 L, while 5 L crossed the boundary in total. Ask why a flat graph could still hide flow.</details>
+<h3>Exit ticket</h3><p>A pump adds 6 L/min for 30 seconds, then removes 2 L/min for a minute. Sketch the level from an initial 5 L in a straight-sided tank. Label volume at each turn and write the two state updates.</p><details><summary>Teacher key</summary><div class="work">V₁ = 5 + 6 × 0.5 = 8 L<br>V₂ = 8 + (−2) × 1 = 6 L<br>ΔV = 6 − 5 = +1 L</div>In total, 3 L entered and 2 L left, so 5 L crossed the boundary. Ask why a flat graph could still hide flow.</details>
 <p><a href="../rocket/teacher.html">Rocket teacher guide</a> · <a href="../handbook/#s12">Week 13 handbook</a></p></article></section>
 <footer>Project ATLAS · Experience Before Equation · <a href="../">Home</a></footer></main>
 <script>
@@ -189,12 +211,14 @@ function walk(){
  for(let i=0;i<=3;i++)s+=label(X(i),218,i?i+' min':'Start')+line(X(i),40,X(i),190);
  s+=trace(a,X,Y,mint)+trace([0,60,120,180],X,Y,gold,true);
  el('plot').innerHTML=s;el('plot').setAttribute('aria-label','Your counts '+a.join(', ')+'. Sam’s counts 0, 60, 120, 180.');
+ el('ledger').innerHTML='<b>Your walk · one minute per line</b>'+r.map((c,i)=>'<div><span>Minute '+(i+1)+'</span><span>'+a[i]+' + '+c+' × 1 = <b>'+a[i+1]+' steps</b></span></div>').join('');
  let d=180-a[3];
  el('score').textContent=a[3]+' / 180 steps. '+(r[1]!==0?'Set minute 2 to zero to take your break.':d===0?'Tied! Your counter stayed at '+a[1]+' during the rest. Can you tie again with a different first minute?':(d>0?'Add ':'Remove ')+Math.abs(d)+' steps across minutes 1 and 3. The flat line marks your rest.');
 }
 el('sliders').oninput=walk;el('reset').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=60);walk()};walk();
 document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+ el('comparison').hidden=false;
  el('feedback').className='note';
- el('feedback').textContent=({first:'The first 30 steps took half a minute. How many sets of 30 seconds fit in the last stretch?',last:'The last stretch added three times as many steps, but it also lasted three times as long. Try comparing steps per minute.',same:'Yes. The first stretch added 30 steps in half a minute. The last added 90 steps in a minute and a half. Both average 60 steps per minute.'})[b.dataset.answer]
+ el('feedback').textContent=({first:'The shorter interval had fewer steps in the same proportion. Both average 60 steps per minute.',last:'The last stretch added three times as many steps, but it also lasted three times as long. Both average 60 steps per minute.',same:'Yes. The first stretch added 30 steps in half a minute. The last added 90 steps in a minute and a half. Both average 60 steps per minute.'})[b.dataset.answer]
 });
 </script></body></html>
