@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-01",
+    "kind": "Curriculum",
+    "title": "Change, Rate and Accumulation",
+    "path": "change-rate-accumulation/",
+    "image": "change-rate-accumulation/cover.svg",
+    "summary": "Can two walks end at 180 steps if only one walker pauses? Compare graphs, recover interval rates and carry the idea into four labs with a 25-minute teacher guide."
+  },
+  {
     "date": "2026-12-31",
     "kind": "Hardware",
     "title": "Power Board C1 · Three AA cells for Pocket B3-R4",
