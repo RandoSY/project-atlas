@@ -1,0 +1,529 @@
+IAS trial evidence — January 2, 2027 (Indianapolis date).
+Console transcript; scratch and random temporary fixture paths redacted only.
+Embedded Python log timestamps are execution-host timestamps. The first timing command was unavailable (exit 127, no tests executed), followed by actual runs with shell time. The suite was extended from five to six cases and rerun.
+
+== Host environment ==
+3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+SQLite 3.55.0
+Linux x86_64
+               total        used        free      shared  buff/cache   available
+Mem:            9967        3502        5386        1871        3251        6465
+Swap:              0           0           0
+== Pinned baseline / prior patch hashes ==
+a7befadb34b7164a3b3a86a56e3737b135676c812b33334d66f23ee586cbb7a5  baseline/pi/ias_pinetime.py
+a46cffd39630c5a54f2dff8c0fffbd1489bf6eac206a75619c0b818b71bd7a63  baseline/pi/tests/test_collector.py
+7d4d7f13a69ea08980b62d926b8189a5492e2677015d4718d56f90a7a09ee276  patches/callback-storage-fault.patch
+7e5a91829bca9c3f691ae6cce550bd92b8adc85335474c783db738375cf1ce59  patches/retired-callback-guard.patch
+58d1641944c284673a2f9401408d9c56749bfe60a81eecefe071806496893ffe  tests/test_session_faults.py
+663b0d072e0a472d67076c24d2079525df0633ae7fcd1b471ea9671ca9666a20  tests/test_session_notification_freshness.py
+b0c534e45fad444e09a124bf1f6608aeaac43672c10848e3c65f89d9aaf449d6  tests/test_storage_finalization.py
+71955547e08f3c9d3d1113dcab4c14b6b0c1545d563d9c13a7d559146a342f99  prior/pi/ias_pinetime.py
+== Storage finalization tests: baseline ==
+/bin/bash: line 172: /usr/bin/time: No such file or directory
+exit=127
+== Storage finalization tests: prior ==
+/bin/bash: line 172: /usr/bin/time: No such file or directory
+exit=127
+== Retry storage finalization tests with shell time: baseline ==
+test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear) ... post-fault status: status accepted local rows before/after: 5 6 committed: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification'), ('status', 'status')]
+FAIL
+test_clean_run_still_writes_pass_and_committed_rows (__main__.StorageFinalization.test_clean_run_still_writes_pass_and_committed_rows) ... Saved <temporary-fixture>/report.json PASS
+close outcome: Cannot operate on a closed database.
+ok
+test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection) ... FAIL
+test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification) ... Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry) ... Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+
+======================================================================
+FAIL: test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 138, in test_after_failed_commit_no_additional_status_can_appear
+    self.assertEqual(outcome, "DatabaseError")
+AssertionError: 'status accepted' != 'DatabaseError'
+- status accepted
++ DatabaseError
+
+
+======================================================================
+FAIL: test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 116, in test_persistent_commit_failure_on_close_releases_connection
+    self.assert_closed()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 69, in assert_closed
+    self.fail("SQLite connection still open after failed close")
+AssertionError: SQLite connection still open after failed close
+
+======================================================================
+FAIL: test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 80, in test_rejected_insert_cannot_certify_unstored_notification
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 60, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+======================================================================
+FAIL: test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 98, in test_transient_commit_failure_cannot_be_certified_by_later_retry
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 60, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+FAILED (failures=4)
+
+real	0m0.243s
+user	0m0.154s
+sys	0m0.087s
+exit=1
+== Retry storage finalization tests with shell time: prior ==
+test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear) ... post-fault status: status accepted local rows before/after: 5 6 committed: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification'), ('status', 'status')]
+FAIL
+test_clean_run_still_writes_pass_and_committed_rows (__main__.StorageFinalization.test_clean_run_still_writes_pass_and_committed_rows) ... Saved <temporary-fixture>/report.json PASS
+close outcome: Cannot operate on a closed database.
+ok
+test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection) ... FAIL
+test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification) ... Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry) ... Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+
+======================================================================
+FAIL: test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 138, in test_after_failed_commit_no_additional_status_can_appear
+    self.assertEqual(outcome, "DatabaseError")
+AssertionError: 'status accepted' != 'DatabaseError'
+- status accepted
++ DatabaseError
+
+
+======================================================================
+FAIL: test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 116, in test_persistent_commit_failure_on_close_releases_connection
+    self.assert_closed()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 69, in assert_closed
+    self.fail("SQLite connection still open after failed close")
+AssertionError: SQLite connection still open after failed close
+
+======================================================================
+FAIL: test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 80, in test_rejected_insert_cannot_certify_unstored_notification
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 60, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+======================================================================
+FAIL: test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 98, in test_transient_commit_failure_cannot_be_certified_by_later_retry
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 60, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.022s
+
+FAILED (failures=4)
+
+real	0m0.242s
+user	0m0.192s
+sys	0m0.049s
+exit=1
+== Candidate patch/hash ==
+010d92ecab1cb5b39851173da1cb95de9629a8a032e7df7b54ed07a27193f42b  patches/storage-finalization.patch
+aa410ec2b4ee2e5e44d9c3955ea612e018609f7a6a851eb0cb24c45ac0d448b9  candidate/pi/ias_pinetime.py
+== Storage finalization: candidate ==
+test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear) ... post-fault status: DatabaseError local rows before/after: 5 5 committed: [('status', 'status')]
+ok
+test_clean_run_still_writes_pass_and_committed_rows (__main__.StorageFinalization.test_clean_run_still_writes_pass_and_committed_rows) ... Saved <temporary-fixture>/report.json PASS
+close outcome: Cannot operate on a closed database.
+ok
+test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection) ... close outcome: Cannot operate on a closed database.
+ok
+test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification) ... report outcome: IntegrityError no report committed rows: [('status', 'status')]
+close outcome: Cannot operate on a closed database.
+ok
+test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry) ... report outcome: DatabaseError no report committed rows: [('status', 'status')]
+close outcome: Cannot operate on a closed database.
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.016s
+
+OK
+
+real	0m0.303s
+user	0m0.192s
+sys	0m0.111s
+exit=0
+== Prior freshness regression: candidate ==
+test_previous_session_not_fresh_current_session_is (__main__.SessionFreshness.test_previous_session_not_fresh_current_session_is) ... ok
+test_retired_callback_after_session_exit_is_ignored (__main__.SessionFreshness.test_retired_callback_after_session_exit_is_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+OK
+
+real	0m0.308s
+user	0m0.157s
+sys	0m0.151s
+exit=0
+== Prior session faults regression: candidate ==
+test_cancellation_while_subscribing_retires_callbacks (__main__.SessionFaults.test_cancellation_while_subscribing_retires_callbacks) ... retirement observed: ([71], 1, False, [])
+ok
+test_partial_subscription_failure_retires_callbacks_during_and_after_exit (__main__.SessionFaults.test_partial_subscription_failure_retires_callbacks_during_and_after_exit) ... retirement observed: ([71], 1, False, [])
+ok
+test_sqlite_failure_during_last_read_wins_over_disconnect (__main__.SessionFaults.test_sqlite_failure_during_last_read_wins_over_disconnect) ... read-disconnect storage fault observed: ('IntegrityError', 'synthetic notification insert rejected', 1, ['connected'], [], 0)
+ok
+test_sqlite_failure_during_subscription_is_fatal_not_retried (__main__.SessionFaults.test_sqlite_failure_during_subscription_is_fatal_not_retried) ... SQLite failure: synthetic notification insert rejected
+subscription storage fault observed: ('IntegrityError', 'synthetic notification insert rejected', 1, ['connecting'], [])
+ok
+test_sqlite_failure_wins_over_simultaneous_start_notify_error (__main__.SessionFaults.test_sqlite_failure_wins_over_simultaneous_start_notify_error) ... simultaneous storage and transport fault observed: ('IntegrityError', 'synthetic notification insert rejected', [], [])
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.030s
+
+OK
+
+real	0m0.562s
+user	0m0.317s
+sys	0m0.246s
+exit=0
+== Existing suite: candidate ==
+test_battery (test_collector.DecoderTests.test_battery) ... ok
+test_heart_rate (test_collector.DecoderTests.test_heart_rate) ... ok
+test_motion (test_collector.DecoderTests.test_motion) ... ok
+test_steps (test_collector.DecoderTests.test_steps) ... ok
+test_freshness_invalid_and_throttle (test_collector.RecorderTests.test_freshness_invalid_and_throttle) ... ok
+test_mark_connected_prevents_premature_stale (test_collector.RecorderTests.test_mark_connected_prevents_premature_stale) ... ok
+test_mock_ble_session_subscribes_reads_and_disconnects (test_collector.RecorderTests.test_mock_ble_session_subscribes_reads_and_disconnects) ... ok
+test_mqtt_opt_in_event_is_labeled (test_collector.RecorderTests.test_mqtt_opt_in_event_is_labeled) ... ok
+test_sim_session_no_duplicate_initial_connected_status (test_collector.RecorderTests.test_sim_session_no_duplicate_initial_connected_status) ... ok
+test_simulated_drop_and_recovery (test_collector.RecorderTests.test_simulated_drop_and_recovery) ... session ended: injected simulated link loss
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.745s
+
+OK
+
+real	0m2.976s
+user	0m0.245s
+sys	0m0.039s
+exit=0
+== Host memory snapshot after ==
+               total        used        free      shared  buff/cache   available
+Mem:            9967        3527        5346        1871        3267        6439
+Swap:              0           0           0
+== Extended suite: additional real CLI stop-status failure case ==
+100498f60eeb04fe808b28c241d5e07c86793fb4b92382aa484c263a3bce5041  tests/test_storage_finalization.py
+== Extended suite baseline ==
+test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear) ... post-fault status: status accepted local rows before/after: 5 6 committed: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification'), ('status', 'status')]
+FAIL
+test_clean_run_still_writes_pass_and_committed_rows (__main__.StorageFinalization.test_clean_run_still_writes_pass_and_committed_rows) ... Saved <temporary-fixture>/report.json PASS
+close outcome: Cannot operate on a closed database.
+ok
+test_cli_stopped_status_failure_exits_without_certificate (__main__.StorageFinalization.test_cli_stopped_status_failure_exits_without_certificate) ... 2027-01-02 14:27:17,846 INFO simulated connecting
+2027-01-02 14:27:17,846 INFO simulated connected
+Saved <temporary-fixture>/cli.json INCOMPLETE
+CLI final status rejection: INCOMPLETE committed kinds: [('status',), ('status',), ('heart_rate',), ('battery',), ('steps',), ('motion',), ('heart_rate',), ('battery',), ('steps',), ('motion',)]
+FAIL
+test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection) ... 2027-01-02 14:27:17,951 INFO simulated connecting
+FAIL
+test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification) ... 2027-01-02 14:27:17,953 INFO simulated connecting
+Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry) ... 2027-01-02 14:27:17,957 INFO simulated connecting
+Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+
+======================================================================
+FAIL: test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 139, in test_after_failed_commit_no_additional_status_can_appear
+    self.assertEqual(outcome, "DatabaseError")
+AssertionError: 'status accepted' != 'DatabaseError'
+- status accepted
++ DatabaseError
+
+
+======================================================================
+FAIL: test_cli_stopped_status_failure_exits_without_certificate (__main__.StorageFinalization.test_cli_stopped_status_failure_exits_without_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 170, in test_cli_stopped_status_failure_exits_without_certificate
+    self.assertFalse(reportpath.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 117, in test_persistent_commit_failure_on_close_releases_connection
+    self.assert_closed()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 70, in assert_closed
+    self.fail("SQLite connection still open after failed close")
+AssertionError: SQLite connection still open after failed close
+
+======================================================================
+FAIL: test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 81, in test_rejected_insert_cannot_certify_unstored_notification
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 61, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+======================================================================
+FAIL: test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 99, in test_transient_commit_failure_cannot_be_certified_by_later_retry
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 61, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.129s
+
+FAILED (failures=5)
+
+real	0m0.352s
+user	0m0.160s
+sys	0m0.092s
+exit=1
+== Extended suite prior ==
+test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear) ... post-fault status: status accepted local rows before/after: 5 6 committed: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification'), ('status', 'status')]
+FAIL
+test_clean_run_still_writes_pass_and_committed_rows (__main__.StorageFinalization.test_clean_run_still_writes_pass_and_committed_rows) ... Saved <temporary-fixture>/report.json PASS
+close outcome: Cannot operate on a closed database.
+ok
+test_cli_stopped_status_failure_exits_without_certificate (__main__.StorageFinalization.test_cli_stopped_status_failure_exits_without_certificate) ... 2027-01-02 14:27:18,494 INFO simulated connecting
+2027-01-02 14:27:18,500 INFO simulated connected
+Saved <temporary-fixture>/cli.json INCOMPLETE
+CLI final status rejection: INCOMPLETE committed kinds: [('status',), ('status',), ('heart_rate',), ('battery',), ('steps',), ('motion',), ('heart_rate',), ('battery',), ('steps',), ('motion',)]
+FAIL
+test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection) ... 2027-01-02 14:27:18,604 INFO simulated connecting
+FAIL
+test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification) ... 2027-01-02 14:27:18,609 INFO simulated connecting
+Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry) ... 2027-01-02 14:27:18,616 INFO simulated connecting
+Saved <temporary-fixture>/report.json PASS
+report outcome: returned True PASS committed rows: [('status', 'status'), ('heart_rate', 'notification'), ('battery', 'notification'), ('steps', 'notification'), ('motion', 'notification')]
+FAIL
+
+======================================================================
+FAIL: test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 139, in test_after_failed_commit_no_additional_status_can_appear
+    self.assertEqual(outcome, "DatabaseError")
+AssertionError: 'status accepted' != 'DatabaseError'
+- status accepted
++ DatabaseError
+
+
+======================================================================
+FAIL: test_cli_stopped_status_failure_exits_without_certificate (__main__.StorageFinalization.test_cli_stopped_status_failure_exits_without_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 170, in test_cli_stopped_status_failure_exits_without_certificate
+    self.assertFalse(reportpath.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 117, in test_persistent_commit_failure_on_close_releases_connection
+    self.assert_closed()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 70, in assert_closed
+    self.fail("SQLite connection still open after failed close")
+AssertionError: SQLite connection still open after failed close
+
+======================================================================
+FAIL: test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 81, in test_rejected_insert_cannot_certify_unstored_notification
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 61, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+======================================================================
+FAIL: test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 99, in test_transient_commit_failure_cannot_be_certified_by_later_retry
+    self.reject_report()
+  File "<scratch>/jan02/tests/test_storage_finalization.py", line 61, in reject_report
+    self.assertIn(outcome, ("DatabaseError", "IntegrityError", "OperationalError"))
+AssertionError: 'returned True' not found in ('DatabaseError', 'IntegrityError', 'OperationalError')
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.161s
+
+FAILED (failures=5)
+
+real	0m0.676s
+user	0m0.398s
+sys	0m0.183s
+exit=1
+== Extended suite candidate ==
+test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear) ... post-fault status: DatabaseError local rows before/after: 5 5 committed: [('status', 'status')]
+ok
+test_clean_run_still_writes_pass_and_committed_rows (__main__.StorageFinalization.test_clean_run_still_writes_pass_and_committed_rows) ... Saved <temporary-fixture>/report.json PASS
+close outcome: Cannot operate on a closed database.
+ok
+test_cli_stopped_status_failure_exits_without_certificate (__main__.StorageFinalization.test_cli_stopped_status_failure_exits_without_certificate) ... 2027-01-02 14:27:18,931 INFO simulated connecting
+2027-01-02 14:27:18,931 INFO simulated connected
+CLI final status rejection: no report committed kinds: [('status',), ('status',)]
+ok
+test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection) ... 2027-01-02 14:27:19,034 INFO simulated connecting
+close outcome: Cannot operate on a closed database.
+ok
+test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification) ... 2027-01-02 14:27:19,038 INFO simulated connecting
+report outcome: IntegrityError no report committed rows: [('status', 'status')]
+close outcome: Cannot operate on a closed database.
+ok
+test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry) ... 2027-01-02 14:27:19,039 INFO simulated connecting
+report outcome: DatabaseError no report committed rows: [('status', 'status')]
+close outcome: Cannot operate on a closed database.
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.121s
+
+OK
+
+real	0m0.409s
+user	0m0.185s
+sys	0m0.125s
+exit=0
+== Independent retrieval at d7415eacfd2330475b04e45b0bc67dbd5573b5b0 ==
+a7befadb34b7164a3b3a86a56e3737b135676c812b33334d66f23ee586cbb7a5  independent/pi/ias_pinetime.py
+a46cffd39630c5a54f2dff8c0fffbd1489bf6eac206a75619c0b818b71bd7a63  independent/pi/tests/test_collector.py
+7d4d7f13a69ea08980b62d926b8189a5492e2677015d4718d56f90a7a09ee276  recheck/patches/callback-storage-fault.patch
+7e5a91829bca9c3f691ae6cce550bd92b8adc85335474c783db738375cf1ce59  recheck/patches/retired-callback-guard.patch
+010d92ecab1cb5b39851173da1cb95de9629a8a032e7df7b54ed07a27193f42b  recheck/patches/storage-finalization.patch
+58d1641944c284673a2f9401408d9c56749bfe60a81eecefe071806496893ffe  recheck/tests/test_session_faults.py
+663b0d072e0a472d67076c24d2079525df0633ae7fcd1b471ea9671ca9666a20  recheck/tests/test_session_notification_freshness.py
+100498f60eeb04fe808b28c241d5e07c86793fb4b92382aa484c263a3bce5041  recheck/tests/test_storage_finalization.py
+patching file pi/ias_pinetime.py
+patching file pi/ias_pinetime.py
+patching file pi/ias_pinetime.py
+aa410ec2b4ee2e5e44d9c3955ea612e018609f7a6a851eb0cb24c45ac0d448b9  independent/pi/ias_pinetime.py
+candidate byte comparison exit=0
+RUN ['-B', 'recheck/tests/test_storage_finalization.py', 'independent/pi'] cwd .
+test_after_failed_commit_no_additional_status_can_appear (__main__.StorageFinalization.test_after_failed_commit_no_additional_status_can_appear) ... post-fault status: DatabaseError local rows before/after: 5 5 committed: [('status', 'status')]
+ok
+test_clean_run_still_writes_pass_and_committed_rows (__main__.StorageFinalization.test_clean_run_still_writes_pass_and_committed_rows) ... Saved <temporary-fixture>/report.json PASS
+close outcome: Cannot operate on a closed database.
+ok
+test_cli_stopped_status_failure_exits_without_certificate (__main__.StorageFinalization.test_cli_stopped_status_failure_exits_without_certificate) ... 2027-01-02 14:28:10,633 INFO simulated connecting
+2027-01-02 14:28:10,633 INFO simulated connected
+CLI final status rejection: no report committed kinds: [('status',), ('status',)]
+ok
+test_persistent_commit_failure_on_close_releases_connection (__main__.StorageFinalization.test_persistent_commit_failure_on_close_releases_connection) ... 2027-01-02 14:28:10,738 INFO simulated connecting
+close outcome: Cannot operate on a closed database.
+ok
+test_rejected_insert_cannot_certify_unstored_notification (__main__.StorageFinalization.test_rejected_insert_cannot_certify_unstored_notification) ... 2027-01-02 14:28:10,741 INFO simulated connecting
+report outcome: IntegrityError no report committed rows: [('status', 'status')]
+close outcome: Cannot operate on a closed database.
+ok
+test_transient_commit_failure_cannot_be_certified_by_later_retry (__main__.StorageFinalization.test_transient_commit_failure_cannot_be_certified_by_later_retry) ... 2027-01-02 14:28:10,744 INFO simulated connecting
+report outcome: DatabaseError no report committed rows: [('status', 'status')]
+close outcome: Cannot operate on a closed database.
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.132s
+
+OK
+exit=0 elapsed=0.426s
+RUN ['-B', 'recheck/tests/test_session_notification_freshness.py', 'independent/pi'] cwd .
+test_previous_session_not_fresh_current_session_is (__main__.SessionFreshness.test_previous_session_not_fresh_current_session_is) ... ok
+test_retired_callback_after_session_exit_is_ignored (__main__.SessionFreshness.test_retired_callback_after_session_exit_is_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+OK
+exit=0 elapsed=0.480s
+RUN ['-B', 'recheck/tests/test_session_faults.py', 'independent/pi'] cwd .
+test_cancellation_while_subscribing_retires_callbacks (__main__.SessionFaults.test_cancellation_while_subscribing_retires_callbacks) ... retirement observed: ([71], 1, False, [])
+ok
+test_partial_subscription_failure_retires_callbacks_during_and_after_exit (__main__.SessionFaults.test_partial_subscription_failure_retires_callbacks_during_and_after_exit) ... retirement observed: ([71], 1, False, [])
+ok
+test_sqlite_failure_during_last_read_wins_over_disconnect (__main__.SessionFaults.test_sqlite_failure_during_last_read_wins_over_disconnect) ... read-disconnect storage fault observed: ('IntegrityError', 'synthetic notification insert rejected', 1, ['connected'], [], 0)
+ok
+test_sqlite_failure_during_subscription_is_fatal_not_retried (__main__.SessionFaults.test_sqlite_failure_during_subscription_is_fatal_not_retried) ... SQLite failure: synthetic notification insert rejected
+subscription storage fault observed: ('IntegrityError', 'synthetic notification insert rejected', 1, ['connecting'], [])
+ok
+test_sqlite_failure_wins_over_simultaneous_start_notify_error (__main__.SessionFaults.test_sqlite_failure_wins_over_simultaneous_start_notify_error) ... simultaneous storage and transport fault observed: ('IntegrityError', 'synthetic notification insert rejected', [], [])
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.022s
+
+OK
+exit=0 elapsed=0.330s
+RUN ['-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v'] cwd independent/pi
+test_battery (test_collector.DecoderTests.test_battery) ... ok
+test_heart_rate (test_collector.DecoderTests.test_heart_rate) ... ok
+test_motion (test_collector.DecoderTests.test_motion) ... ok
+test_steps (test_collector.DecoderTests.test_steps) ... ok
+test_freshness_invalid_and_throttle (test_collector.RecorderTests.test_freshness_invalid_and_throttle) ... ok
+test_mark_connected_prevents_premature_stale (test_collector.RecorderTests.test_mark_connected_prevents_premature_stale) ... ok
+test_mock_ble_session_subscribes_reads_and_disconnects (test_collector.RecorderTests.test_mock_ble_session_subscribes_reads_and_disconnects) ... ok
+test_mqtt_opt_in_event_is_labeled (test_collector.RecorderTests.test_mqtt_opt_in_event_is_labeled) ... ok
+test_sim_session_no_duplicate_initial_connected_status (test_collector.RecorderTests.test_sim_session_no_duplicate_initial_connected_status) ... ok
+test_simulated_drop_and_recovery (test_collector.RecorderTests.test_simulated_drop_and_recovery) ... session ended: injected simulated link loss
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.746s
+
+OK
+exit=0 elapsed=3.030s
+runner peak RSS KiB: 8064 largest waited child peak RSS KiB: 24720
+independent suite aggregate exit=0
+== Immutable source after tests ==
+a7befadb34b7164a3b3a86a56e3737b135676c812b33334d66f23ee586cbb7a5  baseline/pi/ias_pinetime.py
+a46cffd39630c5a54f2dff8c0fffbd1489bf6eac206a75619c0b818b71bd7a63  baseline/pi/tests/test_collector.py
+               total        used        free      shared  buff/cache   available
+Mem:            9967        3516        5328        1872        3296        6450
+Swap:              0           0           0
