@@ -1,0 +1,86 @@
+--- a/pi/ias_pinetime.py
++++ b/pi/ias_pinetime.py
+@@ -101,13 +101,25 @@
+         self.max_rss_kib=0
+         self.min_available_kib=None
+         self._dirty=False
++        self._storage_fault=None
+         self._last_commit=self.started
+         self._commit_interval=2.0
+         self.sample_memory()
+ 
++    def _check_storage(self):
++        # A failed INSERT or COMMIT makes this run uncertifiable even if a
++        # transient error would later clear. Do not resume its writes.
++        if self._storage_fault is not None:
++            raise self._storage_fault
++
+     def flush(self):
++        self._check_storage()
+         if self._dirty:
+-            self.db.commit()
++            try:
++                self.db.commit()
++            except sqlite3.Error as exc:
++                self._storage_fault = exc
++                raise
+             self._dirty=False
+             self._last_commit=time.monotonic()
+ 
+@@ -145,14 +157,19 @@
+         return ok
+ 
+     def event(self, kind, origin, quality, payload):
++        self._check_storage()
+         event = dict(received_utc=utc_now(), run_id=self.run_id,
+                      source=self.source, device=self.device, kind=kind,
+                      origin=origin, quality=quality, payload=payload)
+-        self.db.execute(
+-            "INSERT INTO observations(received_utc,run_id,source,device,kind,"
+-            "origin,quality,payload_json) VALUES(?,?,?,?,?,?,?,?)",
+-            (event["received_utc"], self.run_id, self.source, self.device,
+-             kind, origin, quality, json.dumps(payload, separators=(",", ":"))))
++        try:
++            self.db.execute(
++                "INSERT INTO observations(received_utc,run_id,source,device,kind,"
++                "origin,quality,payload_json) VALUES(?,?,?,?,?,?,?,?)",
++                (event["received_utc"], self.run_id, self.source, self.device,
++                 kind, origin, quality, json.dumps(payload, separators=(",", ":"))))
++        except sqlite3.Error as exc:
++            self._storage_fault = exc
++            raise
+         self._dirty=True
+         if kind == "status" or time.monotonic() - self._last_commit >= self._commit_interval:
+             self.flush()
+@@ -160,6 +177,7 @@
+             self.mqtt.publish(event)
+ 
+     def status(self, state, **extra):
++        self._check_storage()
+         self.sample_memory()
+         if state=='offline':self.outages+=1
+         age = {k: round(time.monotonic() - v, 1)
+@@ -179,6 +197,7 @@
+         self.last_motion = float("-inf")
+ 
+     def packet(self, kind, data, origin):
++        self._check_storage()
+         now = time.monotonic()
+         try:
+             payload = decode(kind, bytes(data))
+@@ -203,8 +222,13 @@
+         self.event(kind, origin, quality, payload)
+ 
+     def close(self):
+-        self.flush()
+-        self.db.close()
++        try:
++            if self._storage_fault is None:
++                self.flush()
++        finally:
++            # SQLite rolls back an open transaction on close; keep already
++            # committed rows but never retry a known failed observation batch.
++            self.db.close()
+ 
+ 
+ async def scan(seconds):
